@@ -99,11 +99,11 @@ RASTAN_DIAG_055F2A_CAPTURE ?= 0
 # but never silently omit the authored scene palettes from a normal build.
 RASTAN_PALETTE_TEST_PROFILE ?= 1
 ifeq ($(RASTAN_PALETTE_TEST_PROFILE),1)
-# Build 0561 (PROMT-ID-0115): +0x70000 for the native Round-2 authored Plane-A data appended to the
-# Genesis image (authored_descriptor_visuals grows to six contexts, boundary_packages +R2 epochs).
-# Covers canonical arcade program + all declared native data; observed coverage = 0x43CEB8.
-GENESIS_COVERAGE_DELTA := 0xC3000
-FULL_HUD_GENESIS_COVERAGE_DELTA := 0xC3000
+# PROMT-ID-0175: scene reseed consumes the generalized native row pool and the
+# duplicated descriptor/metatile/pan runtime assets are no longer linked.
+# Canonical helper coverage is exactly 0x324EB8.
+GENESIS_COVERAGE_DELTA := -0x55000
+FULL_HUD_GENESIS_COVERAGE_DELTA := -0x55000
 else
 GENESIS_COVERAGE_DELTA := 0x43000
 FULL_HUD_GENESIS_COVERAGE_DELTA := 0x3B000
@@ -205,7 +205,27 @@ PC080SN_PLANE_B_SCENE_FILL_MAPS := $(PC080SN_BOUNDARY_DIR)/plane_b_scene_fill_ma
 PC080SN_PAN_ROW_MAPS := $(PC080SN_BOUNDARY_DIR)/pan_row_maps.bin
 PC080SN_RECORD_NATIVE_MAPS := $(PC080SN_BOUNDARY_DIR)/record_native_maps.bin
 PC080SN_RECORD_NATIVE_ROW_MAPS := $(PC080SN_BOUNDARY_DIR)/record_native_row_maps.bin
+PC080SN_RETAINED_ROW_VERIFY := $(ROOT)/tools/translation/verify_retained_native_rows.py
+PC080SN_RETAINED_ROW_REPORT := $(ROOT)/build/rastan-direct/retained_native_row_report.json
+PLANE_A_LEGACY_RETIRE_VERIFY := $(ROOT)/tools/translation/verify_plane_a_legacy_retirement.py
+PLANE_A_LEGACY_RETIRE_REPORT := $(ROOT)/build/rastan-direct/plane_a_legacy_retirement_report.json
 PC080SN_AUTHORED_DESCRIPTOR_VISUALS := $(PC080SN_BOUNDARY_DIR)/authored_descriptor_visuals.bin
+PC080SN_SEL0_STRIP_METADATA := $(PC080SN_BOUNDARY_DIR)/selector0_native_strip_metadata.bin
+PC080SN_SEL0_VISUAL_COLUMN_IDS := $(PC080SN_BOUNDARY_DIR)/selector0_native_visual_column_ids.bin
+PC080SN_SEL0_VISUAL_COLUMN_POOL := $(PC080SN_BOUNDARY_DIR)/selector0_native_visual_column_pool.bin
+PC080SN_SEL0_COLLISION_COLUMN_IDS := $(PC080SN_BOUNDARY_DIR)/selector0_native_collision_column_ids.bin
+PC080SN_SEL0_COLLISION_COLUMN_POOL := $(PC080SN_BOUNDARY_DIR)/selector0_native_collision_column_pool.bin
+PC080SN_SEL0_STRIP_REPORT := $(PC080SN_BOUNDARY_DIR)/selector0_native_strip_report.json
+PC080SN_SEL0_STRIP_VERIFY := $(ROOT)/tools/translation/verify_selector0_native_strips.py
+PC080SN_SEL0_STRIP_VERIFY_STAMP := $(OUT_DIR)/selector0_native_strip_verify.stamp
+PC080SN_SEL12_ROW_METADATA := $(PC080SN_BOUNDARY_DIR)/selector12_native_row_metadata.bin
+PC080SN_SEL12_VISUAL_ROW_IDS := $(PC080SN_BOUNDARY_DIR)/selector12_native_visual_row_ids.bin
+PC080SN_SEL12_VISUAL_ROW_POOL := $(PC080SN_BOUNDARY_DIR)/selector12_native_visual_row_pool.bin
+PC080SN_SEL12_COLLISION_ROW_IDS := $(PC080SN_BOUNDARY_DIR)/selector12_native_collision_row_ids.bin
+PC080SN_SEL12_COLLISION_ROW_POOL := $(PC080SN_BOUNDARY_DIR)/selector12_native_collision_row_pool.bin
+PC080SN_SEL12_ROW_REPORT := $(PC080SN_BOUNDARY_DIR)/selector12_native_row_report.json
+PC080SN_SEL12_ROW_VERIFY := $(ROOT)/tools/translation/verify_selector12_native_rows.py
+PC080SN_SEL12_ROW_VERIFY_STAMP := $(OUT_DIR)/selector12_native_row_verify.stamp
 PC080SN_NATIVE_PATTERN_REGION := $(PC080SN_BOUNDARY_DIR)/native_pattern_region.bin
 PC080SN_PALETTE_SCENE_SELECT := $(PC080SN_BOUNDARY_DIR)/palette_scene_select.bin
 PC080SN_AUTHORING_MODE_RECEIPT := $(OUT_DIR)/pc080sn_authoring_mode.txt
@@ -412,7 +432,7 @@ $(CRASH_BUILD_INC): FORCE_ASM_REBUILD | $(OUT_DIR)
 	printf '/* GENERATED build number by apps/rastan-direct/Makefile -- do not hand-edit. */\ncrash_build_number_str: .asciz "%s"\n' "$$tag" > $@; \
 	echo "crash build number -> $$tag ($@)"
 
-$(OUT_DIR)/tilemap_hooks.o: $(SRC_DIR)/tilemap_hooks.s $(PC090OJ_CONFIG_INC) $(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_PLANE_B_SCENE_FILL_MAPS) $(PC080SN_PAN_ROW_MAPS) $(PC080SN_AUTHORED_DESCRIPTOR_VISUALS) $(BEST5_NUMBER_TABLE) $(BEST5_NAME_TABLE) FORCE_ASM_REBUILD | $(OUT_DIR)
+$(OUT_DIR)/tilemap_hooks.o: $(SRC_DIR)/tilemap_hooks.s $(PC090OJ_CONFIG_INC) $(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_PLANE_B_SCENE_FILL_MAPS) $(PC080SN_RECORD_NATIVE_ROW_MAPS) $(PC080SN_SEL0_STRIP_VERIFY_STAMP) $(PC080SN_SEL0_STRIP_METADATA) $(PC080SN_SEL0_VISUAL_COLUMN_IDS) $(PC080SN_SEL0_VISUAL_COLUMN_POOL) $(PC080SN_SEL0_COLLISION_COLUMN_IDS) $(PC080SN_SEL0_COLLISION_COLUMN_POOL) $(PC080SN_SEL12_ROW_VERIFY_STAMP) $(PC080SN_SEL12_ROW_METADATA) $(PC080SN_SEL12_VISUAL_ROW_IDS) $(PC080SN_SEL12_VISUAL_ROW_POOL) $(PC080SN_SEL12_COLLISION_ROW_IDS) $(PC080SN_SEL12_COLLISION_ROW_POOL) $(BEST5_NUMBER_TABLE) $(BEST5_NAME_TABLE) FORCE_ASM_REBUILD | $(OUT_DIR)
 	$(AS) $(ASFLAGS) -o $@ $<
 
 $(OUT_DIR)/palette_hooks.o: $(SRC_DIR)/palette_hooks.s $(PC090OJ_CONFIG_INC) $(TEST_PALETTE_LINE0) $(TEST_PALETTE_LINE1) $(TEST_PALETTE_LINE3) $(PALETTE_R1S1_CRAM) $(PALETTE_R1S2_CRAM) $(PALETTE_R1S3_CRAM) $(PALETTE_R2S1_CRAM) $(PALETTE_R2S2_CRAM) $(PALETTE_R2S3_CRAM) $(R1_BOSS_FADE_CRAM) $(PC080SN_PALETTE_SCENE_SELECT) FORCE_ASM_REBUILD | $(OUT_DIR)
@@ -674,8 +694,6 @@ $(OUT_DIR)/scene_load.o: \
 	$(SRC_DIR)/scene_load.s \
 	$(PC080SN_TILE_LUT) \
 	$(PC080SN_ATTR_LUT) \
-	$(PC080SN_NATIVE_METATILE_INDEX) \
-	$(PC080SN_NATIVE_METATILE_RECORDS) \
 	$(PC080SN_PLANE_B_VISUAL_RECORDS) \
 	$(PC080SN_REGION) \
 	$(PC080SN_NATIVE_PATTERN_REGION) \
@@ -732,7 +750,7 @@ $(SYMBOLS): $(ELF) | $(OUT_DIR)
 $(PREPATCH_BIN): $(ELF) | $(OUT_DIR)
 	$(OBJCOPY) -O binary $< $@
 
-$(BIN): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_STREAM_VERIFY) $(DECLARED_BRANCH_REFLOW_TEST) $(SHIFT_OPAQUE_RANGE_TEST) $(FINAL_LIFE_TRANSITION_VERIFY) $(ROUND1_COMPLETION_VERIFY) $(ATTRACT_PLANE_B_ENTRY_VERIFY) $(PALETTE_FAMILY_VERIFY) $(R1_BOSS_FADE_VERIFY_STAMP) $(BOOT_GUARD) $(GAMEPLAY_ENTRY_GATE) $(PHASE1_EPOCH_GATE) $(BG_A_INCREMENTAL_GATE) $(PLANE_A_SEL0_SEGMENT_GATE) $(PLANE_A_SEL12_SEGMENT_GATE) $(PLANE_A_SCENE_FILL_GATE) $(VDP_DMA_BOUNDARY_GATE) $(PC080SN_NATIVE_METATILE_VERIFY) $(PC080SN_PLANE_B_VISUAL_VERIFY) $(PC080SN_PLANE_B_VISUAL_REPORT) $(COLLISION_VISUAL_SEMANTICS_VERIFY) $(NATIVE_TITLE_VERIFY) $(NATIVE_TITLE_REPORT) $(NATIVE_HUD_VERIFY) $(NATIVE_HUD_REPORT) $(NATIVE_ITEM_VERIFY) $(NATIVE_ITEM_REPORT) $(BEST5_TABLE_VERIFY) $(BEST5_TABLE_REPORT) $(TEST_PALETTE_CRAM_REPORT) $(PC090OJ_SEMANTIC_PROFILE_REPORT) | $(DIST_DIR) $(VARIANT_CONFIG_DIR)
+$(BIN): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_STREAM_VERIFY) $(DECLARED_BRANCH_REFLOW_TEST) $(SHIFT_OPAQUE_RANGE_TEST) $(FINAL_LIFE_TRANSITION_VERIFY) $(ROUND1_COMPLETION_VERIFY) $(ATTRACT_PLANE_B_ENTRY_VERIFY) $(PALETTE_FAMILY_VERIFY) $(R1_BOSS_FADE_VERIFY_STAMP) $(BOOT_GUARD) $(GAMEPLAY_ENTRY_GATE) $(PHASE1_EPOCH_GATE) $(BG_A_INCREMENTAL_GATE) $(PLANE_A_SEL0_SEGMENT_GATE) $(PLANE_A_SEL12_SEGMENT_GATE) $(PLANE_A_SCENE_FILL_GATE) $(PC080SN_RETAINED_ROW_VERIFY) $(PLANE_A_LEGACY_RETIRE_VERIFY) $(VDP_DMA_BOUNDARY_GATE) $(PC080SN_NATIVE_METATILE_VERIFY) $(PC080SN_PLANE_B_VISUAL_VERIFY) $(PC080SN_PLANE_B_VISUAL_REPORT) $(COLLISION_VISUAL_SEMANTICS_VERIFY) $(NATIVE_TITLE_VERIFY) $(NATIVE_TITLE_REPORT) $(NATIVE_HUD_VERIFY) $(NATIVE_HUD_REPORT) $(NATIVE_ITEM_VERIFY) $(NATIVE_ITEM_REPORT) $(BEST5_TABLE_VERIFY) $(BEST5_TABLE_REPORT) $(TEST_PALETTE_CRAM_REPORT) $(PC090OJ_SEMANTIC_PROFILE_REPORT) | $(DIST_DIR) $(VARIANT_CONFIG_DIR)
 	$(PYTHON) "$(DECLARED_BRANCH_REFLOW_TEST)"
 	$(PYTHON) "$(SHIFT_OPAQUE_RANGE_TEST)"
 	cp "$(PC090OJ_CONFIG_INC)" "$(VARIANT_CONFIG_DIR)/canonical.inc"
@@ -757,6 +775,13 @@ $(BIN): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_STREAM
 		--packages "$(PC080SN_BOUNDARY_PACKAGES)" --report "$(PC080SN_BOUNDARY_REPORT)" \
 		--source "$(SRC_DIR)/tilemap_hooks.s" --cache-source "$(SRC_DIR)/fg_tile_cache.s" \
 		--spec "$(PATCH_SPEC)"
+	$(PYTHON) "$(PC080SN_RETAINED_ROW_VERIFY)" \
+		--record-maps "$(PC080SN_RECORD_NATIVE_MAPS)" \
+		--row-maps "$(PC080SN_RECORD_NATIVE_ROW_MAPS)" \
+		--report "$(PC080SN_RETAINED_ROW_REPORT)"
+	$(PYTHON) "$(PLANE_A_LEGACY_RETIRE_VERIFY)" --symbols "$(SYMBOLS)" \
+		--tilemap-source "$(SRC_DIR)/tilemap_hooks.s" --scene-source "$(SRC_DIR)/scene_load.s" \
+		--report "$(PLANE_A_LEGACY_RETIRE_REPORT)"
 	$(PYTHON) "$(COLLISION_VISUAL_SEMANTICS_VERIFY)"
 	$(PYTHON) "$(NATIVE_TITLE_VERIFY)" --generator "$(NATIVE_TITLE_GEN)" \
 		--maincpu "$(MAINCPU_REGION)" --pc080sn "$(PC080SN_REGION)" \
@@ -794,7 +819,7 @@ $(BIN): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_STREAM
 		--symbols "$(SYMBOLS)" \
 		--manifest "$(PATCH_MANIFEST)" \
 		--spec "$(PATCH_SPEC)" \
-		--genesis-coverage-delta $(GENESIS_COVERAGE_DELTA)
+		--genesis-coverage-delta=$(GENESIS_COVERAGE_DELTA)
 	$(PYTHON) "$(R1_SELECTOR_STREAM_VERIFY)" --rom "$@" --maincpu "$(MAINCPU_REGION)" \
 		--address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
 	$(PYTHON) "$(FINAL_LIFE_TRANSITION_VERIFY)" --rom "$@" \
@@ -864,7 +889,7 @@ $(BIN): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_STREAM
 		--numbered-name "$$numbered_name" \
 		--bookmark-revert "$(BOOKMARK_REVERT)" \
 		--state-file "$(BOOKMARK_STATE_FILE)" \
-		--genesis-coverage-delta $(GENESIS_COVERAGE_DELTA); then \
+		--genesis-coverage-delta=$(GENESIS_COVERAGE_DELTA); then \
 		gate_status="canonical=PASS"; \
 	else \
 		gate_status="canonical=FAIL"; \
@@ -914,7 +939,7 @@ $(DIAG_ROM): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_S
 		--rom "$@" \
 		--symbols "$(SYMBOLS)" \
 		--manifest "$(OUT_DIR)/diag_patch_manifest.json" \
-		--spec "$(PATCH_SPEC)" --genesis-coverage-delta $(GENESIS_COVERAGE_DELTA)
+		--spec "$(PATCH_SPEC)" --genesis-coverage-delta=$(GENESIS_COVERAGE_DELTA)
 	$(PYTHON) "$(R1_SELECTOR_STREAM_VERIFY)" --rom "$@" --maincpu "$(MAINCPU_REGION)" \
 		--address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
 	$(PYTHON) "$(FINAL_LIFE_TRANSITION_VERIFY)" --rom "$@" --address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
@@ -946,7 +971,7 @@ $(SCORE_ROM): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_
 		--rom "$@" \
 		--symbols "$(SYMBOLS)" \
 		--manifest "$(OUT_DIR)/score_patch_manifest.json" \
-		--spec "$(PATCH_SPEC)" --genesis-coverage-delta $(GENESIS_COVERAGE_DELTA)
+		--spec "$(PATCH_SPEC)" --genesis-coverage-delta=$(GENESIS_COVERAGE_DELTA)
 	$(PYTHON) "$(R1_SELECTOR_STREAM_VERIFY)" --rom "$@" --maincpu "$(MAINCPU_REGION)" \
 		--address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
 	$(PYTHON) "$(FINAL_LIFE_TRANSITION_VERIFY)" --rom "$@" --address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
@@ -977,7 +1002,7 @@ $(DO_ROM): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_STR
 		--rom "$@" \
 		--symbols "$(SYMBOLS)" \
 		--manifest "$(OUT_DIR)/do_patch_manifest.json" \
-		--spec "$(PATCH_SPEC)" --genesis-coverage-delta $(GENESIS_COVERAGE_DELTA)
+		--spec "$(PATCH_SPEC)" --genesis-coverage-delta=$(GENESIS_COVERAGE_DELTA)
 	$(PYTHON) "$(R1_SELECTOR_STREAM_VERIFY)" --rom "$@" --maincpu "$(MAINCPU_REGION)" \
 		--address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
 	$(PYTHON) "$(FINAL_LIFE_TRANSITION_VERIFY)" --rom "$@" --address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
@@ -1011,7 +1036,7 @@ $(CHEAT_ROM): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_
 		--rom "$@" \
 		--symbols "$(SYMBOLS)" \
 		--manifest "$(OUT_DIR)/cheat_patch_manifest.json" \
-		--spec "$(PATCH_SPEC)" --genesis-coverage-delta $(GENESIS_COVERAGE_DELTA)
+		--spec "$(PATCH_SPEC)" --genesis-coverage-delta=$(GENESIS_COVERAGE_DELTA)
 	$(PYTHON) "$(R1_SELECTOR_STREAM_VERIFY)" --rom "$@" --maincpu "$(MAINCPU_REGION)" \
 		--address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
 	$(PYTHON) "$(FINAL_LIFE_TRANSITION_VERIFY)" --rom "$@" --address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
@@ -1040,7 +1065,7 @@ $(FULL_HUD_ROM): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECT
 		--rom "$@" \
 		--symbols "$(SYMBOLS)" \
 		--manifest "$(OUT_DIR)/full_hud_patch_manifest.json" \
-		--spec "$(PATCH_SPEC)" --genesis-coverage-delta $(FULL_HUD_GENESIS_COVERAGE_DELTA)
+		--spec "$(PATCH_SPEC)" --genesis-coverage-delta=$(FULL_HUD_GENESIS_COVERAGE_DELTA)
 	$(PYTHON) "$(R1_SELECTOR_STREAM_VERIFY)" --rom "$@" --maincpu "$(MAINCPU_REGION)" \
 		--address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
 	$(PYTHON) "$(FINAL_LIFE_TRANSITION_VERIFY)" --rom "$@" --address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
@@ -1071,7 +1096,7 @@ $(INVINCIBLE_ROM): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELE
 		--symbols "$(SYMBOLS)" \
 		--manifest "$(OUT_DIR)/invincible_patch_manifest.json" \
 		--invincible \
-		--spec "$(PATCH_SPEC)" --genesis-coverage-delta $(GENESIS_COVERAGE_DELTA)
+		--spec "$(PATCH_SPEC)" --genesis-coverage-delta=$(GENESIS_COVERAGE_DELTA)
 	$(PYTHON) "$(R1_SELECTOR_STREAM_VERIFY)" --rom "$@" --maincpu "$(MAINCPU_REGION)" \
 		--address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
 	$(PYTHON) "$(FINAL_LIFE_TRANSITION_VERIFY)" --rom "$@" --address-map "$(ROOT)/build/rastan-direct/address_map.json" --spec "$(PATCH_SPEC)"
@@ -1096,13 +1121,45 @@ $(PC080SN_AUTHORING_MODE_RECEIPT): FORCE_ASM_REBUILD | $(OUT_DIR)
 	@tmp="$@.tmp"; printf '%s\n' 'RASTAN_PALETTE_TEST_PROFILE=$(RASTAN_PALETTE_TEST_PROFILE)' > "$$tmp"; \
 	if [ -f "$@" ] && cmp -s "$$tmp" "$@"; then rm -f "$$tmp"; else mv "$$tmp" "$@"; fi
 
-$(PC080SN_BOUNDARY_PACKAGES) $(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_BOUNDARY_REPORT) $(PC080SN_SCENE_FILL_MAPS) $(PC080SN_PLANE_B_SCENE_FILL_MAPS) $(PC080SN_PAN_ROW_MAPS) $(PC080SN_RECORD_NATIVE_MAPS) $(PC080SN_RECORD_NATIVE_ROW_MAPS) $(PC080SN_AUTHORED_DESCRIPTOR_VISUALS) $(PC080SN_NATIVE_PATTERN_REGION) $(PC080SN_PALETTE_SCENE_SELECT): \
+$(PC080SN_BOUNDARY_PACKAGES) $(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_BOUNDARY_REPORT) $(PC080SN_SCENE_FILL_MAPS) $(PC080SN_PLANE_B_SCENE_FILL_MAPS) $(PC080SN_RECORD_NATIVE_MAPS) $(PC080SN_RECORD_NATIVE_ROW_MAPS) $(PC080SN_NATIVE_PATTERN_REGION) $(PC080SN_PALETTE_SCENE_SELECT) $(PC080SN_SEL0_STRIP_METADATA) $(PC080SN_SEL0_VISUAL_COLUMN_IDS) $(PC080SN_SEL0_VISUAL_COLUMN_POOL) $(PC080SN_SEL0_COLLISION_COLUMN_IDS) $(PC080SN_SEL0_COLLISION_COLUMN_POOL) $(PC080SN_SEL0_STRIP_REPORT) $(PC080SN_SEL12_ROW_METADATA) $(PC080SN_SEL12_VISUAL_ROW_IDS) $(PC080SN_SEL12_VISUAL_ROW_POOL) $(PC080SN_SEL12_COLLISION_ROW_IDS) $(PC080SN_SEL12_COLLISION_ROW_POOL) $(PC080SN_SEL12_ROW_REPORT): \
         $(MAINCPU_REGION) $(PC080SN_REGION) $(PATTERN_REUSE_RESOLVED) $(EDITOR_PALETTE_PROFILE) $(PC080SN_AUTHORING_MODE_RECEIPT) $(ROOT)/tools/translation/compile_pc080sn_genesis.py
 	$(PYTHON) "$(ROOT)/tools/translation/compile_pc080sn_genesis.py" \
 		--maincpu "$(MAINCPU_REGION)" --pc080sn "$(PC080SN_REGION)" \
 		--pattern-reuse "$(PATTERN_REUSE_RESOLVED)" \
 		--out "$(PC080SN_BOUNDARY_DIR)" --boundary-experiment \
 		$(if $(filter 1,$(RASTAN_PALETTE_TEST_PROFILE)),--authoring-profile "$(EDITOR_PALETTE_PROFILE)",)
+
+$(PC080SN_SEL0_STRIP_VERIFY_STAMP): $(PC080SN_SEL0_STRIP_METADATA) \
+		$(PC080SN_SEL0_VISUAL_COLUMN_IDS) $(PC080SN_SEL0_VISUAL_COLUMN_POOL) \
+		$(PC080SN_SEL0_COLLISION_COLUMN_IDS) $(PC080SN_SEL0_COLLISION_COLUMN_POOL) \
+		$(PC080SN_SEL0_STRIP_REPORT) $(PC080SN_RECORD_NATIVE_MAPS) \
+		$(PC080SN_SEL0_STRIP_VERIFY) | $(OUT_DIR)
+	$(PYTHON) "$(PC080SN_SEL0_STRIP_VERIFY)" \
+		--maincpu "$(MAINCPU_REGION)" --pc080sn "$(PC080SN_REGION)" \
+		--record-maps "$(PC080SN_RECORD_NATIVE_MAPS)" \
+		--metadata "$(PC080SN_SEL0_STRIP_METADATA)" \
+		--visual-ids "$(PC080SN_SEL0_VISUAL_COLUMN_IDS)" \
+		--visual-pool "$(PC080SN_SEL0_VISUAL_COLUMN_POOL)" \
+		--collision-ids "$(PC080SN_SEL0_COLLISION_COLUMN_IDS)" \
+		--collision-pool "$(PC080SN_SEL0_COLLISION_COLUMN_POOL)" \
+		--report "$(PC080SN_SEL0_STRIP_REPORT)"
+	touch "$@"
+
+$(PC080SN_SEL12_ROW_VERIFY_STAMP): $(PC080SN_SEL12_ROW_METADATA) \
+		$(PC080SN_SEL12_VISUAL_ROW_IDS) $(PC080SN_SEL12_VISUAL_ROW_POOL) \
+		$(PC080SN_SEL12_COLLISION_ROW_IDS) $(PC080SN_SEL12_COLLISION_ROW_POOL) \
+		$(PC080SN_SEL12_ROW_REPORT) $(PC080SN_RECORD_NATIVE_MAPS) \
+		$(PC080SN_SEL12_ROW_VERIFY) | $(OUT_DIR)
+	$(PYTHON) "$(PC080SN_SEL12_ROW_VERIFY)" \
+		--maincpu "$(MAINCPU_REGION)" --pc080sn "$(PC080SN_REGION)" \
+		--record-maps "$(PC080SN_RECORD_NATIVE_MAPS)" \
+		--metadata "$(PC080SN_SEL12_ROW_METADATA)" \
+		--visual-ids "$(PC080SN_SEL12_VISUAL_ROW_IDS)" \
+		--visual-pool "$(PC080SN_SEL12_VISUAL_ROW_POOL)" \
+		--collision-ids "$(PC080SN_SEL12_COLLISION_ROW_IDS)" \
+		--collision-pool "$(PC080SN_SEL12_COLLISION_ROW_POOL)" \
+		--report "$(PC080SN_SEL12_ROW_REPORT)"
+	touch "$@"
 
 $(PC080SN_TRANSITION_RETENTION_STAMP): $(PC080SN_BOUNDARY_PACKAGES) \
 		$(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_BOUNDARY_REPORT) \

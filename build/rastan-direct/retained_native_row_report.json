@@ -1,0 +1,31 @@
+{
+  "different_logical_materialization_cases": 2944,
+  "different_owner_materialization_cases": 2944,
+  "record_maps_sha256": "ec59019d5a1a86eec883db35094b5128174e87f4cb88d4500c5f412411d02f36",
+  "reversal_pairs": [
+    [
+      16,
+      17
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      21,
+      22
+    ]
+  ],
+  "reversal_rows_checked": 512,
+  "row_maps_sha256": "8305991cf75a3795fbc06625eb9b889a3f3e6d2723417407a7c9b72c58b42035",
+  "row_pool_offset": 6952,
+  "same_owner_no_copy_cases": 2944,
+  "schema": "promt0174_retained_native_rows_v1",
+  "selector0_composite_rows_checked": 184320,
+  "status": "PASS",
+  "whole_native_rows_checked": 3200
+}

@@ -1304,6 +1304,30 @@ def update_genesis_checksum(rom_bytes: bytearray) -> int:
     return checksum
 
 
+def update_genesis_header(rom_bytes: bytearray) -> None:
+    """Install fixed-width ordinary Genesis fields and the final linear range."""
+    if len(rom_bytes) < 0x200:
+        raise RuntimeError("Genesis image is too small to contain a standard header")
+    fields = {
+        (0x100, 0x110): b"SEGA MEGA DRIVE ",
+        (0x110, 0x120): b"(C)TAITO 1987   ",
+        (0x120, 0x150): b"RASTAN".ljust(48, b" "),
+        (0x150, 0x180): b"RASTAN".ljust(48, b" "),
+        (0x180, 0x18E): b"RDVD00000000  ",
+        (0x190, 0x1A0): b"J".ljust(16, b" "),
+        (0x1B0, 0x1BC): b" " * 12,
+        (0x1F0, 0x200): b"JUE".ljust(16, b" "),
+    }
+    for (start, end), value in fields.items():
+        if len(value) != end - start:
+            raise RuntimeError(f"internal Genesis header width error at 0x{start:03X}")
+        rom_bytes[start:end] = value
+    rom_bytes[0x1A0:0x1A4] = (0).to_bytes(4, "big")
+    rom_bytes[0x1A4:0x1A8] = (len(rom_bytes) - 1).to_bytes(4, "big")
+    rom_bytes[0x1A8:0x1AC] = (0x00FF0000).to_bytes(4, "big")
+    rom_bytes[0x1AC:0x1B0] = (0x00FFFFFF).to_bytes(4, "big")
+
+
 def patch_startup_vectors(rom_bytes: bytearray, reset_entry: int) -> None:
     # Keep SGDK-provided initial SP (0x000000..0x000003) and force reset PC to launcher.
     rom_bytes[0x000004:0x000008] = reset_entry.to_bytes(4, "big")
@@ -2595,6 +2619,7 @@ def main() -> int:
             },
         )
 
+    update_genesis_header(rom_bytes)
     checksum = update_genesis_checksum(rom_bytes)
     rom_path.write_bytes(rom_bytes)
 

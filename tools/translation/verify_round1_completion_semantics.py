@@ -223,18 +223,19 @@ def main() -> int:
     )
     if any(token not in pc090oj for token in owner_contract):
         raise RuntimeError("0x056440 owner reset lacks the original shared-state-8 session split")
-    if ".Lscene_scroll_reseed_rebuild_bad_ptr:\n    trap    #0" not in tilemap:
+    if ".Ldirectional_bad_pointer:\n    trap    #0" not in tilemap:
         raise RuntimeError("Plane-B descriptor-range invariant trap was removed or weakened")
     if "RASTAN_DIAG_055F2A_CAPTURE ?= 0" not in makefile:
         raise RuntimeError("0x055F2A lifecycle diagnostic no longer defaults OFF")
     generation_contract = (
-        "addi.l  #0x0001691C, %d1",
-        ".Lscene_scroll_reseed_owner_sources_ready:",
-        ".Lscene_scroll_reseed_restore_owner_sources:",
-        ".Lscene_scroll_reseed_bad_source_generation:",
+        "subq.w  #1, %d5                         /* completed owner record */",
+        ".Lscene_scroll_reseed_native_row_loop:",
+        "bsr     .Lplane_a_native_row_pointer",
+        "lea     plane_a_resident_owner_records, %a0",
+        ".Lscene_scroll_reseed_invalid:",
     )
     if any(token not in tilemap for token in generation_contract):
-        raise RuntimeError("scene replay lacks the proven owner/owner+64 descriptor-generation contract")
+        raise RuntimeError("native scene reseed lacks exact completed-owner row provenance")
     cache_source = args.tilemap_source.with_name("fg_tile_cache.s").read_text(encoding="utf-8")
     vdp_source = args.tilemap_source.with_name("vdp_comm.s").read_text(encoding="utf-8")
     if "move.b  #1, fg_scene_scroll_reseed_pending" not in cache_source:

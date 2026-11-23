@@ -82,6 +82,8 @@ def static_contract() -> None:
                    "move.w  #FG_BOUNDARY_LUT_WORDS, %d7",
                    ".Lplane_a_sel0_residency_context_ready",
                    ".Lplane_a_sel0_residency_miss",
+                   "plane_a_resident_owner_records",
+                   ".Lplane_a_sel0_strip_owner_loop:",
                    "move.w  0(%a2,%d3.w), %d3",
                    "addq.l  #1, fg_boundary_miss_a",
                    "cmpi.w  #32", "fg_col_dirty",
@@ -94,6 +96,8 @@ def static_contract() -> None:
         fail("selector-0 residency context selection is inside the cell loop")
     if sel0.count("cmpi.b  #1, genesistan_current_scene_id") != 1:
         fail("selector-0 must select scene/LUT context exactly once per column")
+    if sel0.index(".Lplane_a_sel0_strip_owner_loop:") < sel0.index("fg_col_dirty"):
+        fail("selector-0 records row ownership before publishing content dirty state")
     require(sel12, ("PC080SN_DESC_REBUILD_PTR_TABLE",
                     "PC080SN_DESC_REBUILD_WORD_TABLE",
                     "subi.l  #PC080SN_DESC_SECOND_WORD_BASE, %d2",
@@ -128,39 +132,41 @@ def static_contract() -> None:
                     ".Lplane_a_native_metatile_record_from_d2", "0x20(%a0",
                     ".Lplane_a_native_attr_from_word", "fg_cache_resolve"),
             "fused Plane-A name/collision accessor")
-    require(row_a, ("movea.l 0(%a0,%d1.w), %a4",
-                    "genesistan_plane_a_pan_row_maps",
-                    "FG_PAN_ROW_MAP_BYTES",
+    require(row_a, ("genesistan_plane_a_record_native_row_maps",
+                    "FG_RECORD_NATIVE_ROW_POOL_OFFSET",
                     ".Lplane_a_row_check_current_selector1:",
                     ".Lplane_a_row_current_selector12:",
                     "ARCADE_PC080SN_STRIP_GROUP_OFFSET",
                     "ARCADE_PC080SN_STRIP_INDEX_OFFSET",
-                    "tst.w   0x132C(%a5)",
                     "subq.w  #1, %d1",
-                    ".Lplane_a_row_precompiled_copy:",
                     ".Lplane_a_row_dynamic:",
-                    ".Lplane_a_row_previous_selector0:",
-                    "move.w  #0xFFFF, plane_a_src_ref_block",
-                    ".Lplane_a_row_previous_selector0_cell:",
+                    ".Lplane_a_row_exactly_resident:",
+                    ".Lplane_a_native_row_pointer:",
+                    ".Lplane_a_copy_a0_to_physical:",
+                    ".Lplane_a_row_native_predecessor_suffix:",
                     ".Lplane_a_row_mark_dirty:",
-                    "lea     fg_boundary_active_lut, %a2",
-                    "adda.w  %d1, %a6",
                     "ARCADE_PC080SN_STRIP_GROUP_OFFSET",
                     "ARCADE_PC080SN_STRIP_INDEX_OFFSET",
-                    "move.w  #16, plane_a_src_ref_block",
-                    "moveq   #0, %d4", "MAP_PUBLISH_NAME_A_BLOCK4",
-                    "addq.w  #4, %d4",
-                    "cmpi.w  #BG_LOGICAL_SPAN, %d4",
                     "fg_row_dirty", "plane_a_resident_logical_rows",
+                    "plane_a_resident_owner_records",
                     ".Lplane_a_row_already_resident:",
-                    "cmp.b   0(%a0,%d1.w), %d2"), "Plane-A row producer")
+                    "cmp.b   0(%a0,%d2.w), %d3"), "Plane-A row producer")
     scene_reseed = section(source, "genesistan_plane_a_scene_scroll_reseed_native:",
                            "/* Native Plane A no-publication vertical-scroll route.")
-    require(scene_reseed, (".Lscene_scroll_reseed_residency_loop:",
+    require(scene_reseed, (".Lscene_scroll_reseed_native_row_loop:",
+                           ".Lscene_scroll_reseed_native_word_loop:",
+                           "bsr     .Lplane_a_native_row_pointer",
                            "plane_a_resident_logical_rows",
+                           "plane_a_resident_owner_records",
                            "ARCADE_PC080SN_SCROLL_Y_FG_OFFSET(%a5)",
                            "bsr     .Lplane_a_visible_top_from_scroll_d0"),
             "Plane-A scene residency seed")
+    for retired in (".Lscene_scroll_reseed_rebuild_descriptors:",
+                    ".Lscene_scroll_reseed_group_loop:",
+                    "bsr     genesistan_hook_tilemap_plane_a_selector0_native",
+                    "bsr     genesistan_hook_tilemap_plane_a_selector12_native"):
+        if retired in scene_reseed:
+            fail(f"Plane-A scene reseed retains retired realization token {retired!r}")
     resolver = section(source, "resolve_plane_a_cell:",
                        "/* Resolve one gameplay collision word")
     require(resolver, ("cmpi.w  #0xFFFF, plane_a_src_ref_block",
@@ -186,10 +192,13 @@ def static_contract() -> None:
                          "cmpi.w  #FG_BOUNDARY_LUT_WORDS, %d3",
                          "move.w  0(%a2,%d3.w), %d3",
                          "moveq   #0, %d3"), macro)
-    if row_a.count("PC080SN_DESC_REBUILD_SRC_TABLE") != 1:
-        fail("Plane-A row source context is not selected exactly once per row")
-    if row_a.count("lea     staged_fg_buffer, %a6") != 2:
-        fail("Plane-A precompiled/dynamic staging-row contexts are not each selected once")
+    # The retired descriptor reconstruction is kept under `.if 0` as local
+    # historical context; production has two native-copy destinations plus
+    # that excluded legacy spelling.
+    if row_a.count("PC080SN_DESC_REBUILD_SRC_TABLE") != 1 or ".if 0" not in row_a:
+        fail("retired Plane-A descriptor tail is not compile-time excluded")
+    if row_a.count("lea     staged_fg_buffer, %a6") != 3:
+        fail("Plane-A native row/full+suffix copy contexts changed")
     if row_b.count("lea     staged_bg_buffer, %a6") != 1:
         fail("Plane-B staging-row context is not selected exactly once per row")
     if "bsr     fg_cache_resolve" in block4:

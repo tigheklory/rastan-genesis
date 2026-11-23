@@ -16,7 +16,11 @@ local column_return = tonumber(os.getenv("ROPE_BENCH_COLUMN_RETURN") or "", 16)
 local injected_entry = tonumber(os.getenv("ROPE_BENCH_INJECT_ENTRY") or "", 16)
 local injected_limit = tonumber(os.getenv("ROPE_BENCH_INJECT_SAMPLES") or "0")
 local injected_only = os.getenv("ROPE_BENCH_INJECT_ONLY") == "1"
+local injected_record = tonumber(os.getenv("ROPE_BENCH_INJECT_RECORD") or "")
+local injected_selector = tonumber(os.getenv("ROPE_BENCH_INJECT_SELECTOR") or "")
+local injected_active_record = tonumber(os.getenv("ROPE_BENCH_INJECT_ACTIVE_RECORD_ADDR") or "")
 local injected_count = 0
+local injected_seeded = false
 local debug_log = nil
 local debug_log_index = 0
 local column_start = nil
@@ -94,7 +98,9 @@ local function drive_inputs()
   set_input("P1 A", frame >= 120 and frame <= 132)
   set_input("1 Player Start", frame >= 175 and frame <= 187)
   set_input("P1 Start", frame >= 175 and frame <= 187)
-  set_input("P1 Right", started)
+  -- Controlled producer injection remains at the stable gameplay state.  The
+  -- ordinary rope race retains its original continuous-right input route.
+  set_input("P1 Right", started and not injected_only)
 end
 
 emu.register_frame_done(function()
@@ -122,6 +128,12 @@ emu.register_frame_done(function()
   -- does not execute the isolated producer.
   if started and injected_entry and injected_count < injected_limit and
       (frame - start_frame) >= 30 and ((frame - start_frame) % 4) == 0 then
+    if injected_record and injected_selector and not injected_seeded then
+      assert(injected_active_record, "ROPE_BENCH_INJECT_ACTIVE_RECORD_ADDR required")
+      program:write_u16(injected_active_record, injected_record)
+      program:write_u16(0xff10a8, injected_selector)
+      injected_seeded = true
+    end
     local pc_state = assert(cpu.state["PC"], "PC state unavailable")
     local sp_state = assert(cpu.state["SP"] or cpu.state["A7"], "SP state unavailable")
     local return_pc = pc_state.value & 0xffffff

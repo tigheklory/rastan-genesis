@@ -70,6 +70,7 @@ def main() -> None:
     record_table_bytes = RECORDS * 12
     record_cells_checked = 0
     record_origin_projections_checked = 0
+    reseed_provenance_checked = 0
 
     descriptor_checked = 0
     descriptor_meta = report.get("authored_descriptor_visuals", {})
@@ -212,7 +213,18 @@ def main() -> None:
                     record_cells_checked += 1
         for live_scroll_y in range(0x200):
             live_top = ((-live_scroll_y + 8) & 0x1FF) >> 3
-            destinations = {((live_top + delta) & 63) & 31 for delta in range(32)}
+            destinations = set()
+            for delta in range(32):
+                logical = (live_top + delta) & 63
+                physical = logical & 31
+                if physical in destinations:
+                    raise SystemExit(
+                        f"FAIL reseed provenance record {record} scroll {live_scroll_y:#05x} "
+                        f"duplicates physical row {physical}")
+                destinations.add(physical)
+                if ((logical + 1) & 0xFF) == 0 or ((record + 1) & 0xFF) == 0:
+                    raise SystemExit("FAIL zero-invalid reseed provenance encoding")
+                reseed_provenance_checked += 1
             if len(destinations) != 32:
                 raise SystemExit(
                     f"FAIL checkpoint record {record} scroll {live_scroll_y:#05x} ring coverage")
@@ -442,41 +454,24 @@ def main() -> None:
     source = args.source.read_text()
     required_source = (
         "genesistan_plane_a_scene_scroll_reseed_native:",
-        "plane_a_initial_ring_rebuild_active",
-        "ARCADE_PC080SN_SELECTOR_OFFSET(%a5)",
-        "ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5)",
-        "ARCADE_PC080SN_STRIP_GROUP_OFFSET(%a5)",
-        ".Lscene_scroll_reseed_group_loop:",
-        ".Lscene_scroll_reseed_strip_loop:",
-        ".Lscene_scroll_reseed_rebuild_descriptors:",
-        ".Lscene_scroll_reseed_rewind_sources:",
-        ".Lscene_scroll_reseed_advance_sources:",
-        "bsr     genesistan_hook_tilemap_plane_a_selector0_native",
-        "bsr     genesistan_hook_tilemap_plane_a_selector12_native",
-        "subi.l  #64, (%a0)",
-        "addq.l  #4, (%a0)",
-        "tst.w   %d3",
+        ".Lscene_scroll_reseed_native_row_loop:",
+        ".Lscene_scroll_reseed_native_word_loop:",
+        "bsr     .Lplane_a_native_row_pointer",
         "genesistan_plane_b_scene_fill_maps",
-        "genesistan_plane_a_pan_row_maps",
-        "FG_PAN_ROW_MAP_BYTES",
-        "tst.w   0x132C(%a5)",
+        "genesistan_plane_a_record_native_row_maps",
         "subq.w  #1, %d1",
-        ".Lplane_a_row_precompiled_copy:",
-        ".Lplane_a_row_previous_selector0:",
-        "move.w  #0xFFFF, plane_a_src_ref_block",
+        ".Lplane_a_row_exactly_resident:",
+        ".Lplane_a_native_row_pointer:",
+        ".Lplane_a_row_native_predecessor_suffix:",
         "plane_a_resident_logical_rows",
-        ".Lscene_scroll_reseed_residency_loop:",
+        "plane_a_resident_owner_records",
+        ".Lscene_scroll_reseed_native_row_loop:",
         ".Lplane_a_sel12_residency_recorded:",
         ".Lplane_a_row_already_resident:",
-        ".Lrpc_source_previous_revolution:",
-        "subi.w  #16, %d2",
         "move.l  #0xFFFFFFFF, fg_row_dirty",
         "bsr     genesistan_presentation_mark_ready_after_publish",
         '.incbin "../../build/pc080sn_boundary/plane_b_scene_fill_maps.bin"',
-        '.incbin "../../build/pc080sn_boundary/pan_row_maps.bin"',
-        '.incbin "../../build/pc080sn_boundary/authored_descriptor_visuals.bin"',
-        ".macro MAP_GET_AUTHORED_VISUAL_A0",
-        "diagnostic_palette_active_asset",
+        '.incbin "../../build/pc080sn_boundary/record_native_row_maps.bin"',
     )
     for token in required_source:
         if token not in source:
@@ -485,11 +480,16 @@ def main() -> None:
                   "genesistan_plane_a_checkpoint_restore_arm",
                   "fg_checkpoint_scroll_reseed_pending",
                   "genesistan_plane_a_scene_fill_maps",
-                  "genesistan_plane_a_record_native_row_maps",
                   '.incbin "../../build/pc080sn_boundary/scene_fill_maps.bin"',
-                  '.incbin "../../build/pc080sn_boundary/record_native_row_maps.bin"'):
+                  ):
         if token in source:
             raise SystemExit(f"FAIL dynamic visual path retains rejected static-record token {token}")
+    for token in ('.incbin "../../build/pc080sn_boundary/pan_row_maps.bin"',
+                  '.incbin "../../build/pc080sn_boundary/authored_descriptor_visuals.bin"',
+                  ".Lscene_scroll_reseed_rebuild_descriptors:",
+                  ".Lscene_scroll_reseed_group_loop:"):
+        if token in source:
+            raise SystemExit(f"FAIL retired production realization remains: {token}")
     cache_source = args.cache_source.read_text()
     for token in (".global fg_scene_scroll_reseed_pending",
                   "move.b  #1, fg_scene_scroll_reseed_pending",
@@ -530,6 +530,7 @@ def main() -> None:
           f"scene_origin_projections={origin_projections_checked} "
           f"checkpoint_cells={record_cells_checked} "
           f"checkpoint_origin_projections={record_origin_projections_checked} "
+          f"reseed_provenance={reseed_provenance_checked} "
           f"scene_bytes={len(actual)}; pan_records={pan_records} "
           f"pan_cells={pan_checked} pan_bytes={len(pan_actual)}; "
           f"no_publication_predecessor_cells={no_publication_predecessor_cells}; "

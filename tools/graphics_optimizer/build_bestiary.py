@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Regenerate the living Rastan actor bestiary / status report — MANIFEST-DRIVEN.
+"""Regenerate the living Rastan actor bestiary / status report — JOINED-MODEL VIEW.
 
-SEMANTIC SOURCE OF TRUTH: docs/design/rastan_actor_graphics_manifest.json (`actors`, `scripted_routes`,
-`dashboard`, `remaining`, `authoritative_roster`). This generator holds NO independent actor/name/
-palette/round registry. It only executes each actor's `render` spec and the ROM palette math.
+PROMT-ID-0158 (PALTOOL-001/020): this Bestiary is a JOINED VIEW of several independent fact domains,
+NOT "generated entirely from one manifest". The domains and their authorities are:
+  * graphics/render identity   — docs/design/rastan_actor_graphics_manifest.json (`actors` render specs)
+  * gameplay subround appearance / census / hardware domain — the ONE joined workload authority
+    (tools/graphics_editor/joined_model.py over pc090oj_gameplay_workload_manifest.json v2)
+  * human aliases + provenance — joined model (Tighe visual identifications, labelled as such)
+  * arcade palette math        — original ROM tables (0x3BA88→0x4FD02), decoded here
+  * production integration state— current generator consumer graph (live)
+Current gameplay facts (appearance, hardware domain, census class, alias) come from the joined model;
+graphics/render come from the actor manifest. No section may state a current fact that contradicts the
+joined authority (enforced by consistency_check(), which parses the emitted HTML).
 
 AUTHORITATIVE inputs: original arcade maincpu.bin + pc090oj.bin, existing Ghidra static decompilation,
 statically-proven ROM tables, and manifest fields backed by those (+ Palette Composer results the
@@ -29,6 +37,14 @@ EP = json.load(open(ROOT/'analysis/graphics_optimizer/round1_phase1_corpus/enemy
 pc = (ROOT/'build/regions/pc090oj.bin').read_bytes()
 mc = (ROOT/'build/regions/maincpu.bin').read_bytes()
 M = json.load(open(ROOT/'docs/design/rastan_actor_graphics_manifest.json'))
+
+# PROMT-ID-0158: the ONE joined semantic model (workload v2 + graphics registry + aliases + live
+# profile + live generator consumption). The Bestiary consumes the SAME model as the Palette Composer
+# (no independent semantic copy). appearance_authority stays importable ONLY as the historical 0154 view.
+import sys as _sys
+_sys.path.insert(0, str(ROOT/'tools/graphics_editor'))
+import joined_model as _jm
+JOINED = _jm.get_model()
 
 # ---- ROM per-round palette (STATIC_DECOMPILED, validated) ----
 def pal5(n): v=n*2; return (v<<3)|(v>>2)
@@ -188,6 +204,29 @@ def badges(a):
     palb=f'<span class="b {_bmap(pal)}">PALETTE {pal}</span>' if cat!='CONTROLLER' else ''
     return objb+nameb+roundb+f'<span class="b {_bmap(fr)}">{frtxt}</span>'+palb
 
+# PROMT-ID-0158 (PALTOOL-018/031): map a graphics base to the joined workload identities that share
+# it, so every contextual card can carry a machine-checkable authority reference and an explicit
+# "graphics resource, appearance NOT implied by round/gallery placement" note.
+_BASE_TO_JOINED={}
+for _o in JOINED.raw.get('objects',[]):
+    _b=(_o.get('graphics_resource') or {}).get('base')
+    if _b:
+        _BASE_TO_JOINED.setdefault(str(_b),[]).append(_o)
+
+def _card_authority(a):
+    base=str(a.get('base_graphics'))
+    ids=_BASE_TO_JOINED.get(base,[])
+    ver=JOINED.version_block()['workload_manifest_schema']
+    if not ids:
+        return (f'<div class="provtag" style="opacity:.75">GRAPHICS RESOURCE · base {base} · '
+                f'appearance NOT implied by placement · authority: {ver} (no joined gameplay identity)</div>')
+    sids=', '.join(o['stable_id'] for o in ids)
+    hd=', '.join(sorted({o.get('hardware_domain','?') for o in ids}))
+    cc=', '.join(sorted({o.get('census_class','?') for o in ids}))
+    return (f'<div class="provtag" style="opacity:.8">GRAPHICS RESOURCE · base {base} → joined id(s) '
+            f'<span class="mono">{sids}</span> · {hd} · {cc} · <b>appearance NOT implied by round/gallery '
+            f'placement</b> — see Workload Authority for per-subround legality · authority {ver}</div>')
+
 def card(a, rnd, extra_class=''):
     img,sw=render_actor(a, rnd)
     israw=(a.get('render') or {}).get('method')=='raw'
@@ -205,7 +244,8 @@ def card(a, rnd, extra_class=''):
     return f'''<article class="card {extra_class}">{frame}<div class="body">
       <div class="bar">{badges(a)}</div><h4>{a['semantic_name']}</h4><p class="desc">{a['description']}</p>
       <dl><dt>Base</dt><dd class="mono">{a['base_graphics']}</dd><dt>Spawn</dt><dd>{a['spawn_route']}</dd>
-      {routerow}<dt>Frame src</dt><dd class="mono">{a['frame_source']}</dd></dl>{sw}</div></article>'''
+      {routerow}<dt>Frame src</dt><dd class="mono">{a['frame_source']}</dd></dl>{sw}
+      {_card_authority(a)}</div></article>'''
 
 def boss_card(a):
     rn=a.get('render',{}); rnd=a['round_presence'][0]; ver=rn.get('verified')
@@ -327,7 +367,7 @@ gal_field=gallery("Field / Sub-Round-1 Actor Gallery", f"({len(field)} field-sch
 gal_mat=gallery("Materialized / Marker-Driven Actor Gallery",
                 f"({len(materialized)} H5/H6 materialized + {len(controllers)} controller)",
                 sorted(materialized,key=lambda a:a['base_graphics'])+controllers,
-                intro="Actors the marker/hunter system (0x41180 → 0x41362 → 0x40BAA state handlers) materializes in the later / sub-round-2 part of a round. <b>H10 assembled legal arcade frames</b> for all 12 via the proven render dispatch (0x3D054 → 0x3C902). <b>H14 executed the real Phase-2 marker chains</b> (H13 record-accurate map): four bases are now round-pinned by an exact +0x1E write — 0x0224 (R2,R4), 0x00F4 (R4,R5,R6), 0x09EA (R5), 0x0179 (R6) — with the exact family-2 palette instance (0x45684 → 0x456EC → 0x3BA88 → 0x4FD02); the other eight are <b>PROVEN ABSENT</b> from Phase-2 (no marker occurrence satisfies their base-write branch). <b>PROMPT-0086:</b> 0x0224 = <b>pit flame</b> and 0x09EA = <b>spike/spear/stalagmite</b> now carry PROVEN HUMAN IDENTITY (Tighe); 0x0179 = cave block (H17); 0x00F4 human identity still PENDING. Exact legal frame / state / collision for 0x0224 and 0x09EA remain source-PENDING. 0x033E is the hidden controller (not a sprite Rastan fights).")
+                intro="Actors the marker/hunter system (0x41180 → 0x41362 → 0x40BAA state handlers) materializes in the later / sub-round-2 part of a round. <b>H10 assembled legal arcade frames</b> for all 12 via the proven render dispatch (0x3D054 → 0x3C902). <b>H14 executed the real Phase-2 marker chains</b> (H13 record-accurate map): four bases are now round-pinned by an exact +0x1E write — 0x0224 (R2,R4), 0x00F4 (R4,R5,R6), 0x09EA (R5), 0x0179 (R6) — with the exact family-2 palette instance (0x45684 → 0x456EC → 0x3BA88 → 0x4FD02); the other eight are <b>PROVEN ABSENT</b> from Phase-2 (no marker occurrence satisfies their base-write branch). <b>PROMT-ID-0158 (PALTOOL-007/009):</b> 0x0224 is a PC090OJ marker <b>pit-flame-type actor (R2/R4 only; PROVEN_ABSENT in R1)</b> — it is <b>NOT</b> the R1-S2 Plane-A fire ($093A-$0949, PC080SN). 0x09EA is a spike/marker-chain base <b>proven in R5</b> (absent in R1-S2). 0x0179 is SPLIT: the R1 destroyable cave-entrance block vs the R6 marker materialization (shared graphics base, distinct gameplay identity). 0x00F4 human identity PENDING. Human labels here are Tighe visual observations, not ROM-proven names. Exact legal frame / state / collision for 0x0224 and 0x09EA remain source-PENDING. 0x033E is the hidden controller (not a sprite Rastan fights).")
 gal_scripted=gallery("Scripted / Special Actor Gallery", f"({len(scripted_actors)} scripted-encounter actors)",
                      scripted_actors)
 hazards=[a for a in actors if a['category']=='HAZARD_INTERACTIVE']
@@ -387,40 +427,40 @@ def phase_section(r):
          'Embedded sword artwork <span class="mono">26B-274</span> is an attached piece of these 23 programs '
          '(zero overlap with Rastan&#39;s player weapon codes). <span class="mono">$74</span> is the torch '
          '(base <span class="mono">0x0DAB</span>), NOT the warrior. '
-         '<b>Split out (Cody PROMPT-ID-0090):</b> the family-8 <b>Rope Climber</b> is '
-         '<span class="mono">object:castle.rope_climber.family8.r1</span> (base <span class="mono">0x0241</span>, '
-         'state $11, programs <span class="mono">$56,$59,$5A</span>; human identity Tighe-visual/PARTIAL); '
+         '<b>Family-8 base <span class="mono">0x0241</span> (PROMT-ID-0158 / PALTOOL-003/004):</b> the '
+         '"Rope Climber" is <b>NOT</b> an independent R1-S2 member. The joined workload authority proves '
+         'family-8 <b>PROVEN_ABSENT</b> in R1-S2 (the schedule places $0241 in R1 records 6-7, not castle '
+         'records 16-21). The legacy key <span class="mono">object:castle.rope_climber.family8.r1</span> is '
+         'QUARANTINED (loads, but never an authorable R1-S2 actor); the rope-climbing <b>pose</b> is an '
+         'unresolved <i>visual</i> question inside the legal family-2/state domain, not a technical family. '
          '<span class="mono">$4D</span>→base $0234, <span class="mono">$57/$58</span>→base $01FC are research-only '
          'producers — a program number is not a global sprite identity. Palette provenance is two-layer: embedded '
          'bit-6-clear defaults (sword nibble 3/$33, body nibble 7/$37; airborne $37; reaction $3C) AND the '
          'preserved-sweep actor <span class="mono">+$27</span> override '
          '(<span class="mono">$44/$41</span>, bit 6) forcing line 4/$34 or 1/$31 — NOT a flat $33.</div>')
-    hazards=('<div class="statusbox pend" style="margin-top:4px"><b>R1-S2 hazards — UNRESOLVED, do not fabricate:</b> '
-         'floor spikes, moving wooden gate, moving spiked traps, falling water (NOT the R1-S1 waterfall), static '
-         'pit lava, animated pit flames. The scene-wide Plane-A corpus is authoring evidence only; it does NOT '
-         'label which codes belong to which hazard. Resolve each via one original-arcade owner/world-cell/write '
-         'capture (<span class="mono">tools/mame/run_arcade_marker_capture_wsl.sh</span>). Warrior hammer/axe and '
-         'Flame Sword remain UNRESOLVED (no positive source path); no silhouette relabeling. '
-         '<b>PROMPT-0086 update:</b> the animated pit flame (base <span class="mono">0x0224</span>) and the '
-         'spike/spear family (base <span class="mono">0x09EA</span>) now have PROVEN HUMAN IDENTITY (Tighe) and '
-         'proven marker-chain creation — but only in <b>R2/R4</b> (0x0224) and <b>R5</b> (0x09EA); their '
-         '<b>R1-S2 reachability is NOT in the proven H14 chain</b> and still needs the capture. '
-         '<b>PROMPT-0101 (Andy) — R1-S2 traps now PROVEN + AUTHORABLE in the Palette Composer, WITH REAL '
-         'GRAPHICS.</b> Four objects authored against proven arcade sources, each carrying decoded pixels: '
-         '<b>Floor Spike</b> and <b>Ceiling Spike / Crusher</b> (the chained block that descends to crush the '
-         'player — the R1-S2 "trap door") are two distinct forms of the '
-         '<span class="mono">0x09EA</span> spike/spear/stalagmite family (PC090OJ sprites, compositor VM '
-         '0x3D054). <b>Pit Flame</b> and <b>Water Pit</b> are <b>PC080SN Layer-A background tiles</b> '
-         'decoded from the character ROM (<span class="mono">build/regions/pc080sn.bin</span> via the R1-S2 '
-         'scene corpus): the flame is a 4×4 tile unit (<span class="mono">$093A-$0949</span>, bank 0x014, '
-         'screen rows 28-31) and the water PIT (the standing pool) is the bank-0x01F teal/cyan channel '
-         '(<span class="mono">$24BB-$24CA</span>, rows 52-63). The tile PIXELS are fixed authored graphics; the '
-         'flicker/shimmer is the palette ANIMATION — <span class="mono">0x59882</span> → loader '
-         '<span class="mono">0x59AD4</span>, <b>mode 8</b> (fire <span class="mono">0x59B1A</span>, line 0x14) '
-         'and <b>mode 9</b> (water <span class="mono">0x59B7A</span>, lines 0x1A-0x1D). The separate '
-         '<b>falling-water streams</b> are a <b>PC090OJ sprite</b> (mode-9 lines 0x1A-0x1D, cyan), NOT Layer A — '
-         'its graphics base is source-pending (arcade sprite-RAM capture) and is not fabricated. These are real '
-         'tiles + proven palette sources, not palette-only placeholders.</div>')
+    # PROMT-ID-0158 (PALTOOL-005/006/007/019): ONE current status per R1-S2 hazard object. PROVEN
+    # PC080SN Plane-A assets are kept DISJOINT from the PC090OJ $0224 marker actor and from the
+    # UNRESOLVED sprite hazards. No chronological "now proven / still pending" mixing.
+    hazards=('<div class="statusbox part" style="margin-top:4px"><b>R1-S2 hazards — current status per object '
+         '(joined workload authority; disjoint hardware domains):</b><br>'
+         '• <b>Fire / pit flame — PROVEN, PC080SN Plane-A.</b> Tiles <span class="mono">$093A-$0949</span> '
+         '(a 4×4 unit, rows 28-31), bank <span class="mono">0x014</span>, mode-8 palette cycle '
+         '(<span class="mono">0x59B1A</span>, CRAM line 0x14). This is the R1-S2 Layer-A fire; it is <b>NOT</b> '
+         'the PC090OJ marker actor <span class="mono">$0224</span> (that actor materializes only in R2/R4 and '
+         'is PROVEN_ABSENT in R1). Disjoint hardware and subround keys.<br>'
+         '• <b>Standing water pool — PROVEN, PC080SN Plane-A.</b> Bank <span class="mono">0x01F</span> '
+         'teal/cyan channel (<span class="mono">$24BB-$24CA</span>, rows 52-63), mode-9 palette cycle '
+         '(<span class="mono">0x59B7A</span>). Kept DISTINCT from the falling-water stream.<br>'
+         '• <b>Falling-water stream — UNRESOLVED.</b> Mode-9 proves palette ANIMATION, not sprite hardware. '
+         'No closed stream base / constructor / legal subround set exists; hardware domain, base and legality '
+         'are <b>UNRESOLVED</b> (not asserted PC090OJ). Not fabricated.<br>'
+         '• <b>Floor spike / ceiling spike-crusher — UNRESOLVED identity.</b> A Tighe visual observation only. '
+         'Their R1-S2 producer/base is not source-proven and they are <b>NOT</b> the PC090OJ '
+         '<span class="mono">$09EA</span> marker (which is proven in R5, absent in R1). Returned to UNRESOLVED '
+         '(PROMT-ID-0157); not authorable until source closes the identity.<br>'
+         'Warrior hammer/axe and Flame Sword remain UNRESOLVED (no positive source path); no silhouette '
+         'relabeling. Resolve the unresolved sprite hazards via one original-arcade owner/world-cell/write '
+         'capture (<span class="mono">tools/mame/run_arcade_marker_capture_wsl.sh</span>).</div>')
     knight_block=(f'<div class="statusbox ok" style="margin-top:4px"><b>R1-S2 Scene Enemy — Green Sword Knight (first-class actor):</b></div>'
                   f'<div class="grid">{GK_CARD}</div>') if (r==1 and GK_CARD) else ""
     cas=(f'<span class="ok"><b>Schedule (0x4A104) content — STATIC:</b> family-2 spawners {sp_html}'
@@ -640,13 +680,15 @@ def build_content_census_section():
             f'not how many code bytes are decompiled.</p>{pfnote}'
             f'<div class="cvchart">{catbody}</div>{centaur_note}'
             f'<h3 class="grp">Hazard census</h3>'
-            f'<div class="statusbox ok"><b>Two bases carry a PROVEN HUMAN IDENTITY from Tighe\'s direct visual '
-            f'identification (PROMPT-0086):</b> <span class="mono">0x0224</span> = animated <b>pit flame</b>, '
-            f'<span class="mono">0x09EA</span> = <b>spike / spear / stalagmite</b> family. Each card shows the six '
-            f'confidence dimensions <i>independently</i>: a proven appearance does NOT imply proven machine behavior. '
-            f'0x0224 is a marker-chain transform product (never schedule-spawned); 0x09EA is a single transform base '
-            f'whose floor-spear / wall-spear / stalagmite FORM is marker+band+compositor selected. State, frame, '
-            f'collision and palette for both remain source-PENDING and are being decompiled statically, not traced.</div>'
+            f'<div class="statusbox part"><b>Two marker bases carry a Tighe VISUAL observation (not a ROM-proven '
+            f'name), each pinned to its PROVEN round context (PROMT-ID-0158 / PALTOOL-007):</b> '
+            f'<span class="mono">0x0224</span> = a marker pit-flame-type actor in <b>R2/R4</b> '
+            f'(PROVEN_ABSENT in R1 — <b>NOT</b> the R1-S2 Plane-A fire <span class="mono">$093A-$0949</span>); '
+            f'<span class="mono">0x09EA</span> = a spike/marker base proven in <b>R5</b> (absent in R1-S2). Each '
+            f'card shows the six confidence dimensions <i>independently</i>: a proven appearance does NOT imply '
+            f'proven machine behavior. State, frame, collision and palette for both remain source-PENDING and are '
+            f'decompiled statically, not traced. The R1-S2 floor/ceiling spike visuals are a SEPARATE UNRESOLVED '
+            f'identity and are not identified as $09EA.</div>'
             f'<div class="itemgrid">{hbody}</div>'
             f'<p class="cvnote">Data: <span class="mono">h21_gameplay_object_census.tsv</span>, '
             f'<span class="mono">h21_hazard_census.tsv</span>, <span class="mono">h21_player_frame_inventory.tsv</span>. '
@@ -887,7 +929,12 @@ def items_section():
       f'<div class="itemcat {cls(c["status"])}"><div class="itk">{c["kind"]}</div>'
       f'<div class="its">{c["status"]}</div><p>{c["detail"]}</p></div>' for c in IT.get('categories',[]))
     return (f'<section class="round"><h2>Items / Power-ups / Pickups</h2>'
-      f'<div class="statusbox part"><b>{IT.get("status","PARTIAL")}.</b> The item system is now partially decompiled: the enemy kill path is proven, but the enemy-death→item link is not. No item cards are shown because <b>no droppable item actor is statically proven</b> — this section makes the missing work visible rather than fabricating it.</div>'
+      f'<div class="statusbox part"><b>{IT.get("status","PARTIAL")}.</b> The gameplay reward/pickup path IS '
+      f'source-proven: the in-place reward transform <span class="mono">0x40CCC→0x40D32</span> (base '
+      f'<span class="mono">0x0A5A</span>, 17 kinds) is rendered in the <b>Enemy Death / Effect &amp; Gameplay-Reward '
+      f'Families</b> section below, where all 17 reward cards appear. What remains unresolved is each kind&#39;s '
+      f'exact <b>human item name</b> (no silhouette guessing). The categories below are the broader item-system '
+      f'taxonomy; they do not contradict the proven reward transform.</div>'
       f'<div class="itemgrid">{cards}</div></section>')
 
 def death_families_section():
@@ -943,13 +990,23 @@ _REWARD_CHILDREN=[(1,0x13,0xA5A,0x17,0x0010,0),(2,0x14,0xA5B,0x18,0x0020,0),(3,0
 def _reward_children_cards():
     out=''
     for kind,anim,code,ident,value,line in _REWARD_CHILDREN:
-        out+=(f'<div class="itemcat part"><div class="itk">Reward Kind {kind}</div>'
-          f'<div class="its">source PROVEN · human name PENDING</div>'
+        sid='reward.kind%02d'%kind
+        ha=JOINED.human_alias(sid)                      # PALTOOL-013: show the alias consistently (Kind 01)
+        # canonical identity leads; human alias is secondary with provenance (PALTOOL-025)
+        namehtml=(f'Reward Kind {kind} <span class="mono">[human: {ha["alias"]} · {ha["provenance"]}]</span>'
+                  if ha else f'Reward Kind {kind}')
+        status=('source PROVEN · human alias (Tighe visual)' if ha else 'source PROVEN · human name PENDING')
+        # live legal subrounds for this kind (schedule authority), so cards can't overclaim legality
+        legal=[sr for sr in JOINED.subrounds() if JOINED.legality(sid,sr) in ('PROVEN_APPEARS','CONDITIONAL_PROVEN')]
+        legtxt=(', '.join(legal) if legal else 'none proven in schedule')
+        out+=(f'<div class="itemcat part"><div class="itk">{namehtml}</div>'
+          f'<div class="its">{status}</div>'
           f'<p><b>id</b> <span class="mono">object:item.reward.kind{kind:02d}</span><br>'
           f'<b>base</b> <span class="mono">0x0A5A</span> · <b>comp</b> <span class="mono">2</span> · '
           f'<b>anim</b> <span class="mono">0x{anim:02X}</span> · <b>code</b> <span class="mono">0x{code:03X}</span><br>'
           f'<b>identity</b> <span class="mono">0x{ident:02X}</span> · <b>value</b> <span class="mono">0x{value:04X}</span> · '
-          f'<b>embedded line</b> <span class="mono">{line}</span></p></div>')
+          f'<b>embedded line</b> <span class="mono">{line}</span><br>'
+          f'<b>legal subrounds</b> <span class="muted">{legtxt}</span></p></div>')
     return out
 
 def consistency_check():
@@ -984,6 +1041,67 @@ def consistency_check():
     print("consistency_check: PASS")
 consistency_check()
 
+def workload_authority_section():
+    """PROMT-ID-0158: PC090OJ gameplay WORKLOAD authority (joined model v2). Per subround: appearance
+    status (P/C/A/?/NO-SCHED), census class, hardware domain, record/spawn evidence (NOT lifetime),
+    live Test-2.0 effective line, live production consumption, and graphics-resource authoring
+    availability. Canonical identity leads; human alias is secondary with provenance. UNRESOLVED is
+    never rendered as absent (PALTOOL-002/013/017/018/019/028/031)."""
+    M=JOINED
+    prov=M.provenance_block()
+    ver=M.version_block()
+    tally=M.raw.get('census_tally',{})
+    STC={'PROVEN_APPEARS':'ok','CONDITIONAL_PROVEN':'part','UNRESOLVED':'pend',
+         'NO_SCHEDULE_OCCURRENCE_CONSTRUCTORS_UNRESOLVED':'pend','PROVEN_ABSENT':'pend'}
+    rows=[]
+    for sr in M.subrounds():
+        roster=M.roster(sr)  # present states only (never PROVEN_ABSENT)
+        n_ident=M.manifest_identity_count(sr)
+        cells=[]
+        for e in roster:
+            st=e['appearance_status']; cls=STC.get(st,'pend')
+            d=e['display']; ha=('  <span class="mono">[human: %s · %s]</span>'%(d['human_alias'],d['human_alias_provenance'])) if d.get('human_alias') else ''
+            recs=e['record_evidence']['records']
+            rectxt=('rec '+('-'.join(str(x) for x in recs) if recs else '—'))
+            bc=e['build_consumption']['status']; b0573='0573✓' if bc=='PROVEN_CURRENT_CONSUMER' else '0573?'
+            eff=e['test2_effective_line']; al=eff['line']
+            av={'LIVE_EDITABLE':'live','GRAPHICS_RESOURCE_NOT_LIVE_EDITABLE':'gfx (not live)',
+                'AUTHORING_UNAVAILABLE':'no gfx'}.get(e['authoring']['availability'],'?')
+            cells.append(f'<tr class="{cls}"><td>{d["canonical_name"]}{ha}</td><td>{st}</td>'
+                         f'<td>{e["hardware_domain"]} · {e["census_class"]}</td>'
+                         f'<td>{rectxt} <span class="muted">(spawn/schedule; lifetime {e["visibility_lifetime"]})</span></td>'
+                         f'<td>L{"—" if al is None else al} <span class="muted">({eff["source"]})</span></td>'
+                         f'<td>{b0573}</td><td>{av}</td></tr>')
+        gate=M.allocation_ready(sr)
+        gbadge=('<span class="badge ok">READY</span>' if gate['ready']
+                else '<span class="badge OTHER">NOT READY — %d unresolved</span>'%len(gate['blocking_unresolved']))
+        rows.append(f'<h3 class="grp">{sr} {gbadge} <span>({n_ident} proven/conditional · {len(roster)} shown incl. UNRESOLVED)</span></h3>'
+                    f'<table class="appr"><tr><th>identity (alias secondary)</th><th>appearance</th>'
+                    f'<th>hardware · census</th><th>record evidence</th><th>authored (live T2.0)</th>'
+                    f'<th>prod 0573</th><th>authoring</th></tr>'+''.join(cells)+'</table>')
+    corr=('<ul class="remain">'
+          '<li><b>Family-8 base 0x0241</b>: PROVEN_ABSENT in R1-S2; the rope "Rope Climber" R1-S2 membership is QUARANTINED, not a proven member (PALTOOL-003/004).</li>'
+          '<li><b>R1-S2 floor/ceiling spikes</b>: identity UNRESOLVED — NOT PC090OJ 0x09EA (which is proven in R5) (PALTOOL-005).</li>'
+          '<li><b>Falling-water stream</b>: hardware domain UNRESOLVED (mode-9 = palette animation, not sprite hardware); standing pool is PC080SN (PALTOOL-006).</li>'
+          '<li><b>0x0224</b>: PC090OJ marker actor R2/R4 — disjoint from the R1-S2 PC080SN fire (PALTOOL-007).</li>'
+          '<li><b>0x0179</b>: split into the R1 cave-entrance block vs the R6 marker materialization (shared graphics, distinct identity) (PALTOOL-009).</li>'
+          '<li><b>Reward kinds 08/09/17</b>: NO_SCHEDULE_OCCURRENCE / OTHER_CONSTRUCTORS_UNRESOLVED (not globally PROVEN_ABSENT) (PALTOOL-028).</li>'
+          '<li><b>Blue Crystal</b>: a Tighe human alias (TIGHE_VISUAL_IDENTIFICATION) for Reward Kind 01; NOT an arcade technical identity and NOT R1-S2 legality (PALTOOL-013).</li>'
+          '<li><b>Census</b>: expanded beyond the 0154 57 to include the active marker products 0x0224/0x09EA/0x00F4/0x0179 and retained unresolved bases (PALTOOL-008/010/011).</li>'
+          '</ul>')
+    return (f'<section class="round"><h2>PC090OJ Gameplay Workload Authority '
+            f'<span>({prov.get("object_count")} identities · {ver["workload_manifest_schema"]} · app {ver["application_version"]})</span></h2>'
+            f'<div class="statusbox ok"><b>Current gameplay facts are governed by the ONE joined workload authority</b> '
+            f'(successor to the historical 0154 appearance manifest; ancestry recorded in the v2 manifest). '
+            f'Appearance, graphics, palette, human-name, hardware domain and census class are <b>separate provenance '
+            f'columns</b>. Records are SPAWN/SCHEDULE evidence, not a visibility lifetime (lifetime UNRESOLVED → '
+            f'POTENTIAL co-residency, never proven simultaneous). The Test-2.0 authored line is DERIVED LIVE from the '
+            f'loaded profile; production (Build-0573) consumption is DERIVED LIVE from the current generator keys — '
+            f'neither is a frozen label. Census tally: '
+            +' · '.join(f'{k} {v}' for k,v in sorted(tally.items()))+'.</div>'
+            f'<h3 class="grp">Known roster corrections (PROMT-ID-0157 → PROMT-ID-0158)</h3>{corr}'
+            +''.join(rows)+'</section>')
+
 def unresolved_gallery():
     cards="".join(card(a,None) for a in unresolved)
     return (f'<section class="round"><h2>Unresolved Actor Gallery <span>({len(unresolved)} visible objects lacking a confident identity)</span></h2>'
@@ -999,10 +1117,11 @@ STYLE=(ROOT/'tools/graphics_optimizer/bestiary_style.css').read_text()
 doc=f'''<title>Rastan Bestiary</title>{STYLE}
 <header class="hero"><div class="in"><div class="kicker">Rastan · Original Arcade · Living Decompilation Status</div>
 <h1>Rastan Actor Bestiary &amp; Status</h1>
-<p class="sub">A living view of the static arcade decompilation, generated <b>entirely from the authoritative manifest</b> (rastan_actor_graphics_manifest.json). Rounds &amp; field rosters are ROM-proven; palettes are decoded per-round from the arcade ROM. Every card shows independent IDENTITY / FRAME / PALETTE confidence. Provisional images (from the legacy lexicon/Composer captures) are labelled as such; nothing unproven is presented as authoritative.</p>
+<p class="sub">A living JOINED VIEW of the static arcade decompilation. <b>Graphics/render</b> come from the actor graphics manifest; <b>gameplay appearance, census, hardware domain and aliases</b> come from the ONE joined workload authority (joined_model / pc090oj_gameplay_workload_manifest v2); <b>palettes</b> are ROM-decoded per round; <b>production state</b> is derived live. These are SEPARATE provenance domains — no single manifest is the sole source. Every card shows independent IDENTITY / FRAME / PALETTE confidence and a graphics-resource authority reference; round/gallery placement does NOT imply subround legality (see the Workload Authority). Provisional images are labelled as such; nothing unproven is presented as authoritative.</p>
 <h2 class="dash-h">Arcade Actor Decompilation Status</h2><div class="dash">{dash_html}</div></div></header>
 <div class="wrap">{coverage_html}
 {content_census_html}
+{workload_authority_section()}
 {player_html}
 {weapons_html}
 {arch_html}
@@ -1027,6 +1146,67 @@ doc=f'''<title>Rastan Bestiary</title>{STYLE}
 <h3 class="grp">Background-bank (TT) map — SUPPORTING evidence only <span>(not the phase-defining field)</span></h3>
 <div class="statusbox part"><span class="mono">0x13E → 0x507C5 → scene index → 12-byte descriptor 0x3951C</span>; the <span class="mono">TT</span> byte is the background-tileset bank (streamed at <span class="mono">0x55c7a</span>). Mid-round bank change PROVEN only in <b>R3 (@0x36)</b>, <b>R5 (@0x6C, @0x72)</b>, <b>R6 (@0x83, @0x89)</b>; <b>R1/R2/R4 stream one bank</b> — which is exactly why a bank change cannot define the gameplay phase (R1/R2/R4 cross the phase within one bank). <span class="mono">TT0E</span>(R5)/<span class="mono">TT0F</span>(R6) are boss-arena banks. Detail: <span class="mono">Andy_outdoor_castle_section_map.md</span>, <span class="mono">Andy_scene_phase_state_machine.md</span>.</div></section>
 <section class="round"><h2>What remains to complete this bestiary</h2><ol class="remain">{remain_html}</ol></section>
-<footer>Generated from <span class="mono">rastan_actor_graphics_manifest.json</span> by <span class="mono">tools/graphics_optimizer/build_bestiary.py</span>. Authoritative: maincpu.bin, pc090oj.bin, Ghidra static decomp, ROM tables, manifest fields backed by those, Composer results classified proven. Secondary/corroboration only: families.json / representative_pieces / contact sheets / sweeps. Palettes ROM-decoded (0x3BA88→0x4FD02, validated). Boss composites deprecated pending clean reconstruction.</footer></div>'''
+<footer>JOINED VIEW (PROMT-ID-0158) built by <span class="mono">tools/graphics_optimizer/build_bestiary.py</span> from MULTIPLE authorities: graphics/render = <span class="mono">rastan_actor_graphics_manifest.json</span>; gameplay appearance/census/hardware/alias = joined workload authority <span class="mono">tools/graphics_editor/joined_model.py</span> over <span class="mono">pc090oj_gameplay_workload_manifest.json</span> (v2); arcade = maincpu.bin, pc090oj.bin, Ghidra static decomp, ROM tables; production state derived live. No single manifest is the sole semantic source. Secondary/corroboration only: families.json / representative_pieces / contact sheets / sweeps. Palettes ROM-decoded (0x3BA88→0x4FD02, validated). Boss composites deprecated pending clean reconstruction.</footer></div>'''
+
+def html_contradiction_guard(doc):
+    """PROMT-ID-0158 (PALTOOL-021): parse the EMITTED HTML into current-fact claims and FAIL generation
+    on any contradiction with the joined authority. This runs on the rendered artifact, not just the
+    manifest, so a stale/contradictory sentence cannot survive into the published Bestiary."""
+    errs=[]
+    forbidden=[
+        # PALTOOL-001/020: single-manifest / sole-source claims
+        "generated <b>entirely from the authoritative manifest</b>",
+        "This generator holds NO independent",
+        # PALTOOL-005/019: R1-S2 spikes as proven authorable / $09EA
+        "R1-S2 traps now PROVEN + AUTHORABLE",
+        '0x09EA</span> spike/spear/stalagmite family (PC090OJ sprites, compositor VM',
+        # PALTOOL-006: falling water asserted PC090OJ
+        "falling-water streams</b> are a <b>PC090OJ sprite</b>",
+        "falling-water streams are a <b>PC090OJ sprite</b>",
+        # PALTOOL-012: stale Items denial
+        "No item cards are shown because",
+        # PALTOOL-007: $0224 as the R1-S2 fire
+        "animated pit flame (base <span class=\"mono\">0x0224</span>)",
+    ]
+    for p in forbidden:
+        if p in doc:
+            errs.append("forbidden stale/contradictory phrase present: %r" % p[:70])
+    required=[
+        "PC090OJ Gameplay Workload Authority",
+        JOINED.version_block()["application_version"],       # 0.5.1
+        "QUARANTINED",                                        # family-8 / spike quarantine present
+        "PROVEN_ABSENT in R1-S2",                             # family-8 corrected fact
+    ]
+    for p in required:
+        if p not in doc:
+            errs.append("required current-fact phrase missing: %r" % p)
+    # fact-key reconciliation: a human alias must never be presented as a technical identity — every
+    # occurrence of the alias must sit beside a human/alias/Tighe/provenance marker (PALTOOL-013/025).
+    for sid, facts in JOINED.fact_keys().items():
+        al = facts.get("human_alias")
+        if not al:
+            continue
+        # Only aliases that could MASQUERADE AS A TECHNICAL IDENTITY matter here: those attached to an
+        # object with a real arcade base (e.g. Blue Crystal -> base $0A5A). Environmental descriptive
+        # labels (fire/water, base=None) are not technical identities, so they are exempt.
+        obj = JOINED.obj(sid) or {}
+        if not (obj.get("arcade_identity") or {}).get("base"):
+            continue
+        i = doc.find(al)
+        while i >= 0:
+            win = doc[max(0, i-120):i+120].lower()
+            if not any(t in win for t in ("human", "tighe", "alias", "visual")):
+                errs.append("human alias %r presented without human/alias/provenance context" % al)
+                break
+            i = doc.find(al, i+len(al))
+    # hardware-domain reconciliation: family-8 R1-S2 and $0224 R1 must be proven-absent in the authority
+    assert JOINED.legality("enemy.field.family8", "R1-S2") == "PROVEN_ABSENT"
+    assert JOINED.legality("marker.0x0224", "R1-S2") == "PROVEN_ABSENT"
+    if errs:
+        raise SystemExit("BESTIARY HTML CONTRADICTION GUARD FAIL:\n  - " + "\n  - ".join(errs))
+    print("html_contradiction_guard: PASS")
+
+
+html_contradiction_guard(doc)
 (ROOT/'docs/design/rastan_actor_bestiary.html').write_text(doc)
 print(f"wrote {len(doc)} bytes; actors={len(actors)} field={len(field)} bosses={len(bosses)} scripted={len(scripted)}")

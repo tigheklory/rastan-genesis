@@ -1,9 +1,9 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Rastan Palette Composer v0.4</title>
+<html><head><meta charset="utf-8"><title>Rastan Palette Composer v0.5.1</title>
 <link rel="stylesheet" href="/style.css"></head>
 <body>
 <header>
-  <b>Rastan Palette Composer <span class="v">v0.4</span></b>
+  <b>Rastan Palette Composer <span class="v" id="appver">v0.5.1</span></b>
   <button id="help">How to use</button>
   <span class="sep">|</span>
   <select id="profile"></select>
@@ -44,8 +44,11 @@
       var ps=e.authorable?e.palette_status:'reserved (Line 2 / arcade)';
       var col=e.authorable?(STAT[e.palette_status]||'#888'):'#777';
       var canLoad=(e.family==='PLANEA')&&sr.native==='native_converted';
+      // PROMT-ID-0156: PC090OJ sprite roster is now driven by the PROMT-ID-0154 appearance manifest.
+      var apc=(typeof O!=='undefined'&&O&&O.appearance_authority&&O.appearance_authority.manifest_identity_counts)?O.appearance_authority.manifest_identity_counts[sr.key]:undefined;
+      var pc090Cell=(apc!==undefined)?('<span class="dim">'+apc+' gameplay sprite identities · see Objects tab (appearance authority)</span>'):'<span class="dim">sprites — appearance authority (Objects tab)</span>';
       var loadCell=canLoad?('<button class="srp-load" data-sk="'+esc(e.scene_key)+'" data-r="'+(e.records||[]).join(',')+'">Load into editor ▸</button>')
-                  :(e.family==='PC090OJ'?'<span class="dim">sprites (per-scene roster pending)</span>':'<span class="dim">—</span>');
+                  :(e.family==='PC090OJ'?pc090Cell:'<span class="dim">—</span>');
       h+='<tr><td>'+esc(e.env)+'</td><td>'+esc(e.family)+'</td><td>'+JSON.stringify(e.records||[])+
          '</td><td class="srp-key">'+esc(e.scene_key)+'</td><td style="color:'+col+'">'+esc(ps)+
          '</td><td>'+loadCell+'</td><td>'+((e.decisions||[]).map(function(d){return esc(d.id)+' ('+esc(d.status)+')';}).join('<br>')||'—')+'</td></tr>';
@@ -127,5 +130,5 @@
   </aside>
 </div>
 <footer id="foot"></footer>
-<script src="/app.js?v=414"></script>
+<script src="/app.js?v=0158"></script>
 </body></html>

@@ -1,0 +1,23 @@
+{
+  "legacy_production_consumers_after": 0,
+  "legacy_production_consumers_before": 4,
+  "retained": {
+    "authored_descriptor_visuals.bin": "analysis-only compiler/verifier output; not linked",
+    "pan_row_maps.bin": "analysis-only retained-row oracle; not linked",
+    "pc080sn_native_metatile_*.bin": "analysis-only legacy equivalence oracle; not linked",
+    "plane_b_scene_fill_maps.bin": "compact native Plane-B scene-entry fill",
+    "record_native_maps.bin": "analysis-only equivalence oracle; not linked",
+    "record_native_row_maps.bin": "Plane-A ordinary/retained/reseed final rows",
+    "scene_fill_maps.bin": "analysis-only scene-fill oracle; not linked",
+    "selector0_native_*": "ordinary selector-0 visual and collision publication",
+    "selector12_native_*": "ordinary selector-1/2 visual and collision publication"
+  },
+  "retired": {
+    "authored_descriptor_visuals.bin": 922944,
+    "pan_row_maps.bin": 32952,
+    "pc080sn_native_metatile_index.bin": 392702,
+    "pc080sn_native_metatile_records.bin": 302912
+  },
+  "retired_asset_bytes": 1651510,
+  "schema": "promt0175_plane_a_legacy_retirement_v1"
+}

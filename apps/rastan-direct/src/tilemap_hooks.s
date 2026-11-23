@@ -49,6 +49,7 @@
     .global fg_col_dirty
     .global bg_col_dirty
     .global plane_a_resident_logical_rows
+    .global plane_a_resident_owner_records
     .global rastan_direct_update_inputs
 
     .extern vdp_set_reg
@@ -69,8 +70,6 @@
     .extern fg_boundary_transition_step
     .extern genesistan_current_pc080sn_tileset_id
     .extern fg_native_gameplay_owner
-    .extern genesistan_pc080sn_native_metatile_index
-    .extern genesistan_pc080sn_native_metatile_records
     .extern genesistan_pc080sn_plane_b_visual_records
     .extern diagnostic_palette_active_asset
     .extern diagnostic_palette_active_visual_index
@@ -337,7 +336,170 @@
     movem.l (%sp)+, %d1-%d2/%a0
     rts
 
+.if 1
+/* PROMT-ID-0172: final-native selector-0 realization.  The retained arcade
+ * producer has already selected the record/package, entering logical column,
+ * camera window, collision destination and publication timing.  This bounded
+ * tail selects immutable final-name/collision columns and writes the existing
+ * physical staging/collision surfaces.  It never traverses PC080SN descriptors,
+ * authored-context indexes, metatile records, palette routes, or tile-code LUTs. */
 genesistan_hook_tilemap_plane_a_selector0_native:
+    movem.l %d0-%d7/%a0-%a6, -(%sp)
+    suba.w  #8, %sp
+
+    lea     0x00FF0000, %a5
+    move.b  #1, fg_native_gameplay_owner
+
+    moveq   #0, %d0
+    move.w  ARCADE_PC080SN_STRIP_GROUP_OFFSET(%a5), %d0
+    andi.w  #0x000F, %d0
+    move.w  %d0, plane_a_src_ref_block
+    lsl.w   #2, %d0
+    moveq   #0, %d1
+    move.w  ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5), %d1
+    andi.w  #0x0003, %d1
+    add.w   %d1, %d0
+    andi.w  #0x003F, %d0
+    move.w  %d0, 0(%sp)                 /* entering logical column */
+
+    tst.b   plane_a_initial_ring_rebuild_active
+    bne.s   .Lplane_a_sel0_strip_transition_done
+    bsr     fg_boundary_transition_step
+.Lplane_a_sel0_strip_transition_done:
+
+    move.w  ARCADE_PC080SN_SCROLL_Y_FG_OFFSET(%a5), %d0
+    neg.w   %d0
+    addq.w  #8, %d0
+    andi.w  #0x01FF, %d0
+    lsr.w   #3, %d0
+    andi.w  #0x003F, %d0
+    move.w  %d0, 2(%sp)                 /* visible top logical row */
+
+    moveq   #0, %d0
+    move.w  fg_boundary_active_record, %d0
+    cmpi.w  #FG_SEL0_STRIP_RECORDS, %d0
+    bhs     .Lplane_a_sel0_strip_done
+    move.w  %d0, %d1
+    lsl.w   #2, %d0                     /* record * 4 */
+    lsl.w   #3, %d1                     /* record * 8 */
+    add.w   %d1, %d0                    /* record * 12 */
+    lea     genesistan_plane_a_sel0_strip_metadata, %a0
+    lea     0(%a0,%d0.w), %a0
+    moveq   #0, %d3
+    move.w  (%a0)+, %d3                 /* stable visual map ID */
+    move.w  (%a0)+, %d4                 /* alternate package */
+    move.w  (%a0)+, %d5                 /* alternate visual map ID */
+    move.w  (%a0)+, %d6                 /* compressed collision map ID */
+    cmpi.w  #0xFFFF, %d3
+    beq     .Lplane_a_sel0_strip_done
+    cmpi.w  #0xFFFF, %d5
+    beq.s   .Lplane_a_sel0_strip_map_ready
+    cmp.w   fg_boundary_active_package, %d4
+    bne.s   .Lplane_a_sel0_strip_map_ready
+    move.w  %d5, %d3
+.Lplane_a_sel0_strip_map_ready:
+
+    /* visual ID[(map*64)+column] -> one contiguous 64-word logical column */
+    lsl.w   #6, %d3
+    add.w   0(%sp), %d3
+    add.w   %d3, %d3
+    lea     genesistan_plane_a_sel0_visual_column_ids, %a0
+    moveq   #0, %d4
+    move.w  0(%a0,%d3.w), %d4
+    lsl.l   #7, %d4
+    lea     genesistan_plane_a_sel0_visual_column_pool, %a4
+    lea     0(%a4,%d4.l), %a4           /* strip base */
+
+    moveq   #0, %d0
+    move.w  2(%sp), %d0
+    move.w  %d0, %d1
+    add.w   %d1, %d1
+    lea     0(%a4,%d1.w), %a1           /* logical top within strip */
+    andi.w  #0x001F, %d0
+    lsl.w   #7, %d0
+    move.w  0(%sp), %d1
+    add.w   %d1, %d1
+    add.w   %d1, %d0
+    lea     staged_fg_buffer, %a6
+    lea     0(%a6,%d0.w), %a6           /* physical top/column destination */
+
+    lea     128(%a4), %a2               /* end of 64-word logical strip */
+    lea     staged_fg_buffer + 4096, %a3 /* end of 32-row physical ring */
+    moveq   #31, %d7
+.Lplane_a_sel0_strip_visual_loop:
+    move.w  (%a1)+, (%a6)
+    adda.w  #128, %a6
+    cmpa.l  %a3, %a6
+    blo.s   .Lplane_a_sel0_strip_visual_dest_ready
+    suba.w  #4096, %a6
+.Lplane_a_sel0_strip_visual_dest_ready:
+    cmpa.l  %a2, %a1
+    blo.s   .Lplane_a_sel0_strip_visual_source_ready
+    movea.l %a4, %a1
+.Lplane_a_sel0_strip_visual_source_ready:
+    dbra    %d7, .Lplane_a_sel0_strip_visual_loop
+
+    /* collision ID[(compressed record*64)+column] -> complete logical ring */
+    lsl.w   #6, %d6
+    add.w   0(%sp), %d6
+    add.w   %d6, %d6
+    lea     genesistan_plane_a_sel0_collision_column_ids, %a0
+    moveq   #0, %d4
+    move.w  0(%a0,%d6.w), %d4
+    lsl.l   #7, %d4
+    lea     genesistan_plane_a_sel0_collision_column_pool, %a1
+    lea     0(%a1,%d4.l), %a1
+    movea.l #ARCADE_COLLISION_MAP_BASE, %a6
+    move.w  0(%sp), %d0
+    add.w   %d0, %d0
+    adda.w  %d0, %a6
+    moveq   #63, %d7
+.Lplane_a_sel0_strip_collision_loop:
+    move.w  (%a1)+, (%a6)
+    adda.w  #128, %a6
+    dbra    %d7, .Lplane_a_sel0_strip_collision_loop
+
+    move.w  0(%sp), %d0
+    lea     fg_col_dirty, %a0
+    cmpi.w  #32, %d0
+    blo.s   .Lplane_a_sel0_strip_col_lo
+    subi.w  #32, %d0
+    addq.l  #4, %a0
+.Lplane_a_sel0_strip_col_lo:
+    move.l  (%a0), %d1
+    bset    %d0, %d1
+    move.l  %d1, (%a0)
+
+    /* The entering current-record column updates every resident row.  Publish
+     * the matching owner generation as eight packed longwords only after all
+     * visual/collision content is complete. */
+    moveq   #0, %d1
+    move.w  0x013E(%a5), %d1
+    addq.w  #1, %d1
+    andi.l  #0x000000FF, %d1
+    move.w  %d1, %d2
+    lsl.w   #8, %d2
+    or.w    %d2, %d1
+    move.w  %d1, %d2
+    swap    %d1
+    move.w  %d2, %d1
+    lea     plane_a_resident_owner_records, %a0
+    moveq   #7, %d0
+.Lplane_a_sel0_strip_owner_loop:
+    move.l  %d1, (%a0)+
+    dbra    %d0, .Lplane_a_sel0_strip_owner_loop
+
+.Lplane_a_sel0_strip_done:
+    adda.w  #8, %sp
+    movem.l (%sp)+, %d0-%d7/%a0-%a6
+    rts
+.else
+genesistan_hook_tilemap_plane_a_selector0_native:
+.endif
+/* Historical pre-strip selector-0 realization.  All production consumers are
+ * native-strip owners as of PROMT-ID-0175; this block emits no ROM bytes. */
+.if 0
+.Lplane_a_sel0_legacy:
     movem.l %d0-%d7/%a0-%a6, -(%sp)
     suba.w  #16, %sp
 
@@ -571,11 +733,170 @@ genesistan_hook_tilemap_plane_a_selector0_native:
     bset    %d0, %d1
     move.l  %d1, (%a0)
 
+    /* The current-record column was installed in every resident row.  Keep a
+     * compact owner-generation tag beside the logical-row tag so an N/N+32
+     * alias from an older record cannot pass the no-publication early-out. */
+    moveq   #0, %d1
+    move.w  0x013E(%a5), %d1
+    addq.w  #1, %d1
+    lea     plane_a_resident_owner_records, %a0
+    moveq   #31, %d0
+.Lplane_a_sel0_owner_loop:
+    move.b  %d1, 0(%a0,%d0.w)
+    dbra    %d0, .Lplane_a_sel0_owner_loop
+
     adda.w  #16, %sp
     movem.l (%sp)+, %d0-%d7/%a0-%a6
     rts
+.endif
 
+.if 1
+/* PROMT-ID-0173: ordinary selector-1/2 final-native row realization.
+ * The retained arcade producer owns selector, direction, record, logical row,
+ * camera timing and publication.  This tail performs only bounded row-ID
+ * selection and contiguous copies into the established staging/collision
+ * surfaces.  Scene reseed remains on the legacy realization below. */
 genesistan_hook_tilemap_plane_a_selector12_native:
+    movem.l %d0-%d7/%a0-%a6, -(%sp)
+    suba.w  #20, %sp
+
+    lea     0x00FF0000, %a5
+    move.b  #1, fg_native_gameplay_owner
+    move.w  #1, 0x1330(%a5)
+
+    /* Exact retained destination transform: selector 1 is reverse/bottom-up;
+     * selector 2 is forward/top-down. */
+    moveq   #0, %d0
+    move.w  ARCADE_PC080SN_STRIP_GROUP_OFFSET(%a5), %d0
+    andi.w  #0x000F, %d0
+    lsl.w   #2, %d0
+    moveq   #0, %d2
+    move.w  ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5), %d2
+    andi.w  #0x0003, %d2
+    add.w   %d2, %d0
+    cmpi.w  #1, ARCADE_PC080SN_SELECTOR_OFFSET(%a5)
+    bne.s   .Lplane_a_sel12_native_logical_ready
+    neg.w   %d0
+    addi.w  #63, %d0
+.Lplane_a_sel12_native_logical_ready:
+    andi.w  #0x003F, %d0
+    move.w  %d0, 0(%sp)
+
+    /* Preserve the established pre/post camera tuple used by the entering-row
+     * handoff into retained/no-publication materialization. */
+    move.w  ARCADE_PC080SN_SCROLL_Y_FG_OFFSET(%a5), %d0
+    bsr     .Lplane_a_visible_top_from_scroll_d0
+    move.w  %d0, 2(%sp)
+    move.w  ARCADE_PC080SN_SCROLL_Y_FG_OFFSET(%a5), %d0
+    cmpi.w  #1, ARCADE_PC080SN_SELECTOR_OFFSET(%a5)
+    beq.s   .Lplane_a_sel12_native_project_selector1
+    cmpi.w  #2, ARCADE_PC080SN_SELECTOR_OFFSET(%a5)
+    bne.s   .Lplane_a_sel12_native_post_ready
+    sub.w   ARCADE_PC080SN_SCROLL_Y_DELTA_OFFSET(%a5), %d0
+    bra.s   .Lplane_a_sel12_native_post_ready
+.Lplane_a_sel12_native_project_selector1:
+    add.w   ARCADE_PC080SN_SCROLL_Y_DELTA_OFFSET(%a5), %d0
+.Lplane_a_sel12_native_post_ready:
+    bsr     .Lplane_a_visible_top_from_scroll_d0
+    move.w  %d0, 16(%sp)
+
+    moveq   #0, %d0
+    move.w  fg_boundary_active_record, %d0
+    cmpi.w  #FG_SEL0_STRIP_RECORDS, %d0
+    bhs.w   .Lplane_a_sel12_native_invalid
+    move.w  %d0, %d1
+    lsl.w   #2, %d0
+    lsl.w   #3, %d1
+    add.w   %d1, %d0                    /* record * 12 */
+    lea     genesistan_plane_a_sel12_row_metadata, %a0
+    lea     0(%a0,%d0.w), %a0
+    moveq   #0, %d3
+    move.w  (%a0)+, %d3                 /* stable visual map */
+    move.w  (%a0)+, %d4                 /* alternate package */
+    move.w  (%a0)+, %d5                 /* alternate visual map */
+    moveq   #0, %d6
+    move.w  (%a0)+, %d6                 /* collision map */
+    move.w  (%a0)+, %d7                 /* proven selector */
+    cmpi.w  #0xFFFF, %d3
+    beq.w   .Lplane_a_sel12_native_invalid
+    cmp.w   ARCADE_PC080SN_SELECTOR_OFFSET(%a5), %d7
+    bne.w   .Lplane_a_sel12_native_invalid
+    cmpi.w  #0xFFFF, %d5
+    beq.s   .Lplane_a_sel12_native_map_ready
+    cmp.w   fg_boundary_active_package, %d4
+    bne.s   .Lplane_a_sel12_native_map_ready
+    move.w  %d5, %d3
+.Lplane_a_sel12_native_map_ready:
+
+    /* visual ID[(map*64)+logical row] -> contiguous 64-word final row */
+    lsl.w   #6, %d3
+    add.w   0(%sp), %d3
+    add.w   %d3, %d3
+    lea     genesistan_plane_a_sel12_visual_row_ids, %a0
+    moveq   #0, %d4
+    move.w  0(%a0,%d3.w), %d4
+    lsl.l   #7, %d4
+    lea     genesistan_plane_a_sel12_visual_row_pool, %a0
+    lea     0(%a0,%d4.l), %a0
+    move.w  0(%sp), %d0
+    andi.w  #0x001F, %d0
+    lsl.w   #7, %d0
+    lea     staged_fg_buffer, %a1
+    lea     0(%a1,%d0.w), %a1
+    moveq   #31, %d7
+.Lplane_a_sel12_native_visual_copy:
+    move.l  (%a0)+, (%a1)+
+    dbra    %d7, .Lplane_a_sel12_native_visual_copy
+
+    /* collision ID[(record-map*64)+logical row] -> logical collision ring */
+    lsl.w   #6, %d6
+    add.w   0(%sp), %d6
+    add.w   %d6, %d6
+    lea     genesistan_plane_a_sel12_collision_row_ids, %a0
+    moveq   #0, %d4
+    move.w  0(%a0,%d6.w), %d4
+    lsl.l   #7, %d4
+    lea     genesistan_plane_a_sel12_collision_row_pool, %a0
+    lea     0(%a0,%d4.l), %a0
+    moveq   #0, %d0
+    move.w  0(%sp), %d0
+    lsl.w   #7, %d0
+    movea.l #ARCADE_COLLISION_MAP_BASE, %a1
+    adda.w  %d0, %a1
+    moveq   #31, %d7
+.Lplane_a_sel12_native_collision_copy:
+    move.l  (%a0)+, (%a1)+
+    dbra    %d7, .Lplane_a_sel12_native_collision_copy
+
+    move.w  0(%sp), %d0
+    andi.w  #0x001F, %d0
+    move.l  fg_row_dirty, %d1
+    bset    %d0, %d1
+    move.l  %d1, fg_row_dirty
+
+    /* The complete native row is installed before its logical/generation
+     * provenance becomes visible to retained/no-publication consumers. */
+    move.w  0(%sp), %d1
+    addq.w  #1, %d1
+    lea     plane_a_resident_logical_rows, %a0
+    move.b  %d1, 0(%a0,%d0.w)
+    moveq   #0, %d1
+    move.w  0x013E(%a5), %d1
+    addq.w  #1, %d1
+    lea     plane_a_resident_owner_records, %a0
+    move.b  %d1, 0(%a0,%d0.w)
+    bra.w   .Lplane_a_sel12_residency_recorded
+
+.Lplane_a_sel12_native_invalid:
+    trap    #0
+.else
+genesistan_hook_tilemap_plane_a_selector12_native:
+.endif
+
+/* Historical pre-strip selector-1/2 realization.  Scene reseed now selects
+ * final native rows directly; this block emits no production ROM bytes. */
+.if 0
+.Lplane_a_sel12_legacy:
     movem.l %d0-%d7/%a0-%a6, -(%sp)
     suba.w  #20, %sp
 
@@ -791,8 +1112,6 @@ genesistan_hook_tilemap_plane_a_selector12_native:
     /* The ordinary author owns this complete physical row, including when it
      * is in the four-row offscreen prefetch margin.  The scene replay installs
      * all final identities together.  Zero means invalid; rows are stored +1. */
-    tst.b   plane_a_initial_ring_rebuild_active
-    bne.s   .Lplane_a_sel12_residency_recorded
     moveq   #0, %d0
     move.w  0(%sp), %d0
     move.w  %d0, %d1
@@ -800,6 +1119,12 @@ genesistan_hook_tilemap_plane_a_selector12_native:
     addq.w  #1, %d0
     lea     plane_a_resident_logical_rows, %a0
     move.b  %d0, 0(%a0,%d1.w)
+    moveq   #0, %d0
+    move.w  0x013E(%a5), %d0
+    addq.w  #1, %d0
+    lea     plane_a_resident_owner_records, %a0
+    move.b  %d0, 0(%a0,%d1.w)
+.endif
 .Lplane_a_sel12_residency_recorded:
 
     /* A selector-1/2 authoring call can cross a visible edge before returning
@@ -807,8 +1132,6 @@ genesistan_hook_tilemap_plane_a_selector12_native:
      * no-publication hook, so materialize only that entering Plane-A edge.  Do
      * not suppress or reconstruct the ordinary prefetch row, and do not touch
      * independently owned Plane B. */
-    tst.b   plane_a_initial_ring_rebuild_active
-    bne.s   .Lplane_a_sel12_entering_rows_done
     move.w  ARCADE_PC080SN_SELECTOR_OFFSET(%a5), %d0
     cmpi.w  #1, %d0
     beq.s   .Lplane_a_sel12_entering_rows_down
@@ -850,134 +1173,62 @@ genesistan_hook_tilemap_plane_a_selector12_native:
 
 /* Complete native Plane-A scene/checkpoint initialization.
  *
- * Retained 0x0503DC has rebuilt the live arcade descriptor tables and retained
- * 0x0504FA has installed the final camera tuple.  Replay the existing native
- * selector producer over its complete finite semantic domain: 64 columns for
- * selector 0 or 64 rows for selectors 1/2.  Each producer reads the retained
- * descriptor/metatile chain, authored visual decision, active package LUT and
- * final live A5+0x10B0; no scene/checkpoint image or chip-shaped name RAM is
- * consulted.  The result is the complete 64x32 final Genesis ring.
+ * Semantic cut: retained 0x0503DC/0x0504FA has already selected the completed
+ * scene record, active package and final camera tuple.  Select those 32 final
+ * native logical rows directly from the generalized row map, copy them into
+ * the existing physical ring, then install exact logical+record provenance.
  *
- * Plane B retains its independent scene-entry artifact and is refreshed only
- * when fg_scene_scroll_reseed_pending proves this is a full scene entry. */
+ * Retired chip tail: the former 64-event selector replay, descriptor-source
+ * rewinds/rebuilds, authored-descriptor lookup, metatile decode, palette/LUT
+ * realization and PC080SN-shaped destination walk.  No hidden full map is
+ * retained.  Plane B keeps its independent compact native scene-fill artifact
+ * and is refreshed only for a true scene entry. */
 genesistan_plane_a_scene_scroll_reseed_native:
     movem.l %d0-%d7/%a0-%a6, -(%sp)
     lea     0x00FF0000, %a5
     cmpi.b  #SCENE_GAMEPLAY_ID, genesistan_current_scene_id
     bne     .Lscene_scroll_reseed_done
+    moveq   #0, %d5
+    move.w  0x013E(%a5), %d5
+    beq     .Lscene_scroll_reseed_invalid
+    subq.w  #1, %d5                         /* completed owner record */
 
-    /* Preserve the retained stream cursor exactly.  The bounded replay changes
-     * it only to enumerate the producer domain, then restores it before return. */
-    move.w  ARCADE_PC080SN_SELECTOR_OFFSET(%a5), -(%sp)
-    move.w  ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5), -(%sp)
-    move.w  ARCADE_PC080SN_STRIP_GROUP_OFFSET(%a5), -(%sp)
-    clr.w   -(%sp)                            /* restore-owner-source generation */
-    move.b  #1, plane_a_initial_ring_rebuild_active
-
-    /* Retained 0x0558E8 saves the selector that produced the just-completed
-     * fill in A5+0x132C before advancing A5+0x10A8 to the next record.  Replay
-     * the consumed producer, not that post-fill next-record selector. */
-    move.w  0x132C(%a5), ARCADE_PC080SN_SELECTOR_OFFSET(%a5)
-    moveq   #0, %d0
-    move.w  ARCADE_PC080SN_SELECTOR_OFFSET(%a5), %d0
-    cmpi.w  #2, %d0
-    bhi     .Lscene_scroll_reseed_restore_cursor
-
-    /* Retained 0x0502CC seeds each descriptor source as base + record*64.
-     * Direct entry reaches this boundary one stride beyond the owning record;
-     * natural next-subround entry can already be exactly at the owner because
-     * its fill was seeded from the preceding retained record.  Derive the
-     * owner from the authoritative post-fill A5+0x013E-1 tuple and accept only
-     * those two proven generations.  Rewind only the one-ahead form. */
-    lea     PC080SN_DESC_REBUILD_SRC_TABLE, %a0
-    moveq   #0, %d1
-    move.w  0x013E(%a5), %d1
-    beq     .Lscene_scroll_reseed_bad_source_generation
-    subq.w  #1, %d1
-    lsl.l   #6, %d1
-    addi.l  #0x0001691C, %d1
-    cmp.l   (%a0), %d1
-    beq.s   .Lscene_scroll_reseed_owner_sources_ready
-    addi.l  #64, %d1
-    cmp.l   (%a0), %d1
-    bne     .Lscene_scroll_reseed_bad_source_generation
-    moveq   #15, %d7
-.Lscene_scroll_reseed_rewind_sources:
-    subi.l  #64, (%a0)
-    addq.l  #4, %a0
-    dbra    %d7, .Lscene_scroll_reseed_rewind_sources
-    bra.s   .Lscene_scroll_reseed_sources_ready
-.Lscene_scroll_reseed_owner_sources_ready:
-    move.w  #1, (%sp)
-.Lscene_scroll_reseed_sources_ready:
-
-    clr.w   ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5)
-    clr.w   ARCADE_PC080SN_STRIP_GROUP_OFFSET(%a5)
-    bsr     .Lscene_scroll_reseed_rebuild_descriptors
-    moveq   #15, %d6
-.Lscene_scroll_reseed_group_loop:
-    moveq   #3, %d7
-.Lscene_scroll_reseed_strip_loop:
-    tst.w   %d0
-    beq.s   .Lscene_scroll_reseed_emit_selector0
-    bsr     genesistan_hook_tilemap_plane_a_selector12_native
-    bra.s   .Lscene_scroll_reseed_strip_done
-.Lscene_scroll_reseed_emit_selector0:
-    bsr     genesistan_hook_tilemap_plane_a_selector0_native
-.Lscene_scroll_reseed_strip_done:
-    addq.w  #1, ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5)
-    dbra    %d7, .Lscene_scroll_reseed_strip_loop
-    clr.w   ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5)
-    addq.w  #1, ARCADE_PC080SN_STRIP_GROUP_OFFSET(%a5)
-
-    lea     PC080SN_DESC_REBUILD_SRC_TABLE, %a0
-    moveq   #15, %d7
-.Lscene_scroll_reseed_advance_sources:
-    addq.l  #4, (%a0)
-    addq.l  #4, %a0
-    dbra    %d7, .Lscene_scroll_reseed_advance_sources
-    bsr     .Lscene_scroll_reseed_rebuild_descriptors
-    dbra    %d6, .Lscene_scroll_reseed_group_loop
-
-    /* If entry already named the owner generation, the bounded replay moved
-     * the live table one stride ahead.  Put the exact retained generation back
-     * and rebuild its derived pointer/word tables.  The direct-entry form was
-     * rewound first and therefore already returned to its original state. */
-    tst.w   (%sp)
-    beq.s   .Lscene_scroll_reseed_restore_cursor
-    lea     PC080SN_DESC_REBUILD_SRC_TABLE, %a0
-    moveq   #15, %d7
-.Lscene_scroll_reseed_restore_owner_sources:
-    subi.l  #64, (%a0)
-    addq.l  #4, %a0
-    dbra    %d7, .Lscene_scroll_reseed_restore_owner_sources
-    bsr     .Lscene_scroll_reseed_rebuild_descriptors
-
-.Lscene_scroll_reseed_restore_cursor:
-    addq.w  #2, %sp
-    move.w  (%sp)+, ARCADE_PC080SN_STRIP_GROUP_OFFSET(%a5)
-    move.w  (%sp)+, ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5)
-    move.w  (%sp)+, ARCADE_PC080SN_SELECTOR_OFFSET(%a5)
-    clr.b   plane_a_initial_ring_rebuild_active
-
-    /* The replay above has materialized the exact final 32-row native Plane-A
-     * projection selected by the retained post-0x0504FA camera.  Install only
-     * its row identities beside the existing staging buffer; this is 32 bytes
-     * of provenance, not a second graphics map.  Every 32-row window maps
-     * bijectively onto physical rows 0..31. */
     move.w  ARCADE_PC080SN_SCROLL_Y_FG_OFFSET(%a5), %d0
     bsr     .Lplane_a_visible_top_from_scroll_d0
-    lea     plane_a_resident_logical_rows, %a0
+    move.w  %d0, %d6                        /* first visible logical row */
     moveq   #31, %d7
-.Lscene_scroll_reseed_residency_loop:
-    move.w  %d0, %d1
-    andi.w  #0x001F, %d1
-    move.w  %d0, %d2
-    addq.w  #1, %d2                         /* zero remains invalid */
-    move.b  %d2, 0(%a0,%d1.w)
-    addq.w  #1, %d0
-    andi.w  #0x003F, %d0
-    dbra    %d7, .Lscene_scroll_reseed_residency_loop
+.Lscene_scroll_reseed_native_row_loop:
+    move.w  %d5, %d1
+    move.w  %d6, %d0
+    bsr     .Lplane_a_native_row_pointer
+    cmpa.l  #0, %a0
+    beq     .Lscene_scroll_reseed_invalid
+
+    lea     staged_fg_buffer, %a6
+    move.w  %d6, %d2
+    andi.w  #0x001F, %d2
+    lsl.w   #7, %d2
+    adda.w  %d2, %a6
+    moveq   #31, %d2
+.Lscene_scroll_reseed_native_word_loop:
+    move.l  (%a0)+, (%a6)+
+    dbra    %d2, .Lscene_scroll_reseed_native_word_loop
+
+    /* Content first; provenance becomes visible only after the row is whole. */
+    move.w  %d6, %d2
+    andi.w  #0x001F, %d2
+    move.w  %d6, %d3
+    addq.w  #1, %d3
+    lea     plane_a_resident_logical_rows, %a0
+    move.b  %d3, 0(%a0,%d2.w)
+    move.w  %d5, %d3
+    addq.w  #1, %d3
+    lea     plane_a_resident_owner_records, %a0
+    move.b  %d3, 0(%a0,%d2.w)
+
+    addq.w  #1, %d6
+    andi.w  #0x003F, %d6
+    dbra    %d7, .Lscene_scroll_reseed_native_row_loop
 
     move.l  #0xFFFFFFFF, fg_row_dirty
     clr.l   fg_col_dirty
@@ -1022,7 +1273,7 @@ genesistan_plane_a_scene_scroll_reseed_native_exit:
     movem.l (%sp)+, %d0-%d7/%a0-%a6
     rts
 
-.Lscene_scroll_reseed_bad_source_generation:
+.Lscene_scroll_reseed_invalid:
     trap    #0
 
 /* Original state 8 reaches 0x055F2A after 0x056440 has cleared both PC080SN
@@ -1102,36 +1353,6 @@ genesistan_gameplay_scene_restore_after_teardown:
 .Lgameplay_scene_restore_after_teardown_done:
     movem.l (%sp)+, %d0-%d7/%a0-%a6
     rts
-
-/* Rebuild only the retained semantic descriptor word/pointer products.  The
- * public 0x055904 replacement additionally owns record/package selection;
- * initialization replay must retain the already-installed post-fill package,
- * so this local leaf deliberately performs only the proven descriptor work. */
-.Lscene_scroll_reseed_rebuild_descriptors:
-    movem.l %d0-%d1/%d7/%a0-%a4, -(%sp)
-    lea     PC080SN_DESC_REBUILD_SRC_TABLE, %a0
-    lea     PC080SN_DESC_REBUILD_PTR_TABLE, %a1
-    lea     PC080SN_DESC_REBUILD_WORD_TABLE, %a2
-    moveq   #15, %d7
-.Lscene_scroll_reseed_rebuild_loop:
-    movea.l (%a0)+, %a4
-    cmpa.l  #PC080SN_DESC_ARCADE_START, %a4
-    blo.s   .Lscene_scroll_reseed_rebuild_bad_ptr
-    cmpa.l  #PC080SN_DESC_ARCADE_END, %a4
-    bhs.s   .Lscene_scroll_reseed_rebuild_bad_ptr
-    suba.l  #PC080SN_DESC_ARCADE_START, %a4
-    adda.l  #PC080SN_DESC_GENESIS_START, %a4
-    move.w  (%a4), (%a2)+
-    clr.l   %d1
-    move.w  2(%a4), %d1
-    movea.l #PC080SN_DESC_SECOND_WORD_BASE, %a4
-    lea     0(%a4,%d1.l), %a4
-    move.l  %a4, (%a1)+
-    dbra    %d7, .Lscene_scroll_reseed_rebuild_loop
-    movem.l (%sp)+, %d0-%d1/%d7/%a0-%a4
-    rts
-.Lscene_scroll_reseed_rebuild_bad_ptr:
-    trap    #0
 
 /* Native Plane A no-publication vertical-scroll route.
  *
@@ -1258,6 +1479,7 @@ genesistan_plane_a_pan_publish_entering_rows_down:
  * out: D0.W = final Genesis Plane-A name word (0 = blank cell)
  * clobbers: D0 only (preserves D1-D7 / A0-A6)
  * ============================================================================ */
+.if 0
 resolve_plane_a_cell:
     movem.l %d1-%d7/%a0-%a2, -(%sp)
     suba.w  #8, %sp
@@ -1601,6 +1823,7 @@ resolve_plane_a_collision_cell:
     movem.l (%sp)+, %d3/%a1
     cmpa.l  #0, %a0
     rts
+.endif
 
 /* in: D0.W = logical row 0..63
  * Uses the original Rastan map-source formula proven against the arcade
@@ -1608,7 +1831,7 @@ resolve_plane_a_collision_cell:
  */
 .Lplane_a_publish_logical_row_native:
     movem.l %d1-%d7/%a0-%a6, -(%sp)
-    subq.w  #4, %sp
+    subq.w  #6, %sp
 
     move.b  #1, fg_native_gameplay_owner
 
@@ -1618,17 +1841,10 @@ resolve_plane_a_collision_cell:
     andi.w  #0x001F, %d1
     move.w  %d1, 2(%sp)                      /* physical resident row */
 
-    /* Original 0x055704/0x055790 performs no name-RAM write.  If this exact
-     * logical row still owns its native physical slot, staged_fg_buffer and
-     * VRAM already carry the arcade-retained contents (including any ordinary
-     * current-record publication), so return without reconstructing or dirtying
-     * it.  A differing N/N+32 tag proves genuine Genesis materialization is
-     * required. */
-    lea     plane_a_resident_logical_rows, %a0
-    move.w  %d0, %d2
-    addq.w  #1, %d2                         /* zero tag means invalid */
-    cmp.b   0(%a0,%d1.w), %d2
-    beq.w   .Lplane_a_row_already_resident
+    /* A logical identity alone is insufficient: the same N/N+32 physical row
+     * can contain a different record generation.  Select the retained arcade
+     * owner first, then compare both provenance fields before deciding that
+     * the original no-publication operation needs no Genesis copy. */
 
     /* Selector-1/2 world rows have swapped source block axes.  The compiler
      * has already applied that invariant transform and the active package's
@@ -1670,39 +1886,22 @@ resolve_plane_a_collision_cell:
 .Lplane_a_row_completed_source:
     /* A no-publication camera step exposes the completed record still held
      * by the arcade PC080SN ring; A5+0x013E already names the next record.
-     * Selector-0 predecessors are regenerated from the live source pointers
-     * one complete 16-block revolution back.  Selector-1/2 predecessors use
-     * their existing final-native pan-row asset at record (0x013E-1). */
-    tst.w   0x132C(%a5)
-    beq.s   .Lplane_a_row_previous_selector0
+     * All predecessor selectors now use the same final-native row-map asset. */
     moveq   #0, %d1
     move.w  0x013E(%a5), %d1
-    beq.s   .Lplane_a_row_dynamic
+    beq.w   .Lplane_a_row_dynamic
     subq.w  #1, %d1
 .Lplane_a_row_selector12_asset:
-    cmpi.w  #FG_BOUNDARY_RECORDS, %d1
-    bhs.s   .Lplane_a_row_dynamic
-    lsl.l   #2, %d1
-    lea     genesistan_plane_a_pan_row_maps, %a0
-    move.l  0(%a0,%d1.l), %d2
-    cmpi.l  #0xFFFFFFFF, %d2
-    beq.s   .Lplane_a_row_dynamic
-    cmpi.l  #FG_PAN_ROW_MAP_BYTES, %d2
-    bhs.s   .Lplane_a_row_dynamic
-    adda.l  %d2, %a0
-    moveq   #0, %d1
-    move.w  0(%sp), %d1
-    lsl.l   #7, %d1
-    adda.l  %d1, %a0
-    lea     staged_fg_buffer, %a6
-    moveq   #0, %d1
-    move.w  2(%sp), %d1
-    lsl.l   #7, %d1
-    adda.l  %d1, %a6
-    moveq   #31, %d7
-.Lplane_a_row_precompiled_copy:
-    move.l  (%a0)+, (%a6)+
-    dbra    %d7, .Lplane_a_row_precompiled_copy
+    move.w  %d1, %d2
+    addq.w  #1, %d2
+    move.w  %d2, 4(%sp)                     /* exact owner record+1 */
+    bsr     .Lplane_a_row_exactly_resident
+    beq.w   .Lplane_a_row_already_resident
+    move.w  0(%sp), %d0
+    bsr     .Lplane_a_native_row_pointer
+    cmpa.l  #0, %a0
+    beq.w   .Lplane_a_row_dynamic
+    bsr     .Lplane_a_copy_a0_to_physical
     bra.w   .Lplane_a_row_mark_dirty
 
 .Lplane_a_row_current_selector12:
@@ -1711,7 +1910,68 @@ resolve_plane_a_collision_cell:
     bra.s   .Lplane_a_row_selector12_asset
 
 .Lplane_a_row_dynamic:
-    move.w  #16, plane_a_src_ref_block       /* current mixed-ring seam mode */
+    /* Selector-0 retained rows are a native two-map seam: current-record
+     * columns 0..front and predecessor columns front+1..63.  Both sources are
+     * final Genesis row strips selected offline; no descriptor, metatile,
+     * PC080SN pan-map, or runtime tile interpretation remains in this path. */
+    moveq   #0, %d1
+    move.w  0x013E(%a5), %d1                /* current record */
+    move.w  %d1, %d2
+    addq.w  #1, %d2
+    move.w  %d2, 4(%sp)
+    bsr     .Lplane_a_row_exactly_resident
+    beq.w   .Lplane_a_row_already_resident
+
+    move.w  0(%sp), %d0
+    bsr     .Lplane_a_native_row_pointer
+    cmpa.l  #0, %a0
+    beq.w   .Lplane_a_row_native_asset_invalid
+    bsr     .Lplane_a_copy_a0_to_physical
+
+    moveq   #0, %d7
+    move.w  ARCADE_PC080SN_STRIP_GROUP_OFFSET(%a5), %d7
+    andi.w  #0x000F, %d7
+    lsl.w   #2, %d7
+    moveq   #0, %d2
+    move.w  ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5), %d2
+    andi.w  #0x0003, %d2
+    add.w   %d2, %d7
+    cmpi.w  #63, %d7
+    bhs.w   .Lplane_a_row_mark_dirty
+
+    moveq   #0, %d1
+    move.w  0x013E(%a5), %d1
+    beq.w   .Lplane_a_row_native_asset_invalid
+    subq.w  #1, %d1                         /* completed predecessor */
+    move.w  0(%sp), %d0
+    bsr     .Lplane_a_native_row_pointer
+    cmpa.l  #0, %a0
+    beq.w   .Lplane_a_row_native_asset_invalid
+    addq.w  #1, %d7                         /* first predecessor column */
+    move.w  %d7, %d2
+    add.w   %d2, %d2
+    adda.w  %d2, %a0
+    lea     staged_fg_buffer, %a6
+    move.w  2(%sp), %d2
+    lsl.w   #7, %d2
+    adda.w  %d2, %a6
+    move.w  %d7, %d2
+    add.w   %d2, %d2
+    adda.w  %d2, %a6
+    move.w  #63, %d2
+    sub.w   %d7, %d2
+.Lplane_a_row_native_predecessor_suffix:
+    move.w  (%a0)+, (%a6)+
+    dbra    %d2, .Lplane_a_row_native_predecessor_suffix
+    bra.w   .Lplane_a_row_mark_dirty
+
+.Lplane_a_row_native_asset_invalid:
+    trap    #0
+
+/* The replaced chip-specific realization remains excluded only as local
+ * historical context until the 0174 report is committed; it emits no code. */
+.if 0
+    move.w  #16, plane_a_src_ref_block
     bra.s   .Lplane_a_row_dynamic_context
 
 .Lplane_a_row_previous_selector0:
@@ -1818,6 +2078,7 @@ resolve_plane_a_collision_cell:
 .Lplane_a_row_restore_previous_selector:
     move.w  (%a0)+, (%a6)+
     dbra    %d2, .Lplane_a_row_restore_previous_selector
+.endif
 
 .Lplane_a_row_mark_dirty:
     move.w  2(%sp), %d0
@@ -1831,16 +2092,87 @@ resolve_plane_a_collision_cell:
     move.w  0(%sp), %d1
     addq.w  #1, %d1
     move.b  %d1, 0(%a0,%d0.w)
+    lea     plane_a_resident_owner_records, %a0
+    move.w  4(%sp), %d1
+    move.b  %d1, 0(%a0,%d0.w)
 
 .Lplane_a_row_already_resident:
-    addq.w  #4, %sp
+    addq.w  #6, %sp
     movem.l (%sp)+, %d1-%d7/%a0-%a6
+    rts
+
+/* in: stack frame of .Lplane_a_publish_logical_row_native
+ * out: Z set only when both logical identity and record generation match. */
+.Lplane_a_row_exactly_resident:
+    move.w  6(%sp), %d2                    /* +4 return address */
+    lea     plane_a_resident_logical_rows, %a0
+    move.w  4(%sp), %d3
+    addq.w  #1, %d3
+    cmp.b   0(%a0,%d2.w), %d3
+    bne.s   .Lplane_a_row_residency_mismatch
+    lea     plane_a_resident_owner_records, %a0
+    move.w  8(%sp), %d3
+    cmp.b   0(%a0,%d2.w), %d3
+    rts
+.Lplane_a_row_residency_mismatch:
+    moveq   #1, %d3                         /* force Z clear */
+    rts
+
+/* in: D1.W record, D0.W logical row; out: A0 final native 128-byte row or 0.
+ * The 12-byte record entry selects stable/overlap-package row-index maps; the
+ * row ID then addresses the shared deduplicated final-native row pool. */
+.Lplane_a_native_row_pointer:
+    cmpi.w  #FG_BOUNDARY_RECORDS, %d1
+    bhs.s   .Lplane_a_native_row_pointer_invalid
+    move.w  %d1, %d2
+    mulu.w  #FG_RECORD_NATIVE_MAP_ENTRY_BYTES, %d2
+    lea     genesistan_plane_a_record_native_row_maps, %a0
+    move.l  0(%a0,%d2.l), %d3
+    move.w  4(%a0,%d2.l), %d4
+    cmpi.w  #0xFFFF, %d4
+    beq.s   .Lplane_a_native_row_map_ready
+    cmp.w   fg_boundary_active_package, %d4
+    bne.s   .Lplane_a_native_row_map_ready
+    move.l  8(%a0,%d2.l), %d4
+    cmpi.l  #0xFFFFFFFF, %d4
+    beq.s   .Lplane_a_native_row_map_ready
+    move.l  %d4, %d3
+.Lplane_a_native_row_map_ready:
+    cmpi.l  #(FG_RECORD_NATIVE_ROW_POOL_OFFSET-FG_RECORD_NATIVE_ROW_MAP_TABLE_BYTES), %d3
+    bhs.s   .Lplane_a_native_row_pointer_invalid
+    adda.l  #FG_RECORD_NATIVE_ROW_MAP_TABLE_BYTES, %a0
+    adda.l  %d3, %a0
+    andi.w  #0x003F, %d0
+    add.w   %d0, %d0
+    moveq   #0, %d3
+    move.w  0(%a0,%d0.w), %d3
+    cmpi.w  #FG_RECORD_NATIVE_ROW_COUNT, %d3
+    bhs.s   .Lplane_a_native_row_pointer_invalid
+    lsl.l   #7, %d3
+    lea     genesistan_plane_a_record_native_row_maps+FG_RECORD_NATIVE_ROW_POOL_OFFSET, %a0
+    adda.l  %d3, %a0
+    rts
+.Lplane_a_native_row_pointer_invalid:
+    suba.l  %a0, %a0
+    rts
+
+/* in: A0 source row; uses caller physical row from stack offset 2. */
+.Lplane_a_copy_a0_to_physical:
+    lea     staged_fg_buffer, %a6
+    move.w  6(%sp), %d2                    /* +4 return address */
+    lsl.w   #7, %d2
+    adda.w  %d2, %a6
+    moveq   #31, %d2
+.Lplane_a_native_row_copy_loop:
+    move.l  (%a0)+, (%a6)+
+    dbra    %d2, .Lplane_a_native_row_copy_loop
     rts
 
 /* Resolve and publish one four-column Plane-A metatile slice.
  * Dynamic source/ring selection is identical to resolve_plane_a_cell; only
  * invariant payload decode is shared across the four required logical cells.
  * in: D0.W logical row, D1.W aligned logical start column; preserves registers. */
+.if 0
 .Lplane_a_publish_name_block4_native:
     movem.l %d4/%d7/%a4, -(%sp)
     move.w  %d0, %d4
@@ -1959,6 +2291,7 @@ resolve_plane_a_collision_cell:
     .long 0x0001F41C, 0x000216DC, 0x0002399C, 0x00025C5C
     .long 0x00027F1C, 0x0002A1DC, 0x0002C49C, 0x0002E75C
     .long 0x00030A1C, 0x00032CDC, 0x00034F9C, 0x0003725C
+.endif
 
 /* in: D0.W = logical row 0..63
  * Publishes one full native gameplay Plane B row directly from the original
@@ -5588,11 +5921,30 @@ genesistan_highscore_name_descriptor_table:
     .align 2
 genesistan_plane_b_scene_fill_maps:
     .incbin "../../build/pc080sn_boundary/plane_b_scene_fill_maps.bin"
-genesistan_plane_a_pan_row_maps:
-    .incbin "../../build/pc080sn_boundary/pan_row_maps.bin"
-    .global genesistan_plane_a_authored_descriptor_visuals
-genesistan_plane_a_authored_descriptor_visuals:
-    .incbin "../../build/pc080sn_boundary/authored_descriptor_visuals.bin"
+genesistan_plane_a_record_native_row_maps:
+    .incbin "../../build/pc080sn_boundary/record_native_row_maps.bin"
+    .align 2
+genesistan_plane_a_sel0_strip_metadata:
+    .incbin "../../build/pc080sn_boundary/selector0_native_strip_metadata.bin"
+genesistan_plane_a_sel0_visual_column_ids:
+    .incbin "../../build/pc080sn_boundary/selector0_native_visual_column_ids.bin"
+genesistan_plane_a_sel0_visual_column_pool:
+    .incbin "../../build/pc080sn_boundary/selector0_native_visual_column_pool.bin"
+genesistan_plane_a_sel0_collision_column_ids:
+    .incbin "../../build/pc080sn_boundary/selector0_native_collision_column_ids.bin"
+genesistan_plane_a_sel0_collision_column_pool:
+    .incbin "../../build/pc080sn_boundary/selector0_native_collision_column_pool.bin"
+    .align 2
+genesistan_plane_a_sel12_row_metadata:
+    .incbin "../../build/pc080sn_boundary/selector12_native_row_metadata.bin"
+genesistan_plane_a_sel12_visual_row_ids:
+    .incbin "../../build/pc080sn_boundary/selector12_native_visual_row_ids.bin"
+genesistan_plane_a_sel12_visual_row_pool:
+    .incbin "../../build/pc080sn_boundary/selector12_native_visual_row_pool.bin"
+genesistan_plane_a_sel12_collision_row_ids:
+    .incbin "../../build/pc080sn_boundary/selector12_native_collision_row_ids.bin"
+genesistan_plane_a_sel12_collision_row_pool:
+    .incbin "../../build/pc080sn_boundary/selector12_native_collision_row_pool.bin"
 
     .section .bss
     .align 2
@@ -5643,6 +5995,11 @@ plane_a_initial_ring_rebuild_active:
  * the arcade retained-ring decision explicit without duplicating any name
  * words or introducing a chip-shaped backing map. */
 plane_a_resident_logical_rows:
+    .space 32
+/* Record-generation provenance for the same 32 native rows.  Entry P stores
+ * owning record+1; zero is invalid.  Together with the logical identity this
+ * distinguishes equal physical/logical aliases without retaining graphics. */
+plane_a_resident_owner_records:
     .space 32
     .align 2
 

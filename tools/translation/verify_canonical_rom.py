@@ -581,6 +581,7 @@ def check_postpatcher_invariant(
             f"Manifest build_context mismatch: expected {expected_context}, found {observed_context}.",
         )
 
+
     segments = address_map.get("segments")
     if not isinstance(segments, list):
         fail(FAIL_2_3, f"address_map segments missing/invalid in {address_map_path}")
@@ -676,6 +677,44 @@ def check_postpatcher_invariant(
             f"expected_total_genesis_bytes_covered=0x{expected_coverage:X}",
             f"observed_total_genesis_bytes_covered=0x{observed_coverage:X}",
         )
+
+
+def check_standard_genesis_header(rom: bytes) -> None:
+    if len(rom) > 0x400000:
+        fail(FAIL_2_3,
+             "Ordinary SEGA MEGA DRIVE image exceeds the 4 MiB linear limit.",
+             f"actual={len(rom)} excess={len(rom) - 0x400000}")
+    expected = {
+        (0x100, 0x110): b"SEGA MEGA DRIVE ",
+        (0x110, 0x120): b"(C)TAITO 1987   ",
+        (0x120, 0x150): b"RASTAN".ljust(48, b" "),
+        (0x150, 0x180): b"RASTAN".ljust(48, b" "),
+        (0x180, 0x18E): b"RDVD00000000  ",
+        (0x190, 0x1A0): b"J".ljust(16, b" "),
+        (0x1B0, 0x1BC): b" " * 12,
+        (0x1F0, 0x200): b"JUE".ljust(16, b" "),
+    }
+    for (start, end), value in expected.items():
+        if rom[start:end] != value:
+            fail(FAIL_2_3, f"Genesis header mismatch at 0x{start:03X}..0x{end - 1:03X}.")
+    numeric = {
+        "rom_start": (0x1A0, 0),
+        "rom_end": (0x1A4, len(rom) - 1),
+        "ram_start": (0x1A8, 0x00FF0000),
+        "ram_end": (0x1AC, 0x00FFFFFF),
+    }
+    for name, (offset, value) in numeric.items():
+        actual = int.from_bytes(rom[offset:offset + 4], "big")
+        if actual != value:
+            fail(FAIL_2_3, f"Genesis header {name} mismatch: 0x{actual:08X} != 0x{value:08X}.")
+    stored = int.from_bytes(rom[0x18E:0x190], "big")
+    calculated = sum(
+        ((rom[offset] << 8) | (rom[offset + 1] if offset + 1 < len(rom) else 0))
+        for offset in range(0x200, len(rom), 2)
+    ) & 0xFFFF
+    if stored != calculated:
+        fail(FAIL_2_3,
+             f"Sega checksum mismatch: stored=0x{stored:04X} calculated=0x{calculated:04X}.")
 
 
 def check_rom_naming(numbered_name: str, counter_path: Path) -> None:
@@ -978,6 +1017,7 @@ def main() -> int:
         fail(FAIL_2_6, f"Makefile path does not exist: {makefile_path}")
 
     rom = rom_path.read_bytes()
+    check_standard_genesis_header(rom)
     symbols = parse_symbol_table(symbols_path)
     spec = read_json(spec_path, FAIL_2_5, "spec")
     bookmarks_v2_entries = parse_bookmarks_v2(spec)

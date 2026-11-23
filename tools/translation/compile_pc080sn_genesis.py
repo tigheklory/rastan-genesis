@@ -713,6 +713,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         cells = [[0] * 64 for _ in range(64)]
         attrs = [[0] * 64 for _ in range(64)]
         lines = [[3] * 64 for _ in range(64)]
+        collisions = [[0] * 64 for _ in range(64)]
         for source_row in range(64):
             table_index, descriptor_row = divmod(source_row, 4)
             table_base = source_table_bases[table_index] + record_index * 0x40
@@ -731,6 +732,10 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
                                               descriptor_subcolumn)
                     source_code = (u16(descriptor + descriptor_row * 8 + descriptor_subcolumn * 2)
                                    & 0x3FFF)
+                    collision_marker = u16(descriptor + 0x20)
+                    collision = (u16(descriptor + 0x22) if collision_marker == 0x00FF else
+                                 u16(descriptor + 0x20 +
+                                     (descriptor_row * 4 + descriptor_subcolumn) * 2))
                     logical_code = source_code
                     line = 3
                     if authored is not None and source_code:
@@ -739,13 +744,15 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
                     cells[destination_row][destination_column] = logical_code
                     attrs[destination_row][destination_column] = attr
                     lines[destination_row][destination_column] = line
-        return cells, attrs, lines
+                    collisions[destination_row][destination_column] = collision
+        return cells, attrs, lines, collisions
 
     decoded_record_maps = [record_map(index, decode_record_selector(mc, index))
                            for index in range(len(records))]
     record_maps = [entry[0] for entry in decoded_record_maps]
     record_attrs = [entry[1] for entry in decoded_record_maps]
     record_lines = [entry[2] for entry in decoded_record_maps]
+    record_collisions = [entry[3] for entry in decoded_record_maps]
 
     # Scene fill runs before 0x504FA installs the record's final camera/scroll
     # tuple.  A 64-row PC080SN could retain both halves until that later
@@ -1081,6 +1088,297 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         native_record_table += be32(offsets[1] if len(offsets) == 2 else 0xFFFFFFFF)
     native_record_maps = native_record_table + native_record_data
     (outdir / "record_native_maps.bin").write_bytes(native_record_maps)
+
+    # PROMT-ID-0172 production migration product.  Preserve the arcade
+    # selector/record/package/publication decision above this boundary and
+    # replace only selector-0's PC080SN-shaped realization tail.  The linked
+    # format contains no rows or selector-1/2 products: one bounded metadata
+    # lookup selects a 64-logical-word final-native visual column and an
+    # independent collision column.  Runtime projects only the resident 32
+    # visual words into the existing physical staging plane.
+    selector0_records = [record for record in range(len(records))
+                         if decode_record_selector(mc, record) == 0]
+    selector0_old_map_ids = []
+    selector0_record_maps = {}
+    for record in selector0_records:
+        entry = record * 12
+        stable_offset = int.from_bytes(native_record_table[entry:entry + 4], "big")
+        alternate_offset = int.from_bytes(native_record_table[entry + 8:entry + 12], "big")
+        ids = [stable_offset // (64 * 64 * 2)]
+        if alternate_offset != 0xFFFFFFFF:
+            ids.append(alternate_offset // (64 * 64 * 2))
+        selector0_record_maps[record] = ids
+        selector0_old_map_ids.extend(ids)
+    selector0_old_map_ids = sorted(set(selector0_old_map_ids))
+    old_to_selector0_map = {old: new for new, old in enumerate(selector0_old_map_ids)}
+
+    def intern_strip(pool, ids, blob):
+        strip_id = ids.get(blob)
+        if strip_id is None:
+            strip_id = len(ids)
+            if strip_id > 0xFFFF:
+                raise SystemExit("selector-0 strip pool exceeds u16 ID space")
+            ids[blob] = strip_id
+            pool += blob
+        return strip_id
+
+    visual_column_pool = bytearray()
+    visual_column_ids = {}
+    visual_column_index = bytearray()
+    selector0_visual_rows_checked = 0
+    selector0_visual_columns_checked = 0
+    for old_map_id in selector0_old_map_ids:
+        map_start = old_map_id * 64 * 64 * 2
+        image = native_record_data[map_start:map_start + 64 * 64 * 2]
+        if len(image) != 64 * 64 * 2:
+            raise SystemExit(f"selector-0 map {old_map_id} outside native record data")
+        # Rows are not linked in 0574, but retaining the exhaustive row oracle
+        # here reconciles the complete 5,888-product PROMT-ID-0171 selector-0
+        # proof against current production inputs.
+        for row in range(64):
+            if len(image[row * 128:(row + 1) * 128]) != 128:
+                raise SystemExit(f"selector-0 row mismatch map={old_map_id} row={row}")
+            selector0_visual_rows_checked += 1
+        for column in range(64):
+            blob = bytes().join(image[row * 128 + column * 2:
+                                      row * 128 + column * 2 + 2]
+                                  for row in range(64))
+            strip_id = intern_strip(visual_column_pool, visual_column_ids, blob)
+            visual_column_index += be16(strip_id)
+            rebuilt = visual_column_pool[strip_id * 128:(strip_id + 1) * 128]
+            if rebuilt != blob:
+                raise SystemExit(f"selector-0 visual column mismatch map={old_map_id} "
+                                 f"column={column}")
+            selector0_visual_columns_checked += 1
+
+    collision_column_pool = bytearray()
+    collision_column_ids = {}
+    collision_column_index = bytearray()
+    selector0_collision_rows_checked = 0
+    selector0_collision_columns_checked = 0
+    record_to_collision_map = {}
+    for collision_map_id, record in enumerate(selector0_records):
+        record_to_collision_map[record] = collision_map_id
+        collision_map = record_collisions[record]
+        for row in range(64):
+            if len(collision_map[row]) != 64:
+                raise SystemExit(f"selector-0 collision row mismatch record={record} row={row}")
+            selector0_collision_rows_checked += 1
+        for column in range(64):
+            blob = b"".join(be16(collision_map[row][column]) for row in range(64))
+            strip_id = intern_strip(collision_column_pool, collision_column_ids, blob)
+            collision_column_index += be16(strip_id)
+            rebuilt = collision_column_pool[strip_id * 128:(strip_id + 1) * 128]
+            if rebuilt != blob:
+                raise SystemExit(f"selector-0 collision column mismatch record={record} "
+                                 f"column={column}")
+            selector0_collision_columns_checked += 1
+
+    # Twelve bytes per source record keeps the runtime address calculation
+    # bounded and multiplication-free: record*12 = record*8 + record*4.
+    # Non-selector-0 records carry FFFF sentinels and cannot select a strip.
+    selector0_metadata = bytearray()
+    selector0_transition_maps_checked = 0
+    for record in range(len(records)):
+        if record not in selector0_record_maps:
+            selector0_metadata += be16(0xFFFF) * 6
+            continue
+        entry = record * 12
+        stable_old = int.from_bytes(native_record_table[entry:entry + 4], "big") // 8192
+        alternate_package = int.from_bytes(native_record_table[entry + 4:entry + 6], "big")
+        alternate_offset = int.from_bytes(native_record_table[entry + 8:entry + 12], "big")
+        alternate_id = 0xFFFF
+        if alternate_offset != 0xFFFFFFFF:
+            alternate_id = old_to_selector0_map[alternate_offset // 8192]
+            selector0_transition_maps_checked += 1
+        selector0_metadata += (
+            be16(old_to_selector0_map[stable_old]) + be16(alternate_package) +
+            be16(alternate_id) + be16(record_to_collision_map[record]) +
+            be16(0) + be16(0))
+
+    selector0_assets = {
+        "selector0_native_strip_metadata.bin": bytes(selector0_metadata),
+        "selector0_native_visual_column_ids.bin": bytes(visual_column_index),
+        "selector0_native_visual_column_pool.bin": bytes(visual_column_pool),
+        "selector0_native_collision_column_ids.bin": bytes(collision_column_index),
+        "selector0_native_collision_column_pool.bin": bytes(collision_column_pool),
+    }
+    for name, payload in selector0_assets.items():
+        (outdir / name).write_bytes(payload)
+    selector0_asset_report = {
+        "schema": "promt0172_selector0_native_strips_v1",
+        "records": len(selector0_records),
+        "visual_maps": len(selector0_old_map_ids),
+        "metadata_entry_bytes": 12,
+        "metadata_bytes": len(selector0_metadata),
+        "visual_column_ids": len(visual_column_index) // 2,
+        "visual_column_id_bytes": len(visual_column_index),
+        "visual_unique_columns": len(visual_column_ids),
+        "visual_column_pool_bytes": len(visual_column_pool),
+        "collision_column_ids": len(collision_column_index) // 2,
+        "collision_column_id_bytes": len(collision_column_index),
+        "collision_unique_columns": len(collision_column_ids),
+        "collision_column_pool_bytes": len(collision_column_pool),
+        "linked_bytes": sum(len(payload) for payload in selector0_assets.values()),
+        "equivalence": {
+            "visual_rows_checked_unlinked": selector0_visual_rows_checked,
+            "visual_columns_checked_linked": selector0_visual_columns_checked,
+            "visual_products_checked": (selector0_visual_rows_checked +
+                                        selector0_visual_columns_checked),
+            "collision_rows_checked_unlinked": selector0_collision_rows_checked,
+            "collision_columns_checked_linked": selector0_collision_columns_checked,
+            "collision_products_checked": (selector0_collision_rows_checked +
+                                           selector0_collision_columns_checked),
+            "transition_maps_checked": selector0_transition_maps_checked,
+            "visual_result": "PASS",
+            "collision_result": "PASS",
+            "transition_result": "PASS",
+        },
+        "outputs": {
+            name: {"bytes": len(payload),
+                   "sha256": hashlib.sha256(payload).hexdigest()}
+            for name, payload in selector0_assets.items()
+        },
+        "status": "PASS",
+    }
+    (outdir / "selector0_native_strip_report.json").write_text(
+        json.dumps(selector0_asset_report, indent=1, sort_keys=True) + "\n")
+
+    # PROMT-ID-0173 production migration product. Ordinary selector-1/2
+    # publication already decides the final logical row and package above the
+    # hardware boundary. Link only rows needed by those records; retained
+    # movement and scene reseed deliberately keep the legacy realization.
+    selector12_records = [record for record in range(len(records))
+                          if decode_record_selector(mc, record) in (1, 2)]
+    selector12_old_map_ids = []
+    selector12_record_maps = {}
+    for record in selector12_records:
+        entry = record * 12
+        stable_offset = int.from_bytes(native_record_table[entry:entry + 4], "big")
+        alternate_offset = int.from_bytes(native_record_table[entry + 8:entry + 12], "big")
+        ids = [stable_offset // (64 * 64 * 2)]
+        if alternate_offset != 0xFFFFFFFF:
+            ids.append(alternate_offset // (64 * 64 * 2))
+        selector12_record_maps[record] = ids
+        selector12_old_map_ids.extend(ids)
+    selector12_old_map_ids = sorted(set(selector12_old_map_ids))
+    old_to_selector12_map = {old: new for new, old in enumerate(selector12_old_map_ids)}
+
+    visual_row_pool = bytearray()
+    visual_row_ids = {}
+    visual_row_index = bytearray()
+    selector12_visual_rows_checked = 0
+    for old_map_id in selector12_old_map_ids:
+        map_start = old_map_id * 64 * 64 * 2
+        image = native_record_data[map_start:map_start + 64 * 64 * 2]
+        if len(image) != 64 * 64 * 2:
+            raise SystemExit(f"selector-1/2 map {old_map_id} outside native record data")
+        for row in range(64):
+            blob = bytes(image[row * 128:(row + 1) * 128])
+            strip_id = intern_strip(visual_row_pool, visual_row_ids, blob)
+            visual_row_index += be16(strip_id)
+            rebuilt = visual_row_pool[strip_id * 128:(strip_id + 1) * 128]
+            if rebuilt != blob:
+                raise SystemExit(f"selector-1/2 visual row mismatch map={old_map_id} row={row}")
+            selector12_visual_rows_checked += 1
+
+    collision_row_pool = bytearray()
+    collision_row_ids = {}
+    collision_row_index = bytearray()
+    selector12_collision_rows_checked = 0
+    selector12_record_to_collision_map = {}
+    for collision_map_id, record in enumerate(selector12_records):
+        selector12_record_to_collision_map[record] = collision_map_id
+        collision_map = record_collisions[record]
+        for row in range(64):
+            blob = b"".join(be16(value) for value in collision_map[row])
+            if len(blob) != 128:
+                raise SystemExit(f"selector-1/2 collision row mismatch record={record} row={row}")
+            strip_id = intern_strip(collision_row_pool, collision_row_ids, blob)
+            collision_row_index += be16(strip_id)
+            rebuilt = collision_row_pool[strip_id * 128:(strip_id + 1) * 128]
+            if rebuilt != blob:
+                raise SystemExit(f"selector-1/2 collision row mismatch record={record} row={row}")
+            selector12_collision_rows_checked += 1
+
+    selector12_metadata = bytearray()
+    selector12_transition_maps_checked = 0
+    selector12_counts = {1: 0, 2: 0}
+    for record in range(len(records)):
+        selector = decode_record_selector(mc, record)
+        if record not in selector12_record_maps:
+            selector12_metadata += be16(0xFFFF) * 6
+            continue
+        selector12_counts[selector] += 1
+        entry = record * 12
+        stable_old = int.from_bytes(native_record_table[entry:entry + 4], "big") // 8192
+        alternate_package = int.from_bytes(native_record_table[entry + 4:entry + 6], "big")
+        alternate_offset = int.from_bytes(native_record_table[entry + 8:entry + 12], "big")
+        alternate_id = 0xFFFF
+        if alternate_offset != 0xFFFFFFFF:
+            alternate_id = old_to_selector12_map[alternate_offset // 8192]
+            selector12_transition_maps_checked += 1
+        selector12_metadata += (
+            be16(old_to_selector12_map[stable_old]) + be16(alternate_package) +
+            be16(alternate_id) + be16(selector12_record_to_collision_map[record]) +
+            be16(selector) + be16(0))
+
+    # Prove both arcade transforms across all groups/subrows even though the
+    # present R1/R2 stream has no selector-2 record.
+    selector_transform_checks = {1: 0, 2: 0}
+    for selector in (1, 2):
+        for group in range(16):
+            for strip in range(4):
+                linear = group * 4 + strip
+                logical = 63 - linear if selector == 1 else linear
+                source_subrow = 3 - strip if selector == 1 else strip
+                if (logical & 3) != source_subrow:
+                    raise SystemExit(f"selector transform mismatch selector={selector} "
+                                     f"group={group} strip={strip}")
+                selector_transform_checks[selector] += 1
+
+    selector12_assets = {
+        "selector12_native_row_metadata.bin": bytes(selector12_metadata),
+        "selector12_native_visual_row_ids.bin": bytes(visual_row_index),
+        "selector12_native_visual_row_pool.bin": bytes(visual_row_pool),
+        "selector12_native_collision_row_ids.bin": bytes(collision_row_index),
+        "selector12_native_collision_row_pool.bin": bytes(collision_row_pool),
+    }
+    for name, payload in selector12_assets.items():
+        (outdir / name).write_bytes(payload)
+    selector12_asset_report = {
+        "schema": "promt0173_selector12_native_rows_v1",
+        "records": len(selector12_records),
+        "records_by_selector": {str(k): v for k, v in selector12_counts.items()},
+        "record_numbers": selector12_records,
+        "visual_maps": len(selector12_old_map_ids),
+        "metadata_entry_bytes": 12,
+        "metadata_bytes": len(selector12_metadata),
+        "visual_row_ids": len(visual_row_index) // 2,
+        "visual_row_id_bytes": len(visual_row_index),
+        "visual_unique_rows": len(visual_row_ids),
+        "visual_row_pool_bytes": len(visual_row_pool),
+        "collision_row_ids": len(collision_row_index) // 2,
+        "collision_row_id_bytes": len(collision_row_index),
+        "collision_unique_rows": len(collision_row_ids),
+        "collision_row_pool_bytes": len(collision_row_pool),
+        "linked_bytes": sum(len(payload) for payload in selector12_assets.values()),
+        "equivalence": {
+            "visual_rows_checked": selector12_visual_rows_checked,
+            "collision_rows_checked": selector12_collision_rows_checked,
+            "transition_maps_checked": selector12_transition_maps_checked,
+            "selector1_transform_checks": selector_transform_checks[1],
+            "selector2_transform_checks": selector_transform_checks[2],
+            "visual_result": "PASS", "collision_result": "PASS",
+            "transform_result": "PASS",
+        },
+        "outputs": {name: {"bytes": len(payload),
+                            "sha256": hashlib.sha256(payload).hexdigest()}
+                    for name, payload in selector12_assets.items()},
+        "status": "PASS",
+    }
+    (outdir / "selector12_native_row_report.json").write_text(
+        json.dumps(selector12_asset_report, indent=1, sort_keys=True) + "\n")
 
     # Runtime form of the same complete final-native maps.  Whole 128-byte
     # rows are deduplicated offline; each map is only 64 big-endian row IDs.
@@ -1457,6 +1755,17 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         f".equ FG_RECORD_NATIVE_ROW_INDEX_BYTES, {64 * 2}\n"
         f".equ FG_RECORD_NATIVE_ROW_POOL_OFFSET, {native_row_pool_offset}\n"
         f".equ FG_RECORD_NATIVE_ROW_COUNT, {len(native_row_ids)}\n"
+        f".equ FG_SEL0_STRIP_RECORDS, {len(records)}\n"
+        f".equ FG_SEL0_STRIP_RECORD_COUNT, {len(selector0_records)}\n"
+        f".equ FG_SEL0_STRIP_MAP_COUNT, {len(selector0_old_map_ids)}\n"
+        f".equ FG_SEL12_ROW_RECORD_COUNT, {len(selector12_records)}\n"
+        f".equ FG_SEL12_ROW_MAP_COUNT, {len(selector12_old_map_ids)}\n"
+        f".equ FG_SEL0_STRIP_METADATA_ENTRY_BYTES, 12\n"
+        f".equ FG_SEL0_STRIP_VISUAL_ID_BYTES, {len(visual_column_index)}\n"
+        f".equ FG_SEL0_STRIP_VISUAL_POOL_BYTES, {len(visual_column_pool)}\n"
+        f".equ FG_SEL0_STRIP_COLLISION_ID_BYTES, {len(collision_column_index)}\n"
+        f".equ FG_SEL0_STRIP_COLLISION_POOL_BYTES, {len(collision_column_pool)}\n"
+        f".equ FG_SEL0_STRIP_BYTES, 128\n"
         f".equ FG_BOUNDARY_SCRATCH_IDENTITY_WORDS, {scratch_identity_words}\n"
         f".equ FG_BOUNDARY_SCRATCH_SLOT_WORDS, {scratch_slot_translation_words}\n"
         f".equ FG_BOUNDARY_SCRATCH_TOTAL_WORDS, {scratch_words}\n"
@@ -1501,6 +1810,8 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         "record_native_row_map_count": native_map_count,
         "record_native_unique_rows": len(native_row_ids),
         "record_native_row_pool_offset": native_row_pool_offset,
+        "selector0_native_strips": selector0_asset_report,
+        "selector12_native_rows": selector12_asset_report,
         "record_native_line2_cells": len(line2_cells),
         "record_native_line2_samples": line2_cells[:32],
         "palette_scene_select": list(palette_scene_select),

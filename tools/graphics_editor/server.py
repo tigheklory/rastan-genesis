@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
-"""Palette / Tile-Line Assignment Editor V0.2 — interactive palette composer server (TOOLING ONLY).
+"""Palette / Tile-Line Assignment Editor — interactive palette composer server (TOOLING ONLY).
 
 Read-only arcade oracle + editable per-profile Genesis policy. Adds real per-USAGE used-color decode,
 pixel-based must-remain-distinct (MRD), palette-accurate source/target rendering, and legal Genesis CRAM.
-Oracle never written; baseline immutable; bad_item_images_quarantine art never previewed; Build counter 313.
+Oracle never written; baseline immutable; bad_item_images_quarantine art never previewed.
+
+Application version is tracked ONLY by joined_model.APP_VERSION (0.5.1 as of PROMT-ID-0158); the old
+"V0.2"/"Build 313" module-title strings were stale documentation (PALTOOL-024) and were removed.
 """
 import json, os, struct, zlib, hashlib, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
+
+# PROMT-ID-0158: ONE joined semantic model (workload v2 + graphics + aliases + live profile + live
+# generator consumption) feeds the Composer AND the Bestiary. `appearance_authority` is retained ONLY
+# as the HISTORICAL PROMT-ID-0154 view (reproducibility); the CURRENT authority is joined_model.
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import appearance_authority as _aa   # HISTORICAL 0154 view (do not use for current facts)
+import joined_model as _jm           # CURRENT joined authority (PROMT-ID-0158)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 HERE = os.path.dirname(__file__)
@@ -1165,10 +1176,17 @@ def rope_climber_usages():
             "sprite_bank": "0x3%X" % nibs[0], "sprite_banks": ["0x3%X" % n for n in nibs], "multi_bank": len(nibs) > 1,
             "scene_key": "PAL-R1-S2-PLANEA-CASTLE", "round": 1, "subround": "R1-S2", "base": "0x0241",
             "family": 8, "provisional": True, "identity_note": note,
-            "view": "authoring", "authorable": True, "membership": "scene",
+            # PALTOOL-003/004: QUARANTINED. 0154/workload v2 prove family-8 PROVEN_ABSENT in R1-S2
+            # (schedule places $0241 in R1 records 6-7, not castle 16-21). This stale key is a
+            # legacy/migration row only: it still LOADS (Test 2.0 unchanged) but is NOT a live
+            # authorable R1-S2 actor. The rope pose is an unresolved visual question.
+            "view": "research", "authorable": False, "membership": "legacy_quarantine",
+            "quarantined_legacy_key": True,
+            "quarantine_reason": "PALTOOL-003/004: family-8 R1-S2 membership not source-proven; "
+                                 "0154/v2 prove PROVEN_ABSENT in R1-S2. Rope pose is visual-only.",
             "hardware_class": "PC090OJ sprite", "human_identity_status": "partial",
-            "human_identity_label": "Rope Climber (Tighe visual)",
-            "mapping_scope": "scene", "confidence": "technical PROVEN · human PARTIAL",
+            "human_identity_label": "Rope pose (Tighe visual; family UNRESOLVED for R1-S2)",
+            "mapping_scope": "legacy", "confidence": "R1-S2 membership NOT PROVEN (quarantined)",
             "pieces": pcs, "n_pieces": len(pcs),
             "bounds": [max(xs) - min(xs) + 16, max(ys) - min(ys) + 16],
             "composite_proven": True, "preview_type": "ARCADE COMPOSITE (family-8 $0241)",
@@ -1679,17 +1697,26 @@ def hazard_trap_usages():
             "usage_id": "usage:hazard_%s:anim0x%02X" % (key, anim), "object_id": obj, "map_key": obj,
             "frame_category": "Hazards / Traps", "frame_label": name, "frame_order": order,
             "player_counts": None, "weapon_counts": None,
-            "display_name": name, "variant_label": "base $%04X · R5 palette" % base,
+            "display_name": "%s (R1-S2 identity UNRESOLVED)" % name,
+            "variant_label": "R1-S2 trap visual — hardware/base UNRESOLVED",
             "sprite_bank": "0x%02X" % nibs[0], "sprite_banks": ["0x%X" % n for n in nibs],
             "multi_bank": len(nibs) > 1,
-            "scene_key": SCENE, "round": 1, "subround": "R1-S2", "base": "0x%04X" % base,
-            "provisional": True, "authorable": True,
-            "membership": "scene", "view": "authoring", "hardware_class": "PC090OJ sprite",
-            "human_identity_status": "proven", "human_identity_label": "%s ($%04X spike family)" % (name, base),
-            "mapping_scope": "scene",
-            "confidence": "PROVEN $09EA spike/spear/stalagmite family (Tighe, PROMPT-0086); form geometry-selected",
-            "identity_note": ("%s %s Rendered by the compositor VM (0x3D054); palette is the proven R5 "
-                              "per-round $09EA instance (0x3BA88->0x4FD02)." % (name, geo)),
+            "scene_key": SCENE, "round": 1, "subround": "R1-S2", "base": None,
+            # PALTOOL-005: the R1-S2 floor/ceiling spike rows were promoted to PC090OJ $09EA without a
+            # source constructor. $09EA is proven in R5, NOT R1-S2 (round-1 marker chain materializes
+            # only the 'M' burst). Return these to UNRESOLVED: the trap visual stays as a Tighe visual
+            # observation, but it is NOT authorable until its actual producer/base is source-proven.
+            "provisional": True, "authorable": False,
+            "membership": "research", "view": "research", "hardware_class": "UNRESOLVED (candidate)",
+            "quarantined_legacy_key": True,
+            "quarantine_reason": "PALTOOL-005: R1-S2 spike/crusher identity not source-proven; "
+                                 "not $09EA in R1-S2. Hardware/base UNRESOLVED.",
+            "human_identity_status": "partial",
+            "human_identity_label": "%s (Tighe visual; R1-S2 identity UNRESOLVED)" % name,
+            "mapping_scope": "research",
+            "confidence": "R1-S2 trap IDENTITY UNRESOLVED (PALTOOL-005); visual observation only",
+            "identity_note": ("%s %s R1-S2 producer/base UNRESOLVED (NOT $09EA here); $09EA is the "
+                              "R5 marker materialization. Returned to unresolved per PROMT-ID-0157." % (name, geo)),
             "pieces": pcs, "n_pieces": len(pcs),
             "bounds": [max(xs) - min(xs) + 16, max(ys) - min(ys) + 16],
             "composite_proven": True, "preview_type": "TRUE ARCADE COMPOSITE",
@@ -2600,6 +2627,30 @@ def build_oracle():
     objects = loadj(os.path.join(ORACLE, "objects.json"), {"objects": []})
     coex = loadj(os.path.join(ORACLE, "coexistence.json"), {})
     usages = _normalize_usages(build_usages(banks))
+    # PROMT-ID-0158: attach the ONE joined semantic model to each live usage it governs. The joined
+    # model (workload v2 + graphics registry + aliases + LIVE profile + LIVE generator consumption)
+    # replaces the post-0156 "old model + appended 57-object table" architecture. The legacy
+    # `membership`/scene fields are KEPT but are NOT_GAMEPLAY_APPEARANCE_AUTHORITY.
+    MODEL = _jm.get_model()
+    POL = _active_profile()
+    live_keys = set()
+    for u in usages:
+        for k in (u.get("map_key"), u.get("object_id"), u.get("usage_id")):
+            if k:
+                live_keys.add(k)
+    for u in usages:
+        sub = u.get("subround") or _jm._scene_to_subround(u.get("scene_key"))
+        blk = MODEL.enrich(map_key=u.get("map_key"), object_id=u.get("object_id"), subround=sub,
+                           profile=POL, live_usage_keys=live_keys)
+        if blk:
+            u["appearance_authority"] = blk           # back-compat key (now joined-model block)
+            u["joined_model"] = blk
+            # a quarantined legacy key must never render as a live authorable actor (PALTOOL-004)
+            if blk.get("quarantined_legacy_key"):
+                u["authorable"] = False
+                u["view"] = "research"
+        if "membership" in u:
+            u["membership_authority"] = "NOT_GAMEPLAY_APPEARANCE_AUTHORITY"
     # palette resources (sprite banks + plane banks) with content hashes
     palettes = []
     groups = {}
@@ -2624,7 +2675,33 @@ def build_oracle():
         if bid in layera:
             continue
         add_pal("palette:plane.bank_%s" % bid, bid, "plane", [e["arcade_rgb8"] for e in bb["entries"]], bb.get("source"))
-    return {"meta": {"authority": "ORIGINAL ARCADE (read-only)", "editor": "v0.2 palette composer"},
+    # PROMT-ID-0158: ONE joined-model summary (version separation + per-subround rosters + LIVE
+    # occupancy from the active profile + allocation-readiness gate). Occupancy/line-release are
+    # also served LIVE by /api/appearance & /api/line_release with an explicit profile.
+    subkeys = MODEL.subrounds()
+    workload_summary = {
+        **MODEL.version_block(),
+        "provenance": MODEL.provenance_block(),
+        "subrounds": subkeys,
+        "active_profile": POL.get("profile_id") if POL else None,
+        "rosters": {sk: MODEL.roster(sk, profile=POL, live_usage_keys=live_keys) for sk in subkeys},
+        "rosters_full": {sk: MODEL.roster(sk, profile=POL, include_absent=True, live_usage_keys=live_keys)
+                         for sk in subkeys},
+        "manifest_identity_counts": {sk: MODEL.manifest_identity_count(sk) for sk in subkeys},
+        "occupancy": {sk: MODEL.occupancy(sk, profile=POL, live_usage_keys=live_keys) for sk in subkeys},
+        "allocation_ready": {sk: MODEL.allocation_ready(sk, profile=POL) for sk in subkeys},
+        "census_tally": MODEL.raw.get("census_tally", {}),
+        "occupancy_basis": "LIVE active profile (%s); POTENTIAL only — lifetimes unresolved"
+                           % (POL.get("profile_id") if POL else "baseline"),
+    }
+    return {"meta": {"authority": "ORIGINAL ARCADE (read-only)",
+                     "editor": "Palette Composer",
+                     "application_version": _jm.APP_VERSION,
+                     "profile_schema": _jm.PROFILE_SCHEMA,
+                     "workload_manifest_schema": _jm.WORKLOAD_SCHEMA,
+                     "historical_appearance_schema": _jm.HISTORICAL_APPEARANCE_SCHEMA},
+            "appearance_authority": workload_summary,   # back-compat key (now the joined-model summary)
+            "workload_authority": workload_summary,
             "round_nav": _round_nav(usages), "backdrop_invariant": BACKDROP_INVARIANT,
             "scene_group_order": ["Scene/ownership summary", "Layer A", "Layer B", "Player", "Player Weapons",
                                   "Scene Enemies", "Boss", "Hazards / Traps", "Rewards / Pickups",
@@ -2817,6 +2894,45 @@ class Hd(BaseHTTPRequestHandler):
                     env["palette_status"], env["decisions"] = pstatus(env.get("scene_key"))
                     env["authorable"] = bool(smap.get("families", {}).get(env.get("family"), {}).get("authorable"))
             return self._s(200, json.dumps(smap).encode())
+        if u.path == "/api/appearance":
+            # PROMT-ID-0158: joined-model roster + LIVE occupancy from the chosen profile (PALTOOL-014/015).
+            MODEL = _jm.get_model()
+            POL = _profile_for(q)
+            lk = _live_usage_keys()
+            sr = (q.get("subround", [""])[0] or _jm._scene_to_subround(q.get("scene", [""])[0]) or None)
+            research = q.get("research", ["0"])[0] in ("1", "true", "yes")
+            if sr:
+                return self._s(200, json.dumps({
+                    "subround": sr, "profile": POL.get("profile_id") if POL else None,
+                    "roster": MODEL.roster(sr, profile=POL, include_absent=research, live_usage_keys=lk),
+                    "manifest_identity_count": MODEL.manifest_identity_count(sr),
+                    "occupancy": MODEL.occupancy(sr, profile=POL, live_usage_keys=lk),
+                    "allocation_ready": MODEL.allocation_ready(sr, profile=POL),
+                    "provenance": MODEL.provenance_block(),
+                    "version": MODEL.version_block()}).encode())
+            return self._s(200, json.dumps({
+                "subrounds": MODEL.subrounds(), "profile": POL.get("profile_id") if POL else None,
+                "rosters": {sk: MODEL.roster(sk, profile=POL, include_absent=research, live_usage_keys=lk)
+                            for sk in MODEL.subrounds()},
+                "provenance": MODEL.provenance_block(),
+                "version": MODEL.version_block()}).encode())
+        if u.path == "/api/line_release":
+            # PROMT-ID-0158 §line-release: per-candidate FEASIBILITY (not bare line numbers) from the
+            # LIVE profile (PALTOOL-016/026). Non-destructive; the tool never auto-moves a mapping.
+            MODEL = _jm.get_model()
+            POL = _profile_for(q)
+            lk = _live_usage_keys()
+            sr = (q.get("subround", [""])[0] or None)
+            try:
+                line = int(q.get("line", ["0"])[0])
+            except ValueError:
+                line = 0
+            if not sr:
+                return self._s(400, b'{"error":"subround required"}')
+            res = MODEL.line_release(sr, line, profile=POL, live_usage_keys=lk)
+            res["profile"] = POL.get("profile_id") if POL else None
+            res["note"] = "decision-support only; the tool never auto-moves a mapping"
+            return self._s(200, json.dumps(res).encode())
         if u.path == "/api/per_round_evidence":
             # PROMPT-ID-0006 Req 1: honest disclosure of the per-round arcade palette derivation so
             # the UI never claims a "verified" R2+ palette it could not capture. Read-only; the file
@@ -3014,11 +3130,46 @@ class Hd(BaseHTTPRequestHandler):
         pass
 
 
+def _active_profile():
+    """Load the profile currently marked active (PROMT-ID-0158): occupancy/consumption derive from the
+    LIVE loaded profile, not a frozen manifest snapshot (PALTOOL-014/027)."""
+    man = loadj(os.path.join(POLICY_DIR, "profile_manifest.json"), {"active": "baseline_current"})
+    pid = man.get("active", "baseline_current")
+    pol = loadj(os.path.join(POLICY_DIR, pid + ".json"), default_profile(pid))
+    return _backfill_policy(pol)
+
+
+def _profile_for(q):
+    """Load the profile named by the `p` query param, else the active profile. This is what makes
+    occupancy/line-release reflect the CURRENTLY LOADED/EDITED profile (PALTOOL-014)."""
+    pid = (q.get("p", [None])[0] or q.get("profile", [None])[0])
+    if not pid:
+        return _active_profile()
+    return _backfill_policy(loadj(os.path.join(POLICY_DIR, pid + ".json"), default_profile(pid)))
+
+
+_LIVE_KEYS_CACHE = None
+def _live_usage_keys():
+    """Set of live Composer usage keys (map_key/object_id/usage_id) for the graphics-resource join
+    (PALTOOL-017). Cached; the usage set is static for a server run."""
+    global _LIVE_KEYS_CACHE
+    if _LIVE_KEYS_CACHE is None:
+        keys = set()
+        for u in build_usages(sprite_bank_colors()):
+            for k in (u.get("map_key"), u.get("object_id"), u.get("usage_id")):
+                if k:
+                    keys.add(k)
+        _LIVE_KEYS_CACHE = keys
+    return _LIVE_KEYS_CACHE
+
+
 def default_profile(pid):
-    # V0.4 policy: 4 target lines (16 legal-CRAM entries each); Line 2 reserved for Layer B (arcade controlled).
+    # NEW profiles use the independent profile schema palette-profile/v1 (PALTOOL-023). Legacy v0.4
+    # profiles still LOAD unchanged (normalized in memory by _backfill_policy); only newly created
+    # defaults/fallbacks carry the current schema. 4 target lines; Line 2 reserved for Layer B.
     return {"profile_id": pid, "display_name": pid if pid != "baseline_current" else "Baseline (immutable)",
             "parent": None if pid == "baseline_current" else "baseline_current",
-            "immutable": pid == "baseline_current", "schema": "v0.4",
+            "immutable": pid == "baseline_current", "schema": _jm.PROFILE_SCHEMA,
             "target_palette_lines": [[None] * 16 for _ in range(4)],  # each entry = "0xNNN" CRAM or None
             "usage_palette_mappings": {},  # sprite usage_id -> {line, index_map:{src_index: target_index}}
             "plane_usage_palette_mappings": {},  # Layer-A usage_id (LA-NNNN) -> {line, index_map}
@@ -3038,6 +3189,11 @@ def _backfill_policy(pol):
     pol["reserved_lines"] = list(RESERVED_LINES)   # protection is server-authoritative, always enforced
     pol["line_owners"] = LINE_OWNERS
     pol["line2_display"] = _layer_b_display()      # read-only arcade Layer-B colors for Line 2 display
+    # PROMT-ID-0156 §21/§22: normalize the schema label IN MEMORY ONLY. A legacy `v0.4` profile keeps
+    # its stored schema untouched (the file is never rewritten just by loading); we surface the new
+    # independent profile-schema identifier alongside it so the UI can version correctly.
+    pol["schema_stored"] = pol.get("schema", _aa.LEGACY_PROFILE_SCHEMA)
+    pol["schema_normalized"] = _aa.PROFILE_SCHEMA
     return pol
 
 
@@ -3068,5 +3224,6 @@ if __name__ == "__main__":
     import sys
     ensure_baseline()
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8770
-    print("Palette Composer v0.2 -> http://localhost:%d  (oracle READ-ONLY, Build 313)" % port)
+    print("Palette Composer %s -> http://localhost:%d  (oracle READ-ONLY; appearance=%s)"
+          % (_aa.APP_VERSION, port, _aa.APPEARANCE_MANIFEST_SCHEMA))
     ThreadingHTTPServer(("127.0.0.1", port), Hd).serve_forever()

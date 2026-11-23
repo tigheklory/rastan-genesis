@@ -120,7 +120,7 @@ function refreshDetail(){
 }
 async function maybeSwitch(pid){if(DIRTY&&!confirm('Discard unsaved changes?')){$('#profile').value=POL.profile_id;return;}loadProfile(pid);}
 async function loadProfile(pid){POL=await j('/api/policy?p='+encodeURIComponent(pid));if(!POL.target_palette_lines)POL.target_palette_lines=[...Array(4)].map(()=>Array(16).fill(null));if(!POL.usage_palette_mappings)POL.usage_palette_mappings={};if(!POL.plane_usage_palette_mappings)POL.plane_usage_palette_mappings={};if(!POL.context_policies)POL.context_policies={};if(!POL.reserved_lines)POL.reserved_lines=[2];DIRTY=false;renderScopeBar();$('#dirty').textContent='';$('#profile').value=pid;$('#pstatus').textContent=POL.immutable?'immutable baseline — Create editable profile to edit':('editable · parent '+(POL.parent||'—'));$('#save').disabled=!!POL.immutable;renderTarget();renderSource();validate();}
-function branch(){const base=($('#newprofile').value||'').trim().replace(/[^a-z0-9_\-]/gi,'_');if(!base)return alert('type a profile name first');POL={profile_id:base,display_name:base,parent:POL.profile_id,immutable:false,schema:'v0.4',target_palette_lines:JSON.parse(JSON.stringify(POL.target_palette_lines)),usage_palette_mappings:JSON.parse(JSON.stringify(POL.usage_palette_mappings)),plane_usage_palette_mappings:JSON.parse(JSON.stringify(POL.plane_usage_palette_mappings||{})),context_policies:JSON.parse(JSON.stringify(POL.context_policies||{})),reserved_lines:[2],line_owners:POL.line_owners,object_labels:{}};const o=el('option',null,base);o.value=base;$('#profile').appendChild(o);$('#profile').value=base;$('#save').disabled=false;DIRTY=true;$('#dirty').textContent='● unsaved';$('#pstatus').textContent='editable (unsaved) · parent '+POL.parent;validate();}
+function branch(){const base=($('#newprofile').value||'').trim().replace(/[^a-z0-9_\-]/gi,'_');if(!base)return alert('type a profile name first');POL={profile_id:base,display_name:base,parent:POL.profile_id,immutable:false,schema:'palette-profile/v1',target_palette_lines:JSON.parse(JSON.stringify(POL.target_palette_lines)),usage_palette_mappings:JSON.parse(JSON.stringify(POL.usage_palette_mappings)),plane_usage_palette_mappings:JSON.parse(JSON.stringify(POL.plane_usage_palette_mappings||{})),context_policies:JSON.parse(JSON.stringify(POL.context_policies||{})),reserved_lines:[2],line_owners:POL.line_owners,object_labels:{}};const o=el('option',null,base);o.value=base;$('#profile').appendChild(o);$('#profile').value=base;$('#save').disabled=false;DIRTY=true;$('#dirty').textContent='● unsaved';$('#pstatus').textContent='editable (unsaved) · parent '+POL.parent;validate();}
 async function save(){if(POL.immutable)return alert('Baseline is immutable. Click "Create editable profile" first.');const r=await j('/api/policy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(POL)});if(r.ok){DIRTY=false;$('#dirty').textContent='saved';}else alert(r.error);}
 
 function statusOf(o){const s=(o.status||o.category||'UNKNOWN')+'';if(/PROVEN/i.test(s))return'PROVEN';if(/PARTIAL|CAPTURED|pending/i.test(s))return'PARTIAL';if(/NOT REACHABLE|OTHER/i.test(s))return'OTHER';return'UNKNOWN';}
@@ -163,17 +163,33 @@ function renderList(){const L=$('#list');L.innerHTML='';
   const legacy=Object.keys(POL.usage_palette_mappings||{}).filter(k=>!liveKeys.has(k));
   if(legacy.length){const lb=el('div','warn');lb.style.cssText='border:1px solid #a86;background:#1c1710;color:#d9c9a0;padding:6px 8px;margin:4px 0;font-size:12px;border-radius:4px;';
    lb.innerHTML='<b>LEGACY / NEEDS REVIEW:</b> '+legacy.length+' saved mapping(s) reference a disproven/renamed object — preserved, NOT applied: <span class="mono">'+legacy.join(', ')+'</span>';L.appendChild(lb);}
+  // PROMT-ID-0158: the ONE joined semantic model governs gameplay objects. `membership`/`field_phase1`
+  // are KEPT on the usage for audit but are NOT_GAMEPLAY_APPEARANCE_AUTHORITY. Each usage carries its
+  // joined block in u.appearance_authority (== u.joined_model).
+  const SR=apActiveSubround();                                // R#-S# for the active scene, or null
+  const AP=(O.appearance_authority||{});
+  const fullMap=SR?apSubroundFull(SR):{};                    // stable_id -> roster entry (ALL statuses)
+  const apStatus=u=>{const b=u.appearance_authority;if(!b)return null;
+    if(b.appearance_status)return b.appearance_status;const e=fullMap[b.stable_id];return e?e.appearance_status:'UNRESOLVED';};
   const sceneUsages=O.usages.filter(u=>{
     if(research)return true;
-    if(u.view==='research')return false;                     // unresolved producers/controllers: research only
-    if(u.scene_key)return u.scene_key===ACTIVE_SCENE;        // scene-local actor/boss/hazard: its subround only
-    if(u.membership==='field_phase1')return isFieldScene;    // field enemy: field/S1 scenes only
-    return true;                                             // truly shared (player/weapons/rewards/effects)
+    if(u.view==='research')return false;                     // unresolved/quarantined producers: research only
+    const st=apStatus(u);
+    if(st!==null){                                           // joined-model-governed object
+      if(!SR)return !u.scene_key;                            // no subround selected: show global/shared gameplay objects
+      if(st==='PROVEN_ABSENT')return false;                 // proven absent -> hidden in authoring
+      return true;                                           // PROVEN/CONDITIONAL/UNRESOLVED/NO_SCHEDULE shown; never silently absent
+    }
+    if(u.scene_key)return u.scene_key===ACTIVE_SCENE;        // non-gameplay scene-local actor/hazard/boss: its subround only
+    if(u.membership==='field_phase1')return isFieldScene;    // legacy field enemy (no joined id): field/S1 scenes only
+    return true;                                             // presentation/HUD/truly shared
   });
   // group usages by object_id -> ONE palette-domain row (preview frames are representations, not consumers)
   const doms={};sceneUsages.forEach(u=>{(doms[u.object_id]=doms[u.object_id]||[]).push(u);});
   let lastGroup=null;
-  Object.entries(doms).forEach(([oid,reps])=>{const u0=reps[0];const dname=u0.display_name.split(' (')[0];
+  Object.entries(doms).forEach(([oid,reps])=>{const u0=reps[0];const ab=u0.appearance_authority;
+   // PALTOOL-025: CANONICAL technical identity LEADS; the human alias is secondary (Tighe visual).
+   const dname=(ab&&ab.canonical_name)?ab.canonical_name:u0.display_name.split(' (')[0];
    if(u0.group_label&&u0.group_label!==lastGroup){lastGroup=u0.group_label;L.appendChild(el('div','grouphdr',u0.group_label));}
    const disabled=u0.authorable===false;
    const r=el('div','row'+(disabled?' disabled':''));
@@ -182,6 +198,17 @@ function renderList(){const L=$('#list');L.innerHTML='';
     ck.onclick=e=>{e.stopPropagation();if(ck.checked)GROUP.add(u0.usage_id);else GROUP.delete(u0.usage_id);renderList();};
     r.appendChild(ck);}
    r.appendChild(el('span',null,' '+dname+' '));
+   // PROMT-ID-0158 joined-model badges (joined-model-governed objects only).
+   if(ab){
+    if(ab.arcade_identity&&ab.arcade_identity.base){const tb=el('span','badge SCOPE',ab.arcade_identity.base);tb.title='arcade technical identity (base)';r.appendChild(tb);}
+    if(ab.human_alias){const ht=el('span','badge OTHER','human: '+ab.human_alias.alias);ht.title='Human alias ('+ab.human_alias.provenance+') — NOT a technical identity';r.appendChild(ht);}
+    if(SR){const st=apStatus(u0);const sb=el('span','badge '+apBadge(st),apShort(st));sb.title='Joined-model subround appearance for '+SR;r.appendChild(sb);}
+    const eff=ab.test2_effective_line||{};const al=eff.line;const lb=el('span','badge SCOPE','auth L'+(al==null?'—':al)+(eff.source==='LIVE_PROFILE'?'':'*'));lb.title='Test 2.0 EFFECTIVE authored line ('+(eff.source||'UNMAPPED')+'); * = historical snapshot fallback';r.appendChild(lb);
+    const bc=(ab.build_consumption||{}).status;const okc=bc==='PROVEN_CURRENT_CONSUMER';const cb=el('span','badge '+(okc?'PROVEN':'OTHER'),okc?'0573 ✓':'0573 ?');cb.title='LIVE production consumption: '+bc;r.appendChild(cb);
+    if(al===2){const pb=el('span','badge OTHER','L2 LEGACY/POLICY');pb.title='Preserved legacy assignment on protected Line 2 (policy conflict); loads unchanged, relocatable';r.appendChild(pb);}
+    if(ab.quarantined_legacy_key){const qb=el('span','badge OTHER','QUARANTINED');qb.title='Legacy/migration key — loads but not an authorable actor (PALTOOL-003/004/005)';r.appendChild(qb);}
+    if(ab.hardware_domain&&ab.hardware_domain!=='PC090OJ'){const hb=el('span','badge OTHER',ab.hardware_domain);hb.title='hardware domain';r.appendChild(hb);}
+   }
    if(u0.n_used)r.appendChild(el('span','badge PROVEN',u0.n_used+'c'));
    const hi=u0.human_identity_status;
    if(hi)r.appendChild(el('span','badge '+(hi==='proven'?'PROVEN':hi==='partial'?'PARTIAL':'OTHER'),'id:'+hi));
@@ -196,6 +223,23 @@ function renderList(){const L=$('#list');L.innerHTML='';
    // FRAME BROWSER for the selected multi-frame object (shared palette mapping; preview follows frame)
    if(reps.length>1&&U&&U.object_id===oid)L.appendChild(renderFrameBrowser(reps));
   });
+  // PALTOOL-017: identities present in SR whose graphics resource is NOT live-editable. "Authoring
+  // unavailable" is justified by a REAL graphics-resource check (authoring.availability), not resolver
+  // drift. Shown (never hidden), DISABLED, with the reason.
+  if(SR){
+   const liveStable=new Set();sceneUsages.forEach(u=>{if(u.appearance_authority)liveStable.add(u.appearance_authority.stable_id);});
+   const roster=((O.appearance_authority||{}).rosters||{})[SR]||[];
+   const metaOnly=roster.filter(e=>!liveStable.has(e.stable_id)&&(e.authoring||{}).availability!=='LIVE_EDITABLE');
+   if(metaOnly.length){L.appendChild(el('div','grouphdr','Appearance present — not live-editable here (graphics-resource check)'));
+    metaOnly.forEach(e=>{const r=el('div','row disabled');
+     r.appendChild(el('span',null,' '+(e.canonical_name||e.stable_id)+' '));
+     if(e.arcade_identity&&e.arcade_identity.base)r.appendChild(el('span','badge SCOPE',e.arcade_identity.base));
+     r.appendChild(el('span','badge '+apBadge(e.appearance_status),apShort(e.appearance_status)));
+     const av=(e.authoring||{}).availability;r.appendChild(el('span','badge OTHER',av==='AUTHORING_UNAVAILABLE'?'AUTHORING UNAVAILABLE':'GRAPHICS NOT LIVE-EDITABLE'));
+     if(e.census_class)r.appendChild(el('span','badge SCOPE',e.census_class));
+     L.appendChild(r);});}
+   L.appendChild(renderOccupancyPanel(SR));
+  }
   O.objects.filter(o=>statusOf(o)!=='PROVEN').forEach(o=>{const r=el('div','row');r.appendChild(el('span',null,(o.display_name||o.id)+' '));r.appendChild(el('span','badge '+statusOf(o),statusOf(o)));r.onclick=()=>{document.querySelectorAll('#list .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');U=null;$('#srccolors').innerHTML='';$('#maptable').innerHTML='';$('#previews').innerHTML='<div class="dim">NO PROVEN GRAPHICS PREVIEW AVAILABLE for '+(o.display_name||o.id)+'</div>';};L.appendChild(r);});}
  if(TAB==='contexts'){L.appendChild(el('div','dim','Click a context = set the active EDITING SCOPE. Children inherit unless overridden.'));
   const depth=id=>ctxChain(id).length-1;
@@ -583,6 +627,38 @@ function validate(){const V=$('#valid');V.innerHTML='';let err=0;
  V.appendChild(el('div','vitem '+(linesUsed<=4?'PASS':'ERROR'),`target lines used: ${linesUsed}/4`));
  POL.target_palette_lines.forEach((l,i)=>{const n=l.filter((x,k)=>x!=null&&k!==0).length;if(n>15){V.appendChild(el('div','vitem ERROR',`Line ${i}: ${n}/15 nontransparent (overflow)`));err++;}});
  const maps=Object.keys(POL.usage_palette_mappings).length;V.appendChild(el('div','vitem '+(err?'ERROR':'PASS'),`usages mapped: ${maps} · errors: ${err}`));}
+// ================= PROMT-ID-0156 appearance-authority helpers =================
+// Derive the active subround (R#-S#) from the active PLANEA scene key, or null when none is selected.
+function apActiveSubround(){if(!ACTIVE_SCENE)return null;const m=/^PAL-(R\d+-S\d+)-/.exec(ACTIVE_SCENE);return m?m[1]:null;}
+// Full per-subround status map (stable_id -> roster entry) INCLUDING PROVEN_ABSENT.
+function apSubroundFull(sr){const AP=O.appearance_authority||{};const full=(AP.rosters_full||{})[sr]||[];const mp={};full.forEach(e=>mp[e.stable_id]=e);return mp;}
+// Short badge class for an appearance status.
+function apBadge(st){return st==='PROVEN_APPEARS'?'PROVEN':st==='CONDITIONAL_PROVEN'?'PARTIAL':st==='UNRESOLVED'?'UNKNOWN':'OTHER';}
+function apShort(st){return st==='PROVEN_APPEARS'?'APPEARS':st==='CONDITIONAL_PROVEN'?'COND':st==='UNRESOLVED'?'UNRESOLVED':st==='PROVEN_ABSENT'?'ABSENT':st==='NO_SCHEDULE_OCCURRENCE_CONSTRUCTORS_UNRESOLVED'?'NO-SCHED':st;}
+function apName(t){const d=t.display||{};return d.canonical_name||t.canonical_name||t.stable_id;}
+// PROMT-ID-0158: per-line LIVE occupancy (from the loaded profile) + a real line-release FEASIBILITY
+// solver. Lifetimes are UNRESOLVED -> everything is POTENTIAL co-residency, never SIMULTANEOUS/SAFE/FREE.
+function renderOccupancyPanel(sr){const AP=O.appearance_authority||{};const occ=(AP.occupancy||{})[sr]||{};const prof=(AP.active_profile||'baseline');
+ const box=el('div');box.style.cssText='border:1px solid #456;background:#0e141c;margin:8px 0;padding:6px 8px;border-radius:4px;font-size:12px;';
+ const gate=((AP.allocation_ready||{})[sr]||{});
+ const h=el('div');h.innerHTML='<b>Scene occupancy — '+sr+'</b> <span class="dim">(LIVE profile '+prof+'; POTENTIAL occupancy only — lifetimes UNRESOLVED; never SIMULTANEOUS/SAFE/FREE)</span>'+(gate.readiness?'<br><span class="badge '+(gate.ready?'PROVEN':'OTHER')+'">'+gate.readiness+'</span>'+(gate.ready?'':' <span class="dim">'+(gate.blocking_unresolved||[]).length+' unresolved candidate(s) block allocation</span>'):'');box.appendChild(h);
+ [0,1,2,3].forEach(ln=>{const L=occ[ln]||{potential_occupancy:[],proven_current_consumers:[],legacy_conflict:[],protected:ln===2};
+  const row=el('div');row.style.cssText='margin:4px 0;padding:3px 0;border-top:1px solid #243;';
+  const pot=L.potential_occupancy||[];
+  const title=el('div');title.innerHTML='<b>Line '+ln+'</b>'+(L.protected?' <span class="badge OTHER">PROTECTED (Layer B)</span>':'')+' <span class="dim">potential '+pot.length+' · consumers '+((L.proven_current_consumers||[]).length)+(L.legacy_conflict&&L.legacy_conflict.length?' · legacy/policy '+L.legacy_conflict.length:'')+((L.blocking_unresolved||[]).length?' · UNRESOLVED '+L.blocking_unresolved.length:'')+'</span>';
+  row.appendChild(title);
+  pot.forEach(t=>{const d=el('div','dim');d.style.marginLeft='10px';
+   d.textContent='• '+apName(t)+'  ['+apShort(t.appearance_status)+' · '+(t.build_consumption==='PROVEN_CURRENT_CONSUMER'?'0573✓':'0573?')+' · '+t.visibility_lifetime+' · '+(t.hardware_domain||'?')+']';row.appendChild(d);});
+  if(ln!==2){const b=el('button','mini','What to move to free Line '+ln);b.style.marginTop='3px';
+   b.onclick=()=>{j('/api/line_release?subround='+encodeURIComponent(sr)+'&line='+ln+'&p='+encodeURIComponent(prof)).then(res=>{
+    const w=el('div');w.style.cssText='margin:3px 0 3px 10px;font-size:11px;color:#cda;';const cands=res.candidates_to_move||[];
+    if(!cands.length){w.textContent='Nothing currently authored to Line '+ln+' in '+sr+' — it may already be empty (allocation still blocked while lifetimes/identities are unresolved).';}
+    else{w.innerHTML='<b>Move candidates (Tighe decides; tool never auto-moves) — per-destination FEASIBILITY:</b><br>'+cands.map(c=>'• '+apName(c)+' ['+apShort(c.appearance_status)+']: '+(c.candidates||[]).map(x=>'L'+x.dest+'='+x.verdict).join(', ')).join('<br>');}
+    row.appendChild(w);}).catch(()=>{});};
+   row.appendChild(b);}
+  box.appendChild(row);});
+ return box;}
+
 // ================= LAYER A workspace =================
 let LA=null,LAP=new Set(),LADET=null,LAUSAGE=null,LAZOOM=4,LAPAGE=0,LASRC=null;
 let ACTIVE_SCENE=null,LA_SCENE=undefined,SCENE_RECORDS=null,PR_EV=undefined,SPR_COV={};

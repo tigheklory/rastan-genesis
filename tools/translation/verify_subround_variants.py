@@ -115,11 +115,21 @@ def main() -> int:
             expected_diffs = [] if want == DEFAULT_SELECTOR else [off]
             if (rnd, sub) == (1, 2):
                 expected_diffs.append(direct_start_command_off)
+            # Every non-identical derivative owns a freshly recomputed standard
+            # Sega checksum.  Either checksum byte may coincidentally be unchanged.
+            if expected_diffs:
+                expected_diffs.extend(
+                    i for i in (0x18E, 0x18F) if data[i] != canon[i]
+                )
             expected_diffs.sort()
             audio_ok = ((rnd, sub) != (1, 2) or
                         data[direct_start_command_off] == R1S2_AUTHENTIC_COMMAND)
+            payload = data[0x200:] + (b"\x00" if (len(data) - 0x200) & 1 else b"")
+            checksum = sum(int.from_bytes(payload[i:i + 2], "big")
+                           for i in range(0, len(payload), 2)) & 0xFFFF
+            checksum_ok = int.from_bytes(data[0x18E:0x190], "big") == checksum
             ck(f"{name}: declared selector/audio initialization bytes only",
-               same_len and diffs == expected_diffs and data[off] == want and audio_ok,
+               same_len and diffs == expected_diffs and data[off] == want and audio_ok and checksum_ok,
                f"len_eq={same_len} diffs={[hex(d) for d in diffs[:4]]}")
 
     if args.require_all:

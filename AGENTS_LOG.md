@@ -1,5 +1,41 @@
 # AGENTS Log
 
+## [PROMT-ID-0158 — Andy — Palette Composer/Bestiary full reconciliation (one joined model; 31 PALTOOL defects)]
+
+* **Tighe directive:** repair the 31 defects Cody's PROMT-ID-0157 audit found in Palette Composer 0.5.0 /
+  post-0156 Bestiary; build ONE joined, provenance-aware semantic model feeding Composer + Bestiary + occupancy.
+  No fire-pit runtime, no production assembly, no ROM, no build number; Test 2.0 byte-identical; 0154/0157 artifacts
+  not overwritten.
+* **Starting state:** branch `rastan-direct-proposal`, HEAD `ab046225`, counter **573**. 0157 report SHA
+  `21172d94…`, defect-JSON SHA `6276729d…` (matched expected). Test 2.0 `4339688e…`; 0154 manifest `6137deaa…`.
+* **Built (durable tooling + data):** successor workload authority
+  `analysis/graphics_optimizer/pc090oj_gameplay_workload_manifest.json` (schema `pc090oj-gameplay-workload/v2`,
+  SHA `cfdeb508…`, 78 identities, ancestry-linked to 0154/0157) via reproducible
+  `build_gameplay_workload_manifest.py` (source-grounded census from actor-manifest `phase2_marker_round_membership`
+  + `excluded_bases_r1`). ONE joined model `tools/graphics_editor/joined_model.py` (app **0.5.1**) consumed by the
+  Composer server AND the Bestiary generator. `appearance_authority.py` kept ONLY as the historical 0154 view.
+* **Composer (`server.py`/`app.js`/`index.html`):** oracle + `/api/appearance` + `/api/line_release` now use the
+  joined model with the LIVE loaded profile; live Build-0573 derivation; feasibility line-release solver
+  (FEASIBLE_LOSSLESS / CONFLICT_* / FEASIBILITY_UNRESOLVED); real graphics-resource metadata-only join; R1-S2
+  allocation gate. Rope + $09EA-spike R1-S2 rows quarantined (load, not authorable). Canonical identity leads,
+  alias secondary. New profiles → `palette-profile/v1`; stale `V0.2` title removed; v0.5.1 everywhere.
+* **Bestiary (`build_bestiary.py` → `rastan_actor_bestiary.html`, SHA `564bc660…`):** `workload_authority_section()`
+  replaces the appended 57-table; header/footer/docstring name the joined sources (no single-manifest claim); $0224
+  /fire disjoint; $0179 split; stale Items prose removed; Blue Crystal alias consistent on Kind 01; per-card
+  graphics-resource authority reference; NEW `html_contradiction_guard()` parses the emitted HTML and fails on
+  contradictions. `consistency_check: PASS`, `html_contradiction_guard: PASS`.
+* **Verify:** `test_joined_model.py` **19/19 PASS** (the 19 PROMT-ID-0157 regression classes);
+  `test_appearance_authority.py` ALL PASS (historical 0154 view + updated 0.5.1/v2 server expectations);
+  `paltool_ledger.py` → `paltool_repair_status.json` (SHA `e22f0b4d…`): **28 FIXED, 3 UNRESOLVED_SOURCE_BLOCK**
+  (PALTOOL-005/006/030), all 9 BLOCKERs fixed-or-constrained, 0 majors open, all 31 ids present. `node --check
+  app.js` OK. Test 2.0 **byte-identical** (`4339688e…` before/after); 0154 manifest unchanged (`6137deaa…`).
+* **Readiness:** `NOT_READY_AUTHORITY_GAPS` — R1-S2 still has source-unresolved candidates (falling stream, floor/
+  ceiling spike, death/scripted) so the gate honestly blocks; no source proof fabricated to force READY. R1-S2
+  Line 1 is mechanically freeable (flying_demon + reward.kind11 → Line 3 FEASIBLE_LOSSLESS).
+* **Scaffolding: NONE.** No production assembly/remap/VDP/runtime/ROM/build-number change; `apps/rastan-direct/`,
+  `specs/`, `dist/` untouched; counter 573. Design note:
+  `docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0158_palette_composer_bestiary_full_reconciliation.md`.
+
 ## [PROMPT-0107 — Andy — Palette Composer: Round 2 Object rosters (R2-S1 field + R2-S3 boss)]
 
 * **Tighe directive:** R2-S1/S2/S3 now function in the Palette Composer (Cody enabled R2 progression); populate
@@ -56530,3 +56566,130 @@ Key proven findings (built on Andy_r1s2_trap_graphics_sources.md, re-verified vs
 - Wrote `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0154_pc090oj_round_subround_appearance_authority.md` with all 49 required sections, master matrix, and 18 detailed tables.
 - No production, Palette Composer, bestiary, Test 2.0, ROM, build, or counter change was made by this task.
 
+
+## 2026-11-17 — TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0156
+
+- Rebuilt Palette Composer + actor bestiary to consume the PROMT-ID-0154 PC090OJ appearance manifest
+  (`pc090oj_subround_appearance_manifest.json`, schema `pc090oj-subround-appearance/v1`, SHA
+  `6137deaa…45f` verified) as gameplay-appearance authority. Tooling/doc only — NO production assembly,
+  NO ROM, NO build number (counter stays 573), Test 2.0 byte-identical (`4339688e…64cf` before/after),
+  0154 manifest untouched.
+- NEW `tools/graphics_editor/appearance_authority.py`: manifest loader + resolver (map_key==usage_id +
+  small alias table) + per-subround roster/occupancy + Blue Crystal human alias overlay + legacy-field
+  deprecation constants. 38/57 identities resolve to live Composer assets; 19 are metadata-only.
+- server.py: per-usage `appearance_authority` block + top-level summary in `build_oracle`; new
+  `/api/appearance` and `/api/line_release`; app `0.5.0` / profile `palette-profile/v1` / appearance
+  `pc090oj-subround-appearance/v1` (three independent versions); in-memory v0.4 profile normalization
+  (never rewrites files). app.js: appearance-aware roster filter (P/C/A/?; UNRESOLVED shown,
+  PROVEN_ABSENT hidden in Authoring), status/authored/0573/alias badges, occupancy panel + "what to
+  move to free a line", Blue Crystal display. index.html: v0.5.0 + removed the "per-scene roster
+  pending" placeholder (now shows manifest identity count).
+- build_bestiary.py: added manifest-driven "PC090OJ Gameplay Subround Appearance Authority" section
+  (P/C/A/?, record=spawn/schedule evidence, authored line vs Build-0573 consumption, provenance
+  separation, roster corrections); regenerated `docs/design/rastan_actor_bestiary.html`
+  (consistency_check PASS).
+- Legacy `membership`/`field_phase1`/`shared` RETAINED and marked `NOT_GAMEPLAY_APPEARANCE_AUTHORITY`
+  (not deleted). Line 2 stays protected (no new sprite authoring); preserved legacy L2 sprite mappings
+  (bats, reward 06, bat/ordinary death) surfaced as PRESERVED_LEGACY/POLICY_CONFLICT, loaded unchanged.
+- Blue Crystal = Tighe human alias for Reward Kind 01 / $0A5A; manifest marks it PROVEN_ABSENT in R1-S2,
+  so the tool does not show it as R1-S2-legal (no contradiction flagged; none supplied). R1-S2 Line-1
+  authored workload = Reward Kind 11 (0573 NOT_PROVEN) + Flying Demon (UNRESOLVED appearance, 0573 PROVEN).
+- Tests: `tools/graphics_editor/test_appearance_authority.py` — ALL PASS (deterministic, read-only).
+- Scaffolding inventory: temporary roster-dump one-liners were run in-session only (no files left in
+  tracked paths). Durable additions are the module + test (reusable, project-owned). No production ROM
+  scaffolding. Doc: `docs/design/Andy_…PROMT-ID-0156_palette_composer_bestiary_appearance_authority_integration.md`.
+
+## 2026-11-19 — TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0160
+
+- Completed a source-only authority audit joining gameplay reward kinds to the attract item-description headings by exact PC090OJ code and authored screen band, independently checked against the player item/status dispatcher.
+- Proven mappings: kind 01 Blue Jewel, 02 Yellow Jewel, 03 Red Jewel; 04/05 POISON; 06/07 MEDICINE; 10 GOLD SHEEP; 11 NECKLACE; 12 ROD; 13 RING; 14 SHIELD; 15 MANTLE; 16 ARMATURE. Kinds 08, 09, and 17 remain `UNRESOLVED` because their exact codes are absent from both attract icon tables.
+- AXE, HAMMER, and FIRE SWORD have no reward-kind number: they use the separate weapon-event path and separate equipped overlays. The 13 attract headings comprise three weapon categories plus ten reward categories; 14 reward kinds are named because JEWEL has three variants and MEDICINE/POISON two forms each.
+- Added `analysis/graphics_optimizer/reward_kind_arcade_item_name_map.json` and standalone report `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0160_reward_kind_to_arcade_item_name_authority.md`.
+- Production, Composer, Bestiary, Test 2.0, 0158 work, workload manifests, palette registry, build, ROM, and counter changed: NONE. Counter remains 573; no push.
+
+TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0160
+
+---
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0167 — Build 0573 >4 MiB / Mega EverDrive X3 / EX-SSF audit (Cody, 2026-11-20)
+
+* Starting state: branch `rastan-direct-proposal`, HEAD `ab046225f6be5abd0d90d286b4e276c885ee77e5`, counter 573. Current normal/numbered Build 0573 images are byte-identical, size `0x43CEB8` (4,443,832), SHA-256 `1b396536f2a3543e42e6cab9b73e2f9bd67e40486ec3b070aa323223bc985b2f`. Tighe's real X3 reports 4352 KiB / `ROM Type: 10M` and rejects it with `ERROR:45 Unsupported game`.
+* Local primary authority `docs/everdrive_ex_ssf_mapper.md` preserves Krikzz's 2014-09-22 `x3x5x7/dev/extended_ssf-v2.txt`: EX-SSF is activated by `SEGA SSF`, uses 512 KiB banks, supports 16/32 MiB depending installed memory, and reserves OS banks 30-31. This **contradicts and supersedes** the historical uncited claim that X3 lacks SSF2/EX-SSF support. Local/official material does not define `10M` or Error 45, and no exact meaning was invented.
+* Current final ROM system field is ordinary `SEGA MEGA DRIVE `. The custom header is independently malformed: 15-byte copyright shifts later fields left one byte; standard ROM range parses as `0x03FFFF00..0xFF000000`, SRAM bytes are spaces (no `RA`), region is zero, while source intended an also-wrong `0x0003FFFF` ROM end. Stored Sega checksum `0xD84C` is valid for the actual file.
+* Above 4 MiB: 37,359-byte tail of Final Destroy loop, complete 205,733-byte ending song plus marker, 2,667-byte crash alignment, and 3,768-byte executable crash handler. Audio uses link-resolved 24-bit direct pointers streamed by Z80 without EX-SSF ownership; crash vectors directly target high code. A header-only change is not runtime-correct.
+* Growth is traced to Build 0561's three-to-six-context authored Plane-A integration and exact `+0x70000` coverage increase. Current `authored_descriptor_visuals.bin` is 922,944 bytes: 854,016-byte 32-bit offset index plus 68,928 bytes / 1,077 globally deduplicated records. The generator already constrains record IDs to `u16`. A lossless `u16` record-ID index saves 427,008 gross / projected `0x68000` net after alignment, yielding estimated size `0x3D4EB8` and `0x2B148` margin below 4 MiB while preserving all six contexts and all assets.
+* Preferred architecture: **A — return below 4 MiB**. SSF banking is documented/feasible but disproportionate and hazardous here: custom non-SGDK build, direct translated/native addresses, default SGDK far windows colliding with live `$300000-$3FFFFF` PC080SN/DMA/scene/audio data, mapper-unaware VDP DMA, mapper-unaware Z80 streams, and exceptions requiring permanent visibility. Vendored SGDK is 2.11; its mapper implementation is not linked by `apps/rastan-direct`.
+* Production code, gameplay, Palette Composer, Test 2.0, graphics records/mappings, audio, scene logic, ROMs, and counter changed: NONE. No diagnostic ROM and no push. Concurrent work preserved.
+* Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0167_rom_4mb_overflow_krikzz_x3_ssf_mapper_audit.md`.
+
+TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0167
+
+### MAME Exit Summary (2026-11-22 09:21:24)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+---
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0172 — Build 0574 selector-0 native-strip production conversion (Cody, 2026-11-22)
+
+* Starting state: branch `rastan-direct-proposal`, HEAD `ab046225f6be5abd0d90d286b4e276c885ee77e5`, counter 573. Protected Build 0573 remained 4,443,832 bytes, SHA-256 `1b396536f2a3543e42e6cab9b73e2f9bd67e40486ec3b070aa323223bc985b2f`. Concurrent Palette Composer, Bestiary, audio, research, generated, 0170, and 0171 work was preserved.
+* Promoted selector-0-only native strips into `compile_pc080sn_genesis.py`: 552-byte metadata, 5,888-byte visual IDs, 194,560-byte visual pool, 5,376-byte collision IDs, and 39,296-byte collision pool; total 245,672 linked bytes. Independent production verifier proves 5,888 visual products, 5,376 collision products, and four transition maps exact without consuming prototype output.
+* Converted only ordinary R1/R2 Plane-A selector-0 realization to bounded map/strip IDs plus 32 visual and 64 collision word copies. Retained decision/camera/destinations/staging/dirty/VBlank semantics remain. Scene reseed explicitly uses the legacy body; selector 1/2, retained rows, vertical production, Plane B, palettes, audio, Test 2.0, mapper, and header are unchanged. Compile-time NEW and OLD modes assemble and full-link without a runtime comparison branch.
+* Genesis NTSC MAME measurement: Build 0574 n=182, min 5,608, median 5,610, max 5,998, mean 5,621.758242 cycles versus Build 0573 median 44,238; 7.8856x median speedup. Plane-A VDP payload remains 32 words/64 bytes. Canonical and gameplay-entry gates pass with zero exceptions; the older phase-epoch script retains a stale record-3 package-8 expectation while the current nine-epoch gate correctly passes package 9. Per Tighe, MAME—not BlastEm—is runtime authority.
+* Build 0574 family completed and verified: seven 4,673,208-byte artifacts, canonical SHA-256 `3e86564a5e37184eba81f0ae1c5b7b74fa39b65757bb6d52ea7233ab7ddfb32e`. Exact increase over 0573 is 229,376 bytes because old and new representations coexist; 1,771,010 legacy level-realization bytes remain for unconverted consumers. Counter is 574. **NOT YET A MEGA EVERDRIVE X3 CANDIDATE**; gameplay acceptance awaits Tighe after a hardware-capable migration build. No push.
+* Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0172_build0574_selector0_native_strip_production_conversion.md`.
+
+TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0172
+
+### MAME Exit Summary (2026-11-22 09:58:12)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-11-22 14:40:42)
+- Final PC: 0x03A1AE
+- Stack Pointer (SP): 0x00FEFFF8
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-11-22 14:55:38)
+- Final PC: 0x03A1AE
+- Stack Pointer (SP): 0x00FEFFF8
+- Unique Unmapped Memory Addresses: none
+
+---
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0174 — Build 0576/0577 retained-row native-strip conversion (Cody, 2026-11-22)
+
+* Recovered and documented interrupted PROMT-ID-0173 / Build 0575. Canonical Build 0575 is 4,738,744 bytes, SHA-256 `797b4875e812509a3c264552e51e7f0d9b909659a27112c03700740b3c57cda9`; human status remains exactly `KNOWN MINOR R1-S2 DOWNWARD STALE-ROW REGRESSION`.
+* Focused Build-0575 evidence found the first relevant downward retained request at frame 1995: record 17, completed selector 0, logical row 32 / physical row 0, resident logical tag 1 (logical 0), with expected predecessor owner record 16. The old metadata had no record owner field, so the actual pre-fix owner was `NOT REPRESENTED`; the trace did not mark frame 1995 itself as the first visibly corrupt pixel.
+* Root classification C/D/E: logical-only provenance and the legacy retained materializer were incompatible with record-generation ownership. Build-0575 ordinary selector-1/2 products remained byte-exact, and OLD/NEW selector-1/2 implementations both assemble/link to equivalent final rows.
+* Replaced retained/no-publication descriptor/pan visual reconstruction with selection from generalized final-native `record_native_row_maps.bin` (219,688 linked bytes). Added 32 bytes of per-physical-row owner provenance. Selector 0 composes current full row plus predecessor suffix after the live front. Collision remains untouched. Content is written first, dirty state second, logical/owner tags last; exact logical+owner matches are true no-copy/no-dirty returns.
+* Exhaustive verifier PASS: 3,200 whole rows, 184,320 selector-0 composites, 2,944 same-owner no-copy cases, 2,944 different-logical cases, 2,944 different-owner cases, and 512 reversal rows across 16→17, 17→18, 20→21, and 21→22. Strengthened the static background gate to require the selector-0 owner update and its content/dirty/owner ordering.
+* Preserved Build 0576 canonical: 4,935,352 bytes, SHA-256 `9c3270fd42d8ec2ccaa60287af148dfdd9c72e7cb2e941831543131f9ce95962`. Its family is complete and its preserved bytes pass the canonical gate after the missing Makefile asset dependency was repaired. Build 0576 remains `AWAITING TIGHE`, but a closure audit found that ordinary selector-0 did not update the new owner bytes.
+* Because 0576 was consumed and could not be overwritten, Build 0577 adds the missing bounded eight-longword selector-0 owner update after content/dirty publication. Build 0577 canonical is 4,935,352 bytes, SHA-256 `37ff19a45e23b9d05b8a04092c957712ce027b31745c593336252cc39efdab6d`; seven-ROM family and direct R1-S2 derivative are complete. Status: `AWAITING TIGHE GAMEPLAY VERIFICATION`.
+* Focused Build-0576 timings: exact same-owner retained event 502 cycles (n=3); genuine materialization median 2,002 cycles (n=18). Retained ordinary selector-1/2 stable reference is 3,246 cycles; accepted Build-0574 selector-0 reference is 5,610 cycles. A fresh matched selector-0 median was not completed. Tighe's authoritative rope values remain 0574=`785,785,785` and 0575=`785,785,785`; the current harness route did not reproduce that absolute baseline and was not substituted for it.
+* No Test 2.0, Palette Composer, audio, mapper, header, collision semantics, or scene-reseed conversion. Counter is 577. `NOT YET A MEGA EVERDRIVE X3 CANDIDATE`. Exact next scope: `scene reseed conversion, then legacy-data retirement/header repair`. No push.
+* Reports: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0173_build0575_selector12_native_row_production_conversion.md` and `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0174_build0576_retained_row_native_strip_conversion.md`.
+
+TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0174
+
+### MAME Exit Summary (2026-11-22 21:07:13)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+---
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0175 — Build 0578 native scene reseed, legacy retirement, standard header, and X3 candidate (Cody, 2026-11-22)
+
+* Resumed branch `rastan-direct-proposal` at HEAD `ab046225f6be5abd0d90d286b4e276c885ee77e5`, counter 577. Protected Build 0577 remains 4,935,352 bytes, SHA-256 `37ff19a45e23b9d05b8a04092c957712ce027b31745c593336252cc39efdab6d`, status `AWAITING TIGHE GAMEPLAY VERIFICATION`.
+* Replaced the scene-reseed 64-event PC080SN descriptor replay/reconstruction tail with a 32-row final-native copy from `record_native_row_maps.bin`. It installs content before exact logical-row and owner-record provenance, marks full Plane-A publication, and preserves the independent compact Plane-B scene fill. No hidden full map or runtime descriptor/palette/metatile interpretation was added.
+* Equivalence PASS: six R1/R2 scene records, 24,576 Plane-A cells, 12,288 Plane-B cells, 3,072 scene origins, 204,800 checkpoint cells, 23,552 checkpoint origins, and 753,664 provenance cases. Retained-row PASS includes 512 reversal rows across 16->17, 17->18, 20->21, and 21->22.
+* Unlinked four zero-consumer legacy families: `authored_descriptor_visuals.bin` (922,944), native metatile index (392,702), native metatile records (302,912), and pan rows (32,952), total 1,651,510 raw bytes. Final symbol-map consumers: 0. Offline oracle generation/evidence remains. Net ROM savings versus 0577: 1,638,400 bytes.
+* Repaired fixed-width standard Genesis header and post-layout dynamic ROM-end/checksum handling. Added canonical ordinary-ROM header/checksum verification and `<=0x400000` gate. Build 0578 canonical is 3,296,952 bytes (`0x324EB8`), 897,352 bytes (`0xDB148`) below 4 MiB, ROM end `0x00324EB7`, stored/recomputed checksum `0x0182`.
+* Complete seven-ROM family plus direct R1-S2 produced; canonical SHA-256 `b1dd2c0d1e03cc14414074c9cdb6dcc991a3ef2b9b98602c3e974921675433b1`, direct R1-S2 SHA-256 `c6aec405ef2d1a52e7eda813f29c53831c1c5b1f3d62bbd40f897088ef8a968f`. The derivative generator now recomputes the standard Sega checksum after its declared selector/audio edits. Canonical and gameplay-entry gates PASS; mandatory Genesis NTSC MAME trace has zero address/bus/illegal/crash exceptions. The known phase-epoch diagnostic remains FAIL, recorded in the consumed ledger.
+* Status: `FIRST POST-MIGRATION MEGA EVERDRIVE X3 CANDIDATE`, `READY FOR TIGHE MEGA EVERDRIVE X3 LAUNCH TEST`, and `AWAITING TIGHE REAL-HARDWARE/GAMEPLAY VERIFICATION`. No claim that Error 45 or the prior R1-S2 regression is human accepted. EX-SSF, Test 2.0 decisions, Palette Composer, and audio changes: NONE. Counter 578; no push.
+* Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0175_build0578_scene_reseed_legacy_retirement_header_x3_candidate.md`.
+
+TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0175

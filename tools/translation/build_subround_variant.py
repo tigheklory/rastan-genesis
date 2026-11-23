@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 ARCADE_SELECTOR_PC = 0x05FF9F        # low byte of the config word at arcade 0x05FF9E
@@ -45,6 +46,16 @@ LITERAL_READ_OFFSET = 0x0005FF9F
 R1S2_DIRECT_START_COMMAND_PC = 0x050690
 R1S2_DIRECT_START_COMMAND_BYTES = bytes.fromhex("303c0025")
 R1S2_AUTHENTIC_COMMAND = 0x1B
+
+
+def update_sega_checksum(data: bytearray) -> int:
+    """Recompute the standard big-endian word sum over $200..EOF."""
+    payload = bytes(data[0x200:])
+    if len(payload) & 1:
+        payload += b"\x00"
+    checksum = sum(struct.unpack(f">{len(payload) // 2}H", payload)) & 0xFFFF
+    data[0x18E:0x190] = checksum.to_bytes(2, "big")
+    return checksum
 
 
 def selector_value(round_no: int, subround: int) -> int:
@@ -130,6 +141,7 @@ def main() -> int:
     if changed != expected:
         raise SystemExit(f"expected changed bytes {expected or '[] (default)'} , got {changed}")
 
+    checksum = update_sega_checksum(data)
     args.output.write_bytes(data)
     sha = hashlib.sha256(data).hexdigest()
     print(json.dumps({
@@ -143,6 +155,7 @@ def main() -> int:
         "address_map_relocated_offset": f"0x{relocated:06X}",
         "selector_value": f"0x{value:02X}",
         "audio_initialization_patch": audio_patch,
+        "sega_checksum": f"0x{checksum:04X}",
         "sha256": sha,
     }, indent=2))
     return 0

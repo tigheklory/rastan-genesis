@@ -9,8 +9,8 @@ arm: initial_pc=000000
 [frame 000000] live_write vdp_ports_live pc=07008e addr=c00004 data=8004 mask=ffff count=1
 [frame 000001] exec_enter pc=00034e range=other
 [frame 000007] exec_enter pc=03b0ec range=startup_common@000200
-[frame 000014] exec_enter pc=073b98 range=other
-[frame 000030] pc=071ed8 exec=other
+[frame 000014] exec_enter pc=0733d0 range=other
+[frame 000030] pc=071710 exec=other
 [frame 000048] first_symbol_change dip1 addr=ff0005 0->1
 [frame 000050] symbol_change dip1 addr=ff0005 1->0
 [frame 000051] exec_enter pc=03b2ba range=title_init_block@000000
@@ -29,7 +29,7 @@ arm: initial_pc=000000
 [frame 000066] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000067] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 000068] exec_enter pc=03b2b6 range=title_init_block@000000
-[frame 000069] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000069] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000069] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000070] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 000078] exec_enter pc=03a1ae range=frontend_core@000000
@@ -47,46 +47,46 @@ arm: initial_pc=000000
 [frame 000094] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000095] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 000096] exec_enter pc=03b2b6 range=title_init_block@000000
-[frame 000097] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000097] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000097] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000098] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 000106] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000107] exec_enter pc=03b2ba range=title_init_block@000000
-[frame 000112] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000112] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000112] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000119] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000120] pc=03b2b0 exec=title_init_block@000000
 [frame 000120] window_change z80_ctrl
-[frame 000133] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000133] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000133] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000140] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000150] pc=03b2c0 exec=title_init_block@000000
 [frame 000150] window_change wram_ff0000
 [frame 000150] window_change z80_ctrl
-[frame 000154] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000154] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000154] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000161] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000175] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000175] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000175] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000180] window_change wram_ff0000
 [frame 000180] window_change z80_ctrl
 [frame 000182] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000196] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000196] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000196] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000203] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000210] pc=03b2ba exec=title_init_block@000000
 [frame 000210] window_change wram_ff0000
 [frame 000210] window_change z80_ctrl
-[frame 000218] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000218] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000218] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000224] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000239] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000239] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000239] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000240] pc=03a1aa exec=frontend_core@000000
 [frame 000240] window_change z80_ctrl
 [frame 000245] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000258] exec_enter pc=070098 range=other
-[frame 000270] pc=071eea exec=other
+[frame 000270] pc=071722 exec=other
 [frame 000270] window_change wram_ff0000
 [frame 000270] window_change vdp_ports
 [frame 000270] window_change z80_ctrl
@@ -94,37 +94,37 @@ arm: initial_pc=000000
 [frame 000275] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000275] symbol_change dip1 addr=ff0005 1->2
 [frame 000276] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000292] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000292] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000292] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000297] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000300] window_change wram_ff0000
 [frame 000300] window_change vdp_ports
 [frame 000300] window_change z80_ctrl
-[frame 000313] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000313] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000313] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000318] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000330] window_change z80_ctrl
-[frame 000333] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000333] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000333] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000340] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000354] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000354] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000354] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000360] window_change wram_ff0000
 [frame 000360] window_change z80_ctrl
 [frame 000361] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000375] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000375] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000375] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000382] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000390] window_change wram_ff0000
 [frame 000390] window_change z80_ctrl
-[frame 000396] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000396] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000396] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000403] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000417] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000417] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000417] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000420] window_change z80_ctrl
 [frame 000424] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000434] exec_enter pc=071e0c range=other
+[frame 000434] exec_enter pc=071644 range=other
 [frame 000444] symbol_change dip1 addr=ff0005 2->0
 [frame 000445] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 000450] exec_enter pc=03a1aa range=frontend_core@000000
@@ -151,21 +151,21 @@ arm: initial_pc=000000
 [frame 000570] pc=03b2be exec=title_init_block@000000
 [frame 000570] window_change wram_ff0000
 [frame 000570] window_change z80_ctrl
-[frame 000576] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000576] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000576] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000581] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 000597] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000597] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000597] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000600] window_change wram_ff0000
 [frame 000600] window_change z80_ctrl
 [frame 000602] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000603] exec_enter pc=03a4e2 range=frontend_core@000000
-[frame 000604] exec_enter pc=071df0 range=other
+[frame 000604] exec_enter pc=071628 range=other
 [frame 000612] symbol_change dip1 addr=ff0005 0->1
 [frame 000619] symbol_change dip1 addr=ff0005 1->0
 [frame 000620] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 000620] symbol_change dip1 addr=ff0005 0->6
-[frame 000621] exec_enter pc=072e9e range=other
+[frame 000621] exec_enter pc=0726d6 range=other
 [frame 000624] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000630] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 000630] pc=03a1aa exec=frontend_core@000000
@@ -193,7 +193,7 @@ arm: initial_pc=000000
 [frame 000663] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000664] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000665] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 000667] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000667] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000667] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000668] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 000669] exec_enter pc=03a1ae range=frontend_core@000000
@@ -204,7 +204,7 @@ arm: initial_pc=000000
 [frame 000679] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 000680] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000681] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 000683] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000683] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000683] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000684] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 000685] exec_enter pc=03a1ae range=frontend_core@000000
@@ -234,7 +234,7 @@ arm: initial_pc=000000
 [frame 000720] exec_enter pc=03b2be range=title_init_block@000000
 [frame 000720] pc=03b2be exec=title_init_block@000000
 [frame 000720] window_change z80_ctrl
-[frame 000724] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000724] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000724] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000725] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000726] exec_enter pc=03a1ae range=frontend_core@000000
@@ -245,7 +245,7 @@ arm: initial_pc=000000
 [frame 000734] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000735] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000736] exec_enter pc=03b2be range=title_init_block@000000
-[frame 000740] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000740] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000740] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000741] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000742] exec_enter pc=03a1ae range=frontend_core@000000
@@ -286,7 +286,7 @@ arm: initial_pc=000000
 [frame 000805] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000806] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000807] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 000809] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000809] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000809] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000810] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 000810] pc=03b2b4 exec=title_init_block@000000
@@ -300,7 +300,7 @@ arm: initial_pc=000000
 [frame 000821] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 000822] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000823] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 000825] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000825] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000825] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000826] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 000827] exec_enter pc=03a1ae range=frontend_core@000000
@@ -319,7 +319,7 @@ arm: initial_pc=000000
 [frame 000844] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 000845] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000846] exec_enter pc=03b2be range=title_init_block@000000
-[frame 000850] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000850] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000850] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000851] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000852] exec_enter pc=03a1ae range=frontend_core@000000
@@ -330,7 +330,7 @@ arm: initial_pc=000000
 [frame 000860] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000861] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000862] exec_enter pc=03b2be range=title_init_block@000000
-[frame 000866] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000866] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000866] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000867] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000868] exec_enter pc=03a1ae range=frontend_core@000000
@@ -348,13 +348,13 @@ arm: initial_pc=000000
 [frame 000886] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000888] exec_enter pc=03b2b0 range=title_init_block@000000
 [frame 000890] exec_enter pc=03a1ae range=frontend_core@000000
-[frame 000891] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000891] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000892] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000894] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 000895] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 000896] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000897] exec_enter pc=03b2c0 range=title_init_block@000000
-[frame 000898] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000898] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000898] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000899] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 000900] exec_enter pc=03a1ae range=frontend_core@000000
@@ -367,7 +367,7 @@ arm: initial_pc=000000
 [frame 000905] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 000906] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 000908] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 000912] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000912] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000912] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 000913] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 000916] exec_enter pc=03a1aa range=frontend_core@000000
@@ -387,14 +387,14 @@ arm: initial_pc=000000
 [frame 000942] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000944] exec_enter pc=03b2b0 range=title_init_block@000000
 [frame 000946] exec_enter pc=03a1ae range=frontend_core@000000
-[frame 000947] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000947] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000948] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000950] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 000951] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 000952] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000953] exec_enter pc=03b2be range=title_init_block@000000
 [frame 000954] exec_enter pc=03a1aa range=frontend_core@000000
-[frame 000955] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000955] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000956] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000958] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 000959] exec_enter pc=03b2c4 range=title_init_block@000000
@@ -421,7 +421,7 @@ arm: initial_pc=000000
 [frame 000980] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 000981] exec_enter pc=03b2be range=title_init_block@000000
 [frame 000982] exec_enter pc=03a1aa range=frontend_core@000000
-[frame 000983] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 000983] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 000984] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 000986] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 000987] exec_enter pc=03b2c4 range=title_init_block@000000
@@ -443,7 +443,7 @@ arm: initial_pc=000000
 [frame 001001] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001002] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001004] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 001012] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001012] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001012] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001013] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001016] exec_enter pc=03a1aa range=frontend_core@000000
@@ -462,7 +462,7 @@ arm: initial_pc=000000
 [frame 001039] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001041] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001042] exec_enter pc=03b2b4 range=title_init_block@000000
-[frame 001044] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001044] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001044] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001045] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001046] exec_enter pc=03a1aa range=frontend_core@000000
@@ -493,7 +493,7 @@ arm: initial_pc=000000
 [frame 001096] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001097] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001098] exec_enter pc=03b2b6 range=title_init_block@000000
-[frame 001105] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001105] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001105] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001106] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001110] exec_enter pc=03a1aa range=frontend_core@000000
@@ -506,7 +506,7 @@ arm: initial_pc=000000
 [frame 001117] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 001125] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001126] exec_enter pc=03b2b6 range=title_init_block@000000
-[frame 001128] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001128] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001128] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001129] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001130] exec_enter pc=03a1aa range=frontend_core@000000
@@ -519,12 +519,12 @@ arm: initial_pc=000000
 [frame 001140] window_change z80_ctrl
 [frame 001141] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001142] exec_enter pc=03b2be range=title_init_block@000000
-[frame 001148] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001148] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001148] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001149] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001150] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001152] exec_enter pc=03b2ba range=title_init_block@000000
-[frame 001155] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001155] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001155] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001156] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001157] exec_enter pc=03a1aa range=frontend_core@000000
@@ -538,12 +538,12 @@ arm: initial_pc=000000
 [frame 001170] pc=03b2be exec=title_init_block@000000
 [frame 001170] window_change wram_ff0000
 [frame 001170] window_change z80_ctrl
-[frame 001176] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001176] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001176] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001177] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001178] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001180] exec_enter pc=03b2ba range=title_init_block@000000
-[frame 001183] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001183] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001183] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001184] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001185] exec_enter pc=03a1aa range=frontend_core@000000
@@ -559,14 +559,14 @@ arm: initial_pc=000000
 [frame 001200] window_change z80_ctrl
 [frame 001202] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001204] exec_enter pc=03b2ba range=title_init_block@000000
-[frame 001207] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001207] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001207] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001208] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 001209] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001210] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001218] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001220] exec_enter pc=03b2ba range=title_init_block@000000
-[frame 001223] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001223] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001223] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001224] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 001225] exec_enter pc=03a1ae range=frontend_core@000000
@@ -582,7 +582,7 @@ arm: initial_pc=000000
 [frame 001236] exec_enter pc=03b2be range=title_init_block@000000
 [frame 001238] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001239] exec_enter pc=03b2b0 range=title_init_block@000000
-[frame 001240] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001240] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001240] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001241] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 001244] exec_enter pc=03a1ae range=frontend_core@000000
@@ -590,7 +590,7 @@ arm: initial_pc=000000
 [frame 001251] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001252] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 001256] exec_enter pc=03a1ae range=frontend_core@000000
-[frame 001257] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001257] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001258] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 001259] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001260] exec_enter pc=03b2b4 range=title_init_block@000000
@@ -598,11 +598,11 @@ arm: initial_pc=000000
 [frame 001260] window_change wram_ff0000
 [frame 001260] window_change z80_ctrl
 [frame 001267] exec_enter pc=03a1ae range=frontend_core@000000
-[frame 001268] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001268] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001270] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001279] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001280] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 001281] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001281] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001281] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001282] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001290] pc=03b2ba exec=title_init_block@000000
@@ -610,7 +610,7 @@ arm: initial_pc=000000
 [frame 001290] window_change z80_ctrl
 [frame 001299] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001300] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 001301] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001301] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001301] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001302] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001311] exec_enter pc=03a1aa range=frontend_core@000000
@@ -620,40 +620,40 @@ arm: initial_pc=000000
 [frame 001320] pc=03b2ba exec=title_init_block@000000
 [frame 001320] window_change z80_ctrl
 [frame 001324] exec_enter pc=03a1aa range=frontend_core@000000
-[frame 001326] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001326] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001327] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001335] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001336] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 001337] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001337] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001337] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001338] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001347] exec_enter pc=03a1aa range=frontend_core@000000
-[frame 001348] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001348] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001350] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001350] pc=03b2c4 exec=title_init_block@000000
 [frame 001350] window_change z80_ctrl
 [frame 001355] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001356] exec_enter pc=03b2b4 range=title_init_block@000000
-[frame 001359] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001359] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001359] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001360] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001371] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001372] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 001373] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001373] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001373] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001374] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001380] pc=03b2ba exec=title_init_block@000000
 [frame 001380] window_change z80_ctrl
 [frame 001383] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001384] exec_enter pc=03b2c4 range=title_init_block@000000
-[frame 001385] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001385] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001385] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001386] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001391] exec_enter pc=03a1aa range=frontend_core@000000
-[frame 001392] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001392] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001394] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001403] exec_enter pc=03a1aa range=frontend_core@000000
-[frame 001404] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001404] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001406] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001410] pc=03b2c8 exec=title_init_block@000000
 [frame 001410] window_change z80_ctrl
@@ -665,7 +665,7 @@ arm: initial_pc=000000
 [frame 001423] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001425] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001426] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 001427] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001427] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001427] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001429] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001438] exec_enter pc=03a1aa range=frontend_core@000000
@@ -682,7 +682,7 @@ arm: initial_pc=000000
 [frame 001460] exec_enter pc=03b2c8 range=title_init_block@000000
 [frame 001465] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001466] exec_enter pc=03b2c8 range=title_init_block@000000
-[frame 001467] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001467] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001467] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001469] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 001470] pc=03b2be exec=title_init_block@000000
@@ -696,7 +696,7 @@ arm: initial_pc=000000
 [frame 001490] exec_enter pc=03b2b0 range=title_init_block@000000
 [frame 001491] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001492] exec_enter pc=03b2b0 range=title_init_block@000000
-[frame 001496] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001496] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001496] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001497] exec_enter pc=03b2b0 range=title_init_block@000000
 [frame 001500] pc=03b2b6 exec=title_init_block@000000
@@ -706,7 +706,7 @@ arm: initial_pc=000000
 [frame 001503] exec_enter pc=03b2c4 range=title_init_block@000000
 [frame 001504] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001505] exec_enter pc=03b2b4 range=title_init_block@000000
-[frame 001509] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001509] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001509] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001513] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001517] exec_enter pc=03a1aa range=frontend_core@000000
@@ -724,10 +724,10 @@ arm: initial_pc=000000
 [frame 001534] exec_enter pc=03b2b0 range=title_init_block@000000
 [frame 001535] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001536] exec_enter pc=03b2b0 range=title_init_block@000000
-[frame 001538] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001538] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001538] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001539] exec_enter pc=03b2c0 range=title_init_block@000000
-[frame 001540] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001540] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001540] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001541] exec_enter pc=03b2b0 range=title_init_block@000000
 [frame 001546] exec_enter pc=03a1ae range=frontend_core@000000
@@ -743,7 +743,7 @@ arm: initial_pc=000000
 [frame 001560] pc=03b2c0 exec=title_init_block@000000
 [frame 001560] window_change wram_ff0000
 [frame 001560] window_change z80_ctrl
-[frame 001573] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001573] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001573] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001574] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001578] exec_enter pc=03a1aa range=frontend_core@000000
@@ -751,7 +751,7 @@ arm: initial_pc=000000
 [frame 001590] pc=03b2c4 exec=title_init_block@000000
 [frame 001590] window_change wram_ff0000
 [frame 001590] window_change z80_ctrl
-[frame 001601] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001601] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001601] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001602] exec_enter pc=03b2b4 range=title_init_block@000000
 [frame 001606] exec_enter pc=03a1aa range=frontend_core@000000
@@ -794,7 +794,7 @@ arm: initial_pc=000000
 [frame 001690] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 001693] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001694] exec_enter pc=03b2c0 range=title_init_block@000000
-[frame 001703] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001703] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001703] exec_enter pc=03a1a8 range=frontend_core@000000
 [frame 001704] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 001707] exec_enter pc=03a1ae range=frontend_core@000000
@@ -813,7 +813,7 @@ arm: initial_pc=000000
 [frame 001728] exec_enter pc=03a1aa range=frontend_core@000000
 [frame 001729] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 001732] exec_enter pc=03a1ae range=frontend_core@000000
-[frame 001733] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001733] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001734] exec_enter pc=03b2ba range=title_init_block@000000
 [frame 001737] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001738] exec_enter pc=03b2c0 range=title_init_block@000000
@@ -823,7 +823,7 @@ arm: initial_pc=000000
 [frame 001740] window_change z80_ctrl
 [frame 001741] exec_enter pc=03b2c0 range=title_init_block@000000
 [frame 001744] exec_enter pc=03a1ae range=frontend_core@000000
-[frame 001745] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001745] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001746] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 001749] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001750] exec_enter pc=03b2c0 range=title_init_block@000000
@@ -839,7 +839,7 @@ arm: initial_pc=000000
 [frame 001770] window_change wram_ff0000
 [frame 001770] window_change z80_ctrl
 [frame 001772] exec_enter pc=03a1ae range=frontend_core@000000
-[frame 001773] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=10 dipB=e0
+[frame 001773] reset_helper_hit pc=03a1a8 page0=0000 page2=0000 mode4=0000 credits=0000 stage=0000 dipA=ff dipB=ff
 [frame 001774] exec_enter pc=03b2b6 range=title_init_block@000000
 [frame 001777] exec_enter pc=03a1ae range=frontend_core@000000
 [frame 001778] exec_enter pc=03b2c0 range=title_init_block@000000

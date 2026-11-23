@@ -135,14 +135,14 @@
 
     .org 0x000100
     .ascii "SEGA MEGA DRIVE "
-    .ascii "(C)CDX 2026.APR"
-    .ascii "RASTAN DIRECT VIDEO TEST                      "
-    .ascii "RASTAN DIRECT VIDEO TEST                      "
+    .ascii "(C)TAITO 1987   "
+    .ascii "RASTAN                                          "
+    .ascii "RASTAN                                          "
     .ascii "RDVD00000000  "
     .word  0x0000
     .ascii "J               "
     .long  0x00000000
-    .long  0x0003FFFF
+    .long  0x00000000             /* postpatcher writes actual file size - 1 */
     .long  0x00FF0000
     .long  0x00FFFFFF
     .ascii "            "

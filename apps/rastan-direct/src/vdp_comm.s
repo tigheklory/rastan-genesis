@@ -30,7 +30,6 @@
     .extern diagnostic_palette_r1s2
     .extern diagnostic_palette_scene_select
     .extern diagnostic_palette_asset_ptrs
-    .extern genesistan_plane_a_authored_descriptor_visuals
     .global vdp_commit_scroll
     .extern dma_publish_frame
     .global _vblank_service
@@ -408,37 +407,7 @@ vdp_commit_scroll:
  * palette-load event; 0139 accidentally delayed this required map input with
  * the palette owner and left initial Plane-A generation without a descriptor. */
 vdp_prepare_test_visual_context:
-    movem.l %d2/%a0-%a1, -(%sp)
     clr.l   diagnostic_palette_active_visual_index
-.if RASTAN_PALETTE_TEST_PROFILE
-    moveq   #0, %d2
-    move.w  0x1242(%a5), %d2
-    cmpi.w  #(6 * 23), %d2
-    bhs.s   .Lptvc_done
-    lea     diagnostic_palette_scene_select, %a0
-    move.b  0(%a0,%d2.w), %d2
-    beq.s   .Lptvc_done
-    lea     genesistan_plane_a_authored_descriptor_visuals, %a1
-    cmpi.w  #2, %d2
-    blo.s   .Lptvc_ready
-    adda.l  #FG_AUTHORED_DESC_INDEX_BYTES, %a1
-    cmpi.w  #3, %d2
-    blo.s   .Lptvc_ready
-    adda.l  #FG_AUTHORED_DESC_INDEX_BYTES, %a1
-    cmpi.w  #4, %d2
-    blo.s   .Lptvc_ready
-    adda.l  #FG_AUTHORED_DESC_INDEX_BYTES, %a1
-    cmpi.w  #5, %d2
-    blo.s   .Lptvc_ready
-    adda.l  #FG_AUTHORED_DESC_INDEX_BYTES, %a1
-    cmpi.w  #6, %d2
-    blo.s   .Lptvc_ready
-    adda.l  #FG_AUTHORED_DESC_INDEX_BYTES, %a1
-.Lptvc_ready:
-    move.l  %a1, diagnostic_palette_active_visual_index
-.endif
-.Lptvc_done:
-    movem.l (%sp)+, %d2/%a0-%a1
     rts
 
 vdp_install_test_lines:
