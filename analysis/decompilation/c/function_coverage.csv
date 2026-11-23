@@ -157,4 +157,7 @@ arcade_pc,raw_file,semantic_file,status,provenance,original_export_present,confi
 0004580c,raw/0004580c.c,rastan_scripted_scene_dispatch.c,PARTIAL,GHIDRA_RAW,NO,STATIC,"PROMT-0154: R1 scripted appearance gates; placement/latches remain outside normalized C"
 00045efc,raw/00045efc.c,rastan_scripted_scene_dispatch.c,PARTIAL,GHIDRA_RAW,NO,STATIC,"PROMT-0154: R2 scripted bat-group and paired-demon appearance gates"
 00046204,raw/00046204.c,rastan_scripted_scene_dispatch.c,COMPLETE,GHIDRA_RAW,NO,STATIC,"PROMT-0154: four-call R2 scripted wrapper"
+00046216,raw/00046216.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0181: R2 fixed-slot hanging-hazard controller; six phases; five A5-relative collision/event marker producers"
+0004cc2c,raw/0004cc2c.c,rastan_boss_composite.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0181: per-round boss dispatcher; round 2 routes to 0x4D110"
+0004d110,raw/0004d110.c,rastan_boss_composite.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0181: R2 boss per-frame wrapper calling 0x4D122/0x4D34C/0x4D3C6/0x4D3E2"
 0004650e,raw/0004650e.c,rastan_scripted_scene_dispatch.c,PARTIAL,GHIDRA_RAW,NO,STATIC,"PROMT-0154: six-round materialized-actor dispatcher inventory; individual branches remain open"

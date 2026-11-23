@@ -286,6 +286,42 @@
  ],
  "shift_replacements": [
   {
+   "arcade_pc": "0x046264",
+   "original_bytes": "13FC00450010F930",
+   "replacement_bytes": "1B7C00453930",
+   "note": "PROMT-ID-0181 R2 scripted hanging-hazard marker producer. Preserve the original marker value 0x45 and exact A5-relative work-RAM cell (arcade 0x10F930 = A5+0x3930) while retiring the absolute arcade-WRAM store that targets cartridge space on Genesis. Proper 8-to-6-byte shift replacement; actor creation, hunter state, motion, animation, collision, SAT publication, and legitimate retirement remain retained arcade logic."
+  },
+  {
+   "arcade_pc": "0x046290",
+   "original_bytes": "13FC006A0010F940",
+   "replacement_bytes": "1B7C006A3940",
+   "note": "PROMT-ID-0181 R2 scripted hanging-hazard marker producer for marker 0x6A at A5+0x3940. Rebase only the proven absolute arcade-WRAM store through the retained A5 owner; no forced visibility or lifetime extension."
+  },
+  {
+   "arcade_pc": "0x0462F8",
+   "original_bytes": "13FC006B0010F950",
+   "replacement_bytes": "1B7C006B3950",
+   "note": "PROMT-ID-0181 R2 scripted hanging-hazard marker producer for marker 0x6B at A5+0x3950. The existing marker-hunter and native PC090OJ realization remain authoritative."
+  },
+  {
+   "arcade_pc": "0x04632E",
+   "original_bytes": "13FC00640010F158",
+   "replacement_bytes": "1B7C00643158",
+   "note": "PROMT-ID-0181 R2 record-40 crusher marker producer for marker 0x64 at A5+0x3158. This restores the original collision-map event byte in mapped Genesis WRAM and changes no hazard behavior."
+  },
+  {
+   "arcade_pc": "0x046370",
+   "original_bytes": "13FC00650010F578",
+   "replacement_bytes": "1B7C00653578",
+   "note": "PROMT-ID-0181 R2 record-40 crusher marker producer for marker 0x65 at A5+0x3578. Proper source-level WRAM rebase; no screenshot-derived placement or static-tile conversion."
+  },
+  {
+   "arcade_pc": "0x04CC2C",
+   "original_bytes": "10390010C118",
+   "replacement_bytes": "102D0118",
+   "note": "PROMT-ID-0181 per-round boss dispatcher semantic repair. Preserve the original round-byte decision while reading it from retained A5+0x0118 instead of obsolete absolute arcade WRAM 0x10C118. This lets the existing R2 branch call 0x4D110; no authored AI, coordinate special case, defeat flag, or round-completion bypass is introduced. Proper 6-to-4-byte shift replacement."
+  },
+  {
    "arcade_pc": "0x055F2A",
    "original_bytes": "600000FE",
    "replacement_bytes": "4EB9{symbol:genesistan_gameplay_scene_restore_after_teardown}4E75",

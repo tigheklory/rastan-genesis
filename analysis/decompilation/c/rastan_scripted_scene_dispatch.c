@@ -10,3 +10,9 @@ const AppearanceGate r2_scripted_appearance_gates_45efc[]={
  {0x1a,10,"bat_group"},{0x1b,0,"flying_demon"},{0x1e,8,"bat_group"},
  {0x20,0,"flying_demon"},{0x21,13,"bat_group"},{0x22,6,"flying_demon"},
  {0x23,13,"bat_group"},{0x25,8,"flying_demon"},{0x2a,11,"bat_group"}};
+
+/* The other three calls owned by the R2 wrapper are fixed-slot event controllers.
+ * The record-40 hanging-hazard chain is 0x46216, not the Round-3 0x4AF1A chain.
+ * Its five event-marker stores are work-RAM semantics at A5+{3930,3940,3950,3158,3578};
+ * see raw/00046216.c for the complete phase machine. */
+extern void arcade_46216(void);
