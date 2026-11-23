@@ -14,7 +14,7 @@ SCRIPT="$ROOT/tools/mame/scripts/round1_completion_runtime_gate.lua"
 test -s "$ROM"; test -s "$SYMBOLS"; test -s "$SCRIPT"
 mkdir -p "$OUT"
 DEBUG_ARGS=()
-if [[ "${R1C_CAPTURE_RESEED:-0}" == 1 || "${R1C_CAPTURE_STAGECLEAR:-0}" == 1 ]]; then
+if [[ "${R1C_CAPTURE_RESEED:-0}" == 1 || "${R1C_CAPTURE_STAGECLEAR:-0}" == 1 || -n "${R1C_LIVES_DECREMENT_PC:-}" ]]; then
     DEBUG_ARGS=(-debug -debugger none)
 fi
 R1C_OUTDIR="$OUT" R1C_SYMBOLS="$SYMBOLS" R1C_ROUTE="$ROUTE" \

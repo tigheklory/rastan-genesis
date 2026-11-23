@@ -15,6 +15,7 @@ local symbols_path = assert(os.getenv("R1C_SYMBOLS"), "R1C_SYMBOLS required")
 local route = os.getenv("R1C_ROUTE") or "direct"
 local max_frames = tonumber(os.getenv("R1C_MAX_FRAMES") or "24000")
 local finish_facing = os.getenv("R1C_FINISH_FACING") or "alternating"
+local r2_lives_trace = os.getenv("R1C_R2_LIVES_TRACE") == "1"
 assert(finish_facing == "alternating" or finish_facing == "left" or finish_facing == "right",
   "R1C_FINISH_FACING must be alternating, left, or right")
 
@@ -113,6 +114,66 @@ local stageclear_bg_writes = 0
 local boss_scene_converged, boss_buffers_dumped = false, false
 local presentation_captured = {}
 local finished = false
+local lives_events = nil
+local lives_taps = {}
+local r2_gameplay_frame = -1
+local r2_death_entries = 0
+local r2_last_player_state = -1
+local r2_last_active_lives = -1
+local r2_last_reserve_lives = -1
+local r2_control_resumes = 0
+local lives_decrement_hits = 0
+local lives_debugger_log = machine.debugger and machine.debugger.consolelog or nil
+local lives_debugger_log_index = lives_debugger_log and #lives_debugger_log or 0
+if r2_lives_trace then
+  lives_events = assert(io.open(outdir .. "/r2_lives.tsv", "w"))
+  lives_events:write("frame\tevent\tpc\tround\tstage\tactive_lives\treserve_lives\thp\tplayer_state\tdeath_step\tdata\n")
+end
+
+local function log_lives(event, data)
+  if not lives_events then return end
+  lives_events:write(string.format("%d\t%s\t%06X\t%02X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%s\n",
+    frame, event, cpu.state["PC"].value & 0xffffff, round(), stage(),
+    r16(A5 + 0x0100), r16(A5 + 0x0102), r16(A5 + 0x013a),
+    r16(A5 + 0x10e8), r16(A5 + 0x12f4), data or ""))
+  lives_events:flush()
+end
+
+if r2_lives_trace then
+  local function tap_word(address, name)
+    lives_taps[#lives_taps + 1] = p:install_write_tap(address, address + 1, name,
+      function(_, data, mask)
+        log_lives("WRITE_" .. name,
+          string.format("value=%08X mask=%08X", data & 0xffffffff, (mask or 0xffffffff) & 0xffffffff))
+        return data
+      end)
+  end
+  tap_word(A5 + 0x0100, "ACTIVE_LIVES")
+  tap_word(A5 + 0x0102, "RESERVE_LIVES")
+  tap_word(A5 + 0x10e8, "PLAYER_STATE")
+  tap_word(A5 + 0x12f4, "DEATH_STEP")
+  local decrement_pc = assert(tonumber(os.getenv("R1C_LIVES_DECREMENT_PC") or "", 16),
+    "R1C_LIVES_DECREMENT_PC required for R2 lives trace")
+  assert(machine.debugger and lives_debugger_log,
+    "R1C_LIVES_DECREMENT_PC requires -debug -debugger none")
+  cpu.debug:bpset(decrement_pc, "1",
+    'printf "R2_LIVES_DECREMENT,%d,%X,%X\\n",frame,w@ff0100,w@ff0102; g')
+end
+
+local function drain_lives_debugger_log()
+  if not lives_debugger_log then return end
+  for index = lives_debugger_log_index + 1, #lives_debugger_log do
+    local line = tostring(lives_debugger_log[index])
+    local hit_frame, active, reserve = line:match("R2_LIVES_DECREMENT,([^,]+),([^,]+),([^,]+)")
+    if hit_frame then
+      lives_decrement_hits = lives_decrement_hits + 1
+      log_lives("ACTIVE_LIVES_DECREMENT_WRITER",
+        string.format("hit=%d debugger_frame=%s before=%s/%s",
+          lives_decrement_hits, hit_frame, active, reserve))
+    end
+  end
+  lives_debugger_log_index = #lives_debugger_log
+end
 
 local torch_cells = {
   {10,47,43}, {10,15,43}, {11,47,44}, {11,15,44},
@@ -341,11 +402,17 @@ local function finish(reason)
   f:write("round2=" .. (round2 and "YES" or "NO") .. "\n")
   f:write(string.format("final_round=%02X\nfinal_progression_marker=%02X\nfinal_stage=%04X\n",
     round(), progression_marker(), stage()))
+  if lives_events then
+    f:write(string.format("r2_gameplay_frame=%d\nr2_death_entries=%d\nr2_control_resumes=%d\nlives_decrement_hits=%d\n",
+      r2_gameplay_frame, r2_death_entries, r2_control_resumes, lives_decrement_hits))
+    lives_events:close()
+  end
   f:close(); events:close(); machine:exit()
 end
 
 emu.register_frame_done(function()
   frame = frame + 1
+  drain_lives_debugger_log()
   drain_stageclear_debugger_log()
   key("Coin 1", frame >= 120 and frame <= 132)
   key("P1 A", frame >= 120 and frame <= 132)
@@ -368,6 +435,11 @@ emu.register_frame_done(function()
     key("P1 Right", true); key("P1 Left", false); key("P1 Up", false)
     key("P1 B", false); key("P1 C", false)
   elseif in_boss then
+    -- Optional canonical-ROM lifecycle route for R2 lives testing.  Replenish
+    -- only HP while the automated fighter defeats the Round-1 boss; do not
+    -- assert the ROM's invincibility gate or alter lives.  Assistance ends as
+    -- soon as the boss scene ends, before Stage Clear / Round-2 initialization.
+    if r2_lives_trace then p:write_u16(A5 + 0x013a, 0x1800) end
     local phase = frame % 360
     -- Keep traversing both directions so the automated fighter can reach the
     -- boss.  The directed modes bias the final orientation without pinning
@@ -382,6 +454,9 @@ emu.register_frame_done(function()
     key("P1 C", (frame % 50) < 8)
     sample_torches()
     sample_boss_scene()
+  elseif r2_lives_trace and round() >= 2 then
+    key("P1 Right", false); key("P1 Left", false)
+    key("P1 Up", false); key("P1 B", false); key("P1 C", false)
   else
     key("P1 Right", false); key("P1 Left", false)
     key("P1 Up", false); key("P1 B", false); key("P1 C", false)
@@ -413,10 +488,42 @@ emu.register_frame_done(function()
     pcall(function() screen:snapshot(outdir .. "/round2_ready.png") end)
     log("ROUND2_READY")
   end
-  if round() >= 2 and gameplay() and r16(A5 + 0x013e) >= 0x0017 then round2 = true end
+  if round() >= 2 and gameplay() and r16(A5 + 0x013e) >= 0x0017 then
+    round2 = true
+    if r2_lives_trace and r2_gameplay_frame < 0 then
+      r2_gameplay_frame = frame
+      r2_last_player_state = r16(A5 + 0x10e8)
+      r2_last_active_lives = r16(A5 + 0x0100)
+      r2_last_reserve_lives = r16(A5 + 0x0102)
+      log_lives("ROUND2_GAMEPLAY", "boss_hp_assistance=OFF")
+    end
+  end
+  if r2_lives_trace and r2_gameplay_frame >= 0 then
+    local player_state = r16(A5 + 0x10e8)
+    local active_lives, reserve_lives = r16(A5 + 0x0100), r16(A5 + 0x0102)
+    if player_state == 8 and r2_last_player_state ~= 8 then
+      r2_death_entries = r2_death_entries + 1
+      log_lives("R2_DEATH_ENTRY", string.format("count=%d", r2_death_entries))
+    end
+    if active_lives ~= r2_last_active_lives or reserve_lives ~= r2_last_reserve_lives then
+      log_lives("R2_LIFE_VALUES_CHANGE",
+        string.format("previous=%04X/%04X current=%04X/%04X",
+          r2_last_active_lives, r2_last_reserve_lives, active_lives, reserve_lives))
+      r2_last_active_lives, r2_last_reserve_lives = active_lives, reserve_lives
+    end
+    if r2_death_entries > r2_control_resumes and player_state >= 1 and player_state <= 3 and
+       not (r2_last_player_state >= 1 and r2_last_player_state <= 3) then
+      r2_control_resumes = r2_control_resumes + 1
+      log_lives("R2_CONTROL_RESUMED", string.format("death=%d", r2_control_resumes))
+    end
+    r2_last_player_state = player_state
+  end
   if route == "direct" and round2 and torches_seen and torch_changes >= 3 then
     finish("DIRECT_R1S3_COMPLETE")
-  elseif route == "natural" and round2 and boss_scene_converged then finish("ROUND2")
+  elseif route == "natural" and round2 and boss_scene_converged and not r2_lives_trace then finish("ROUND2")
+  elseif r2_lives_trace and r2_death_entries >= 3 and r16(A5 + 0x0100) == 0 and
+      r16(A5 + 0x0002) == 4 and (r16(A5 + 0x0004) == 5 or r16(A5 + 0x0004) == 6) then
+    finish("ROUND2_LIVES_COMPLETE")
   elseif frame % 300 == 0 then log("HEARTBEAT")
   elseif frame >= max_frames then finish("MAX_FRAMES") end
 end)

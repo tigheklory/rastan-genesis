@@ -69,12 +69,17 @@ local appearance_count = 0
 local blank_seen_for_death = {}
 local last_presentation_latch = -1
 local last_ready_state = -1
+local last_lives_value = -1
+local last_reserve_lives_value = -1
+local decrement_writer_hits = 0
+local debugger_log = machine.debugger and machine.debugger.consolelog or nil
+local debugger_log_index = debugger_log and #debugger_log or 0
 local taps = {}
 local events = assert(io.open(trace_dir .. "/events.tsv", "w"))
 local frames = assert(io.open(trace_dir .. "/bounded_frames.tsv", "w"))
 local lifecycle = assert(io.open(trace_dir .. "/plane_a_lifecycle.tsv", "w"))
-events:write("frame\tevent\tpc\tsp\touter\tphase\tsubphase\tlives\thp\tplayer_state\tdeath_step\tsession\tdata\n")
-frames:write("frame\tpc\tsp\touter\tphase\tsubphase\tlives\thp\tplayer_state\tdeath_step\tsession\tdisplay\tpresentation\tready_state\tscene\tscene_pending\tpalette_pending\tplayer_body_count\temitted_count\tplayer_x\tplayer_y\tselector_primary\tselector_secondary\n")
+events:write("frame\tevent\tpc\tsp\touter\tphase\tsubphase\tlives\treserve_lives\thp\tplayer_state\tdeath_step\tsession\tdata\n")
+frames:write("frame\tpc\tsp\touter\tphase\tsubphase\tlives\treserve_lives\thp\tplayer_state\tdeath_step\tsession\tdisplay\tpresentation\tready_state\tscene\tscene_pending\tpalette_pending\tplayer_body_count\temitted_count\tplayer_x\tplayer_y\tselector_primary\tselector_secondary\n")
 lifecycle:write("appearance\tframe\trecord\tscroll_a_x\tscroll_a_y\tplayer_x\tplayer_y\tstaged_plane_a\tvram_plane_a\n")
 
 local function dump_range(path, address, size)
@@ -99,9 +104,9 @@ local function dump_vram_names(path, base)
 end
 
 local function snapshot_line(tag, data)
-  events:write(string.format("%d\t%s\t%06X\t%08X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%s\n",
+  events:write(string.format("%d\t%s\t%06X\t%08X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%s\n",
     frame, tag, reg("PC") & 0xffffff, reg("SP"), r16(0xff0000), r16(0xff0002),
-    r16(0xff0004), r16(0xff0100), r16(0xff013a), r16(0xff10e8),
+    r16(0xff0004), r16(0xff0100), r16(0xff0102), r16(0xff013a), r16(0xff10e8),
     r16(0xff12f4), r16(0xff0034), data or ""))
   events:flush()
 end
@@ -128,8 +133,32 @@ install_word_tap(0xff0000, "OUTER")
 install_word_tap(0xff0002, "PHASE")
 install_word_tap(0xff0004, "SUBPHASE")
 install_word_tap(0xff0100, "LIVES")
+install_word_tap(0xff0102, "RESERVE_LIVES")
 install_word_tap(0xff10e8, "PLAYER_STATE")
 install_word_tap(0xff12f4, "DEATH_STEP")
+
+local decrement_pc = tonumber(os.getenv("FINAL_LIFE_DECREMENT_PC") or "", 16)
+if decrement_pc then
+  assert(machine.debugger and debugger_log,
+    "FINAL_LIFE_DECREMENT_PC requires -debug -debugger none")
+  cpu.debug:bpset(decrement_pc, "1",
+    'printf "FINAL_LIFE_DECREMENT,%d,%X,%X\\n",frame,w@ff0100,w@ff0102; g')
+end
+
+local function drain_decrement_log()
+  if not debugger_log then return end
+  for index = debugger_log_index + 1, #debugger_log do
+    local line = tostring(debugger_log[index])
+    local hit_frame, active, reserve = line:match("FINAL_LIFE_DECREMENT,([^,]+),([^,]+),([^,]+)")
+    if hit_frame then
+      decrement_writer_hits = decrement_writer_hits + 1
+      snapshot_line("ACTIVE_LIVES_DECREMENT_WRITER",
+        string.format("hit=%d debugger_frame=%s before=%s/%s",
+          decrement_writer_hits, hit_frame, active, reserve))
+    end
+  end
+  debugger_log_index = #debugger_log
+end
 
 -- Observe only VDP register writes.  The RG-015 latch is consumed by the
 -- completed publication event; this proves that no display-enable occurs
@@ -176,8 +205,9 @@ local function finish(result, reason)
     gameplay_seen and "YES" or "NO", death_entries, final_armed_frame))
   out:write(string.format("pc=%06X\nsp=%08X\nouter=%04X\nphase=%04X\nsubphase=%04X\n",
     reg("PC") & 0xffffff, reg("SP"), r16(0xff0000), r16(0xff0002), r16(0xff0004)))
-  out:write(string.format("lives=%04X\nhp=%04X\nplayer_state=%04X\ndeath_step=%04X\nsession=%04X\n",
-    r16(0xff0100), r16(0xff013a), r16(0xff10e8), r16(0xff12f4), r16(0xff0034)))
+  out:write(string.format("lives=%04X\nreserve_lives=%04X\nhp=%04X\nplayer_state=%04X\ndeath_step=%04X\nsession=%04X\ndecrement_writer_hits=%d\n",
+    r16(0xff0100), r16(0xff0102), r16(0xff013a), r16(0xff10e8), r16(0xff12f4),
+    r16(0xff0034), decrement_writer_hits))
   local ready_death_count, post_ready_blank_count = 0, 0
   for _ in pairs(ready_visible_deaths) do ready_death_count = ready_death_count + 1 end
   for _ in pairs(post_ready_blank_deaths) do post_ready_blank_count = post_ready_blank_count + 1 end
@@ -210,10 +240,12 @@ end
 
 emu.register_frame_done(function()
   frame = frame + 1
+  drain_decrement_log()
   drive_inputs()
 
   local outer, phase, subphase = r16(0xff0000), r16(0xff0002), r16(0xff0004)
   local lives, player_state = r16(0xff0100), r16(0xff10e8)
+  local reserve_lives = r16(0xff0102)
   local latch = r8(symbols.genesistan_presentation_readiness)
   local ready_state = r16(0xff13aa)
   -- RG-015's only stable visibility states are NORMAL (0, display on) and
@@ -230,6 +262,11 @@ emu.register_frame_done(function()
     snapshot_line("STATE", tuple)
     last_tuple = tuple
     last_transition_frame = frame
+  end
+  if lives ~= last_lives_value or reserve_lives ~= last_reserve_lives_value then
+    snapshot_line("LIFE_VALUES_CHANGE", string.format("previous=%04X/%04X current=%04X/%04X",
+      last_lives_value & 0xffff, last_reserve_lives_value & 0xffff, lives, reserve_lives))
+    last_lives_value, last_reserve_lives_value = lives, reserve_lives
   end
   if outer == 2 and phase == 3 then gameplay_seen = true end
   local previous_player_state = last_player_state
@@ -276,8 +313,8 @@ emu.register_frame_done(function()
      blank_seen_for_death[death_entries] and
      ready_visible_deaths[death_entries] and post_ready_blank_deaths[death_entries] and
      outer == 2 and phase == 3 and not ready_active and player_state == 3 and display_on then
-    local restart = string.format("frame=%d state=%04X x=%04X y=%04X sel=%04X/%04X scene=%02X pending=%02X palette=%02X body=%04X emitted=%04X",
-      frame, player_state, r16(0xff10be), r16(0xff10c0), r16(0xff1244), r16(0xff1246),
+    local restart = string.format("frame=%d lives=%04X reserve=%04X state=%04X x=%04X y=%04X sel=%04X/%04X scene=%02X pending=%02X palette=%02X body=%04X emitted=%04X",
+      frame, lives, reserve_lives, player_state, r16(0xff10be), r16(0xff10c0), r16(0xff1244), r16(0xff1246),
       r8(symbols.genesistan_current_scene_id), r8(symbols.genesistan_scene_present_pending),
       r8(symbols.palette_pending), r16(symbols.native_player_body_count),
       r16(symbols.pc090oj_emitted_count))
@@ -312,8 +349,8 @@ emu.register_frame_done(function()
 
   local pc = reg("PC") & 0xffffff
   if final_armed_frame >= 0 or (frame % 60) == 0 then
-    frames:write(string.format("%d\t%06X\t%08X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%s\t%02X\t%04X\t%02X\t%02X\t%02X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\n",
-      frame, pc, reg("SP"), outer, phase, subphase, lives, r16(0xff013a), player_state,
+    frames:write(string.format("%d\t%06X\t%08X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%s\t%02X\t%04X\t%02X\t%02X\t%02X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\n",
+      frame, pc, reg("SP"), outer, phase, subphase, lives, reserve_lives, r16(0xff013a), player_state,
       r16(0xff12f4), r16(0xff0034), display_on and "ON" or "OFF", latch, ready_state,
       r8(symbols.genesistan_current_scene_id), r8(symbols.genesistan_scene_present_pending),
       r8(symbols.palette_pending), r16(symbols.native_player_body_count),

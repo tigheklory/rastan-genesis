@@ -56693,3 +56693,15 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0174
 * Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0175_build0578_scene_reseed_legacy_retirement_header_x3_candidate.md`.
 
 TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0175
+
+---
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0178 — Build 0578 R2 apparent infinite-lives diagnosis (Cody, 2026-11-23)
+
+* Resumed branch `rastan-direct-proposal` at HEAD `064292732fc0864aa4d6cfcf392f8758d67c1a37`, counter 578, and reused the interrupted 0176 canonical/invincible proof and natural Round-2 diagnostic work. Waterfall work performed: NONE.
+* Canonical Build 0578 Round-1 control and natural Round-2 test both executed original arcade `$03A200` / runtime Genesis `$03A400` three times. Both produced active `$0100` `3 -> 2 -> 1 -> 0`, reserve `$0102` `2 -> 1 -> 0`, two non-final respawns without active restoration, then terminal game over.
+* First unexpected R1/R2 semantic divergence: NONE. The R2 observer sees control state one frame before the event-driven reserve/HUD refresh; active lives are already decremented and remain decremented. Infinite lives were not reproduced, so no production root cause or speculative fix is claimed.
+* Extended only reusable MAME diagnostic observers/runners with exact decrement-PC debugger evidence, active/reserve transitions, R2 control-resume events, and a terminal game-over requirement. Production, graphics, native strips, Test 2.0, Palette Composer, and audio changes: NONE.
+* No ROM was built; Build 0579 was not consumed. Counter remains 578. No push. Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0178_r2_infinite_lives_diagnosis.md`.
+
+TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0178

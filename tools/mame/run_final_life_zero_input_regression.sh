@@ -27,6 +27,7 @@ TRACE_DIR="$TRACE_DIR" FINAL_LIFE_SYMBOLS="$SYMBOLS" \
 FINAL_LIFE_MAX_FRAMES=12000 FINAL_LIFE_STALL_FRAMES=1200 \
 timeout 300s mame genesis \
     -cart "$ROM" -video none -sound none -nothrottle -skip_gameinfo \
+    ${FINAL_LIFE_DECREMENT_PC:+-debug -debugger none} \
     -autoboot_script "$SCRIPT" \
     > "$TRACE_DIR/mame_stdout.txt" 2> "$TRACE_DIR/mame_stderr.txt"
 
