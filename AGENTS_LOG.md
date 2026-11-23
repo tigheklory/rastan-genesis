@@ -56705,3 +56705,21 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0175
 * No ROM was built; Build 0579 was not consumed. Counter remains 578. No push. Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0178_r2_infinite_lives_diagnosis.md`.
 
 TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0178
+
+### MAME Exit Summary (2026-11-23 14:00:44)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+---
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0179 — Build 0579 Round-2 repeated extra-life correction (Cody, 2026-11-23)
+
+* Starting state: branch `rastan-direct-proposal`, HEAD `13b610b79cf781a05a8721082b218b3a71f51758`, counter 578. Recorded the authoritative status exactly: `BUILD 0578 ROUND-2 LIVES DEFECT: HUMAN-CONFIRMED / AUTOMATED ROUTE FAILED TO REPRODUCE`. PROMT-ID-0178's zero-input route did not score and therefore never exercised the extra-life writer.
+* Exhaustive original life-word census found seven unique writer instruction PCs capable of touching `A5+0x0100` and four capable of touching `A5+0x0102`, including bounded bulk-copy/cold-zero writers. There is no hidden natural Round-2 life initializer. The only normal-play upward pair is original `$03B798/$03B79C` (Genesis `$03B9C8/$03B9CC`).
+* Proven divergence: retained `$059EE0` advanced the award index and threshold through unrebased absolute arcade-WRAM operands `$0010C10C/$0010C132`, which address cartridge ROM on Genesis. Build 0578 grants a life but leaves index/threshold `0/1000`; subsequent scoring can repeatedly qualify. Build 0579 byte-neutrally rebases `$059EF4`, `$059EFA`, and `$059F16` to `$00FF010C/$00FF0132`; no new lives system or Round-2 special case was added.
+* Focused GENESIS NTSC MAME comparison: identical normal boss score event gives Build 0578 lives `3/2 -> 4/3` while gate remains `0/1000`; Build 0579 gives `3/2 -> 4/3` and advances gate to `1/2000`, preserved through natural Stage Clear/READY/R2 entry. Representative Build 0579 R2 input then produced active `3 -> 2 -> 1 -> 0`, reserve `2 -> 1 -> 0`, and finite game over at frame 7731 with no upward/reset transition.
+* Build 0579 canonical is 3,296,952 bytes, SHA-256 `65a9ba255454e8d6678c8bb4404c1458bd334d8039fcb09f2a4d0b80377cb8db`; complete seven-ROM family produced. Canonical and gameplay-entry gates PASS, header/checksum and `<0x400000` PASS, mandatory GENESIS NTSC MAME trace has no address/bus/illegal/crash exception. The pre-existing phase-epoch diagnostic remains FAIL and is recorded in the consumed ledger. Counter 579. Candidate pending Tighe's real Genesis/Mega EverDrive X3 gameplay acceptance. No push.
+* Waterfall investigation, graphics, native strips, Test 2.0, Palette Composer, and audio changes: NONE. Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0179_round2_life_restore_writer_audit.md`.
+
+TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0179
