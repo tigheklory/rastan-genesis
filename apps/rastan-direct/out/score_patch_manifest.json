@@ -2697,6 +2697,39 @@
       "note": "Build 0386: Flying Demon whole-demon death fix (KF-044 raw-WRAM-literal class, byte-neutral). rec_type-8/9 death-complete 0x44804 routes to 0x44896, where the arcade puts the PAIRED body record A5+0x508 into state 0x0F death (hit-flash +0x3D=1, component_init 0x448B2) after the hittable member A5+0x548 (+0x3F==0, hurtbox index 2 @0x446E4) finishes dying. The lea used the un-rebased arcade WRAM address 0x0010C508, so on Genesis (WRAM 0x10C000->0xFF0000) the body-death write hit ROM/unmapped 0x10C508 and the wingless body survived. Rebase 0x0010C508 -> 0x00FF0508 so the body record (0xFF0508) dies with the wings. Restores the original arcade semantic operation; no Genesis-only lifecycle logic."
     },
     {
+      "kind": "opcode_replace",
+      "arcade_pc": "0x059EF4",
+      "rom_pc": "0x059F82",
+      "original_bytes": "52790010c10c",
+      "original_bytes_shift_adjusted": "",
+      "replacement_bytes": "527900ff010c",
+      "replacement_bytes_template": "527900ff010c",
+      "replacement_bytes_shift_adjusted": "",
+      "note": "PROMT-ID-0179 Round-2 repeated-extra-life correction, source-faithful raw-WRAM address rebase 1/3. The retained arcade award-threshold helper increments the per-player next-award index at A5+0x010C, but its absolute arcade operand 0x0010C10C addresses cartridge ROM on Genesis. Rebase only that operand to mapped WRAM 0x00FF010C; award policy, score comparison, and control flow remain arcade-owned. Intentional 6-to-6 address-contract correction, not a life cap or Round-2 special case."
+    },
+    {
+      "kind": "opcode_replace",
+      "arcade_pc": "0x059EFA",
+      "rom_pc": "0x059F88",
+      "original_bytes": "30390010c10c",
+      "original_bytes_shift_adjusted": "",
+      "replacement_bytes": "303900ff010c",
+      "replacement_bytes_template": "303900ff010c",
+      "replacement_bytes_shift_adjusted": "",
+      "note": "PROMT-ID-0179 Round-2 repeated-extra-life correction, source-faithful raw-WRAM address rebase 2/3. Read the just-advanced next-award index from mapped Genesis WRAM A5+0x010C instead of cartridge ROM before selecting the next arcade BCD threshold. Paired indivisibly with 0x059EF4 and 0x059F16."
+    },
+    {
+      "kind": "opcode_replace",
+      "arcade_pc": "0x059F16",
+      "rom_pc": "0x059FA4",
+      "original_bytes": "33c10010c132",
+      "original_bytes_shift_adjusted": "",
+      "replacement_bytes": "33c100ff0132",
+      "replacement_bytes_template": "33c100ff0132",
+      "replacement_bytes_shift_adjusted": "",
+      "note": "PROMT-ID-0179 Round-2 repeated-extra-life correction, source-faithful raw-WRAM address rebase 3/3. Store the selected next BCD award threshold in mapped Genesis WRAM A5+0x0132 instead of cartridge ROM, preserving the original one-award-per-threshold progression and 0x9999 terminal sentinel. Paired indivisibly with 0x059EF4/0x059EFA; no Genesis-owned lives bookkeeping."
+    },
+    {
       "kind": "relocate_after_shift_operand",
       "arcade_pc": "0x055F8C",
       "arcade_target": "0x0561D6",
@@ -2760,19 +2793,19 @@
       "rom_bytes_written": "207C0005DAD2C0FC0018D0C04EB900074BAE4E75"
     }
   ],
-  "checksum": "0xD49D",
+  "checksum": "0x9861",
   "relocation_map": "/home/tighe/projects/rastan-genesis/apps/rastan-direct/out/startup_common_relocations.json",
   "goal": "Apply rastan-direct spec-driven ROM relocation and opcode patching using the existing postpatch pipeline.",
   "expectations": {
-    "opcode_replace_count": 232
+    "opcode_replace_count": 235
   },
   "patch_counts": {
-    "opcode_replace_and_rom_opcode_replace": 232
+    "opcode_replace_and_rom_opcode_replace": 235
   },
   "build_context": "canonical",
   "genesis_coverage_delta": "0x-55000",
   "invincible_variant": false,
-  "postpatch_expected_opcode_replace_sites": 232,
+  "postpatch_expected_opcode_replace_sites": 235,
   "postpatch_expected_total_genesis_bytes_covered": "0x324EB8",
   "bookmarks_v2_count": 0,
   "bookmarks_v2_applied": [],

@@ -136,7 +136,7 @@ Disassembly of section .data:
      184:	3030 3030      	movew %a0@(30,%d3:w),%d0
      188:	3030 3030      	movew %a0@(30,%d3:w),%d0
      18c:	2020           	movel %a0@-,%d0
-     18e:	0182           	bclr %d0,%d2
+     18e:	c450           	andw %a0@,%d2
      190:	4a20           	tstb %a0@-
      192:	2020           	movel %a0@-,%d0
      194:	2020           	movel %a0@-,%d0
@@ -112272,8 +112272,8 @@ Disassembly of section .data:
    59f74:	0200 000c      	andib #12,%d0
    59f78:	207c 0005 9fac 	moveal #368556,%a0
    59f7e:	2070 0000      	moveal %a0@(0,%d0:w),%a0
-   59f82:	5279 0010 c10c 	addqw #1,0x10c10c
-   59f88:	3039 0010 c10c 	movew 0x10c10c,%d0
+   59f82:	5279 00ff 010c 	addqw #1,0xff010c
+   59f88:	3039 00ff 010c 	movew 0xff010c,%d0
    59f8e:	e348           	lslw #1,%d0
    59f90:	3230 0000      	movew %a0@(0,%d0:w),%d1
    59f94:	3401           	movew %d1,%d2
@@ -112282,7 +112282,7 @@ Disassembly of section .data:
    59f9e:	e14a           	lslw #8,%d2
    59fa0:	e049           	lsrw #8,%d1
    59fa2:	d242           	addw %d2,%d1
-   59fa4:	33c1 0010 c132 	movew %d1,0x10c132
+   59fa4:	33c1 00ff 0132 	movew %d1,0xff0132
    59faa:	4e75           	rts
    59fac:	0005 9fbc      	orib #-68,%d5
    59fb0:	0005 9fc8      	orib #-56,%d5
@@ -1091915,7 +1091915,7 @@ Disassembly of section .data:
   3248d0:	0042 5549      	oriw #21833,%d2
   3248d4:	4c44           	.short 0x4c44
   3248d6:	2000           	movel %d0,%d0
-  3248d8:	3035 3738 0056 	movew %a5@(564543,%d3:w:8),%d0
+  3248d8:	3035 3739 0056 	movew %a5@(564543,%d3:w:8)@(0),%d0
   3248de:	4543 
   3248e0:	544f           	addqw #2,%sp
   3248e2:	5200           	addqb #1,%d0

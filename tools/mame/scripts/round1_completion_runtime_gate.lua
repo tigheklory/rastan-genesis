@@ -16,6 +16,10 @@ local route = os.getenv("R1C_ROUTE") or "direct"
 local max_frames = tonumber(os.getenv("R1C_MAX_FRAMES") or "24000")
 local finish_facing = os.getenv("R1C_FINISH_FACING") or "alternating"
 local r2_lives_trace = os.getenv("R1C_R2_LIVES_TRACE") == "1"
+local r2_gameplay_input_frames = tonumber(os.getenv("R1C_R2_GAMEPLAY_INPUT_FRAMES") or "1800")
+local r2_gameplay_hp_assist = os.getenv("R1C_R2_GAMEPLAY_HP_ASSIST") == "1"
+local r2_scoring_only = os.getenv("R1C_R2_SCORING_ONLY") == "1"
+local award_regression_seed = os.getenv("R1C_AWARD_REGRESSION_SEED") == "1"
 assert(finish_facing == "alternating" or finish_facing == "left" or finish_facing == "right",
   "R1C_FINISH_FACING must be alternating, left, or right")
 
@@ -123,19 +127,27 @@ local r2_last_active_lives = -1
 local r2_last_reserve_lives = -1
 local r2_control_resumes = 0
 local lives_decrement_hits = 0
+local life_writer_hits = 0
+local r2_last_score = -1
+local r2_last_award_index = -1
+local r2_last_award_threshold = -1
+local last_end_state_for_lives = -1
+local award_seeded = false
 local lives_debugger_log = machine.debugger and machine.debugger.consolelog or nil
 local lives_debugger_log_index = lives_debugger_log and #lives_debugger_log or 0
 if r2_lives_trace then
   lives_events = assert(io.open(outdir .. "/r2_lives.tsv", "w"))
-  lives_events:write("frame\tevent\tpc\tround\tstage\tactive_lives\treserve_lives\thp\tplayer_state\tdeath_step\tdata\n")
+  lives_events:write("frame\tevent\tpc\tround\tstage\tactive_lives\treserve_lives\tscore_bcd\taward_index\taward_threshold\thp\tplayer_state\tdeath_step\tfrontend_state\tfrontend_substate\tdata\n")
 end
 
 local function log_lives(event, data)
   if not lives_events then return end
-  lives_events:write(string.format("%d\t%s\t%06X\t%02X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%s\n",
+  local score_bcd = (r8(A5 + 0x011c) << 16) | (r8(A5 + 0x011d) << 8) | r8(A5 + 0x011e)
+  lives_events:write(string.format("%d\t%s\t%06X\t%02X\t%04X\t%04X\t%04X\t%06X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%04X\t%s\n",
     frame, event, cpu.state["PC"].value & 0xffffff, round(), stage(),
-    r16(A5 + 0x0100), r16(A5 + 0x0102), r16(A5 + 0x013a),
-    r16(A5 + 0x10e8), r16(A5 + 0x12f4), data or ""))
+    r16(A5 + 0x0100), r16(A5 + 0x0102), score_bcd,
+    r16(A5 + 0x010c), r16(A5 + 0x0132), r16(A5 + 0x013a),
+    r16(A5 + 0x10e8), r16(A5 + 0x12f4), r16(A5 + 0x0002), r16(A5 + 0x0004), data or ""))
   lives_events:flush()
 end
 
@@ -158,6 +170,12 @@ if r2_lives_trace then
     "R1C_LIVES_DECREMENT_PC requires -debug -debugger none")
   cpu.debug:bpset(decrement_pc, "1",
     'printf "R2_LIVES_DECREMENT,%d,%X,%X\\n",frame,w@ff0100,w@ff0102; g')
+  for entry in string.gmatch(os.getenv("R1C_LIFE_WRITER_PCS") or "", "[^,]+") do
+    local name, address = entry:match("^([^=]+)=([0-9A-Fa-f]+)$")
+    assert(name and address, "bad R1C_LIFE_WRITER_PCS entry " .. entry)
+    cpu.debug:bpset(tonumber(address, 16), "1", string.format(
+      'printf "R2_LIFE_WRITER,%s,%%d,%%X,%%X,%%X,%%X,%%X\\n",frame,w@ff0100,w@ff0102,w@ff010c,w@ff0132,l@ff011c; g', name))
+  end
 end
 
 local function drain_lives_debugger_log()
@@ -170,6 +188,14 @@ local function drain_lives_debugger_log()
       log_lives("ACTIVE_LIVES_DECREMENT_WRITER",
         string.format("hit=%d debugger_frame=%s before=%s/%s",
           lives_decrement_hits, hit_frame, active, reserve))
+    end
+    local writer, writer_frame, active, reserve, award_index, threshold, score =
+      line:match("R2_LIFE_WRITER,([^,]+),([^,]+),([^,]+),([^,]+),([^,]+),([^,]+),([^,]+)")
+    if writer_frame then
+      life_writer_hits = life_writer_hits + 1
+      log_lives("LIFE_WRITER_" .. writer,
+        string.format("hit=%d debugger_frame=%s before=%s/%s index=%s threshold=%s score=%s",
+          life_writer_hits, writer_frame, active, reserve, award_index, threshold, score))
     end
   end
   lives_debugger_log_index = #lives_debugger_log
@@ -440,6 +466,16 @@ emu.register_frame_done(function()
     -- assert the ROM's invincibility gate or alter lives.  Assistance ends as
     -- soon as the boss scene ends, before Stage Clear / Round-2 initialization.
     if r2_lives_trace then p:write_u16(A5 + 0x013a, 0x1800) end
+    if award_regression_seed and not award_seeded then
+      -- Controlled threshold-path regression only: retain the arcade's genuine
+      -- first 0x1000 BCD threshold/index state, seed score to 000990, and let
+      -- the next retained boss score event invoke FUN_0003b726 normally.
+      p:write_u8(A5 + 0x011c, 0x00)
+      p:write_u8(A5 + 0x011d, 0x09)
+      p:write_u8(A5 + 0x011e, 0x90)
+      award_seeded = true
+      log_lives("AWARD_REGRESSION_SCORE_SEED", "score=000990;threshold_state_unmodified")
+    end
     local phase = frame % 360
     -- Keep traversing both directions so the automated fighter can reach the
     -- boss.  The directed modes bias the final orientation without pinning
@@ -455,14 +491,25 @@ emu.register_frame_done(function()
     sample_torches()
     sample_boss_scene()
   elseif r2_lives_trace and round() >= 2 then
-    key("P1 Right", false); key("P1 Left", false)
-    key("P1 Up", false); key("P1 B", false); key("P1 C", false)
+    local elapsed = r2_gameplay_frame >= 0 and (frame - r2_gameplay_frame) or 0
+    local representative = r2_gameplay_frame >= 0 and elapsed < r2_gameplay_input_frames
+    if representative and r2_gameplay_hp_assist then p:write_u16(A5 + 0x013a, 0x1800) end
+    local phase = elapsed % 300
+    key("P1 Right", representative and phase < 240)
+    key("P1 Left", representative and phase >= 240)
+    key("P1 Up", representative and (elapsed % 240) < 80)
+    key("P1 B", representative and (elapsed % 20) < 10)
+    key("P1 C", representative and (elapsed % 40) < 20)
   else
     key("P1 Right", false); key("P1 Left", false)
     key("P1 Up", false); key("P1 B", false); key("P1 C", false)
   end
 
   local state = r16(A5 + 0x13aa)
+  if r2_lives_trace and state ~= last_end_state_for_lives then
+    last_end_state_for_lives = state
+    log_lives("ROUND_CONTROLLER_STATE", string.format("state=%04X", state))
+  end
   if (state >= 9 and state <= 13) or scene() == 2 then
     if not end_entry then end_entry = true; log("ENDROUND_ENTRY") end
     if state >= 9 and state <= 13 then
@@ -495,12 +542,18 @@ emu.register_frame_done(function()
       r2_last_player_state = r16(A5 + 0x10e8)
       r2_last_active_lives = r16(A5 + 0x0100)
       r2_last_reserve_lives = r16(A5 + 0x0102)
-      log_lives("ROUND2_GAMEPLAY", "boss_hp_assistance=OFF")
+      r2_last_score = (r8(A5 + 0x011c) << 16) | (r8(A5 + 0x011d) << 8) | r8(A5 + 0x011e)
+      r2_last_award_index = r16(A5 + 0x010c)
+      r2_last_award_threshold = r16(A5 + 0x0132)
+      log_lives("ROUND2_GAMEPLAY", "boss_hp_assistance=OFF;r2_gameplay_hp_assist=" ..
+        (r2_gameplay_hp_assist and "ON" or "OFF"))
     end
   end
   if r2_lives_trace and r2_gameplay_frame >= 0 then
     local player_state = r16(A5 + 0x10e8)
     local active_lives, reserve_lives = r16(A5 + 0x0100), r16(A5 + 0x0102)
+    local score = (r8(A5 + 0x011c) << 16) | (r8(A5 + 0x011d) << 8) | r8(A5 + 0x011e)
+    local award_index, award_threshold = r16(A5 + 0x010c), r16(A5 + 0x0132)
     if player_state == 8 and r2_last_player_state ~= 8 then
       r2_death_entries = r2_death_entries + 1
       log_lives("R2_DEATH_ENTRY", string.format("count=%d", r2_death_entries))
@@ -510,6 +563,13 @@ emu.register_frame_done(function()
         string.format("previous=%04X/%04X current=%04X/%04X",
           r2_last_active_lives, r2_last_reserve_lives, active_lives, reserve_lives))
       r2_last_active_lives, r2_last_reserve_lives = active_lives, reserve_lives
+    end
+    if score ~= r2_last_score or award_index ~= r2_last_award_index or award_threshold ~= r2_last_award_threshold then
+      log_lives("R2_SCORE_AWARD_STATE_CHANGE",
+        string.format("previous=%06X/%04X/%04X current=%06X/%04X/%04X",
+          r2_last_score, r2_last_award_index, r2_last_award_threshold,
+          score, award_index, award_threshold))
+      r2_last_score, r2_last_award_index, r2_last_award_threshold = score, award_index, award_threshold
     end
     if r2_death_entries > r2_control_resumes and player_state >= 1 and player_state <= 3 and
        not (r2_last_player_state >= 1 and r2_last_player_state <= 3) then
@@ -521,6 +581,9 @@ emu.register_frame_done(function()
   if route == "direct" and round2 and torches_seen and torch_changes >= 3 then
     finish("DIRECT_R1S3_COMPLETE")
   elseif route == "natural" and round2 and boss_scene_converged and not r2_lives_trace then finish("ROUND2")
+  elseif r2_scoring_only and r2_gameplay_frame >= 0 and
+      frame - r2_gameplay_frame >= r2_gameplay_input_frames then
+    finish("ROUND2_SCORING_WINDOW_COMPLETE")
   elseif r2_lives_trace and r2_death_entries >= 3 and r16(A5 + 0x0100) == 0 and
       r16(A5 + 0x0002) == 4 and (r16(A5 + 0x0004) == 5 or r16(A5 + 0x0004) == 6) then
     finish("ROUND2_LIVES_COMPLETE")
