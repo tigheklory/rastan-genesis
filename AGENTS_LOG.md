@@ -56723,3 +56723,21 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0178
 * Waterfall investigation, graphics, native strips, Test 2.0, Palette Composer, and audio changes: NONE. Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0179_round2_life_restore_writer_audit.md`.
 
 TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0179
+
+### MAME Exit Summary (2026-11-23 18:56:51)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+---
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181 — Build 0580 R2 boss repair and open R2-S2 crusher result (Cody, 2026-11-24)
+
+* Started at HEAD `c8b1c05b168f792a123f5ea030c02a6a55bca407`, counter 579; PROMT-ID-0180 had changed nothing. Protected all three Build-0579 extra-life WRAM corrections.
+* Corrected five source-proven Round-2 scripted-hazard marker stores from obsolete absolute arcade WRAM to their exact retained A5-relative cells. This correction is real but insufficient: Tighe reports the R2-S2 crusher/spiked traps are **NOT fixed**, so that defect remains OPEN and no complete lifecycle claim is made.
+* Fixed the R2 boss at original `$04CC2C`: the per-round dispatcher now reads retained `A5+$0118` instead of obsolete absolute `$10C118`, restoring the original `$04D110` Round-2 controller path without authored AI, coordinates, death, or completion state.
+* Tighe human-verified Build 0580: boss moves, fight functions, boss can be defeated, Stage Clear executes, and `ROUND 3 READY` is reached. Boss palette remains separate and unchanged.
+* Build 0580 canonical is 3,296,952 bytes, SHA-256 `1841a1b476672eb52531714740e8499a7ac1e69b007d8b715af1d325deb3bb22`; complete seven-ROM family plus R2-S2/R2-S3 direct derivatives produced. Canonical/gameplay-entry/header/checksum gates pass and mandatory Genesis NTSC MAME has zero exceptions. Counter 580. No push.
+* Palette, Palette Composer, Test 2.0 decisions, audio, waterfall, and native-strip code: NONE. Source commit `8e7c65fda43f193f3c9908676ae2d5905468a8f4`. Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181_r2s2_crusher_and_r2_boss_gameplay_repair.md`.
+
+TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181

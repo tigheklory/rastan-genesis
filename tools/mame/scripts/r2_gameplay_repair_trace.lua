@@ -9,6 +9,7 @@ local td = assert(os.getenv("TRACE_DIR"))
 local mode = os.getenv("R2_REPAIR_MODE") or "crusher"
 local platform = os.getenv("R2_REPAIR_PLATFORM") or "genesis"
 local force_trap = os.getenv("R2_REPAIR_FORCE_TRAP") == "1"
+local force_trap_phase = tonumber(os.getenv("R2_REPAIR_FORCE_TRAP_PHASE") or "1")
 local maxf = tonumber(os.getenv("MAX_FRAMES") or "8000")
 local out = assert(io.open(td .. "/events.tsv", "w"))
 local A5 = platform == "arcade" and 0x0010c000 or 0x00ff0000
@@ -34,12 +35,14 @@ local function actor(off)
     r8(A5+off+0x3a), r8(A5+off+0x3d), r8(A5+off+0x20))
 end
 local function row(event)
-  out:write(string.format("%d\t%s\tpc=%06X\trec=%04X\tgroup=%04X\tphase288=%04X\tphase28A=%04X\tboss=%04X,%04X,%04X,%04X,%04X,%04X,%04X\tplayer=%04X,%04X,%04X\t%s\t%s\t%s\t%s\t%s\n",
+  out:write(string.format("%d\t%s\tpc=%06X\trec=%04X\tgroup=%04X\tphase288=%04X\tphase28A=%04X\tboss=%04X,%04X,%04X,%04X,%04X,%04X,%04X\tplayer=%04X,%04X,%04X\tmarkers=%02X,%02X,%02X,%02X,%02X\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n",
     frame, event, cpu.state["PC"].value & 0xffffff, r16(A5+0x13e), r16(A5+0x10cc),
     r16(A5+0x288), r16(A5+0x28a), r16(A5+0x13ac), r16(A5+0x13ae),
     r16(A5+0x13b0), r16(A5+0x13ba), r16(A5+0x272), r16(A5+0x2a2),
     r16(A5+0x2a6), r16(A5+0x10be), r16(A5+0x10c0),
-    r16(A5+0x10e8), actor(0x348), actor(0x388), actor(0x3c8), actor(0x408), actor(0x708)))
+    r16(A5+0x10e8), r8(A5+0x3930), r8(A5+0x3940), r8(A5+0x3950),
+    r8(A5+0x3158), r8(A5+0x3578), actor(0x348), actor(0x388),
+    actor(0x3c8), actor(0x408), actor(0x448), actor(0x488), actor(0x708)))
   out:flush()
 end
 local function observe(pc, name)
@@ -48,21 +51,24 @@ local function observe(pc, name)
 end
 
 if platform == "genesis" then
-  -- Current Build-0579 address-map correlations for retained arcade routines.
-  observe(0x04b06a, "ARC_4AE62_R2_DRIVER")
-  observe(0x04b122, "ARC_4AF1A_TRAP_CTL")
+  -- Build-specific correlations are updated after the canonical address map is
+  -- regenerated.  State sampling below does not depend on these observers.
+  observe(0x04641a, "ARC_46216_R2_TRAP_CTL")
   observe(0x045534, "ARC_45330_BOSS_TRIGGER_CALLER")
   observe(0x0446a2, "ARC_4449E_BOSS_CREATE")
   observe(0x040dae, "ARC_40BAA_ACTOR_DISPATCH")
+  observe(0x04ce2a, "ARC_4CC2C_BOSS_ROUND_DISPATCH")
+  observe(0x04d30c, "ARC_4D110_R2_BOSS_UPDATE")
   observe(0x047348, "ARC_47140_GROUND_ENGINE")
   observe(0x0449f4, "ARC_447F0_ACTIVATE_DEATH")
-  observe(0x046bec, "ARC_469E8_TRANSITION")
+  observe(0x046be2, "ARC_469E8_TRANSITION")
 else
-  observe(0x04ae62, "ARC_4AE62_R2_DRIVER")
-  observe(0x04af1a, "ARC_4AF1A_TRAP_CTL")
+  observe(0x046216, "ARC_46216_R2_TRAP_CTL")
   observe(0x045330, "ARC_45330_BOSS_TRIGGER_CALLER")
   observe(0x04449e, "ARC_4449E_BOSS_CREATE")
   observe(0x040baa, "ARC_40BAA_ACTOR_DISPATCH")
+  observe(0x04cc2c, "ARC_4CC2C_BOSS_ROUND_DISPATCH")
+  observe(0x04d110, "ARC_4D110_R2_BOSS_UPDATE")
   observe(0x047140, "ARC_47140_GROUND_ENGINE")
   observe(0x0447f0, "ARC_447F0_ACTIVATE_DEATH")
   observe(0x0469e8, "ARC_469E8_TRANSITION")
@@ -90,7 +96,7 @@ emu.register_frame_done(function()
     local t=frame-appeared
     if force_trap and mode == "crusher" and t >= 30 and t <= 31 then
       p:write_u16(A5+0x10cc, 11)
-      p:write_u16(A5+0x288, 1)
+      p:write_u16(A5+0x28a, force_trap_phase)
       row("HOST_ARM_TRAP_CONTROLLER")
     end
     key("P1 Right", true)
