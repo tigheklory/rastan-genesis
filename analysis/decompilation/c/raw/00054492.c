@@ -10,7 +10,8 @@
  *   0x5BD40[0..74]      : 75 word OFFSETS (relative to 0x5BD40), range 0x0096..0x070C.
  *   0x5BD40 + offset    : piece pool; the composer reads exactly 4 pieces (d2=4 fixed loop).
  *   piece record = 6 bytes: [tile:word][xoff:sbyte][yoff:sbyte][control:word].
- *   A piece with tile==0 emits a blank sprite (control 3, zeros). Player bodies use 3 visible cells
+ *   A piece with tile==0 emits a blank sprite (control 3, zeros) without advancing the source.
+ *   Player bodies use 3 visible cells
  *   (head at y=-32, two body cells at y=-16) + 1 blank; a few slots use up to 4 visible cells.
  *   All 75 slots decoded in analysis/actor_decompilation/h24_player_frame_cells.tsv (73 distinct).
  *
@@ -61,7 +62,7 @@ void body_compose_54492(void)
     const unsigned char *p = &MC[0x5BD40 + offset];
     short *out = SAT_STAGE;
     int flip = (A5[0x1114/2] != 2);
-    for (int i = 0; i < 4; ++i, p += 6) {
+    for (int i = 0; i < 4; ++i) {
         unsigned short tile = (p[0] << 8) | p[1];
         if (tile == 0) { *out++ = 3; *out++ = 0; *out++ = 0; *out++ = 0; continue; }
         unsigned short ctrl = (p[4] << 8) | p[5];
@@ -73,6 +74,7 @@ void body_compose_54492(void)
         *out++ = (short)tile;                                    /* tile/cell */
         if (flip) xoff = -xoff - 16;
         *out++ = (short)((xoff + A5[0x10BE/2]) & 0x1FF);         /* screen X */
+        p += 6;
     }
     /* weapon overlay: table by A5+0x12FA (1->0x5CD8A, 4->0x5D068, 2->0x5D346, else 0x5D666) */
 }

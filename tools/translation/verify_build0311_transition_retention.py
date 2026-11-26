@@ -40,15 +40,19 @@ def main() -> int:
     # packages, and the Segment-10 -> 11 / record-12 -> 13 overlaps. Adding the third Round-2 stable
     # epoch appends one stable package, so the Round-1 transition-overlap package ids shift +1
     # (8,9,10,11 -> 9,10,11,12); the Round-1 stable epochs 0-5 and their record->epoch mapping are
-    # unchanged. Round-1 record native maps remain byte-identical to the Build-0560 baseline.
-    assert const["FG_BOUNDARY_EPOCHS"] == 9
-    assert const["FG_BOUNDARY_PACKAGES"] == 13
+    # unchanged. PROMT-ID-0183 appends two Round-3 epochs, shifting the four
+    # Round-1 overlap package ids to 11..14. Round-1 record native maps remain
+    # byte-identical to the Build-0560 baseline.
+    assert const["FG_BOUNDARY_EPOCHS"] == 11
+    assert const["FG_BOUNDARY_PACKAGES"] == 15
     assert const["FG_BOUNDARY_TRANSITION_HANDOFF_COLUMN"] == 45
     assert len(binary) == const["FG_BOUNDARY_BINARY_LEN"]
     assert report["record_to_epoch"] == ([0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4] +
-                                          [5] * 7 + [6] * 10 + [7] * 6 + [8] * 7)
-    assert report["record_to_package"] == ([0, 0, 0, 9, 10, 2, 2, 2, 2, 2, 2, 11, 3, 12, 4, 4] +
-                                            [5] * 7 + [6] * 10 + [7] * 6 + [8] * 7)
+                                          [5] * 7 + [6] * 10 + [7] * 6 + [8] * 7 +
+                                          [9] * 13 + [10] * 10)
+    assert report["record_to_package"] == ([0, 0, 0, 11, 12, 2, 2, 2, 2, 2, 2, 13, 3, 14, 4, 4] +
+                                            [5] * 7 + [6] * 10 + [7] * 6 + [8] * 7 +
+                                            [9] * 13 + [10] * 10)
 
     layout = {item["package"]: item for item in report["binary_contract"]["package_layout"]}
 
@@ -160,7 +164,7 @@ def main() -> int:
             assert gate["margin"] == margin
             assert gate["incoming_only_required_patterns"] == incoming_only
 
-    print("BUILD0311_TRANSITION_GATE PASS: nine stable epochs (6 R1 + 3 R2); rope/waterfall "
+    print("BUILD0311_TRANSITION_GATE PASS: eleven stable epochs (6 R1 + 3 R2 + 2 R3); rope/waterfall "
           "retention held; R1 transition peaks <= 676; R1 record->epoch unchanged; "
           "missing=0; collisions=0")
     return 0

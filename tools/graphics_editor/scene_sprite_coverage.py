@@ -36,6 +36,11 @@ OUT = ROOT / "build/palette_export/scene_sprite_coverage.json"
 ROSTER_SCENES = {
     "PAL-R2-S1-PLANEA-OUTDOOR": "round2_phase1",
     "PAL-R2-S3-PLANEA-BOSS": "round2_boss",
+    # PROMT-ID-0190: Round-3 rosters (server.py r3_field_usages / r3_castle_usages / r3_boss_usages),
+    # anchored to the round3_* dynamic captures + field schedule 0x4A104 + scripted-enemy 0188 evidence.
+    "PAL-R3-S1-PLANEA-OUTDOOR": "round3_phase1",
+    "PAL-R3-S2-PLANEA-CASTLE": "round3_castle",
+    "PAL-R3-S3-PLANEA-BOSS": "round3_boss",
 }
 
 BLOCKER = ("per-scene spawn markers not enumerated — blocked on the A5+0x10D000 collision-record "

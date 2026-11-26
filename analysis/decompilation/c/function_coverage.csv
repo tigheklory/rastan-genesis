@@ -18,8 +18,8 @@ arcade_pc,raw_file,semantic_file,status,provenance,original_export_present,confi
 00004cd50,raw/00004cd50.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,batch/group creator
 000427b2,raw/000427b2.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,off-screen retire
 00040ccc,raw/00040ccc.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"polymorphic state 0x0F: default 0x0A73 ordinary death -> conditional in-place 0x0A5A family-12 reward; +0x39 0x0275 burst child; +0x03 alternate"
-00047140,raw/00047140.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,ground engine (states 3-0C
-0004684e,raw/0004684e.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,state 0x11 boss component
+00047140,raw/00047140.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0201: ground selectors for all seven R3-S1 field families and existing family 2"
+0004684e,raw/0004684e.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0201: state-17 special motion and exact family-8 selector table at 0468C8"
 0004375c,raw/0004375c.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,H5 states 0x13/0x14
 00043840,raw/00043840.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,H5 state 0x15 (owns base 0x0179 @0x438B6)
 00043ae6,raw/00043ae6.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,H5 state 0x16
@@ -109,16 +109,16 @@ arcade_pc,raw_file,semantic_file,status,provenance,original_export_present,confi
 00054fa4,raw/00054b1e.c,rastan_player_items.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"H18: types 11/12 ENERGY_DRAIN (A5+0x013A -=; defense A5+0x1366)"
 00055004,raw/00054b1e.c,rastan_player_items.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"H18: type-13 ENERGY_SET full (A5+0x013A=0x3000)"
 0004495a,raw/0004495a.c,rastan_player_items.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"H18: actor->A5+0x12C8 event-type; rec_type12 pickup ->1/2/3 (+0x25), else 0"
-0003a008,raw/0003a008.c,rastan_execution_spine.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H21: L5/VBlank ISR engine spine; acks 0x350008, gates actor update 0x41f30 on A5+0x02/0x00/0x1394, runs 5 pre-frame subsystems, dispatches 8-state table @0x3a06c"
+0003a008,raw/0003a008.c,rastan_execution_spine.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H21: L5/VBlank ISR engine spine; acks 0x350008, gates pre-dispatch scroll and palette service 0x41f30 on A5+0x02/0x00/0x1394, runs 5 pre-frame subsystems, dispatches 8-state table @0x3a06c"
 0003a080,raw/0003a008.c,rastan_execution_spine.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H21: main idle loop (jsr 0x510c6; bra self) - game is interrupt-driven"
 00050248,raw/00050248.c,rastan_world_progression.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"H22: progression selector; A5+0x1242->0x5073A->A5+0x013E; round-bound table 0x502AC {0x16,0x2D,0x44,0x5B,0x72,0x89}->A5+0x1360; A5+0x013E->0x507C5->A5+0x1386; 0x3951C+scene*12->A5+0x10FC (Ghidra-unlisted region, not in census denominator)"
-00055c4a,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H22: PC080SN column-stream advance; saves descriptor A5+0x10FC->0x1126, streams via 0x55c5e, scroll col A5+0x10F6++"
-00055c5e,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H22: PC080SN stream setup; dest A5+0x10F8, src [0x10D100], hdr [0x10D104] -> 0x55c7a"
-00055c7a,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H22: PC080SN 64-row column copy; tile=layout[row*32+col*2]; name-table dest stride +0xFE (visual sibling of collision producer 0x559B2)"
+00055c4a,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Publish a Layer B column and advance the descriptor counters.
+00055c5e,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Save the long Layer B destination after publication.
+00055c7a,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Write attr and tile for each of 64 rows with a 256-byte destination stride.
 000557ba,raw/000557ba.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H23: FG vertical Y-scroll dispatcher; accum A5+0x10B8 limit 160; sub-row A5+0x10B2 (8px)->stream row 0x406A4; DOWN A5+0x10AE-=step &0x1FF mode3"
 00055854,raw/000557ba.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H23: FG Y-scroll UP branch; A5+0x10AE+=step &0x1FF; mode2; stream row up 0x406A4; bit7 flag when accumulator<0"
-00055ab4,raw/00055ab4.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H23: PC080SN scroll commit; A5+0x10EC->0xC40000 (X), A5+0x10AE->0xC40002 (Y), A5+0x10EE->0xC20000"
-00055b3c,raw/00055ab4.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"H23: FG X-scroll update (half-rate via 0x10F0 fraction); A5+0x10EC-=half &0x1FF; column stream 0x55C4A"
+00055ab4,raw/00055ab4.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Commit Layer B X/Y from A5+$10EC/$10EE and Layer A X/Y from $10AE/$10B0.
+00055b3c,raw/00055ab4.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Half-rate Layer B forward X. Publish from the gated column accumulator.
 000504fa,raw/000504fa.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"RG-012: exact 12-byte scene-scroll record at 0x50850[A5+0x013E]; initializes six retained word fields including paired 0x10AE/0x10EC and 0x10B0/0x10EE"
 000539c2,raw/000539c2.c,rastan_world_scroll.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"H23: vertical clamp controller; keeps player screen-Y A5+0x10BE in band [32,304] center 80 (hard-coded 0x539A0/0x539E0/0x53A0C); sets step A5+0x10D8 + flags A5+0x10D0 (Ghidra-unlisted)"
 00051880,raw/000539c2.c,rastan_world_scroll.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"H23: scroll step dispenser; pending A5+0x1266(up)/0x1268(down) capped at 4px/frame -> A5+0x10DC; calls 0x539c2/0x53956 (Ghidra-unlisted)"
@@ -146,7 +146,7 @@ arcade_pc,raw_file,semantic_file,status,provenance,original_export_present,confi
 00056032,raw/0005607c.c,rastan_attract_item_description.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"ATTRACT item-desc page builds: 0x56032 writes text 0x5672A at C00828 (row4 col10); 0x56056 writes 0x5697E at C00028 (physical row0 col10) after 12 crossings; shared writer 0x563A6 + icon copy 0x56114"
 00056114,raw/0005607c.c,rastan_attract_item_description.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"copy item-icon PC090OJ 8-byte sprite descriptor records (4 words each) from ROM table to object RAM until first word 0xFFFF"
 0004205c,,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"RG-007: airborne camera-relative tracking actor_airborne_camera_track_4205c — |cameraX+96 - actorX+96| (mod 512) -> A5+0x234; facing sign -> A5+0x236"
-0004736a,,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"RG-007: airborne ground/landing probe actor_airborne_ground_probe_4736a — collision grid 4px below (0x53A2E); 3 consecutive solid frames (+0x74F) -> +0x39=1 + 0x447F0 (state 0x0F death/impact); gated to states<0x0D"
+0004736a,raw/0004736a.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0201: 3 consecutive zero marker bytes in airborne floor probe set +39 and enter the palette-retaining burst route"
 00041d26,,rastan_actor_tables.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"RG-007: airborne per-state config DATA table g_airborne_state_config_41d26[16][8] consumed by 0x41CFA"
 00045b18,raw/00045b18.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"RG-013: scripted fixed-slot bat group; full-clear then Large Bat type 0A/base03F6/comp0 except R2 type12, plus 1/2/3 Small Bats type0B/base0268/comp0 by round"
 00045be8,raw/00045be8.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"RG-013: fixed bat placement copies X/Y anchors and sets +0x27 bit7 only; bit6 remains clear after creator's 0x4092E"
@@ -154,10 +154,67 @@ arcade_pc,raw_file,semantic_file,status,provenance,original_export_present,confi
 00047004,raw/00047004.c,rastan_r1_boss_palette_fade.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,DYNAMIC,"PROMT-0095: per-frame R1-R6 boss entrance palette gate/source selection; R1 target 0x4708C -> physical CLCS line 0x4F"
 0004703c,raw/00047004.c,rastan_r1_boss_palette_fade.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,DYNAMIC,"PROMT-0095: 15-entry component fade and xBGR-555 publication to 0x2009E2..0x2009FE"
 00047076,raw/00047004.c,rastan_r1_boss_palette_fade.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,DYNAMIC,"PROMT-0095: 0x46F84[source_nibble][A5+0x270] eight-step lookup"
-0004580c,raw/0004580c.c,rastan_scripted_scene_dispatch.c,PARTIAL,GHIDRA_RAW,NO,STATIC,"PROMT-0154: R1 scripted appearance gates; placement/latches remain outside normalized C"
-00045efc,raw/00045efc.c,rastan_scripted_scene_dispatch.c,PARTIAL,GHIDRA_RAW,NO,STATIC,"PROMT-0154: R2 scripted bat-group and paired-demon appearance gates"
+0004580c,raw/0004580c.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0186: R1 scripted-enemy appearance dispatcher fully decoded — per-prog13e/scr10cc gates, per-gate one-shot LATCH words (0x0250/0252/0258/025A/025C/025E/0260/0262/0264/026C), readiness probe 0x45D10, coordinate tails (anchor 0x0216/0x0218 and 0x035E/0x0362), sound cues 0x3A0EC, and type-13 perch props. Drives bat group 0x45B18 + Flying Demon 0x45342."
+00045efc,raw/00045efc.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: R2 scripted-enemy appearance dispatcher fully decoded — per-prog13e/scr10cc gates, one-shot latches, readiness 0x45D10, bat group 0x45B18 / Flying Demon 0x45342 (progs 27/30/34/37) / perch 0x45AA0 / 0x4BBCA spawner markers"
+0004ae62,,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: Round-3 scripted wrapper entry (bsrw 0x4AB54 gate, 0x4AFAE, hazard 0x4AF1A, phase 0x4AE74)"
+0004ab54,,rastan_scripted_scene_dispatch.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0194: cursor-51 mode-9 arm and cursor-64 mode-8 arm verified; Flying Demon routes 65/59/51; complete dispatcher and tails not represented"
+0004b4b2,,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: Round-4 scripted wrapper entry (bsrw gate 0x4B170, 0x4B8DA, 0x4B872, 0x4B7B4, 0x4B6C8, 0x4B550, phase 0x4B4D0)"
+0004bd32,,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: Round-5 scripted wrapper entry (bsrw 0x4B9C4, gate 0x4C22C, 0x4C168, 0x4C03C, 0x4BF9E, 0x4BECE, 0x4BDF8, phase 0x4BD70)"
+0004c6a4,,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: Round-6 scripted wrapper entry (8 sub-controllers); NO Flying Demon scripted route in R6"
+0004b170,,rastan_scripted_scene_dispatch.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: R4 scripted-enemy gate sub A; Flying Demon routes prog88/+ (jsr 0x45342 at 0x4B1EA/0x4B20A/0x4B31A, latch 0x0208) decoded; non-demon bat/perch branches not fully lifted"
+0004b8da,,rastan_scripted_scene_dispatch.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: R4 scripted-enemy gate sub B; Flying Demon routes prog113/+ (jsr 0x45342 at 0x4BA48/0x4BB8E/0x4BCA8) decoded; non-demon branches not fully lifted"
+0004c22c,,rastan_scripted_scene_dispatch.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: R5 scripted-enemy gate sub; Flying Demon routes (jsr 0x45342 at 0x4C440/0x4C4EA/0x4C610, latch 0x0208) decoded; non-demon branches not fully lifted"
 00046204,raw/00046204.c,rastan_scripted_scene_dispatch.c,COMPLETE,GHIDRA_RAW,NO,STATIC,"PROMT-0154: four-call R2 scripted wrapper"
 00046216,raw/00046216.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0181: R2 fixed-slot hanging-hazard controller; six phases; five A5-relative collision/event marker producers"
 0004cc2c,raw/0004cc2c.c,rastan_boss_composite.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0181: per-round boss dispatcher; round 2 routes to 0x4D110"
 0004d110,raw/0004d110.c,rastan_boss_composite.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0181: R2 boss per-frame wrapper calling 0x4D122/0x4D34C/0x4D3C6/0x4D3E2"
 0004650e,raw/0004650e.c,rastan_scripted_scene_dispatch.c,PARTIAL,GHIDRA_RAW,NO,STATIC,"PROMT-0154: six-round materialized-actor dispatcher inventory; individual branches remain open"
+00059d20,raw/00059d20.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0194: full-bright round-indexed packed palette staging"
+00059962,raw/00059962.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0194: mode 8 three-phase sparse palette writer"
+000599b2,raw/000599b2.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0194: mode 9 four staggered sparse palette writers"
+00059882,raw/00059882.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0194: VBlank dispatch of mode 8 and mode 9 palette writers"
+00055968,raw/00055968.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0195: Layer A selector-0 column wrapper and destination advance"
+00055948,raw/00055968.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0195: selector-dependent Layer A dispatcher with strip post-advance"
+000558a2,raw/000558a2.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0195: group advance and record rollover boundary"
+00055650,raw/00055650.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0196: dispatches four movement flags and rereads the live flags between workers"
+000539ae,raw/00055650.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0196: additive X camera request setter"
+00053a1a,raw/00055650.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0196: reverse X camera request setter"
+000538d6,raw/00055650.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0196: flag 0 Y request setter"
+00053942,raw/00055650.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,"PROMT-ID-0196: flag 1 Y request setter"
+000461b4,raw/000461b4.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0196: R3 actor setup using encounter anchor and A4-relative fields"
+000461ce,raw/000461b4.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0196: actor setup using scroll-relative coordinates and shared record tail"
+00055ad6,raw/00055ab4.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Layer B direction and suppression dispatch.
+00055b28,raw/00055ab4.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Inline in $055AD6. Copy Layer A Y to Layer B Y.
+00055b32,raw/00055ab4.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Inline in $055AD6. Copy Layer A Y to Layer B Y.
+00055bb6,raw/00055ab4.c,rastan_world_scroll.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Layer B reverse X and negative half-step carry. Retain the forward publication frontier.
+00055bec,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Advance descriptor after 16 columns. Wrap ring group at four descriptors.
+00055c14,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Advance the live descriptor pointer by six and reset subcolumn.
+00055c22,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Wrap the Layer B group and arm the CLCS update.
+00055c2e,raw/00055c4a.c,rastan_world_stream.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Read the full attribute and the long strip pointer.
+00059de8,raw/00059de8.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Read the live cursor and publish the round-selected CLCS bank lanes.
+00059e1e,raw/00059de8.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Inline in $059DE8. Read row byte indexed by live A5+$013E.
+00059e36,raw/00059de8.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Inline in $059DE8. Read round-indexed lane count.
+00059e50,raw/00059de8.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Inline in $059DE8. Read the round/lane destination CLCS bank.
+00059e6c,raw/00059de8.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0197: Inline in $059DE8. Read round source pointer plus lane stride.
+00041f30,raw/00041f30.c,rastan_execution_spine.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0198: Pre-dispatch scroll commit then low-bank CLCS and timed effects.
+0041752,raw/0041752.c,rastan_actor_materialization.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,PROMT-ID-0199: cursor-56 marker continuation for Round 3 hazard arm
+004159e,raw/004159e.c,rastan_actor_materialization.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: marker 67 palette mode and cursor-71 follow-on arm within 041180
+004163a,raw/004159e.c,rastan_actor_materialization.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: cursor-53 marker 66 side effects within 041180
+00418fe,raw/004159e.c,rastan_actor_materialization.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: verified marker 4C or 55 activates mode 8 within 041180
+004addc,raw/004addc.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: cursor-48 bat readiness and latch
+004ad7c,raw/004addc.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: cursor-52 bat readiness and latch
+004ad2e,raw/004addc.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: cursor-56 bat readiness and latch
+004ae06,raw/004addc.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: shared Round 3 bat position and constructor tail
+0054602,raw/0054602.c,rastan_player_render.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: exact weapon pattern substitution slice within 054492
+0005474e,raw/0005474e.c,rastan_player_render.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0199: three-slot player fire projectile SAT stage and global phase
+0004afae,raw/0004afae.c,rastan_scripted_scene_dispatch.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0200: exact encounter selection and states 0-5, delegates state 6 to 04B118"
+000428dc,raw/000428dc.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0200: exact type-8 and type-9 selector and contact-table slices of 042838"
+0004ad5c,raw/0004ad5c.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0200: cursor-54 one-shot mode disable
+0004acba,raw/0004ad5c.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0200: cursor-58 high-group disable and type-13 tail
+00041dae,raw/00041dae.c,rastan_actor_render.c,PARTIAL,RECONSTRUCTED_FROM_68000,YES,STATIC,PROMT-ID-0200: paired 13-piece SAT publisher prefix only
+00040b52,raw/00040b52.c,rastan_actor_lifecycle.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0201: field and fixed-pool hit cooldown countdown
+0004744e,raw/0004744e.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0201: exact nonlethal field hit-reaction slice
+000474ca,raw/000474ca.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0201: airborne selector tail for seven R3-S1 field families
+00042ef8,raw/00042ef8.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0201: scoped attack selector tables and state controls for seven R3-S1 field families
+00042c86,raw/00042c86.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0201: type-0 and type-3 attack-child airborne selector tail
+0005988c,raw/0005988c.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,PROMT-ID-0201: two-row sparse player and item pen-3 publisher

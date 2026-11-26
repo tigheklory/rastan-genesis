@@ -1,11 +1,32 @@
-/* ORIGINAL ARCADE PC: 0x0004684E state 0x11 boss component. RECONSTRUCTED_FROM_68000. COMPLETE (head/anim). */
+/* ORIGINAL ARCADE PC: 0x0004684E. RECONSTRUCTED_FROM_68000.
+ * State 17 special motion. This slice follows the family 2 and 8 branch. */
 #include "raw_common.h"
-extern void arc_41cfa(uint8_t*),arc_3ceb0(uint8_t*),arc_468d0(uint8_t*);
-static const uint8_t t468c8[4]={0x09,0x0d,0x0d,0x0c};
-void arcade_4684e(uint8_t *r){
-    if (B(r,0x3e)!=2 && B(r,0x3e)!=8) return;
-    if (B(r,0x07)==0){ arc_41cfa(r); arc_468d0(r); }
+
+extern void arc_3ceb0(uint8_t *r), arc_468d0(uint8_t *r);
+
+void arcade_4684e(uint8_t *r)
+{
+    uint8_t family = B(r, 0x3e);
+    if (family != 2 && family != 8)
+        return;
+    if (B(r, 0x07) == 0) {
+        /* Config 0 at 0x041D26. 0x0468D0 supersedes its facing byte. */
+        B(r, 0x08) = 1;
+        B(r, 0x0d) = 2;
+        B(r, 0x0e) = 26;
+        B(r, 0x0f) = 1;
+        B(r, 0x10) = 3;
+        B(r, 0x11) = 1;
+        B(r, 0x13) = 2;
+        arc_468d0(r);
+    }
     arc_3ceb0(r);
-    if (B(r,0x3e)==2){ uint8_t d0=2; if((uint8_t)B(r,0x0e)<23)d0=3; if((uint8_t)B(r,0x0e)<3)d0=1; B(r,0x01)=(uint8_t)(0x93+d0); }
-    else { if(B(r,0x01)==0x59) W(r,0x22)=0x3a; B(r,0x01)=(uint8_t)(0x4d+t468c8[(uint8_t)B(r,0x0e)>>2]); }
+    uint8_t elapsed = B(r, 0x0e);
+    if (family == 2) {
+        B(r, 0x01) = (uint8_t)(0x93 + (elapsed < 3 ? 1 : elapsed < 23 ? 3 : 2));
+    } else {
+        static const uint8_t table[] = {9, 13, 13, 12, 11, 10, 9, 0};
+        B(r, 0x22) = B(r, 0x01) == 0x59 ? 0x3a : 0;
+        B(r, 0x01) = (uint8_t)(0x4d + table[elapsed >> 2]);
+    }
 }

@@ -1,0 +1,34 @@
+{
+ "scene_key": "PAL-R5-S1-PLANEA-OUTDOOR",
+ "round": 5,
+ "env": "OUTDOOR",
+ "records": [
+  92,
+  107
+ ],
+ "reserved_genesis_line": 2,
+ "line2_policy": "LAYER B - ARCADE CONTROLLED - PROTECTED. Line 2 is never editable or part of the ordinary editable allocation; mappings may REUSE Line-2 colors only.",
+ "residency_context_count": 1,
+ "environment_split": "OUTDOOR (arcade palette-select 2)",
+ "background_source_blocks": [
+  "0x011"
+ ],
+ "arcade_palette_selects": [
+  2
+ ],
+ "contexts": [
+  {
+   "first_progression": "0x72",
+   "scene_index": 138,
+   "descriptor": "0x39B94",
+   "attr0": "0x000E",
+   "src0": "0x01111C",
+   "attr1": "0x000E",
+   "src1": "0x01111C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x011"
+  }
+ ],
+ "live_color_capture": "R1-S1 has a captured arcade Line-2 time-of-day palette (round1_phase1_corpus/layer_b_display_palette.json). This round has NO captured Line-2 palette; its live colors are arcade-runtime/time-of-day and are NOT derived from an incorrect Genesis or Round-1 palette.",
+ "source": "0x013E -> 0x507C5 -> 0x3951C scene descriptors (rastan_world_progression.c, PROMT-ID-0190)"
+}

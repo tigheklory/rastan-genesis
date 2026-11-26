@@ -1,4 +1,4 @@
--- Deterministic runtime validation for the seven Build-0310 Plane-A residency epochs.
+-- Deterministic runtime validation for representative Round-1 Plane-A residency epochs.
 -- It changes only the retained arcade semantic record at the real gameplay installer boundary;
 -- the production installer, generated package, DMA path, and LUT are otherwise unmodified.
 
@@ -58,7 +58,8 @@ for _, name in ipairs({
 end
 assert(target_record >= 0 and target_record < constants.FG_BOUNDARY_RECORDS,
   "target record outside generated table")
-assert(target_epoch >= 0 and target_epoch < 7, "target semantic epoch outside generated table")
+assert(target_epoch >= 0 and target_epoch < constants.FG_BOUNDARY_EPOCHS,
+  "target semantic epoch outside generated table")
 assert(target_package >= 0 and target_package < constants.FG_BOUNDARY_PACKAGES,
   "target runtime package outside generated table")
 
@@ -89,11 +90,11 @@ end
 local package_base = symbols.fg_boundary_packages
 local record_entry = package_base + target_record * 4
 local generated_package = r16(record_entry)
-local variants = r16(record_entry + 2)
+local b_package = r16(record_entry + 2)
 assert(generated_package == target_package,
   string.format("record %d maps to package %d, expected %d", target_record,
     generated_package, target_package))
-assert(variants == 1, "Phase-1 record unexpectedly has variants")
+assert(b_package == 0, "Round-1 record unexpectedly changed Plane-B residency package")
 
 local descriptor = package_base + constants.FG_BOUNDARY_DESC_OFFSET
   + target_package * constants.FG_BOUNDARY_DESC_BYTES

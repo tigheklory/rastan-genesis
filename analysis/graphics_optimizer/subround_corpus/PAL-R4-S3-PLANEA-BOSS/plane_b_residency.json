@@ -1,0 +1,46 @@
+{
+ "scene_key": "PAL-R4-S3-PLANEA-BOSS",
+ "round": 4,
+ "env": "BOSS-ROOM",
+ "records": [
+  91,
+  91
+ ],
+ "reserved_genesis_line": 2,
+ "line2_policy": "LAYER B - ARCADE CONTROLLED - PROTECTED. Line 2 is never editable or part of the ordinary editable allocation; mappings may REUSE Line-2 colors only.",
+ "residency_context_count": 2,
+ "environment_split": "round-level (environment not separable by arcade palette-select)",
+ "background_source_blocks": [
+  "0x00D",
+  "0x00E"
+ ],
+ "arcade_palette_selects": [
+  0
+ ],
+ "contexts": [
+  {
+   "first_progression": "0x45",
+   "scene_index": 84,
+   "descriptor": "0x3990C",
+   "attr0": "0x0008",
+   "src0": "0x00D11C",
+   "attr1": "0x0008",
+   "src1": "0x00D91C",
+   "arcade_palette_select": 0,
+   "bg_source_block": "0x00D"
+  },
+  {
+   "first_progression": "0x46",
+   "scene_index": 85,
+   "descriptor": "0x39918",
+   "attr0": "0x0008",
+   "src0": "0x00E11C",
+   "attr1": "0x0008",
+   "src1": "0x00E91C",
+   "arcade_palette_select": 0,
+   "bg_source_block": "0x00E"
+  }
+ ],
+ "live_color_capture": "R1-S1 has a captured arcade Line-2 time-of-day palette (round1_phase1_corpus/layer_b_display_palette.json). This round has NO captured Line-2 palette; its live colors are arcade-runtime/time-of-day and are NOT derived from an incorrect Genesis or Round-1 palette.",
+ "source": "0x013E -> 0x507C5 -> 0x3951C scene descriptors (rastan_world_progression.c, PROMT-ID-0190)"
+}

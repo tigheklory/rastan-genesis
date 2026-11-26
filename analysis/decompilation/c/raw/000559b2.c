@@ -32,6 +32,7 @@
 #include "raw_common.h"
 
 extern uint16_t rom_u16(uint32_t addr);   /* big-endian ROM word */
+extern void arcade_write16(uint32_t address, uint16_t value);
 
 /* one collision RECORD access (0x559B2 core): strip 0..3, cell 0..3 -> collision word. */
 static uint16_t col_record_word(uint32_t rec, unsigned strip, unsigned cell){
@@ -46,16 +47,14 @@ static uint16_t col_record_word(uint32_t rec, unsigned strip, unsigned cell){
 uint32_t arcade_559b2(uint32_t dest, uint32_t rec, uint16_t word0, unsigned strip,
                       uint16_t *grid /* 0x10DE00 base as word array */){
     for (unsigned cell = 0; cell < 4; cell++){          /* 0x559B4..0x55A10, d2 = 0..3 */
-        /* tile word to dest (0x559B4 movew a1@, a0@) */
-        /* (dest tilemap write is modeled by the caller's VRAM; omitted here) */
+        arcade_write16(dest, word0);                     /* $0559B4 attr word */
         uint16_t cw = col_record_word(rec, strip, cell);
         uint32_t gidx = (dest - 0xC08000u) >> 1;        /* 0x559DA..0x559E4 */
         grid[gidx] = cw;                                /* 0x559EC movew d0, (a6) */
         dest += 2;                                      /* 0x559EE */
         /* companion cell word: col_record[0 + strip*2 + cell*8] (0x559FC lea a2@(0,d7:w)) */
-        (void)rom_u16(rec + 0 + strip * 2 + cell * 8);  /* written to dest by 0x55A02 */
+        arcade_write16(dest, rom_u16(rec + strip * 2 + cell * 8)); /* $055A02 */
         dest += 254;                                    /* 0x55A04 addal #254,a0 (next row) */
-        (void)word0;
     }
     return dest;                                        /* 0x55A12 rts */
 }

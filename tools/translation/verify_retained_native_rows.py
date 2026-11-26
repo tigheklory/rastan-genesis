@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 
-RECORDS = 46
+RECORDS = 69
 ROWS = 64
 ROW_BYTES = 128
 MAP_BYTES = ROWS * ROW_BYTES
@@ -97,7 +97,8 @@ def main() -> int:
             if other != owner:
                 different_owner_materialize += 1
 
-    reversal_pairs = ((16, 17), (17, 18), (20, 21), (21, 22))
+    reversal_pairs = ((16, 17), (17, 18), (20, 21), (21, 22),
+                      (64, 65), (65, 66), (66, 67), (67, 68))
     reversal_rows = 0
     for previous, current in reversal_pairs:
         for row in range(ROWS):

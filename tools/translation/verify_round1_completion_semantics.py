@@ -294,7 +294,9 @@ def main() -> int:
     report = json.loads(args.boundary_report.read_text(encoding="utf-8"))
     package_id = report["record_to_package"][22]
     packages = args.boundary_packages.read_bytes()
-    desc = 46 * 4 + package_id * 16
+    contract = report["binary_contract"]
+    desc = (contract["descriptor_table_offset"] +
+            package_id * contract["descriptor_entry_bytes"])
     map_offset, map_count = struct.unpack_from(">IH", packages, desc)
     package_map = dict(struct.unpack_from(">HH", packages, map_offset + i * 4)
                        for i in range(map_count))

@@ -60,6 +60,7 @@ PLANE_SLOTS = SLOT_MAX - SLOT_MIN + 1                        # 640 FG slots
 TILE_BYTES = 32
 AUTHORED_SYNTHETIC_FIRST = 0x1600
 ROUND2_FIRST_RECORD = 23        # arcade stage records 23..45 belong to Round 2
+ROUND3_FIRST_RECORD = 46        # arcade stage records 46..68 belong to Round 3
 AUTHORED_DESC_FIRST = 0x1691C
 AUTHORED_DESC_END = 0x3951C
 AUTHORED_DESC_ENTRY_BYTES = 4
@@ -257,6 +258,30 @@ BOUNDARY_ROUND2_EPOCH_RECORDS = (
     tuple(range(23, 33)),      # epoch: records 23-32
     tuple(range(33, 39)),      # epoch: records 33-38
     tuple(range(39, 46)),      # epoch: records 39-45 (castle + boss tail)
+)
+
+# PROMT-ID-0183: Round 3 is the next original 23-record physical-round group.
+# The exhaustive contiguous partition proof below finds a minimum of two
+# complete-residency Plane-A packages at the established 676-pattern limit.
+# This selected minimum keeps the second boundary inside R3-S1; R3-S2 and the
+# boss therefore share its stable incoming package without another scene-only
+# residency transition.
+BOUNDARY_ROUND3_EPOCH_RECORDS = (
+    tuple(range(46, 59)),      # records 46-58
+    tuple(range(59, 69)),      # records 59-68
+)
+
+# Round 3's complete Plane-B round union is 1,311 exact patterns and cannot be
+# represented by the established 854-slot Plane-B band.  These are the unique
+# minimum contiguous contexts obtained from each record's four-descriptor
+# resident seam (previous pair + incoming pair).  Every incoming context owns
+# the still-visible outgoing descriptor pair, so exact-identity name remapping
+# is bounded and no second renderer or chip-shaped backing map is introduced.
+BOUNDARY_ROUND3_B_RECORD_GROUPS = (
+    tuple(range(46, 53)),      # records 46-52: 847 patterns
+    (53,),                     # seam context: 854 patterns
+    tuple(range(54, 61)),      # records 54-60: 464 patterns
+    tuple(range(61, 69)),      # records 61-68: 841 patterns
 )
 BOUNDARY_PHASE1_EPOCH_CAPACITY = 676
 
@@ -506,7 +531,7 @@ def be32(v): return bytes([(v >> 24) & 0xFF, (v >> 16) & 0xFF,
 
 def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_index: int = 0,
                               reuse=None, authored: AuthoredLayerA | None = None):
-    """Compile the zero-drop native gameplay ownership model for Rounds 1 and 2.
+    """Compile the zero-drop native gameplay ownership model for Rounds 1 through 3.
 
     Each round owns an exact, offline Plane-B vocabulary and a deterministic set of
     complete-residency Plane-A epochs.  Runtime work remains a bounded package install
@@ -520,10 +545,10 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         for code, blob in authored.synthetic_patterns.items():
             native_pattern_region[code * TILE_BYTES:(code + 1) * TILE_BYTES] = blob
     (outdir / "native_pattern_region.bin").write_bytes(native_pattern_region)
-    round_records = [decode_plane_b_progression(mc, first) for first in (0, 23)]
-    records = round_records[0] + round_records[1]
-    if [record["segment"] for record in records] != list(range(46)):
-        raise SystemExit("Round-1/2 record contract changed: expected records 0..45")
+    round_records = [decode_plane_b_progression(mc, first) for first in (0, 23, 46)]
+    records = round_records[0] + round_records[1] + round_records[2]
+    if [record["segment"] for record in records] != list(range(69)):
+        raise SystemExit("Round-1/2/3 record contract changed: expected records 0..68")
 
     def u16(addr): return int.from_bytes(mc[addr:addr + 2], "big")
     def u24(addr): return int.from_bytes(mc[addr:addr + 4], "big") & 0xFFFFFF
@@ -535,13 +560,26 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     # Exact pattern bytes, not source-code identity, are the physical VRAM unit.
     # A round's descriptor cursor is decoded from original arcade progression; the
     # resulting vocabulary is swapped only at scene entry.
-    def plane_b_codes_for(decoded_records):
+    def plane_b_codes_for(decoded_records, resident_seams=False):
         descriptors = set()
         for record in decoded_records:
-            count = 4 if record["descriptor_action"] == "scene_fill_4" else (
-                2 if record["descriptor_action"] == "horizontal_2" else 0)
-            descriptors.update(range(record["descriptor_before"],
-                                     record["descriptor_before"] + count))
+            if resident_seams:
+                if record["descriptor_action"] == "scene_fill_4":
+                    first, count = record["descriptor_before"], 4
+                elif record["descriptor_action"] == "horizontal_2":
+                    # The 64-column resident ring contains the preceding pair
+                    # and the pair entering for this record.
+                    first, count = record["descriptor_before"] - 2, 4
+                else:
+                    # Selector-1/2 retains the last horizontal four-descriptor
+                    # seam; its descriptor cursor deliberately does not move.
+                    first, count = record["descriptor_before"] - 4, 4
+                descriptors.update(range(first, first + count))
+            else:
+                count = 4 if record["descriptor_action"] == "scene_fill_4" else (
+                    2 if record["descriptor_action"] == "horizontal_2" else 0)
+                descriptors.update(range(record["descriptor_before"],
+                                         record["descriptor_before"] + count))
         codes = set()
         for descriptor in descriptors:
             src = u24(PLANE_B_DESC_TABLE + descriptor * PLANE_B_DESC_STRIDE + 2)
@@ -560,20 +598,51 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     #   range 3: slots 1920..1983 (0xF000..0xF7DF, the unused Window region)
     PLANE_B_RANGES = ((1, 662), (1664, 1791), (1920, 1983))
     b_slot_seq = [s for lo, hi in PLANE_B_RANGES for s in range(lo, hi + 1)]
+    b_context_specs = [
+        {"round": 1, "records": tuple(range(0, 23)), "decoded": round_records[0],
+         "resident_seams": False},
+        {"round": 2, "records": tuple(range(23, 46)), "decoded": round_records[1],
+         "resident_seams": False},
+    ]
+    round3_by_record = {record["segment"]: record for record in round_records[2]}
+    for group in BOUNDARY_ROUND3_B_RECORD_GROUPS:
+        b_context_specs.append({
+            "round": 3, "records": group,
+            "decoded": [round3_by_record[index] for index in group],
+            "resident_seams": True,
+        })
+
     round_b = []
-    for round_index, decoded in enumerate(round_records):
-        b_codes, descriptors = plane_b_codes_for(decoded)
+    previous_b_slots = {}
+    previous_b_round = None
+    for context_index, context in enumerate(b_context_specs):
+        b_codes, descriptors = plane_b_codes_for(
+            context["decoded"], context["resident_seams"])
         b_blobs = sorted({tile_bytes(code) for code in b_codes})
         b_repr = {}
         for code in b_codes:
             b_repr.setdefault(tile_bytes(code), code)
         if len(b_blobs) > len(b_slot_seq):
-            raise SystemExit(f"Round {round_index + 1} Plane B needs {len(b_blobs)} patterns, "
+            raise SystemExit(f"Round {context['round']} Plane B context "
+                             f"{context['records'][0]}..{context['records'][-1]} needs "
+                             f"{len(b_blobs)} patterns, "
                              f"capacity is {len(b_slot_seq)}")
         b_blobs_ordered = sorted(b_blobs, key=lambda blob: b_repr[blob])
-        b_slot = {blob: b_slot_seq[index] for index, blob in enumerate(b_blobs_ordered)}
+        if context["round"] != previous_b_round:
+            previous_b_slots = {}
+            previous_b_round = context["round"]
+        retained = {blob: previous_b_slots[blob] for blob in b_blobs_ordered
+                    if blob in previous_b_slots}
+        free = [slot for slot in b_slot_seq if slot not in retained.values()]
+        b_slot = dict(retained)
+        for blob in b_blobs_ordered:
+            if blob not in b_slot:
+                b_slot[blob] = free.pop(0)
+        previous_b_slots = b_slot
         round_b.append({
-            "round": round_index + 1,
+            "package": context_index,
+            "round": context["round"],
+            "records": list(context["records"]),
             "descriptors": descriptors,
             "codes": b_codes,
             "blobs": b_blobs,
@@ -582,8 +651,20 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             "uploads": [(b_repr[blob], b_slot[blob]) for blob in b_blobs_ordered],
             "last": max(b_slot.values()),
         })
-    if len(round_b[0]["blobs"]) != 854 or len(round_b[1]["blobs"]) != 460:
-        raise SystemExit("Round-1/2 fixed Plane-B vocabulary contract changed")
+    if ([len(entry["blobs"]) for entry in round_b] !=
+            [854, 460, 847, 854, 464, 841]):
+        raise SystemExit("Round-1/2 fixed or Round-3 contextual Plane-B vocabulary contract changed")
+    record_to_b_package = [None] * len(records)
+    for entry in round_b:
+        for record_index in entry["records"]:
+            record_to_b_package[record_index] = entry["package"]
+    if any(package is None for package in record_to_b_package):
+        raise SystemExit("incomplete record-to-Plane-B-package table")
+    b_pattern_order = sorted({blob for entry in round_b for blob in entry["blobs"]})
+    b_pattern_id = {blob: index for index, blob in enumerate(b_pattern_order)}
+    for entry in round_b:
+        entry["identities"] = sorted(
+            (slot, b_pattern_id[blob]) for blob, slot in entry["slot"].items())
 
     # Layer A is one contiguous window pinned between Plane-B range 1 and the sprite region.
     a_slot_first = 663
@@ -656,9 +737,12 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
       return minimum_partitions(first_record)
 
     minimum_by_round = [minimum_partitions_for(0, 23),
-                        minimum_partitions_for(23, 46)]
+                        minimum_partitions_for(23, 46),
+                        minimum_partitions_for(46, 69)]
     minimum_epoch_count, minimum_segmentations = minimum_by_round[0]
-    epoch_record_groups = BOUNDARY_ROUND1_EPOCH_RECORDS + BOUNDARY_ROUND2_EPOCH_RECORDS
+    epoch_record_groups = (BOUNDARY_ROUND1_EPOCH_RECORDS +
+                           BOUNDARY_ROUND2_EPOCH_RECORDS +
+                           BOUNDARY_ROUND3_EPOCH_RECORDS)
     # Build 0342: the requested segmentation must be a VALID contiguous complete-residency partition at the
     # 676 capacity (every epoch union <= cap, boundaries preserved for the two streamed transitions). It is
     # intentionally NOT the global minimum (4): keeping records 0-2|3 separate preserves both proven streamed
@@ -674,7 +758,8 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             raise SystemExit(f"epoch {epoch} union {len(_u)} exceeds Plane-A cap {a_slot_count}")
     print(f"NOTE native segmentation: requested {len(epoch_record_groups)} epochs at cap "
           f"{a_slot_count}; per-round minima are "
-          f"{minimum_by_round[0][0]}/{minimum_by_round[1][0]} epochs.")
+          f"{minimum_by_round[0][0]}/{minimum_by_round[1][0]}/"
+          f"{minimum_by_round[2][0]} epochs.")
 
     record_to_epoch = [None] * len(records)
     epoch_code_blob = []
@@ -696,11 +781,12 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
 
     expected_epoch_counts = [283, 334, 640, 584, 640, 542, 630, 544]
     epoch_counts = [len(pattern_set) for pattern_set in epoch_pattern_sets]
-    if epoch_counts != expected_epoch_counts:
+    if epoch_counts[:len(expected_epoch_counts)] != expected_epoch_counts:
         # Build 0316: offline Palette Composer Layer-A reindexing legitimately changes exact-pattern dedup,
         # so per-epoch union counts move (they only shrink here -> better VRAM fit). This is an intended
         # policy change, not a regression; the hard capacity gate below still applies.
-        print(f"NOTE Round-1 epoch unions changed (editor-policy reindex): {epoch_counts} vs baseline {expected_epoch_counts}")
+        print(f"NOTE Round-1/2 epoch unions changed (editor-policy reindex): "
+              f"{epoch_counts[:len(expected_epoch_counts)]} vs baseline {expected_epoch_counts}")
     if any(count > a_slot_count for count in epoch_counts):
         raise SystemExit(f"Round-1 epoch exceeds Plane-A cap {a_slot_count}: {epoch_counts}")
 
@@ -833,7 +919,8 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
                               for index in range(len(transition_specs))]
     package_specs = [
         {"kind": "stable", "epoch": index, "records": list(records_),
-         "name": f"epoch_{index}", "round": (1 if records_[0] < 23 else 2),
+         "name": f"epoch_{index}",
+         "round": (1 if records_[0] < 23 else (2 if records_[0] < 46 else 3)),
          "code_blob": code_blob}
         for index, (records_, code_blob) in enumerate(
             zip(epoch_record_groups, epoch_code_blob))]
@@ -862,13 +949,18 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     previous = {}
     previous_round = None
     all_a_only = set()
-    round_a_only = {1: set(), 2: set()}
+    round_a_only = {1: set(), 2: set(), 3: set()}
     for package_index in allocation_order:
         spec = package_specs[package_index]
         if spec["round"] != previous_round:
             previous = {}
             previous_round = spec["round"]
-        b_slot = round_b[spec["round"] - 1]["slot"]
+        # R1/R2 preserve their accepted fixed Plane-B sharing exactly.  R3's
+        # Plane-B package changes within the round, so its Plane-A epoch owns
+        # the established A band independently; pattern bytes still come from
+        # the one shared native pattern region and are not duplicated in ROM.
+        b_slot = (round_b[spec["round"] - 1]["slot"]
+                  if spec["round"] in (1, 2) else {})
         code_blob = spec["code_blob"]
         plane_a = sorted(code_blob)
         a_only = sorted(set(code_blob.values()) - set(b_slot))
@@ -1040,7 +1132,12 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     # overlap check. See PROMT-ID-0114 architecture recovery.
     scratch_identity_words = len(pattern_id)
     scratch_slot_translation_words = a_slot_count
-    scratch_words = scratch_identity_words + scratch_slot_translation_words
+    scratch_b_identity_words = len(b_pattern_id)
+    scratch_b_slot_translation_words = len(b_slot_seq)
+    # A and B package translations are serialized by fg_boundary_install and
+    # therefore reuse one bounded workspace rather than extending Genesis WRAM.
+    scratch_words = max(scratch_identity_words + scratch_slot_translation_words,
+                        scratch_b_identity_words + scratch_b_slot_translation_words)
 
     # Binary contract: record->package table, fixed-size descriptors, per-package A sections, then
     # the fixed-B sections. Each incoming transition record first selects its bounded overlap
@@ -1050,7 +1147,10 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     record_to_package = list(record_to_epoch)
     for spec, package_id in zip(transition_specs, transition_package_ids):
         record_to_package[spec["in_record"]] = package_id
-    record_table = [(package, 1) for package in record_to_package]
+    # The second word was historically a variant count which runtime always
+    # forced to variant zero.  It now carries the compiler-selected Plane-B
+    # residency package; the four-byte record-table ABI remains unchanged.
+    record_table = list(zip(record_to_package, record_to_b_package))
 
     # Complete final native Plane-A maps. Dynamic producers retain arcade camera/collision
     # semantics, but fetch their visual word here by (active record,row,column); palette line,
@@ -1541,7 +1641,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         # After the four-descriptor scene fill, the retained walker points one
         # descriptor beyond the filled span and subcolumn is zero: AR=4*16.
         absolute_right = 64
-        b_slots = round_b[0 if record_index < 23 else 1]["slot"]
+        b_slots = round_b[record_to_b_package[record_index]]["slot"]
         physical_words = [0] * (32 * 64)
         for delta in range(32):
             logical_row = (visible_top + delta) & 63
@@ -1624,7 +1724,9 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     (outdir / "pan_row_maps.bin").write_bytes(pan_row_binary)
     table_bytes = len(record_table) * BOUNDARY_RECORD_ENTRY_BYTES
     desc_bytes = len(packages) * BOUNDARY_PACKAGE_DESC_BYTES
-    data_base = table_bytes + desc_bytes
+    b_desc_offset = table_bytes + desc_bytes
+    b_desc_bytes = len(round_b) * BOUNDARY_PACKAGE_DESC_BYTES
+    data_base = b_desc_offset + b_desc_bytes
     if data_base % BOUNDARY_WORD_ALIGNMENT:
         raise SystemExit(f"unaligned package data base: {data_base}")
 
@@ -1673,30 +1775,47 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             "end": package_end,
         })
     fixed_b_layouts = []
+    b_desc = bytearray()
     for entry in round_b:
         fixed_b_offset = data_base + len(data)
         fixed_b_map_bytes = len(entry["map"]) * BOUNDARY_PAIR_BYTES
         fixed_b_upload_offset = fixed_b_offset + fixed_b_map_bytes
         fixed_b_upload_bytes = len(entry["uploads"]) * BOUNDARY_PAIR_BYTES
-        fixed_b_end = fixed_b_upload_offset + fixed_b_upload_bytes
+        fixed_b_identity_offset = fixed_b_upload_offset + fixed_b_upload_bytes
+        fixed_b_identity_bytes = len(entry["identities"]) * BOUNDARY_PAIR_BYTES
+        fixed_b_end = fixed_b_identity_offset + fixed_b_identity_bytes
         for section_name, section_start in (
                 ("fixed-B map", fixed_b_offset), ("fixed-B upload", fixed_b_upload_offset)):
             if section_start % BOUNDARY_WORD_ALIGNMENT:
                 raise SystemExit(f"Round {entry['round']} {section_name} section is odd: {section_start}")
         for code, slot in entry["map"]: data += be16(code) + be16(slot)
         for code, slot in entry["uploads"]: data += be16(code) + be16(slot)
+        for slot, identity in entry["identities"]:
+            data += be16(slot) + be16(identity)
+        b_desc += be32(fixed_b_offset)
+        b_desc += be16(len(entry["map"])) + be16(len(entry["uploads"]))
+        b_desc += be16(len(entry["identities"])) + be16(entry["round"])
+        b_desc += be16(entry["records"][0]) + be16(entry["records"][-1])
         fixed_b_layouts.append({
-            "round": entry["round"], "offset": fixed_b_offset,
+            "package": entry["package"], "round": entry["round"],
+            "records": entry["records"], "offset": fixed_b_offset,
             "map_count": len(entry["map"]), "map_bytes": fixed_b_map_bytes,
             "upload_offset": fixed_b_upload_offset,
             "upload_count": len(entry["uploads"]), "upload_bytes": fixed_b_upload_bytes,
+            "identity_offset": fixed_b_identity_offset,
+            "identity_count": len(entry["identities"]),
+            "identity_bytes": fixed_b_identity_bytes,
             "end": fixed_b_end,
         })
     binary = bytearray()
-    for first, variants in record_table: binary += be16(first) + be16(variants)
-    binary += desc + data
+    for first, b_package in record_table:
+        binary += be16(first) + be16(b_package)
+    binary += desc + b_desc + data
     if len(desc) != desc_bytes:
         raise SystemExit(f"descriptor table length disagreement: {len(desc)} != {desc_bytes}")
+    if len(b_desc) != b_desc_bytes:
+        raise SystemExit(f"Plane-B descriptor table length disagreement: "
+                         f"{len(b_desc)} != {b_desc_bytes}")
     if len(binary) != fixed_b_end or len(binary) % BOUNDARY_WORD_ALIGNMENT:
         raise SystemExit(
             f"package binary length/alignment disagreement: {len(binary)} != {fixed_b_end}")
@@ -1708,11 +1827,11 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     (outdir / "boundary_packages.bin").write_bytes(binary)
 
     reseed_masks = []
-    for word in range(2):
+    for word in range(3):
         reseed_masks.append(sum(1 << (index - word * 32)
                                 for index, record in enumerate(records)
                                 if word * 32 <= index < (word + 1) * 32
-                                and record["scene_reinit"] and index not in (0, 23)))
+                                and record["scene_reinit"] and index not in (0, 23, 46)))
     sprite_cells = (GLOBAL_SLOT_LAST - SPRITE_TILE_BASE + 1) // 4
     (outdir / "boundary_constants.inc").write_text(
         "/* generated by compile_pc080sn_genesis.py --boundary-experiment */\n"
@@ -1727,6 +1846,9 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         f".equ FG_BOUNDARY_RECORD_ENTRY_BYTES, {BOUNDARY_RECORD_ENTRY_BYTES}\n"
         f".equ FG_BOUNDARY_DESC_OFFSET, {table_bytes}\n"
         f".equ FG_BOUNDARY_DESC_BYTES, {BOUNDARY_PACKAGE_DESC_BYTES}\n"
+        f".equ FG_BOUNDARY_B_DESC_OFFSET, {b_desc_offset}\n"
+        f".equ FG_BOUNDARY_B_PACKAGES, {len(round_b)}\n"
+        f".equ FG_BOUNDARY_B_PATTERN_IDENTITIES, {len(b_pattern_id)}\n"
         f".equ FG_BOUNDARY_PAIR_BYTES, {BOUNDARY_PAIR_BYTES}\n"
         f".equ FG_BOUNDARY_WORD_ALIGNMENT, {BOUNDARY_WORD_ALIGNMENT}\n"
         f".equ FG_BOUNDARY_LUT_WORDS, {BOUNDARY_LUT_WORDS}\n"
@@ -1768,14 +1890,18 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         f".equ FG_SEL0_STRIP_BYTES, 128\n"
         f".equ FG_BOUNDARY_SCRATCH_IDENTITY_WORDS, {scratch_identity_words}\n"
         f".equ FG_BOUNDARY_SCRATCH_SLOT_WORDS, {scratch_slot_translation_words}\n"
+        f".equ FG_BOUNDARY_SCRATCH_B_IDENTITY_WORDS, {scratch_b_identity_words}\n"
+        f".equ FG_BOUNDARY_SCRATCH_B_SLOT_WORDS, {scratch_b_slot_translation_words}\n"
         f".equ FG_BOUNDARY_SCRATCH_TOTAL_WORDS, {scratch_words}\n"
-        + "".join(
-            f".equ FG_BOUNDARY_FIXED_B_R{item['round']}_OFFSET, {item['offset']}\n"
-            f".equ FG_BOUNDARY_FIXED_B_R{item['round']}_MAP_COUNT, {item['map_count']}\n"
-            f".equ FG_BOUNDARY_FIXED_B_R{item['round']}_UPLOAD_COUNT, {item['upload_count']}\n"
-            f".equ FG_BOUNDARY_FIXED_B_R{item['round']}_TOTAL_BYTES, {item['end'] - item['offset']}\n"
-            for item in fixed_b_layouts)
         +
+        f".equ FG_BOUNDARY_FIXED_B_R1_OFFSET, {fixed_b_layouts[0]['offset']}\n"
+        f".equ FG_BOUNDARY_FIXED_B_R1_MAP_COUNT, {fixed_b_layouts[0]['map_count']}\n"
+        f".equ FG_BOUNDARY_FIXED_B_R1_UPLOAD_COUNT, {fixed_b_layouts[0]['upload_count']}\n"
+        f".equ FG_BOUNDARY_FIXED_B_R1_TOTAL_BYTES, {fixed_b_layouts[0]['end'] - fixed_b_layouts[0]['offset']}\n"
+        f".equ FG_BOUNDARY_FIXED_B_R2_OFFSET, {fixed_b_layouts[1]['offset']}\n"
+        f".equ FG_BOUNDARY_FIXED_B_R2_MAP_COUNT, {fixed_b_layouts[1]['map_count']}\n"
+        f".equ FG_BOUNDARY_FIXED_B_R2_UPLOAD_COUNT, {fixed_b_layouts[1]['upload_count']}\n"
+        f".equ FG_BOUNDARY_FIXED_B_R2_TOTAL_BYTES, {fixed_b_layouts[1]['end'] - fixed_b_layouts[1]['offset']}\n"
         "/* established Round-1 gate/debugger aliases */\n"
         f".equ FG_BOUNDARY_FIXED_B_OFFSET, {fixed_b_layouts[0]['offset']}\n"
         f".equ FG_BOUNDARY_FIXED_B_MAP_COUNT, {fixed_b_layouts[0]['map_count']}\n"
@@ -1786,17 +1912,20 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         f".equ FG_BOUNDARY_SPRITE_TILE_BASE, {SPRITE_TILE_BASE}\n"
         f".equ FG_BOUNDARY_SPRITE_CELLS, {sprite_cells}\n"
         f".equ FG_BOUNDARY_RESEED_MASK_LO, 0x{reseed_masks[0]:08X}\n"
-        f".equ FG_BOUNDARY_RESEED_MASK_HI, 0x{reseed_masks[1]:08X}\n")
+        f".equ FG_BOUNDARY_RESEED_MASK_HI, 0x{reseed_masks[1]:08X}\n"
+        f".equ FG_BOUNDARY_RESEED_MASK_R3, 0x{reseed_masks[2]:08X}\n")
 
     report = {
-        "model": "per-round fixed Plane B plus eight stable Plane-A epochs and four bounded Round-1 transition-overlap packages",
+        "model": "compact native R1-R3: fixed R1/R2 Plane B, four bounded R3 Plane-B contexts, stable Plane-A epochs, and bounded transition packages",
         "trace_inputs": 0,
         "records": len(record_table), "packages": len(packages),
         "stable_epochs": stable_package_count,
         "round1_records": [record["segment"] for record in round_records[0]],
         "round2_records": [record["segment"] for record in round_records[1]],
+        "round3_records": [record["segment"] for record in round_records[2]],
         "record_to_epoch": record_to_epoch,
         "record_to_package": record_to_package,
+        "record_to_plane_b_package": record_to_b_package,
         "scene_fill_records": scene_fill_records,
         "scene_fill_offsets": scene_fill_offsets,
         "scene_fill_map_bytes": len(scene_fill_binary),
@@ -1844,7 +1973,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
                 "new": len(epoch_pattern_sets[index + 1] - epoch_pattern_sets[index]),
             }
             for index in range(len(epoch_pattern_sets) - 1)],
-        "plane_b_epochs": 2, "plane_b_variants": 0,
+        "plane_b_epochs": len(round_b), "plane_b_variants": 0,
         "plane_b_rounds": [{
             "round": entry["round"], "descriptor_first": entry["descriptors"][0],
             "descriptor_last": entry["descriptors"][-1], "descriptor_count": len(entry["descriptors"]),
@@ -1867,9 +1996,10 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         "ordinary_plane_b_name_dma": 0,
         "within_epoch_pattern_dma": 0,
         "within_epoch_slot_churn": 0,
-        "record_residency_boundaries_before": 20,
-        "epoch_residency_boundaries_after": 7,
-        "false_record_residency_transitions_eliminated": 13,
+        "record_residency_boundaries_before": len(records) - 3,
+        "epoch_residency_boundaries_after": stable_package_count - 3,
+        "false_record_residency_transitions_eliminated":
+            (len(records) - 3) - (stable_package_count - 3),
         "runtime_allocator": False,
         "runtime_search": False,
         "runtime_lru": False,
@@ -1920,6 +2050,8 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         "scratch_in_active_lut": False,
         "scratch_identity_words": scratch_identity_words,
         "scratch_slot_translation_words": scratch_slot_translation_words,
+        "scratch_b_identity_words": scratch_b_identity_words,
+        "scratch_b_slot_translation_words": scratch_b_slot_translation_words,
         "scratch_total_words": scratch_words,
         "scratch_legal_code_overlap": 0,
         "compiler_zero_drop_gate": "PASS",
@@ -1965,13 +2097,14 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         slotmap = {}
         for code, slot in p["map"]:
             slotmap[str(slot)] = [code, tile_bytes(code).hex()]
-        for code, slot in round_b[p["round"] - 1]["map"]:
+        b_package = record_to_b_package[p["records"][0]]
+        for code, slot in round_b[b_package]["map"]:
             slotmap.setdefault(str(slot), [code, tile_bytes(code).hex()])
         dbg["packages"].append(slotmap)
     (outdir / "slot_patterns_debug.json").write_text(json.dumps(dbg))
 
-    print(f"boundary compile: fixed B {[len(e['blobs']) for e in round_b]} patterns, "
-          f"eight stable A epochs "
+    print(f"boundary compile: B contexts {[len(e['blobs']) for e in round_b]} patterns, "
+          f"{stable_package_count} stable A epochs "
           f"{epoch_counts}, transition peaks {[r['peak_patterns'] for r in transition_gate_reports]}, "
           f"A cap {a_slot_count}, sprites {sprite_cells} cells, "
           f"{len(binary)} bytes, plane drops 0")

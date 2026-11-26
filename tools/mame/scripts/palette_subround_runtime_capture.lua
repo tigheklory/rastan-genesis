@@ -9,6 +9,27 @@ local expect=tonumber(assert(os.getenv("EXPECT_STAGE")))
 local staged=tonumber(assert(os.getenv("STAGED_PALETTE_ADDR")))
 local active_record=tonumber(assert(os.getenv("ACTIVE_RECORD_ADDR")))
 local active_package=tonumber(assert(os.getenv("ACTIVE_PACKAGE_ADDR")))
+-- Optional late capture for presentation faults that survive player appearance.
+local capture_frame=tonumber(os.getenv("CAPTURE_FRAME") or "")
+local scene_addr=tonumber(os.getenv("SCENE_ADDR") or "0xffc640")
+local boundary_debug
+if capture_frame then
+  local boundary=tonumber(os.getenv("FILL_COMPLETE_ADDR") or "")
+  local mode2=tonumber(os.getenv("VDP_SET_REG_ADDR") or "")
+  if boundary or mode2 then
+    boundary_debug=assert(m.debugger).consolelog
+    local debug=m.devices[":maincpu"].debug
+    if boundary then
+      debug:bpset(boundary,"1",
+        'printf "FILL stage=%04X cursor=%04X source=%08X\\n",w@ff1242,w@ff013e,d@ff1100; g')
+    end
+    if mode2 then
+      debug:bpset(mode2,"(d0&ff)==1",
+        'printf "MODE2 value=%02X caller=%06X\\n",d1&ff,d@sp; g')
+    end
+    m.debugger:command("go")
+  end
+end
 local fields={}; for _,port in pairs(m.ioport.ports) do for n,f in pairs(port.fields) do fields[n]=f end end
 local function key(n,on) if fields[n] then fields[n]:set_value(on and 1 or 0) end end
 local function r16(a) return p:read_u16(a)&0xffff end
@@ -25,6 +46,27 @@ local function capture(frame,appeared)
   screen:snapshot(out.."/frame.png")
   local sw={}; for i=0,63 do sw[#sw+1]=r16(staged+i*2) end
   dump_words(out.."/staged_cram.bin",sw)
+  if capture_frame then
+    for _, name in ipairs({"A","B"}) do
+      local base=assert(tonumber(os.getenv("STAGED_PLANE_"..name)))
+      local words={}
+      for i=0,2047 do words[#words+1]=r16(base+i*2) end
+      dump_words(out.."/staged_plane_"..name..".bin",words)
+    end
+    local readiness=assert(tonumber(os.getenv("READINESS_ADDR")))
+    local f=assert(io.open(out.."/display.tsv","w"))
+    f:write(string.format("readiness=%d player_x=%04X\n",
+      p:read_u8(readiness),r16(0xff10be)))
+    f:close()
+    if boundary_debug then
+      local log=assert(io.open(out.."/fill_complete.tsv","w"))
+      for i=1,#boundary_debug do
+        local line=tostring(boundary_debug[i])
+        if line:match("^FILL ") or line:match("^MODE2 ") then log:write(line,"\n") end
+      end
+      log:close()
+    end
+  end
   vdp_read_cmd(0,8); local cw={}; for _=0,63 do cw[#cw+1]=r16(0xc00000) end
   dump_words(out.."/actual_cram.bin",cw)
   p:write_u16(0xc00004,0x8f02); vdp_read_cmd(0,0)
@@ -35,7 +77,7 @@ local function capture(frame,appeared)
   meta:write("frame\tappeared\texpect_stage\tstage\trecord_cursor\tactive_record\tactive_package\tscene\tplayer_state\n")
   meta:write(string.format("%d\t%d\t%04X\t%04X\t%04X\t%04X\t%04X\t%02X\t%04X\n",
     frame,appeared,expect,r16(0xff1242),r16(0xff013e),r16(active_record),
-    r16(active_package),p:read_u8(0xffc640)&255,r16(0xff10e8)))
+    r16(active_package),p:read_u8(scene_addr)&255,r16(0xff10e8)))
   meta:close(); m:exit()
 end
 local frame,appeared=0,nil
@@ -45,6 +87,7 @@ emu.register_frame_done(function()
   key("1 Player Start",frame>=175 and frame<=187); key("P1 Start",frame>=175 and frame<=187)
   if not appeared and r16(0xff0000)==2 and r16(0xff0002)==3 then appeared=frame end
   if appeared then key("P1 Right",true) end
-  if appeared and frame>=appeared+120 then capture(frame,appeared)
+  if capture_frame and frame>=capture_frame then capture(frame,appeared or -1)
+  elseif not capture_frame and appeared and frame>=appeared+120 then capture(frame,appeared)
   elseif frame>=1600 then capture(frame,appeared or -1) end
 end)

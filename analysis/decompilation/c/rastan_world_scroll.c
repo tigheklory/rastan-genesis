@@ -1,4 +1,9 @@
-/* rastan_world_scroll.c — CHECKPOINT H23
+/* rastan_world_scroll.c — historical CHECKPOINT H23 notes
+ * PROMT-ID-0197 correction: the original commentary below interchanged axes
+ * and planes. For the corrected register contract and forward/reverse paths,
+ * see raw/00055ab4.c and raw/00055650.c. $0557BA advances Layer A X in
+ * selector 0. $055B3C updates half-rate Layer B X.
+ *
  * Semantic reconstruction of the ORIGINAL ARCADE vertical (and paired horizontal) foreground scroll
  * contract. NOT original Taito source; byte-faithful control flow in raw/000557ba.c and
  * raw/00055ab4.c. All PCs from build/maincpu.disasm.txt (world_rev1). A5 = 0x10C000.

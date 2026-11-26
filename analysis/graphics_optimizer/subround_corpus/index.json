@@ -185,5 +185,90 @@
    "0x002",
    "0x00A"
   ]
+ },
+ "PAL-R3-S1-PLANEA-OUTDOOR": {
+  "records": [
+   46,
+   61
+  ],
+  "segments": [
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61
+  ],
+  "usages": 1191,
+  "nonblank_cells": 65536,
+  "palette_banks": [
+   "0x001",
+   "0x002",
+   "0x003",
+   "0x004",
+   "0x005",
+   "0x006",
+   "0x007",
+   "0x008",
+   "0x009",
+   "0x00B",
+   "0x013",
+   "0x016",
+   "0x01A",
+   "0x01B",
+   "0x01C",
+   "0x01D"
+  ]
+ },
+ "PAL-R3-S2-PLANEA-CASTLE": {
+  "records": [
+   62,
+   67
+  ],
+  "segments": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "usages": 249,
+  "nonblank_cells": 24576,
+  "palette_banks": [
+   "0x00D",
+   "0x00E",
+   "0x00F",
+   "0x010",
+   "0x011",
+   "0x012",
+   "0x014",
+   "0x016"
+  ]
+ },
+ "PAL-R3-S3-PLANEA-BOSS": {
+  "records": [
+   68,
+   68
+  ],
+  "segments": [
+   68
+  ],
+  "usages": 184,
+  "nonblank_cells": 4096,
+  "palette_banks": [
+   "0x00D",
+   "0x015"
+  ]
  }
 }

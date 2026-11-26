@@ -1,3 +1,5 @@
+#include <stdint.h>
+
 /* ORIGINAL ARCADE PC: 0x0003A008  L5/VBlank interrupt service routine (the per-frame engine spine).
  * RECONSTRUCTED_FROM_68000. Status: COMPLETE. Byte-faithful transcription of the authoritative
  * arcade program (build/maincpu.disasm.txt, variant world_rev1). CHECKPOINT H21.
@@ -21,7 +23,7 @@
  *   3a030: 670c             beqs  0x3a03e               ; if state 0 -> skip actor update
  *   3a032: 0c6d 0001 1394   cmpiw #1,%a5@(0x1394)       ; A5+0x1394 = "actors frozen" flag
  *   3a038: 6704             beqs  0x3a03e               ; if frozen==1 -> skip actor update
- *   3a03a: 6100 7ef4        bsrw  0x41f30               ; ACTOR UPDATE (whole live cast this frame)
+ *   3a03a: 6100 7ef4        bsrw  0x41f30               ; pre-dispatch scroll, palette and presentation service
  *   3a03e: 6100 0b3c        bsrw  0x3ab7c               ; pre-frame subsystem A (warm_restart_gate)
  *   3a042: 6100 0b9e        bsrw  0x3abe2               ; pre-frame subsystem B
  *   3a046: 6100 0060        bsrw  0x3a0a8               ; pre-frame subsystem C
@@ -53,7 +55,7 @@ extern volatile unsigned short VDP_LATCH;    /* 0x3c0000 */
 extern short A5[];                           /* arcade work RAM, word-addressed from 0x10C000 */
 
 extern void pre_pass_2or3_3a126(void);       /* 0x3a126 */
-extern void actor_update_41f30(void);        /* 0x41f30 */
+extern void arcade_41f30(uint8_t *a5);      /* pre-dispatch scroll and palette service */
 extern void preframe_A_3ab7c(void);          /* 0x3ab7c */
 extern void preframe_B_3abe2(void);          /* 0x3abe2 */
 extern void preframe_C_3a0a8(void);          /* 0x3a0a8 */
@@ -68,12 +70,12 @@ void vblank_isr_3a008(unsigned short d0_beam)
     INT_ACK = 0;                 /* 3a00c acknowledge */
     VDP_LATCH = d0_beam;         /* 3a012 push incoming D0 to VDP-side register */
 
-    /* 3a018-3a03a : per-frame actor update, gated on sub-state, master-state, and freeze flag */
+    /* 3a018-3a03a : presentation service gated on sub-state, master-state and freeze flag */
     unsigned short sub = (unsigned short)A5[0x02/2];   /* A5+0x02 */
     if (sub >= 2 && sub < 4) {                          /* 3a01c/3a022 window [2,4) */
         pre_pass_2or3_3a126();                          /* 3a028 */
         if (A5[0x00/2] != 0 && A5[0x1394/2] != 1) {     /* 3a02c master-state, 3a032 freeze flag */
-            actor_update_41f30();                       /* 3a03a whole live cast */
+            arcade_41f30((uint8_t *)A5);               /* 3a03a */
         }
     }
 

@@ -99,11 +99,11 @@ RASTAN_DIAG_055F2A_CAPTURE ?= 0
 # but never silently omit the authored scene palettes from a normal build.
 RASTAN_PALETTE_TEST_PROFILE ?= 1
 ifeq ($(RASTAN_PALETTE_TEST_PROFILE),1)
-# PROMT-ID-0175: scene reseed consumes the generalized native row pool and the
-# duplicated descriptor/metatile/pan runtime assets are no longer linked.
-# Canonical helper coverage is exactly 0x324EB8.
-GENESIS_COVERAGE_DELTA := -0x55000
-FULL_HUD_GENESIS_COVERAGE_DELTA := -0x55000
+# PROMT-ID-0175 retired duplicated descriptor/metatile/pan runtime assets.
+# PROMT-ID-0183 adds the complete Round-3 native record products to the same
+# compact pipeline; canonical helper coverage is exactly 0x374EB8.
+GENESIS_COVERAGE_DELTA := -0x5000
+FULL_HUD_GENESIS_COVERAGE_DELTA := -0x5000
 else
 GENESIS_COVERAGE_DELTA := 0x43000
 FULL_HUD_GENESIS_COVERAGE_DELTA := 0x3B000
@@ -905,7 +905,7 @@ $(BIN): $(PREPATCH_BIN) $(SYMBOLS) $(PATCH_SPEC) $(PATCHER) $(R1_SELECTOR_STREAM
 		gate_status="$$gate_status epoch=PASS"; \
 	else \
 		gate_status="$$gate_status epoch=FAIL"; \
-		echo "WARNING: phase1 seven-epoch gate FAILED -- ROM still numbered+preserved for evaluation"; \
+		echo "WARNING: Round-1 representative epoch gate FAILED -- ROM still numbered+preserved for evaluation"; \
 	fi; \
 	cp "$@" "$$numbered"; \
 	if [ ! -s "$$numbered" ]; then echo "ERROR: numbered build artifact missing/empty after copy: $$numbered"; exit 1; fi; \

@@ -9,7 +9,7 @@ arm: initial_pc=000000
 [frame 000000] live_write vdp_ports_live pc=07008e addr=c00004 data=8004 mask=ffff count=1
 [frame 000001] exec_enter pc=00034e range=other
 [frame 000007] exec_enter pc=03b0ec range=startup_common@000200
-[frame 000014] exec_enter pc=0733d0 range=other
+[frame 000014] exec_enter pc=0735d0 range=other
 [frame 000030] pc=071710 exec=other
 [frame 000048] first_symbol_change dip1 addr=ff0005 0->1
 [frame 000050] symbol_change dip1 addr=ff0005 1->0

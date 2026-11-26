@@ -1,0 +1,146 @@
+{
+ "scene_key": "PAL-R1-S2-PLANEA-CASTLE",
+ "round": 1,
+ "env": "CASTLE",
+ "records": [
+  16,
+  21
+ ],
+ "reserved_genesis_line": 2,
+ "line2_policy": "LAYER B - ARCADE CONTROLLED - PROTECTED. Line 2 is never editable or part of the ordinary editable allocation; mappings may REUSE Line-2 colors only.",
+ "residency_context_count": 11,
+ "environment_split": "round-level (environment not separable by arcade palette-select)",
+ "background_source_blocks": [
+  "0x00D",
+  "0x00E",
+  "0x00F"
+ ],
+ "arcade_palette_selects": [
+  2
+ ],
+ "contexts": [
+  {
+   "first_progression": "0x01",
+   "scene_index": 1,
+   "descriptor": "0x39528",
+   "attr0": "0x0002",
+   "src0": "0x00F11C",
+   "attr1": "0x0002",
+   "src1": "0x00F11C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00F"
+  },
+  {
+   "first_progression": "0x02",
+   "scene_index": 2,
+   "descriptor": "0x39534",
+   "attr0": "0x0002",
+   "src0": "0x00D11C",
+   "attr1": "0x0002",
+   "src1": "0x00E11C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00D"
+  },
+  {
+   "first_progression": "0x03",
+   "scene_index": 3,
+   "descriptor": "0x39540",
+   "attr0": "0x0002",
+   "src0": "0x00D11C",
+   "attr1": "0x0002",
+   "src1": "0x00D91C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00D"
+  },
+  {
+   "first_progression": "0x04",
+   "scene_index": 4,
+   "descriptor": "0x3954C",
+   "attr0": "0x0002",
+   "src0": "0x00E11C",
+   "attr1": "0x0002",
+   "src1": "0x00F11C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00E"
+  },
+  {
+   "first_progression": "0x05",
+   "scene_index": 5,
+   "descriptor": "0x39558",
+   "attr0": "0x0002",
+   "src0": "0x00E91C",
+   "attr1": "0x0002",
+   "src1": "0x00E91C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00E"
+  },
+  {
+   "first_progression": "0x07",
+   "scene_index": 7,
+   "descriptor": "0x39570",
+   "attr0": "0x0002",
+   "src0": "0x00D91C",
+   "attr1": "0x0002",
+   "src1": "0x00D91C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00D"
+  },
+  {
+   "first_progression": "0x08",
+   "scene_index": 8,
+   "descriptor": "0x3957C",
+   "attr0": "0x0002",
+   "src0": "0x00E11C",
+   "attr1": "0x0002",
+   "src1": "0x00D11C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00E"
+  },
+  {
+   "first_progression": "0x0A",
+   "scene_index": 10,
+   "descriptor": "0x39594",
+   "attr0": "0x0002",
+   "src0": "0x00D91C",
+   "attr1": "0x0002",
+   "src1": "0x00F11C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00D"
+  },
+  {
+   "first_progression": "0x0B",
+   "scene_index": 11,
+   "descriptor": "0x395A0",
+   "attr0": "0x0002",
+   "src0": "0x00F11C",
+   "attr1": "0x0002",
+   "src1": "0x00E11C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00F"
+  },
+  {
+   "first_progression": "0x0E",
+   "scene_index": 14,
+   "descriptor": "0x395C4",
+   "attr0": "0x0002",
+   "src0": "0x00E91C",
+   "attr1": "0x0002",
+   "src1": "0x00D11C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00E"
+  },
+  {
+   "first_progression": "0x11",
+   "scene_index": 19,
+   "descriptor": "0x39600",
+   "attr0": "0x0002",
+   "src0": "0x00E11C",
+   "attr1": "0x0002",
+   "src1": "0x00E91C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x00E"
+  }
+ ],
+ "live_color_capture": "R1-S1 captured arcade Line-2 time-of-day palette is authoritative.",
+ "source": "0x013E -> 0x507C5 -> 0x3951C scene descriptors (rastan_world_progression.c, PROMT-ID-0190)"
+}

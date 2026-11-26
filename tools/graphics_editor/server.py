@@ -57,6 +57,24 @@ def scene_line_ownership(scene=None):
     a safe interval would promote it to 'FREE IN THIS SCENE ONLY'."""
     import copy
     owners = copy.deepcopy(LINE_OWNERS)
+    # PROMT-ID-0190: attach the per-scene Plane-B (Layer B) residency contexts to the protected Line-2
+    # ownership badge so the Composer ACCOUNTS FOR mid-round background-package changes (R3/R5/R6) without
+    # ever freeing Line 2 or fabricating colors. Round !=1 has no captured Line-2 palette, so the badge
+    # states its live colors are arcade-runtime/time-of-day and are NOT the Round-1 captured palette.
+    if scene:
+        resid = loadj(os.path.join(SUBROUND_CORPUS, scene, "plane_b_residency.json"), None)
+        if resid:
+            owners["2"] = dict(owners["2"])
+            owners["2"]["layer_b_residency"] = {
+                "residency_context_count": resid.get("residency_context_count"),
+                "environment_split": resid.get("environment_split"),
+                "background_source_blocks": resid.get("background_source_blocks"),
+                "arcade_palette_selects": resid.get("arcade_palette_selects"),
+                "live_color_capture": resid.get("live_color_capture"),
+                "source": resid.get("source"),
+                "note": ("Multiple Plane-B residency contexts (mid-round background-package changes) render on "
+                         "this same PROTECTED Line 2; see plane_b_residency.json. Line 2 is never editable."),
+            }
     if scene == "PAL-R1-S3-PLANEA-BOSS":
         owners["2"] = dict(owners["2"])
         owners["2"].update({
@@ -1589,6 +1607,219 @@ def r2_boss_usages():
     return out
 
 
+# ===== ROUND 3 scene-tagged rosters (PROMT-ID-0190) ======================================================
+# Same provenance-anchored method as the Round-1/Round-2 rosters (nothing fabricated):
+#   * field schedule table 0x4A104 (installer 0x4A086), block=(0x13E-round)>>1, decoded by
+#     tools/analysis/decode_field_schedule.py. The R3 progression band (0x13E 0x2E..0x44) schedules
+#     OUTDOOR families 0/1/3/4/6/8/11 and CASTLE family 2 (knight)+5, cross-checked against the family
+#     base tables 0x45502 (var0)/0x45562 (varN). Family 6 base $03B3 is first scheduled in Round 3.
+#   * analysis/enemy_sprite_lexicon/dynamic_signature_map.json -> round3_phase1 / round3_castle /
+#     round3_boss captured (base, compositor) signatures (the authoritative dynamic capture in the repo).
+#   * scripted-enemy control flow (PROMT-ID-0188): the Flying Demon ($0129) has 3 scripted creation
+#     routes in Round 3 (flying_demon_scripted_routes[] R3 rows) and the Small/Large bats ($0268/$03F6)
+#     are scripted via 0x45B18; these are SCRIPTED enemies (dispatcher 0x450D8 wrapper 0x4AE62), a
+#     distinct creation class from the field-schedule actors — tagged membership "scripted".
+#   * per-round boss body map (Andy_per_round_boss_actor_map.md / manifest per_round_boss_body_map):
+#     trigger 0x45330->0x4449E, table 0x444E0[round-1]={0E,13,14,15,10,17} -> loader 0x4543E/0x45592;
+#     the Round-3 boss body base is $082C. Its wings reuse the shared flying-demon sprites ($0129).
+# Frames render through the SAME compositor VM (_r2_field_frames / _comp_pieces) the R1/R2 rosters use;
+# each base renders its OWN tiles. Labels are provisional/source-derived; no art and no colors invented.
+# Round-3 PALETTE is unauthored (no PAL-R3-* decision in palette_decisions.json yet) -> entries are
+# provisional and NOT auto-authored; Tighe authors the Genesis colors via the normal profile workflow.
+
+def _field_entry(scene, rnd, subround, base, fam, captured, note, membership="scene",
+                 idstat=None, idlabel=None, maxf=10):
+    """One browsable multi-frame field/scripted roster object (shared emitter for the R3 rosters;
+    mirrors the R2 r2_field_usages entry schema exactly). Returns a list of per-frame usage dicts."""
+    frames, total = _r2_field_frames(base, captured)
+    obj_id = "object:r3%s.base_0x%04X" % ("scr" if membership == "scripted" else "field", base)
+    famlabel = (" (family %d)" % fam) if fam is not None else ""
+    name = idlabel or ("%s %s actor * base $%04X%s" % (subround, membership, base, famlabel))
+    shown = list(frames[:maxf])
+    if captured and not any(f[3] for f in shown):
+        cf = next((f for f in frames if f[3]), None)
+        if cf is not None:
+            shown.append(cf)
+    rows = []
+    for order, (comp, anim, pcs, is_cap) in enumerate(shown):
+        nibs = sorted({p["palette"] for p in pcs})
+        xs = [p["x"] for p in pcs]; ys = [p["y"] for p in pcs]
+        rows.append({
+            "usage_id": "usage:r3%s_0x%04X:c%d_anim0x%02X" % (membership[:3], base, comp, anim),
+            "object_id": obj_id, "map_key": obj_id, "frame_category": None,
+            "frame_label": ("anim 0x%02X (dynamic capture)" % anim) if is_cap else "anim 0x%02X" % anim,
+            "frame_order": order, "player_counts": None, "weapon_counts": None,
+            "display_name": name, "sprite_bank": "0x%02X" % nibs[0],
+            "sprite_banks": ["0x%X" % n for n in nibs], "multi_bank": len(nibs) > 1,
+            "scene_key": scene, "round": rnd, "subround": subround, "base": "0x%04X" % base,
+            "compositor": comp, "dynamic_captured_frame": is_cap, "provisional": True,
+            "membership": membership, "view": "authoring",
+            "human_identity_status": idstat or ("proven" if captured else "scheduled"),
+            "human_identity_label": name, "identity_note": note, "mapping_scope": "scene",
+            "confidence": ("dynamic-captured + scheduled" if captured else "scheduled (static table 0x4A104)"),
+            "pieces": pcs, "n_pieces": len(pcs),
+            "bounds": [max(xs) - min(xs) + 16, max(ys) - min(ys) + 16],
+            "composite_proven": True, "preview_type": "TRUE ARCADE COMPOSITE (provisional frame)",
+            "used_colors": _castle_used_colors(pcs, rnd), "mrd_pairs": [],
+            "n_used": len({(p["palette"], v) for p in pcs for v in cell_indices(p["code"]) if v}),
+            "frames_total_distinct": total})
+    return rows
+
+
+def _comp2_incomplete(scene, rnd, subround, base, grp):
+    """Honest INCOMPLETE node for a compositor-2 special (its program does not statically decode).
+    Keyed by subround so the same shared comp2 base in two R3 scenes stays a distinct node."""
+    tag = subround.replace("-", "").lower()
+    return {
+        "usage_id": "usage:r3field_%s_0x%04X:info" % (tag, base),
+        "object_id": "object:r3field.%s.base_0x%04X.incomplete" % (tag, base),
+        "map_key": "object:r3field.%s.base_0x%04X.incomplete" % (tag, base),
+        "frame_category": None, "frame_label": "compositor-2 (not statically decodable)", "frame_order": 0,
+        "player_counts": None, "weapon_counts": None,
+        "display_name": "%s field actor * base $%04X (compositor-2)" % (subround, base),
+        "sprite_bank": "0x00", "sprite_banks": [], "multi_bank": False,
+        "scene_key": scene, "round": rnd, "subround": subround, "base": "0x%04X" % base,
+        "provisional": True, "incomplete": True, "membership": "scene", "view": "authoring",
+        "authorable": False, "hardware_class": "PC090OJ sprite", "human_identity_status": "partial",
+        "human_identity_label": "%s compositor-2 actor (graphics pending)" % subround, "mapping_scope": "scene",
+        "confidence": "dynamic-captured membership; compositor-2 art not decodable",
+        "identity_note": ("DYNAMIC CAPTURE %s actor_2c8 base $%04X comp2 (dynamic_signature_map.json); the "
+                          "compositor-2 program does not statically decode to pieces, so no frame is fabricated." % (grp, base)),
+        "pieces": [], "n_pieces": 0, "bounds": [16, 16], "composite_proven": False,
+        "preview_type": "INCOMPLETE - compositor-2 program not statically decodable (no composite)",
+        "used_colors": [], "mrd_pairs": [], "n_used": 0}
+
+
+_R3_FIELD_USAGES_CACHE = None
+def r3_field_usages():
+    """R3-S1 OUTDOOR roster: field-schedule actors + scripted enemies (Flying Demon + bats, PROMT-ID-0188)."""
+    global _R3_FIELD_USAGES_CACHE
+    if _R3_FIELD_USAGES_CACHE is not None:
+        return _R3_FIELD_USAGES_CACHE
+    SCENE = "PAL-R3-S1-PLANEA-OUTDOOR"
+    # (base, family, captured(comp,anim)|None, note) — families from the R3 OUTDOOR schedule band.
+    FIELD = [
+        (0x004B, 0, None, "family 0 base $004B; field schedule 0x4A104 (R3 band, blocks 22/26). Representative "
+                          "frames via the compositor VM - provisional."),
+        (0x00D0, 1, None, "family 1 base $00D0; field schedule 0x4A104 (R3 band, blocks 22/25/27). Representative "
+                          "frames - provisional."),
+        (0x02E8, 3, (0, 0x00), "family 3 base $02E8; DYNAMIC CAPTURE round3_phase1 actor_2c8 comp0 (also aux_748); "
+                               "field schedule 0x4A104 (R3 band, blocks 23/24/27/29)."),
+        (0x0420, 4, (0, 0x00), "family 4 base $0420; DYNAMIC CAPTURE round3_phase1 actor_2c8 comp0; field schedule "
+                               "0x4A104 (R3 band, blocks 23-25)."),
+        (0x03B3, 6, None, "family 6 base $03B3 - FIRST scheduled in Round 3; field schedule 0x4A104 (R3 band, "
+                          "blocks 24/25/28). Representative frames - provisional."),
+        (0x0241, 8, None, "family 8 base $0241 (rope-climber family base); field schedule 0x4A104 (R3 band, blocks "
+                          "27/29). Representative frames - provisional."),
+        (0x0400, 11, None, "family 11 base $0400; field schedule 0x4A104 (R3 band, blocks 24-28). Captured in R2 "
+                           "(round2_phase1) - R3 membership is schedule-anchored; representative frames."),
+        (0x019D, None, (0, 0x00), "aux actor base $019D; DYNAMIC CAPTURE round3_phase1 actor_748 comp0 (the "
+                                  "specialized-death/aux slot, 0x42ABC type<8)."),
+    ]
+    out = []
+    for base, fam, cap, note in FIELD:
+        out += _field_entry(SCENE, 3, "R3-S1", base, fam, cap, note, membership="scene")
+    out.append(_comp2_incomplete(SCENE, 3, "R3-S1", 0x0A73, "round3_phase1"))
+    # Scripted enemies (PROMT-ID-0188): distinct creation class (dispatcher 0x450D8 -> R3 wrapper 0x4AE62).
+    SCRIPTED = [
+        (0x0129, "Flying Demon (scripted) - base $0129",
+         "SCRIPTED ENEMY (PROMT-ID-0188): Flying Demon base $0129 has 3 statically-closed scripted creation "
+         "routes in Round 3 (flying_demon_scripted_routes[] R3 rows: gates 0x4ABDA/0x4ACDA/0x4ADAA via "
+         "0x45342). Behavior PROVEN (airborne engine 0x473B8, death 0x42ABC 9D-A0). The $0129 sprites are a "
+         "SHARED graphics resource also used by the Round-2 boss wings - a shared resource, NOT the same "
+         "semantic object. Identity/palette are owned elsewhere and unchanged."),
+        (0x03F6, "Large Bat (scripted) - base $03F6",
+         "SCRIPTED ENEMY (PROMT-ID-0188): Large Bat base $03F6, created by the scripted bat group 0x45B18 "
+         "(make_bat -> 0x4543E -> activate 0x45CFC), airborne AI 0x473B8; behavior PROVEN."),
+        (0x0268, "Small Bat (scripted) - base $0268",
+         "SCRIPTED ENEMY (PROMT-ID-0188): Small Bat base $0268, scripted bat group 0x45B18; behavior PROVEN."),
+    ]
+    for base, label, note in SCRIPTED:
+        out += _field_entry(SCENE, 3, "R3-S1", base, None, None, note, membership="scripted",
+                            idstat="proven", idlabel=label)
+    _R3_FIELD_USAGES_CACHE = out
+    return out
+
+
+_R3_CASTLE_USAGES_CACHE = None
+def r3_castle_usages():
+    """R3-S2 CASTLE roster: family-2 knight + family-5 + captured castle actors."""
+    global _R3_CASTLE_USAGES_CACHE
+    if _R3_CASTLE_USAGES_CACHE is not None:
+        return _R3_CASTLE_USAGES_CACHE
+    SCENE = "PAL-R3-S2-PLANEA-CASTLE"
+    # NOTE: family-2 base $033E (the Green Sword Knight) is NOT added here - it is already produced for
+    # PAL-R3-S2-PLANEA-CASTLE by the round-general green_knight_usages() roster (object
+    # object:castle.green_sword_knight.r3), so adding it again would duplicate the shared object. R3-S2
+    # only needs the castle actors green_knight_usages does not cover.
+    CASTLE = [
+        (0x01CB, 5, None, "family 5 base $01CB; field schedule 0x4A104 (R3 castle band, blocks 21/32). "
+                          "Representative frames - provisional."),
+        (0x0275, None, (0, 0x00), "aux/effect base $0275; DYNAMIC CAPTURE round3_castle actor_2c8 comp0 (the "
+                                  "shared bat-death / aux sprite base)."),
+    ]
+    out = []
+    for base, fam, cap, note in CASTLE:
+        out += _field_entry(SCENE, 3, "R3-S2", base, fam, cap, note, membership="scene")
+    out.append(_comp2_incomplete(SCENE, 3, "R3-S2", 0x0A5A, "round3_castle"))
+    out.append(_comp2_incomplete(SCENE, 3, "R3-S2", 0x0A73, "round3_castle"))
+    _R3_CASTLE_USAGES_CACHE = out
+    return out
+
+
+_R3_BOSS_USAGES_CACHE = None
+def r3_boss_usages():
+    """R3-S3 boss roster (mirrors r2_boss_usages). PER-ROUND boss BODY is $082C (proven), NOT $061D (the
+    degenerate dynamic_signature_map capture that reports $061D for every round). Wings reuse the shared
+    flying-demon sprites ($0129). PALETTE PENDING - the per-round boss fade is not independently proven
+    here, so nothing is authorable and no colors are invented (same honesty as the R2 boss)."""
+    global _R3_BOSS_USAGES_CACHE
+    if _R3_BOSS_USAGES_CACHE is not None:
+        return _R3_BOSS_USAGES_CACHE
+    SCENE = "PAL-R3-S3-PLANEA-BOSS"
+    SPECS = [
+        ("object:boss.r3.body", "Round 3 Boss - Body", 0x082C, 0x01, 1, "proven",
+         "PROVEN per-round boss body base $082C (R3): trigger 0x45330->0x4449E, table 0x444E0[2]=0x14 -> "
+         "loader 0x4543E / table 0x45592 -> base $082C (Andy_per_round_boss_actor_map.md; manifest "
+         "per_round_boss_body_map). SUPERSEDES the degenerate dynamic_signature_map.json capture that "
+         "reported $061D (the Round-1 body) for every round. Geometry via the shared boss compositor "
+         "program rebased to the R3 tile region ($08xx); per-R3-frame capture still PENDING."),
+        ("object:boss.r3.wings", "Round 3 Boss - Wings (shared flying-demon sprites $0129)", 0x0129, 0x01, 1, "partial",
+         "The R3 boss body is $082C; when its wings deploy they reuse the FLYING-DEMON wing sprites "
+         "(base $0129) with a different boss palette - a SHARED graphics resource, not the same semantic "
+         "object. The static component-spawn link and the R3 boss palette are UNRESOLVED, so wing colors "
+         "are NOT asserted and this is not authorable."),
+    ]
+    out = []
+    for order, (obj, name, base, anim, comp, idstat, note) in enumerate(SPECS):
+        pcs = _comp_pieces(base, anim, comp, minp=1)
+        if not pcs:
+            continue
+        xs = [p["x"] for p in pcs]; ys = [p["y"] for p in pcs]
+        out.append({
+            "usage_id": "usage:boss_r3_%s:anim0x%02X" % (obj.split(".")[-1], anim),
+            "object_id": obj, "map_key": obj, "group_label": "Round 3 Boss",
+            "frame_category": "Round 3 Boss", "frame_label": name, "frame_order": order,
+            "player_counts": None, "weapon_counts": None, "display_name": name,
+            "variant_label": "R3-S3 * base $%04X * comp %d * anim $%02X" % (base, comp, anim),
+            "sprite_bank": "0x%02X" % (sorted({p["palette"] for p in pcs})[0]),
+            "sprite_banks": ["0x%X" % n for n in sorted({p["palette"] for p in pcs})],
+            "multi_bank": len({p["palette"] for p in pcs}) > 1,
+            "scene_key": SCENE, "round": 3, "subround": "R3-S3", "base": "0x%04X" % base,
+            "compositor": comp, "provisional": True, "membership": "scene", "view": "authoring",
+            "incomplete": (idstat == "partial"), "authorable": False, "hardware_class": "PC090OJ sprite",
+            "human_identity_status": idstat, "human_identity_label": name, "mapping_scope": "scene",
+            "confidence": "composite PROVEN (static per-round body map); palette PENDING (R3 boss fade not proven)",
+            "palette_status": {"rgb_status": "PENDING - R3 boss palette not independently proven; body base "
+                               "$082C is proven but its per-round fade is not verified here. No colors asserted."},
+            "identity_note": note, "pieces": pcs, "n_pieces": len(pcs),
+            "bounds": [max(xs) - min(xs) + 16, max(ys) - min(ys) + 16], "composite_proven": True,
+            "preview_type": "R3 BOSS composite (provisional - palette PENDING)",
+            "used_colors": _castle_used_colors(pcs, 3), "mrd_pairs": [], "n_used": 0})
+    _R3_BOSS_USAGES_CACHE = out
+    return out
+
+
 # ---- PROVEN TRAP/HAZARD objects (replaces the old disabled "SOURCE SUBSET PENDING" placeholders) --------
 # Every trap below is authored against a PROVEN arcade source, not a fabricated code:
 #   * Floor Spike + Ceiling/Suspended Spike -> PC090OJ graphics base $09EA (the spike/spear/stalagmite family,
@@ -1899,6 +2130,9 @@ def build_usages(banks):
     usages += list(r1_boss_usages())             # PROMPT-ID-0091: R1-S3 boss body + type-15 aux + death
     usages += list(r2_field_usages())            # Round 2: R2-S1 OUTDOOR field roster (dynamic capture + schedule)
     usages += list(r2_boss_usages())             # Round 2: R2-S3 boss body + aux (dynamic capture; palette PENDING)
+    usages += list(r3_field_usages())            # Round 3: R3-S1 OUTDOOR field + scripted enemies (PROMT-ID-0190)
+    usages += list(r3_castle_usages())           # Round 3: R3-S2 CASTLE roster (knight/family-5 + captured)
+    usages += list(r3_boss_usages())             # Round 3: R3-S3 boss body $082C + shared wings (palette PENDING)
     usages += list(hazard_trap_usages())         # PROVEN authorable traps: $09EA spikes + fire/water palette anim
     for key, name, bank, pieces, proven in defs:
         pal = banks.get(bank)

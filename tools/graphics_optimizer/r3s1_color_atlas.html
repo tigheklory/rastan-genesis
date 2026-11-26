@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R3-S1 Color Atlas</title>
+<style>
+:root {color-scheme:dark;--ink:#eff1f2;--muted:#a9b5bd;--page:#111518;--panel:#181f23;--rule:#35424a;--accent:#bce6cd;--rec:6.4rem;--layer:10.3rem;--swatch:1.65rem}
+* {box-sizing:border-box}
+body {margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main {max-width:1800px;margin:auto;padding:28px clamp(16px,3vw,44px) 52px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+h2 {font-size:20px;letter-spacing:-.02em}
+h3 {font-size:15px}
+p,figcaption,.secondary {color:var(--muted)}
+small {font-size:12px}
+strong {color:var(--ink)}
+header p {margin-top:3px}
+section {margin-top:24px}
+.controls {display:flex;gap:10px 16px;align-items:end;flex-wrap:wrap;margin:12px 0}
+label {display:grid;gap:4px;font-size:12px;font-weight:650;min-width:0}
+select,button {font:inherit;color:var(--ink)}
+select,.control {padding:6px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+select {max-width:min(100%,44rem);min-height:36px}
+.controls label {max-width:100%}
+button {cursor:pointer}
+:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+.matrix-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,315px);gap:14px}
+.grid {overflow:auto;max-height:428px;border:1px solid var(--rule);background:var(--panel);border-radius:5px}
+table {border-spacing:0;font-size:12px;white-space:nowrap}
+.grid thead th {height:50px;position:sticky;top:0;z-index:3;background:#222b30;vertical-align:bottom}
+.grid th,.grid td {border-bottom:1px solid #28343a}
+.grid tr:nth-child(4n) td,.grid tr:nth-child(4n) th {border-bottom-color:#56666e}
+.grid td {height:24px}
+.grid td,.grid .color-heading {min-width:var(--swatch);width:var(--swatch);text-align:center}
+.grid .left {position:sticky;text-align:left;background:var(--panel);z-index:2;padding:0 7px}
+.grid thead .left {z-index:4;vertical-align:middle;background:#222b30}
+.grid .rec {left:0;min-width:var(--rec);width:var(--rec)}
+.grid .layer {left:var(--rec);min-width:var(--layer);width:var(--layer);border-right:1px solid #56666e}
+.grid .active .left {background:#263b34}
+.grid .left button {background:none;border:0;padding:3px 2px;text-align:left;font-weight:650}
+.grid .left button[aria-pressed=true] {color:var(--accent)}
+.row-count {float:right;text-align:right;font:600 12px/1.9 ui-monospace,monospace;color:var(--accent)}
+.grid .total .layer {font-weight:750}
+.swatch {display:block;width:20px;height:17px;margin:auto;border:1px solid #9aa9b160;border-radius:2px;background:var(--color)}
+.swatch[aria-pressed=true] {outline:2px solid var(--accent)}
+.color-heading button {border:0;background:none;font:10px/1 ui-monospace,monospace;color:var(--muted);padding:0 2px 4px}
+.color-heading .sample {height:15px;margin-bottom:4px}
+.sample {display:inline-block;width:20px;height:16px;border:1px solid #9aa9b160;border-radius:2px;background:var(--color);vertical-align:middle}
+.inspector {padding:12px 14px;max-height:428px;overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:5px}
+.inspector h3 {margin-bottom:6px}
+.inspector p,.inspector summary,.inspector li {font-size:12px}
+.inspector summary {cursor:pointer;margin:6px 0;font-weight:600}
+.inspector ul {margin:4px 0 8px;padding-left:18px;overflow-wrap:anywhere}
+.inspector details {border-top:1px solid var(--rule)}
+.inspector details:first-of-type {margin-top:10px}
+.inspector .detail-sample {margin-right:8px}
+.note {font-size:13px;margin:6px 0 10px;min-height:19px}
+.note.opaque {color:var(--accent)}
+.previews {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+figure {margin:0;min-width:0}
+canvas,.sprite-image {image-rendering:pixelated;background:repeating-conic-gradient(#242c31 0% 25%,#192126 0% 50%) 0 0/16px 16px}
+canvas {display:block;width:100%;height:auto;border:1px solid var(--rule)}
+figcaption {margin-top:3px;font-size:12px}
+.sprite-layout {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sprite-image {display:block;min-width:64px;min-height:64px;padding:5px;object-fit:contain}
+.mono {font-family:ui-monospace,monospace}
+[hidden] {display:none!important}
+@media(max-width:930px) {.matrix-layout{grid-template-columns:minmax(0,1fr)}.inspector{max-height:260px}.grid{max-height:350px}}
+@media(max-width:620px) {:root{--rec:4.25rem;--layer:7.6rem}.previews{grid-template-columns:1fr}.grid .left{padding:0 4px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>R3-S1 Color Atlas</h1>
+  <p>Original arcade evidence · Backing records 46–61 · Genesis CRAM columns</p>
+</header>
+<section aria-labelledby="matrix-title">
+  <h2 id="matrix-title">Aligned color matrix</h2>
+  <div class="controls">
+    <label>Dataset <select id="view">
+      <option value="eligible">All eligible colors</option>
+      <option value="schedule">Current segment schedule</option>
+      <option value="retained">Possible retained actors</option>
+      <option value="witness" selected>Matched viewport witnesses</option>
+      <option value="bounds">Conservative bounds</option>
+    </select></label>
+    <label>Inspect backing record <select id="record"></select></label>
+    <label id="witness-control">Saved witness · seed / motion / palette <select id="witness"></select></label>
+    <label id="bound-control" hidden>Bound valuation <select id="bound"></select></label>
+    <label id="player-control" hidden>Conditional player frame <select id="player"></select></label>
+  </div>
+  <p class="note" id="scope"></p>
+  <div class="matrix-layout">
+    <div class="grid" id="grid" tabindex="0" role="region" aria-label="Color matrix. Scroll horizontally to see all CRAM columns.">
+      <table aria-label="Fixed Genesis CRAM columns by backing record and layer">
+        <thead id="matrix-head"></thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+    <aside class="inspector" id="inspector" aria-live="polite" aria-label="Selected color provenance"></aside>
+  </div>
+</section>
+<section aria-labelledby="preview-title">
+  <h2 id="preview-title">Arcade terrain previews</h2>
+  <div class="controls">
+    <label>Preview geometry <select id="geometry">
+      <option value="witness">Matched viewport</option>
+      <option value="backing">Backing maps and nominal B seed</option>
+    </select></label>
+  </div>
+  <p class="note" id="pose"></p>
+  <div class="previews">
+    <figure><canvas id="image-a" role="img" aria-label="Original arcade Layer A"></canvas><figcaption>Layer A · transparent pen shown as checkerboard</figcaption></figure>
+    <figure><canvas id="image-b" role="img" aria-label="Original arcade Layer B without occlusion"></canvas><figcaption>Layer B · unobscured source view</figcaption></figure>
+    <figure><canvas id="image-ab" role="img" aria-label="Original arcade combined terrain"></canvas><figcaption>Combined terrain · A over B</figcaption></figure>
+  </div>
+</section>
+<section aria-labelledby="sprite-title">
+  <h2 id="sprite-title">Decoded arcade sprite frames</h2>
+  <div class="controls">
+    <label>Eligible entity <select id="entity"></select></label>
+    <label>Decoded frame <select id="frame"></select></label>
+  </div>
+  <figure class="sprite-layout">
+    <img id="sprite" class="sprite-image" alt="Selected decoded sprite composite">
+    <figcaption id="sprite-info"></figcaption>
+  </figure>
+</section>
+</main>
+<script type="application/json" id="atlas-data"><!-- ATLAS DATA --></script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("atlas-data").textContent);
+const byId = id => document.getElementById(id);
+const record = byId("record"), view = byId("view"), witness = byId("witness");
+const player = byId("player"), bound = byId("bound"), geometry = byId("geometry");
+const entity = byId("entity"), frame = byId("frame");
+const grid = byId("grid"), body = byId("matrix-body"), inspector = byId("inspector");
+const url = new URLSearchParams(location.search);
+const choices = Object.fromEntries(Object.keys(data.records).map(r => [r, {witness:0, bound:0, player:-1}]));
+let chosenColor;
+let drawRevision = 0;
+const hex = word => "$" + Number(word).toString(16).toUpperCase().padStart(4, "0");
+const hexTile = word => "$" + Number(word).toString(16).toUpperCase();
+const bankPen = key => hexTile(key >> 4) + ":" + (key & 15);
+const colorStyle = word => "rgb(" + data.colors[word].join(",") + ")";
+const union = (...sets) => [...new Set(sets.flat())];
+const phaseText = state => `M9 ${state[0]} · B9 ${state[1]}${state[2] === null ? "" : " · M8 row " + state[2]}`;
+const selected = () => data.records[record.value];
+const selectedCase = () => selected().witness[choices[record.value].witness];
+const stateView = () => view.value;
+const scopes = {
+  eligible: "Union of audited backing and resident terrain colors, palette alternatives, and eligible decoded sprites. Colors can belong to different states.",
+  schedule: "Backing Layer A and nominal Layer B seed at base palette. The sprite row uses current triggers and player alternatives for the listed schedule cursor.",
+  retained: "Possible retained sprites from adjacent or older records and earlier script triggers. Lifetimes remain conditional. Terrain is outside this view.",
+  witness: "Both terrain rows use the same saved camera pose and palette state. Layer B counts only revealed pixels. Combined counts cover terrain. Sprite occupancy is partial.",
+  bounds: "Terrain uses a conservative adjacent-record and descriptor bound for one saved palette valuation. The sprite row is the eligible decoded union. A full sprite-inclusive bound remains open."
+};
+function options(select, entries, chosen) {
+  select.replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
+  select.value = chosen;
+}
+function colorButton(word, title, header = false) {
+  return header
+    ? `<button type="button" data-color="${word}" aria-label="${title}" title="${title}"><span class="sample" style="--color:${colorStyle(word)}"></span><br>${hex(word).slice(1)}</button>`
+    : `<button type="button" class="swatch" data-color="${word}" aria-label="${title}" title="${title}" aria-pressed="${word === chosenColor}" style="--color:${colorStyle(word)}"></button>`;
+}
+byId("matrix-head").innerHTML = '<tr><th class="left rec" scope="col">Backing</th><th class="left layer" scope="col">Layer / colors</th>' +
+  data.columns.map(word => '<th class="color-heading" scope="col">' + colorButton(word, 'Inspect CRAM ' + hex(word), true) + '</th>').join("") + "</tr>";
+function rowData(r) {
+  const d = data.records[r], opt = choices[r];
+  if (stateView() === "witness") {
+    const w = d.witness[opt.witness], rows = w.rows.slice();
+    if (w.player[opt.player]) rows[2] = w.player[opt.player].colors;
+    return rows;
+  }
+  if (stateView() === "bounds") return d.bounds[opt.bound].rows;
+  return d[stateView()];
+}
+function renderMatrix(scrollToRecord = false) {
+  const left = grid.scrollLeft, top = grid.scrollTop;
+  const labels = ["Layer A", "Layer B", "PC090OJ sprites", "Combined unique"];
+  body.innerHTML = Object.keys(data.records).map(r => {
+    const d = data.records[r];
+    const rows = rowData(r);
+    return rows.map((row, i) => {
+      const active = r === record.value ? " active" : "";
+      const set = new Set(row || []);
+      const displayCount = row === null ? (i === 2 && stateView() === "witness" ? "partial" : "—") : set.size;
+      const label = i === 3 && ["witness","bounds"].includes(stateView()) ? "Combined terrain" : labels[i];
+      const frozen = i === 0
+        ? `<th rowspan="4" scope="rowgroup" class="left rec"><button data-record="${r}" aria-pressed="${r === record.value}">${r}</button><br><small class="secondary">${["witness","bounds"].includes(stateView()) ? "live " +
+            d.witness[choices[r].witness].pose.live_cursor : "sched. " + d.sprite_cursor}</small></th>` : "";
+      return `<tr id="r${r}-${i}" class="${i === 3 ? "total" : ""}${active}" data-record="${r}" data-layer="${i}" data-count="${row === null ? "" : set.size}">${frozen}<th scope="row" class="left layer">${label}<span class="row-count">${displayCount}</span></th>` +
+        data.columns.map(word => `<td data-column="${word}">${set.has(word) ? colorButton(word, `Backing ${r}, ${label}, CRAM ${hex(word)}`) : ""}</td>`).join("") + "</tr>";
+    }).join("");
+  }).join("");
+  grid.scrollLeft = left;
+  if (scrollToRecord) {
+    const row = byId("r" + record.value + "-0");
+    grid.scrollTop = row.offsetTop - byId("matrix-head").offsetHeight;
+  } else grid.scrollTop = top;
+  byId("scope").textContent = scopes[stateView()];
+}
+function renderControls() {
+  const d = selected(), opt = choices[record.value];
+  byId("witness-control").hidden = stateView() !== "witness" && geometry.value !== "witness";
+  byId("bound-control").hidden = stateView() !== "bounds";
+  options(witness, d.witness.map((w,i) => {
+    const p = w.pose;
+    return [i, `${w.label || (p.retreat ? "reversal" : p.commit_lag_steps ? "scroll latch" : "forward")} · live ${p.live_cursor} · seed ${p.seed_cursor} / ${p.carry_initial} · ${phaseText(w.state)} · X${p.a_scroll[0]} Y${p.a_scroll[1]}`];
+  }), opt.witness);
+  options(bound, d.bounds.map((w,i) => [i, phaseText(w.state)]), opt.bound);
+  const alternatives = selectedCase().player;
+  byId("player-control").hidden = stateView() !== "witness" || !alternatives.length;
+  options(player, [[-1, "Occupancy unresolved"], ...alternatives.map((p,i) =>
+    [i, `${p.choice} · torso ${p.torso}`])], opt.player);
+  const previous = entity.value;
+  const names = stateView() === "retained" ? d.retained_names :
+    stateView() === "schedule" ? d.schedule_names : d.sprite_names;
+  options(entity, names.filter(name => data.entities[name]?.frames.length).map(n => [n,n]), previous);
+  if (!entity.value && entity.options.length) entity.selectedIndex = 0;
+  renderSpriteOptions();
+}
+function renderDetails(word) {
+  chosenColor = word;
+  const entries = data.details[word];
+  const channel = [1,5,9].map(shift => (word >> shift) & 7);
+  const groups = new Set(entries.map(e => e.trajectory));
+  const matching = entries.filter(e => e.uses[record.value]);
+  const order = [...matching, ...entries.filter(e => !e.uses[record.value])];
+  const originals = [...new Map(entries.flatMap(e => e.steps).filter(s => s.word === word)
+    .map(s => [s.source + s.arcade, s])).values()].sort((a,b) => a.source.localeCompare(b.source));
+  inspector.innerHTML = `<h3><span class="sample detail-sample" style="--color:${colorStyle(word)}"></span>CRAM ${hex(word)}</h3>
+    <p>RGB 0–7 <strong>${channel.join(" / ")}</strong> · RGB 0–255 <strong>${data.colors[word].join(" / ")}</strong></p>
+    <p>${groups.size === 1 ? entries[0].changes_cram ? "The listed sources track together across audited states." :
+      "The listed sources agree across audited states." : "Phase-dependent sharing. Sources in different trajectory groups can diverge."}</p>
+    <details open><summary>Original arcade colors · ${originals.length}</summary><ul>${originals.map(s =>
+      `<li><span class="sample" style="--color:rgb(${s.rgb.join(",")})"></span> ${s.source} ROM → ${s.arcade} CLCS · RGB ${s.rgb.join("/")}</li>`).join("")}</ul></details>
+    ${order.map(e => `<details><summary>${e.layer === "S" ? "PC090OJ" : "Layer " + e.layer} · bank:pen ${bankPen(e.key)} · trajectory ${e.trajectory}${e.uses[record.value] ? " · here" : ""}</summary>
+      ${e.timing.map(t => `<p>${t}</p>`).join("")}
+      <ul>${e.steps.map(s => `<li>${s.label} · ${hex(s.word)} · ${s.source} → ${s.arcade} · RGB ${s.rgb.join("/")} · ${s.address}</li>`).join("")}</ul>
+      <ul>${Object.entries(e.uses).map(([r, uses]) => `<li>Backing ${r} · ${uses.map(x => typeof x === "number" ? hexTile(x) : x).join(", ")}</li>`).join("")}</ul></details>`).join("")}`;
+  inspector.scrollTop = 0;
+  body.querySelectorAll('[aria-pressed][data-color]').forEach(button => button.setAttribute("aria-pressed", Number(button.dataset.color) === word));
+}
+async function unpack(z) {
+  const bytes = Uint8Array.from(atob(z), ch => ch.charCodeAt(0));
+  const decompressed = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+  return new Uint16Array(await new Response(decompressed).arrayBuffer());
+}
+async function renderPreviews() {
+  const revision = ++drawRevision;
+  const matched = geometry.value === "witness";
+  const w = matched ? selectedCase() : selected().backing;
+  const p = w.pose;
+  const poseLabel = byId("pose");
+  const isOpaque = matched && p.b_pixels === 0;
+  poseLabel.classList.toggle("opaque", isOpaque);
+  poseLabel.textContent = matched
+    ? `Backing ${record.value} · live ${p.live_cursor} · seed ${p.seed_cursor} · A ${p.a_scroll.join(", ")} · B ${p.b_scroll.join(", ")} · ${phaseText(w.state)} · ${isOpaque ? "Layer A fully opaque · 0 visible Layer B pixels" : p.b_pixels.toLocaleString() + " visible Layer B pixels"}`
+    : `Backing ${record.value} · base colors · B descriptor seed ${w.b_descriptors.join(", ")} · combined view shows aligned rings before viewport scroll`;
+  const [a,b] = await Promise.all(data.maps[w.map].map(unpack));
+  if (revision !== drawRevision) return;
+  const [width,height] = w.shape;
+  for (const [id, first, mask] of [["image-a",a,null],["image-b",b,null],["image-ab",a,b]]) {
+    const canvas = byId(id);
+    canvas.width = width; canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(width,height);
+    for (let i=0; i<first.length; i++) {
+      if (id === "image-a" && !first[i]) continue;
+      const key = mask && first[i] === 0 ? mask[i] : first[i];
+      const color = w.palette[key];
+      if (!color) throw new Error("Unresolved arcade color entry " + key);
+      const cursor = i * 4;
+      image.data[cursor] = color[0];
+      image.data[cursor + 1] = color[1];
+      image.data[cursor + 2] = color[2];
+      image.data[cursor + 3] = 255;
+    }
+    ctx.putImageData(image,0,0);
+  }
+}
+function renderSpriteOptions() {
+  const item = data.entities[entity.value];
+  options(frame, (item?.frames || []).map((f,i) => [i, `Frame ${i+1}${f.selector == null ? "" : " · selector " + hexTile(f.selector)}${f.phase == null ? "" : " · phase " + f.phase}${f.note ? " · " + f.note : ""}`]), 0);
+  renderSprite();
+}
+function renderSprite() {
+  const item = data.entities[entity.value], sprite = byId("sprite");
+  const f = item?.frames[Number(frame.value)];
+  sprite.hidden = !f;
+  if (f) {
+    sprite.src = f.src;
+    sprite.width = f.size[0] * 2;
+    sprite.height = f.size[1] * 2;
+    sprite.alt = entity.value + " arcade composite";
+  }
+  byId("sprite-info").textContent = f ? item.coverage.replaceAll("_"," ") + " · settled arcade palette" : "No decoded sprite frame in this selection.";
+}
+function refresh(move = false) {
+  renderControls();
+  renderMatrix(move);
+  renderDetails(chosenColor);
+  renderPreviews().catch(error => { byId("pose").textContent = error.message; throw error; });
+}
+options(record, Object.keys(data.records).map(r => [r,r]), data.records[url.get("record")] ? url.get("record") : 54);
+if (Object.hasOwn(scopes, url.get("view"))) view.value = url.get("view");
+if (url.get("geometry") === "backing") geometry.value = "backing";
+const startupWitness = Number(url.get("witness"));
+if (Number.isInteger(startupWitness) && selected().witness[startupWitness]) choices[record.value].witness = startupWitness;
+const startupColor = Number(url.get("color"));
+chosenColor = url.has("color") && data.columns.includes(startupColor) ? startupColor : selectedCase().rows[0][0];
+view.addEventListener("change", () => refresh());
+record.addEventListener("change", () => refresh(true));
+witness.addEventListener("change", () => {
+  choices[record.value].witness = Number(witness.value);
+  choices[record.value].player = -1;
+  refresh();
+});
+bound.addEventListener("change", () => { choices[record.value].bound = Number(bound.value); renderMatrix(); });
+player.addEventListener("change", () => { choices[record.value].player = Number(player.value); renderMatrix(); });
+geometry.addEventListener("change", () => {
+  byId("witness-control").hidden = stateView() !== "witness" && geometry.value !== "witness";
+  renderPreviews();
+});
+entity.addEventListener("change", renderSpriteOptions);
+frame.addEventListener("change", renderSprite);
+grid.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (button?.dataset.color) {
+    renderDetails(Number(button.dataset.color));
+    if (window.innerWidth <= 930) inspector.scrollIntoView({block:"nearest"});
+  } else if (button?.dataset.record) {
+    record.value = button.dataset.record;
+    refresh();
+  }
+});
+refresh(true);
+if ([...entity.options].some(option => option.value === url.get("entity"))) {
+  entity.value = url.get("entity");
+  renderSpriteOptions();
+}
+</script>
+</body>
+</html>

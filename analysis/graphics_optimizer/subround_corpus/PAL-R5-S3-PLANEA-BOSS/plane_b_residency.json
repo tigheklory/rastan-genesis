@@ -1,0 +1,136 @@
+{
+ "scene_key": "PAL-R5-S3-PLANEA-BOSS",
+ "round": 5,
+ "env": "BOSS-ROOM",
+ "records": [
+  114,
+  114
+ ],
+ "reserved_genesis_line": 2,
+ "line2_policy": "LAYER B - ARCADE CONTROLLED - PROTECTED. Line 2 is never editable or part of the ordinary editable allocation; mappings may REUSE Line-2 colors only.",
+ "residency_context_count": 10,
+ "environment_split": "CASTLE/BOSS (arcade palette-select [1, 3])",
+ "background_source_blocks": [
+  "0x010",
+  "0x011",
+  "0x013"
+ ],
+ "arcade_palette_selects": [
+  1,
+  3
+ ],
+ "contexts": [
+  {
+   "first_progression": "0x5C",
+   "scene_index": 112,
+   "descriptor": "0x39A5C",
+   "attr0": "0x0001",
+   "src0": "0x01311C",
+   "attr1": "0x0001",
+   "src1": "0x01391C",
+   "arcade_palette_select": 1,
+   "bg_source_block": "0x013"
+  },
+  {
+   "first_progression": "0x5D",
+   "scene_index": 113,
+   "descriptor": "0x39A68",
+   "attr0": "0x0001",
+   "src0": "0x01391C",
+   "attr1": "0x0001",
+   "src1": "0x01411C",
+   "arcade_palette_select": 1,
+   "bg_source_block": "0x013"
+  },
+  {
+   "first_progression": "0x5E",
+   "scene_index": 114,
+   "descriptor": "0x39A74",
+   "attr0": "0x0001",
+   "src0": "0x01311C",
+   "attr1": "0x0001",
+   "src1": "0x01411C",
+   "arcade_palette_select": 1,
+   "bg_source_block": "0x013"
+  },
+  {
+   "first_progression": "0x5F",
+   "scene_index": 115,
+   "descriptor": "0x39A80",
+   "attr0": "0x0001",
+   "src0": "0x01391C",
+   "attr1": "0x0001",
+   "src1": "0x01311C",
+   "arcade_palette_select": 1,
+   "bg_source_block": "0x013"
+  },
+  {
+   "first_progression": "0x61",
+   "scene_index": 117,
+   "descriptor": "0x39A98",
+   "attr0": "0x0001",
+   "src0": "0x01311C",
+   "attr1": "0x0001",
+   "src1": "0x01311C",
+   "arcade_palette_select": 1,
+   "bg_source_block": "0x013"
+  },
+  {
+   "first_progression": "0x64",
+   "scene_index": 120,
+   "descriptor": "0x39ABC",
+   "attr0": "0x0001",
+   "src0": "0x01391C",
+   "attr1": "0x0001",
+   "src1": "0x01391C",
+   "arcade_palette_select": 1,
+   "bg_source_block": "0x013"
+  },
+  {
+   "first_progression": "0x6C",
+   "scene_index": 130,
+   "descriptor": "0x39B34",
+   "attr0": "0x000B",
+   "src0": "0x01091C",
+   "attr1": "0x000B",
+   "src1": "0x01111C",
+   "arcade_palette_select": 3,
+   "bg_source_block": "0x010"
+  },
+  {
+   "first_progression": "0x6E",
+   "scene_index": 132,
+   "descriptor": "0x39B4C",
+   "attr0": "0x000B",
+   "src0": "0x01111C",
+   "attr1": "0x000B",
+   "src1": "0x01091C",
+   "arcade_palette_select": 3,
+   "bg_source_block": "0x011"
+  },
+  {
+   "first_progression": "0x6F",
+   "scene_index": 133,
+   "descriptor": "0x39B58",
+   "attr0": "0x000B",
+   "src0": "0x01091C",
+   "attr1": "0x000B",
+   "src1": "0x01091C",
+   "arcade_palette_select": 3,
+   "bg_source_block": "0x010"
+  },
+  {
+   "first_progression": "0x70",
+   "scene_index": 134,
+   "descriptor": "0x39B64",
+   "attr0": "0x000B",
+   "src0": "0x01111C",
+   "attr1": "0x000B",
+   "src1": "0x01111C",
+   "arcade_palette_select": 3,
+   "bg_source_block": "0x011"
+  }
+ ],
+ "live_color_capture": "R1-S1 has a captured arcade Line-2 time-of-day palette (round1_phase1_corpus/layer_b_display_palette.json). This round has NO captured Line-2 palette; its live colors are arcade-runtime/time-of-day and are NOT derived from an incorrect Genesis or Round-1 palette.",
+ "source": "0x013E -> 0x507C5 -> 0x3951C scene descriptors (rastan_world_progression.c, PROMT-ID-0190)"
+}

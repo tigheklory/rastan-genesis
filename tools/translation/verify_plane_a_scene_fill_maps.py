@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RECORDS = 46
+RECORDS = 69
 TABLE_BYTES = RECORDS * 4
 MAP_BYTES = 64 * 64 * 4
 NATIVE_MAP_BYTES = 64 * 64 * 2
@@ -119,9 +119,10 @@ def main() -> None:
         return be16(record_maps, record_table_bytes + offset + (row * 64 + column) * 2)
 
     decoded = (compiler.decode_plane_b_progression(maincpu, 0) +
-               compiler.decode_plane_b_progression(maincpu, 23))
+               compiler.decode_plane_b_progression(maincpu, 23) +
+               compiler.decode_plane_b_progression(maincpu, 46))
     scene_records = sorted(record["segment"] for record in decoded if record["scene_reinit"])
-    if scene_records != [0, 16, 22, 23, 39, 45]:
+    if scene_records != [0, 16, 22, 23, 39, 45, 46, 62, 68]:
         raise SystemExit(f"FAIL scene-fill record set changed: {scene_records}")
     expected_size = TABLE_BYTES + len(scene_records) * NATIVE_MAP_BYTES
     if len(actual) != expected_size:
@@ -324,7 +325,7 @@ def main() -> None:
         decoded_record = decoded[record]
         descriptor_base = decoded_record["descriptor_before"]
         fixed_layout = report["binary_contract"]["fixed_b_layouts"][
-            0 if record < 23 else 1]
+            report["record_to_plane_b_package"][record]]
         round_slots = {
             be16(packages, fixed_layout["offset"] + pair * 4):
             be16(packages, fixed_layout["offset"] + pair * 4 + 2)
@@ -362,7 +363,8 @@ def main() -> None:
 
     pan_records = [record for record in range(RECORDS)
                    if compiler.decode_record_selector(maincpu, record) in (1, 2)]
-    if pan_records != [17, 21, 43, 44] or report.get("pan_row_records") != pan_records:
+    if pan_records != [17, 21, 43, 44, 65, 66, 67] or \
+            report.get("pan_row_records") != pan_records:
         raise SystemExit(f"FAIL selector pan-row record set changed: {pan_records}")
     pan_expected_size = TABLE_BYTES + len(pan_records) * PAN_MAP_BYTES
     if len(pan_actual) != pan_expected_size:

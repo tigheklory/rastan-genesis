@@ -460,7 +460,7 @@ def verify_no_publication_predecessor_selection() -> None:
     # independently wrong record-21 rows.
     native = NATIVE_MAPS.read_bytes()
     pan = PAN_ROWS.read_bytes()
-    records = 46
+    records = 69
     native_table_bytes = records * 12
 
     def native_row(record: int, logical: int) -> bytes:
@@ -655,7 +655,7 @@ def verify_no_publication_downward_visible_history() -> None:
     current, completed, selector, front = 17, 16, 1, 52
     native = NATIVE_MAPS.read_bytes()
     pan = PAN_ROWS.read_bytes()
-    native_table_bytes = 46 * 12
+    native_table_bytes = 69 * 12
 
     def native_row(record: int, logical: int) -> bytes:
         entry = record * 12

@@ -1,7 +1,7 @@
 {
-  "different_logical_materialization_cases": 2944,
-  "different_owner_materialization_cases": 2944,
-  "record_maps_sha256": "ec59019d5a1a86eec883db35094b5128174e87f4cb88d4500c5f412411d02f36",
+  "different_logical_materialization_cases": 4416,
+  "different_owner_materialization_cases": 4416,
+  "record_maps_sha256": "a0d125771ce8bbae3537437080e01e8b022c6dc5657fe45e5c15ff8a7d979aa3",
   "reversal_pairs": [
     [
       16,
@@ -18,14 +18,30 @@
     [
       21,
       22
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      67,
+      68
     ]
   ],
-  "reversal_rows_checked": 512,
-  "row_maps_sha256": "8305991cf75a3795fbc06625eb9b889a3f3e6d2723417407a7c9b72c58b42035",
-  "row_pool_offset": 6952,
-  "same_owner_no_copy_cases": 2944,
+  "reversal_rows_checked": 1024,
+  "row_maps_sha256": "e4d0215333e7aabfa6862da027228b4863109fe8ed9e39a830cc743bb50de80e",
+  "row_pool_offset": 10172,
+  "same_owner_no_copy_cases": 4416,
   "schema": "promt0174_retained_native_rows_v1",
-  "selector0_composite_rows_checked": 184320,
+  "selector0_composite_rows_checked": 278528,
   "status": "PASS",
-  "whole_native_rows_checked": 3200
+  "whole_native_rows_checked": 4672
 }

@@ -1,5 +1,121 @@
 # AGENTS Log
 
+## [PROMT-ID-0190 — Andy — Round 3 integrated into the Palette Composer (R3-S1/S2/S3 authorable)]
+
+* **Tighe directive:** make all three Round-3 subrounds (R3-S1 recs 46–61, R3-S2 62–67, R3-S3 68) fully
+  authorable in the EXISTING Palette Composer (no separate R3 tool/model). Arcade ROM + 0186/0188 decomp as
+  authority; no manual arcade capture required. Preserve protected Line 2; account for Cody's multiple R3
+  Plane-B residency contexts; keep shared-graphics vs semantic-object distinct; keep unresolved identities
+  honestly labelled; do NOT auto-choose Genesis colors. No production/ROM/counter change; preserve
+  `Test_2_0.json` byte-for-byte; no push.
+* **Starting state:** HEAD `eba7ed09`, counter 583 (pre-modified by Cody's build work; left untouched).
+* **Done:**
+  - Subround map: R3-S1/S2/S3 → `native_converted` (reflects Cody Build 0583), added `SPRITES` (PC090OJ)
+    authoring env to each (R3 was PLANEA-only). Only R3 entries touched.
+  - Layer A: generated the R3 corpus via existing `gen_subround_layera_corpus.py` (arcade-source, per-round
+    base `0x4F15A`): R3-S1 1191 usages/16 banks, R3-S2 249/8, R3-S3 184/2. R1/R2 corpus byte-identical.
+  - Sprites: new `r3_field_usages`/`r3_castle_usages`/`r3_boss_usages` (server.py) anchored to field schedule
+    `0x4A104` + `round3_*` dynamic captures + scripted-enemy 0188 (Flying Demon $0129 + bats $0268/$03F6) +
+    per-round boss body **$082C** (not the degenerate $061D). Knight $033E NOT duplicated (shared
+    `green_knight_usages` already covers R3-S2). Comp-2 specials = honest INCOMPLETE. Boss palette PENDING.
+  - Layer B: new `gen_plane_b_residency.py` → per-scene `plane_b_residency.json` (proven `0x013E→0x507C5→
+    0x3951C` decode). R3-S1 = 4 contexts (blocks 0x010/0x011, select 2); R3-S2/S3 = 5 (0x010/0x011/0x012,
+    select 1). All on PROTECTED Line 2; `scene_line_ownership()` surfaces them; Line 2 never freed.
+  - Coverage: R3 added to `scene_sprite_coverage.ROSTER_SCENES` → R3 scenes = ROSTER_CAPTURED (no silent
+    R1/P1 substitution). Bestiary regenerated (byte-identical; both guards PASS — reuses proven identities).
+* **Verified end-to-end over HTTP** with a DISPOSABLE profile (created→saved→reloaded→deleted): R3 subrounds
+  selectable, Layer-A/roster/colors inspectable, Genesis entries assignable, capacity validates, save persists
+  under schema `palette-profile/v1` (production-compatible). `Test_2_0.json` SHA `4339688e…` UNCHANGED; all
+  R1/R2 decisions preserved. New `verify_r3_rosters.py` 25/25 PASS; `verify_r2_rosters.py` 14/14; 19 Composer
+  regression tests + appearance tests PASS.
+* **Untouched:** production source, `dist/`, ROM, build counter (583), `palette_decisions.json`, Palette
+  Composer color mappings, Flying Demon palette/identity, R2/R3 boss palettes, audio. No push.
+* **Doc:** `docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0190_round3_palette_composer_integration.md`.
+* **Remaining gaps:** R3 boss palette (fade not proven → not authorable), comp-2 program art, schedule-only
+  per-R3 captured frames, live Line-2 colors for R3 (residency proven statically; colors not captured, not
+  needed — Line 2 protected).
+
+## [PROMT-ID-0188 — Andy — Scripted round-wrapper completion; Flying Demon routes closed (ENEMY_SCRIPTED 3/3)]
+
+* **Tighe directive:** finish the R2-R6 scripted wrappers + close all remaining Flying Demon (`0x45342`) call
+  sites; promote ENEMY_SCRIPTED 2/3→3/3 only if static control-flow genuinely closes. Do NOT touch Flying Demon
+  identity/palette/Composer (already correct); wing artwork shared with R2 boss ≠ same semantic object. Reuse the
+  already-COMPLETE behavior routines. Arcade-understanding only; no production/ROM/counter/Test-2.0/push.
+* **Starting state:** HEAD `eba7ed09`, counter 582; preserved unrelated Cody/build changes.
+* **Done:** `0x45EFC` (R2 gate) PARTIAL→COMPLETE; R3-R6 wrapper entries `0x4AE62`/`0x4B4B2`/`0x4BD32`/`0x4C6A4`
+  COMPLETE (dispatch spines); R3 gate sub `0x4AB54` COMPLETE; R4/R5 demon gate subs `0x4B170`/`0x4B8DA`/`0x4C22C`
+  PARTIAL (all demon routes decoded, non-demon branches pending). All **17/17** `0x45342` call sites statically
+  identified + characterized (durable route table `flying_demon_scripted_routes[17]`): each = one-shot latch →
+  write paired-body selector `A5+0x0C5A` → `0x45342`; gated by `g_prog13e`/`g_scr10cc`. R6 has NO demon route.
+* **Flying Demon behavior → PROVEN** (control-flow chain closed: 17 routes + creation mechanism `0x45342`/`0x453A2`
+  + behavior `0x473B8`/`0x42ABC`/`0x44804`/`0x40BAA`, all COMPLETE). ENEMY_SCRIPTED **2/3 → 3/3** (h21 census).
+  Flying Demon identity/graphics/palette/Composer UNCHANGED; wing↔R2-boss shared-graphics relationship DOCUMENTED
+  (distinct semantic objects), not merged.
+* **Coverage honesty:** durable COMPLETE tracker rows 150→157, but none of the new fns are Ghidra-inventory
+  entries, so the 334-fn subsystem/overall % do NOT move (same entry-PC under-credit quirk as 0x4580C in 0186):
+  overall 20.1% span-sum / 24.2% union; ACTOR_CORE 25/53, ENEMY_AI 1/9, PC090OJ 10/87 unchanged. Did not game it.
+* **Verify:** Bestiary regenerated (consistency_check PASS, html_contradiction_guard PASS, ENEMY_SCRIPTED 3/3);
+  coverage regenerated. Files: `raw/00045efc.c`, `rastan_scripted_scene_dispatch.c`, `function_coverage.csv`
+  (+9 rows), `h21_gameplay_object_census.tsv`, regenerated coverage outputs + bestiary. Production/ROM/counter/
+  Test-2.0/Composer/audio: NONE. Design note: `docs/design/Andy_...PROMT-ID-0188_scripted_round_wrappers_completion.md`.
+
+## [PROMT-ID-0186 — Andy — Deep static decompilation of the scripted-enemy subsystem]
+
+* **Tighe directive:** understand the scripted-enemy machinery STATICALLY (Ghidra-first, not traces); start at
+  `0x450D8`; close the behavior chains for the 3 ENEMY_SCRIPTED actors (Flying Demon $0129, Large Bat $03F6,
+  Small Bat $0268); durable entry-matched C; honest coverage (no forcing 3/3); arcade-understanding only.
+* **Starting state:** HEAD `eba7ed09`, counter 582. Preserved unrelated Cody/build changes; no reset/revert/push.
+* **Reconciliation (consumed existing proven work, per CLAUDE.md):** the scripted-enemy chain was ALREADY largely
+  COMPLETE — creator `0x45248`, bat group `0x45B18`/`0x45BE8`, template `0x4543E`, activates `0x45CFC`/`0x453A2`,
+  airborne AI `0x473B8`, motion `0x3CEB0`, death `0x42ABC`, damage `0x44804`, dispatcher `0x40BAA`. The only open
+  scripted-enemy gap was the appearance-gate LATCH/tails of `0x4580C` (R1), PARTIAL.
+* **New durable C:** `raw/0004580c.c` promoted **PARTIAL → COMPLETE** — full R1 appearance dispatcher: per-prog13e/
+  scr10cc gates, per-gate one-shot LATCH words, readiness probe `0x45D10`, coordinate/sound tails, type-13 perch
+  props; drives bat group `0x45B18` + demon `0x45342`. Closes one-shot/gating/re-trigger for the bats.
+* **Architecture:** `0x450D8` (round byte `A5+0x0118`) -> R1 `0x45110`, R2 `0x46204`, R3-R6 `0x4AE62/4B4B2/4BD32/
+  4C6A4` (UNDECODED). Scripted ENEMIES (bats/demon via `0x45B18`/`0x45342`) are a DISTINCT class from scripted
+  HAZARDS (`$0224`/`$00F4`/`$0235`/`$09F6` via `0x45248` phase controllers). Documented in the semantic index.
+* **Behavior-proven: 0/3 -> 2/3 (honest).** Small Bat + Large Bat PROVEN (full chain); Flying Demon kept PARTIAL
+  (`0x45342` has 12/17 call sites in R3-R6 wrappers UNDECODED). Set in `h21_gameplay_object_census.tsv`.
+* **Coverage honesty:** `0x4580C` is NOT a Ghidra-inventory entry, so promoting it adds a durable COMPLETE tracker
+  row (150->151) but does NOT move the 334-function subsystem/overall % (documented entry-PC under-credit quirk).
+  The committed summary was stale (19.7%); regenerated = 20.1% span-sum / 24.2% union — that refresh is PRIOR work,
+  NOT 0186. Actor core 25/53, Enemy AI 1/9, PC090OJ 10/87 UNCHANGED by this task. Did not game the denominator.
+* **R1-S2 authority:** not resolved (falling water / spikes are HAZARDS, not scripted enemies) — unchanged,
+  `NOT_READY_AUTHORITY_GAPS`; the `$0224`/`$00F4` R1 creation path (0x45110) reconfirmed, reachability still needs
+  capture. No authority/manifest/Test-2.0 change.
+* **Verify:** Bestiary regenerated (consistency_check PASS, html_contradiction_guard PASS, ENEMY_SCRIPTED 2/3);
+  gamewide coverage regenerated. Files: `raw/0004580c.c`, `function_coverage.csv` (1 row), `rastan_scripted_scene_
+  dispatch.c`, `h21_gameplay_object_census.tsv` (3 rows), regenerated coverage outputs + bestiary. Production/ROM/
+  counter/Test-2.0/dist/audio: NONE. Design note: `docs/design/Andy_...PROMT-ID-0186_enemy_scripted_decompilation.md`.
+
+## [PROMT-ID-0185 — Andy — R1-S2 palette source-authority closure attempt (falling water + 2 spikes)]
+
+* **Tighe directive:** source-close the three R1-S2 identities 0158 left `UNRESOLVED_SOURCE_BLOCK` (falling-water
+  stream, floor spike, ceiling/suspended spike); reconcile post-0158 evidence first; capture only if still
+  unresolved; update authority only where evidence genuinely closes; do not fabricate certainty. Tooling/source
+  only — no production/ROM/counter/Test-2.0/push.
+* **Starting state:** HEAD `eba7ed09` (Build 0580), counter 582. 0158 artifacts committed (`06429273`), manifest
+  SHA `cfdeb508…` intact. Unrelated uncommitted R2/build working-tree changes preserved.
+* **Reconciliation:** the only "proven" trap docs are pre-0157 (2026-11-06/08) and assert `$09EA` spike as a
+  **Tighe-visual** identity (0157 rejected it); PROMT-ID-0181 (today) is R2-S2 ($09F6/$0235 crusher), not R1-S2;
+  no post-0158 evidence closes any of the three.
+* **Ghidra-first static investigation (reused existing exports + maincpu.disasm):** per-round dispatch `0x450D8`
+  (round byte `A5+$0118`) → **R1 scripted hazard controller `0x45110`** (R1 analog of R2's `$046216`), a
+  progress-gated scroll spawner calling creator `0x45248` (`d3`→actor `+0x1E` = graphics base). It creates **only
+  `$0224` + `$00F4`** — NO spike base, NO falling-water base. So static analysis cannot close the three.
+* **Finding (flagged, not folded):** `0x45110` creating `$0224`/`$00F4` in the R1 path CONTRADICTS the actor
+  manifest's `excluded_bases_r1`/`phase2_marker_round_membership`. Not flipped (R1 reachability/firing unproven;
+  out of the 3-identity scope) — recommended for the same capture to confirm.
+* **Capture blocker:** MAME + ROMs present, but `run_arcade_marker_capture_wsl.sh` is manual-play and there is no
+  R1-S2 save state / scripted watchpoint capture, so this non-interactive sandbox cannot correlate on-screen trap
+  ↔ actor `+0x1E` base. Capture required but not performable here (exact remaining blocker, not fabricated around).
+* **Result:** three identities remain source-open; PALTOOL-005/006 stay `UNRESOLVED_SOURCE_BLOCK`, 030 stays;
+  R1-S2 stays `NOT_READY_AUTHORITY_GAPS`. Gates re-run green (19/19 regressions, historical ALL PASS, ledger 28
+  FIXED + 3 SOURCE_BLOCK). NO change to manifest/joined-model/Bestiary/Test-2.0/production/ROM/counter; not pushed.
+  Line 1 still mechanically freeable (flying_demon+kind11→L3) but NOT actionable. Design note:
+  `docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0185_r1s2_palette_authority_closure.md`.
+
 ## [PROMT-ID-0158 — Andy — Palette Composer/Bestiary full reconciliation (one joined model; 31 PALTOOL defects)]
 
 * **Tighe directive:** repair the 31 defects Cody's PROMT-ID-0157 audit found in Palette Composer 0.5.0 /
@@ -56741,3 +56857,79 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0179
 * Palette, Palette Composer, Test 2.0 decisions, audio, waterfall, and native-strip code: NONE. Source commit `8e7c65fda43f193f3c9908676ae2d5905468a8f4`. Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181_r2s2_crusher_and_r2_boss_gameplay_repair.md`.
 
 TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181
+
+### MAME Exit Summary (2026-11-24 10:06:09)
+- Final PC: 0x03B2BE
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-11-24 10:09:25)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-11-24 15:05:51)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0184 — Build 0583 Round 3 display handoff
+
+- Build 0582's R3-S1 strip sources fell outside the legacy gameplay preload range. The scene stayed frontend, readiness stayed held, and the VDP display remained off even while player state advanced.
+- The existing arcade `$050482` fill-completion hook now acquires native gameplay ownership for a compiled stage under the presentation hold. The existing post-camera and VBlank hooks publish both planes and enable display. No level, collision, palette, audio or boss data changes.
+- Build 0583 canonical, gameplay-entry and epoch gates passed. Genesis NTSC MAME S3-1 displays a nonblack scene with byte-matching staged/VRAM names and resident package patterns. Natural R2-to-R3 and respawn await gameplay confirmation. Counter 583, no push.
+- Report: `docs/design/Cody_build0583_round3_display_handoff.md`.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0194 — R3-S1 Layer A color-audit checkpoint
+
+- Saved backing-map color and index audits for all 16 records (46–61), including Genesis quantization, swatches, duplicates, placement and conditional phase data. Reconstructed the full-bright round loader and palette cycle writers in the durable C corpus.
+- Verified the natural Round 3 base at `$4F15A`, the mode-9 cursor-51 arm, and the mode-8 cursor-64 arm outside R3-S1. Live Layer A name writers and simultaneous viewport reachability remain open. No production, profile, ROM, counter or audio changes. No push.
+- Report: `docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0194_r3s1_layer_a_color_audit.md`.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0195 — R3-S1 Layer A viewport checkpoint
+
+- Proved selector-0 strip ownership, rollover and camera reversal. Verified all 65,536 saved descriptor cells against the original ROM and added 627 pixel-clipped viewport witnesses to records 46–61 and the swatch summary.
+- Earliest mode-9 arm precedes terrain publication of its animated entries. At cursor 54 the record-52 water cells have already been replaced, even though the final palette phase may persist. Conditional viewport witnesses and live peak gameplay demand remain distinct.
+- Added C lifts for `$055948/$055968/$0558A2` and corrected the existing `$0559B2` visual stores. Dynamic computed writer coverage and full camera reachability remain open. Existing 0194 report updated in place. No production changes or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0196 — R3-S1 Layer A Stage 1 handoff
+
+- Saved ordinary and all-camera-origin bounds for all sixteen R3-S1 Layer A records. The maximum conservative simultaneous terrain bound is 36 arcade or 28 Genesis-quantized colors per palette state. All 627 prior conditional witnesses fit the fallback.
+- Audited downstream R3 encounter destinations without finding an additional Layer A name writer. Added camera request/dispatch and actor setup C reconstructions and refreshed coverage.
+- Stage 1 is sufficient for the separate Stage 2 audit. The 0194 report records the modeled residency, conservative assumptions and remaining limits. No production or ROM changes. No push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0197 — R3-S1 Layer B Stage 2
+
+- Audited records 46–61 against the original arcade ROM. Bank 10 supplies the cavern/passage background. Bank 9 supplies the exterior and receives eight progress-driven palette rows. The streams overlap at the transition and again at the exit.
+- Saved the per-record census, swatches, descriptor sources, palette rows, viewport witnesses and checkpoint paths. The mixed-bank reference bound is 24 arcade or 21 Genesis-quantized colors before Layer A occlusion. Corrected the durable arcade C stream and scroll lifts and refreshed coverage.
+- [Stage 2 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0197_r3s1_layer_b_color_audit.md) records the Stage 3 handoff and reverse-camera limits. No production changes, ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0198 — R3-S1 combined tile colors
+
+- Audited all 16 records at paired Layer A/B camera poses using original pen-0 occlusion and per-state CLCS colors. Sampled peaks were 45 arcade and 39 Genesis tile colors. The cursor-61 checkpoint witness exposed 19 Genesis B colors.
+- Proved all adjacent A ring owners opaque at live cursors 54–55. A checkpoint in that interval can restore seed 52 and reveal B again. Saved the combined JSON, swatches, trajectories and camera evidence and reconstructed the pre-dispatch scroll commit order.
+- [Stage 3 design report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0198_r3s1_combined_tile_color_audit.md) records the Stage 4 handoff. No ROM, production changes or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0199 — R3-S1 PC090OJ Stage 4
+
+- Saved 16 sprite workloads and 40 entity/effect entries with source words, component pixels, CLCS colors and mutually exclusive alternatives. Linked six Stage 3 witnesses by live cursor, including the 39-color tile peak at cursor 60.
+- Found conditional in-subround Layer A mode-8 writer routes during hazard analysis. Saved marker coordinates and gates. The original sprite banks lie outside those writes.
+- Added durable C source slices for hazard arming, bat gates and player fire selectors. Refreshed coverage. The [Stage 4 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0199_r3s1_pc090oj_color_audit.md) records the open selector, palette-state and occupancy work. No ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0200 — R3-S1 mode 8 and Flying Demon
+
+- Proved the live-54 stop precedes the first incoming marker $67 match. Saved the checkpoint route, alternate $4C/$55 writers, cursor-58 stop and sparse retained bank-22 palette rows. Added 2,115 conditional tile valuations while preserving the prior Stage 3 records.
+- Closed both Flying Demon live selector domains and the thirteen-piece budget per fixed slot. Saved exact frame and conditional pair color sets and the shared death sequence. The audited 40 entities now have 469 frame alternatives.
+- Added and checked durable C for the mode controller, stop branches, demon selectors and paired SAT publisher. The [0199 working report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0199_r3s1_pc090oj_color_audit.md) has the 0200 results and next action. No push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0201 — R3-S1 field enemy color domains
+
+- Decoded scheduled families 0, 1, 3, 4, 6, 8 and 11 and their directly connected attack effects. The 42-entry sprite audit now contains 534 alternatives, 65 above 0200. Updated all 16 per-record workloads.
+- Confirmed the hit timer does not hide or recolor these actors. Ordinary death switches to embedded bank $30, while the conditional terrain burst retains the parent's override. The sparse bank-$33 pulse touches pen 3 only, outside the decoded reward pens.
+- Saved the durable C slices and coverage. The [0199 working report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0199_r3s1_pc090oj_color_audit.md) records the source, validation and next hazard route. No ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0202 — R3-S1 unified Color Atlas
+
+- Built the offline atlas from existing terrain, mode-8 and PC090OJ evidence. All 16 records share 162 fixed CRAM columns with source and trajectory drilldowns, saved viewport previews and sprite frames.
+- Verified the five matrix views in Chrome. Record 60 has 97 eligible sprite swatches and 55 current-schedule swatches. Matched views show zero visible Layer B colors at live 54–55 and label full sprite occupancy partial.
+- The [0202 working report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0202_r3s1_color_atlas.md) links the generator, atlas and screenshots. The 0201 handoff remains in place. No ROM or push.

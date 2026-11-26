@@ -17,7 +17,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RECORDS = 46
+RECORDS = 69
 CELLS = 64
 MAP_BYTES = CELLS * CELLS * 2
 RECORD_MAP_TABLE_BYTES = RECORDS * 12

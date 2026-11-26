@@ -32,7 +32,7 @@ void arcade_3ba56(uint16_t line, uint8_t pool){
 void arcade_3ba20(void){
     uint32_t tbl = 0x3BA88u + (uint32_t)(g_round-1)*32;
     for (uint16_t line=0; line<32; line++){
-        uint8_t pool = (uint8_t)rom_pal_word(tbl + line) >> 8; /* byte read */
+        uint8_t pool = (uint8_t)(rom_pal_word(tbl + line) >> 8); /* byte read */
         arcade_3ba56(line, pool);
     }
 }

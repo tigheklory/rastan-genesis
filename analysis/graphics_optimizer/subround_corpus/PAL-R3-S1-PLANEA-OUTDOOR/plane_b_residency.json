@@ -1,0 +1,68 @@
+{
+ "scene_key": "PAL-R3-S1-PLANEA-OUTDOOR",
+ "round": 3,
+ "env": "OUTDOOR",
+ "records": [
+  46,
+  61
+ ],
+ "reserved_genesis_line": 2,
+ "line2_policy": "LAYER B - ARCADE CONTROLLED - PROTECTED. Line 2 is never editable or part of the ordinary editable allocation; mappings may REUSE Line-2 colors only.",
+ "residency_context_count": 4,
+ "environment_split": "OUTDOOR (arcade palette-select 2)",
+ "background_source_blocks": [
+  "0x010",
+  "0x011"
+ ],
+ "arcade_palette_selects": [
+  2
+ ],
+ "contexts": [
+  {
+   "first_progression": "0x2E",
+   "scene_index": 56,
+   "descriptor": "0x397BC",
+   "attr0": "0x000A",
+   "src0": "0x01091C",
+   "attr1": "0x000A",
+   "src1": "0x01111C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x010"
+  },
+  {
+   "first_progression": "0x2F",
+   "scene_index": 57,
+   "descriptor": "0x397C8",
+   "attr0": "0x000A",
+   "src0": "0x01111C",
+   "attr1": "0x000A",
+   "src1": "0x01091C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x011"
+  },
+  {
+   "first_progression": "0x30",
+   "scene_index": 58,
+   "descriptor": "0x397D4",
+   "attr0": "0x000A",
+   "src0": "0x01091C",
+   "attr1": "0x000A",
+   "src1": "0x01091C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x010"
+  },
+  {
+   "first_progression": "0x31",
+   "scene_index": 59,
+   "descriptor": "0x397E0",
+   "attr0": "0x000A",
+   "src0": "0x01111C",
+   "attr1": "0x000A",
+   "src1": "0x01111C",
+   "arcade_palette_select": 2,
+   "bg_source_block": "0x011"
+  }
+ ],
+ "live_color_capture": "R1-S1 has a captured arcade Line-2 time-of-day palette (round1_phase1_corpus/layer_b_display_palette.json). This round has NO captured Line-2 palette; its live colors are arcade-runtime/time-of-day and are NOT derived from an incorrect Genesis or Round-1 palette.",
+ "source": "0x013E -> 0x507C5 -> 0x3951C scene descriptors (rastan_world_progression.c, PROMT-ID-0190)"
+}

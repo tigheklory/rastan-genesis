@@ -26,11 +26,12 @@ printf '%s\n' "$TRACE_DIR" > "$ROOT/build/rastan-direct/phase1_epoch_gate_latest
 
 # One representative production handoff for each generated Phase-1 residency epoch/transition.
 # Keep these package expectations synchronized with boundary_report.json's authoritative
-# record_to_package array begins [0,0,0,8,9,2,2,2,2,2,2,10,3,11,4,4,5...].
+# record_to_package array. PROMT-ID-0183 appends two stable Round-3 epochs before the
+# four Round-1 transition packages, shifting those transition ids to 11..14.
 # record:epoch:package
 #   0 -> epoch0/pkg0 ; 3 -> epoch1/pkg8 (rope transition) ; 4 -> epoch2/pkg9 (waterfall transition) ;
 #   5 -> epoch2/pkg2 (stable) ; 11 -> epoch3/pkg10 ; 13 -> epoch4/pkg11
-cases=("0:0:0" "3:1:8" "4:2:9" "5:2:2" "11:3:10" "13:4:11")
+cases=("0:0:0" "3:1:11" "4:2:12" "5:2:2" "11:3:13" "13:4:14")
 for entry in "${cases[@]}"; do
     IFS=: read -r record epoch package <<< "$entry"
     case_dir="$TRACE_DIR/epoch_${epoch}_record_${record}"
@@ -69,4 +70,4 @@ done
     echo "plane_b_fixed_lut_checks=PASS"
 } > "$TRACE_DIR/phase1_epoch_gate_summary.txt"
 cat "$TRACE_DIR/phase1_epoch_gate_summary.txt"
-echo "Phase-1 seven-epoch gate PASS: $TRACE_DIR"
+echo "Round-1 representative epoch gate PASS: $TRACE_DIR"

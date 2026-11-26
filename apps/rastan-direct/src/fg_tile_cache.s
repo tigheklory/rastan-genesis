@@ -47,6 +47,8 @@
     .extern fg_narrow_desc_count
     .extern fg_narrow_pending_rows
     .extern genesistan_scene_present_pending
+    .extern genesistan_presentation_readiness
+    .extern load_scene_tiles
     .extern vdp_set_reg
     .extern vdp_dma_words_to_vram
     .extern vdp_install_test_lines
@@ -68,6 +70,10 @@
      * from the same generated identity/slot contract (see the .bss allocation below). */
     .equ FG_BOUNDARY_IDENTITY_SCRATCH, 0
     .equ FG_BOUNDARY_SLOT_TRANSLATION_SCRATCH, (FG_BOUNDARY_IDENTITY_SCRATCH + FG_BOUNDARY_PATTERN_IDENTITIES * 2)
+    /* Plane-A and Plane-B translations never run concurrently. Reuse the
+     * transition workspace so the native helper remains inside 64 KiB WRAM. */
+    .equ FG_BOUNDARY_B_IDENTITY_SCRATCH, 0
+    .equ FG_BOUNDARY_B_SLOT_TRANSLATION_SCRATCH, (FG_BOUNDARY_B_IDENTITY_SCRATCH + FG_BOUNDARY_B_PATTERN_IDENTITIES * 2)
     /* Dense LUT words for codes 0x031A..0x034B alias the fixed crash record at
      * Genesis-WRAM 0xFF6800..0xFF6863. Keep this proven hole in a bounded side segment. */
 
@@ -103,8 +109,14 @@ fg_boundary_advance_segment:
     movem.l %d0-%d1, -(%sp)
     moveq   #0, %d0
     move.w  0x013E(%a5), %d0
-    cmpi.w  #64, %d0
+    cmpi.w  #96, %d0
     bhs.s   .Ladvance_install_now
+    cmpi.w  #64, %d0
+    blo.s   .Ladvance_reseed_mask_r1_r2
+    subi.w  #64, %d0
+    move.l  #FG_BOUNDARY_RESEED_MASK_R3, %d1
+    bra.s   .Ladvance_reseed_mask_ready
+.Ladvance_reseed_mask_r1_r2:
     cmpi.w  #32, %d0
     blo.s   .Ladvance_reseed_mask_low
     subi.w  #32, %d0
@@ -128,6 +140,23 @@ fg_boundary_advance_segment:
  * calls here only after that authoritative state and its 64 publications are complete. */
 fg_boundary_install_post_reseed:
     movem.l %d0-%d7/%a0-%a4, -(%sp)
+    /* The retained gameplay fill, not the legacy strip-source address range,
+     * authorizes native scene ownership. READY can leave the frontend owner in
+     * place when the selected strip lies outside that old preload vocabulary. */
+    cmpi.b  #1, genesistan_current_scene_id
+    beq.s   .Lpost_reseed_deferred_package
+    cmpi.b  #1, genesistan_presentation_readiness
+    bne.s   .Lpost_reseed_deferred_package
+    cmpi.w  #FG_BOUNDARY_RECORDS, 0x1242(%a5)
+    bhs.s   .Lpost_reseed_deferred_package
+    /* Keep the VDP blank through package installation. The post-camera
+     * producer owns both final native name tables for this entry. */
+    move.b  #1, genesistan_scene_present_pending
+    clr.b   fg_boundary_reseed_pending
+    moveq   #1, %d0
+    bsr     load_scene_tiles
+    bra.s   .Lpost_reseed_arm_camera
+.Lpost_reseed_deferred_package:
     tst.b   fg_boundary_reseed_pending
     beq.s   .Lpost_reseed_check_scene_entry
     clr.b   fg_boundary_reseed_pending
@@ -158,6 +187,7 @@ fg_boundary_install_post_reseed:
     clr.l   bg_col_dirty + 4
     clr.w   fg_narrow_desc_count
     clr.w   fg_narrow_pending_rows
+.Lpost_reseed_arm_camera:
     move.b  #1, fg_scene_scroll_reseed_pending
     clr.b   genesistan_scene_present_pending
     /* Plane A is not complete yet: retained 0x0504FA must first install the
@@ -255,10 +285,10 @@ fg_boundary_resolve_b:
     lea     fg_boundary_active_lut, %a0
     rts
 
-/* Install the Plane-A epoch selected by persistent record a5+0x13E. Fixed Level-1
- * Plane B is installed exactly once at gameplay entry and remains resident in slots 1..854.
- * Record transitions within one epoch update semantic record state only: no display-off, LUT
- * rebuild, slot reassignment, name remap, or pattern DMA. */
+/* Install the Plane-A epoch selected by persistent record a5+0x13E and the
+ * compiler-selected Plane-B residency context carried by the record table.
+ * Record transitions within unchanged A/B residency update semantic state only:
+ * no display-off, LUT rebuild, slot reassignment, name remap, or pattern DMA. */
 fg_boundary_install:
     movem.l %d0-%d7/%a0-%a4, -(%sp)
     cmpi.b  #1, genesistan_current_scene_id
@@ -283,6 +313,14 @@ fg_boundary_install:
     cmpi.w  #23, 0x1242(%a5)
     blo.s   .Linstall_pending_round_ready
     moveq   #2, %d1
+    cmpi.w  #46, 0x1242(%a5)
+    blo.s   .Linstall_round2_record_ready
+    moveq   #3, %d1
+    cmpi.w  #69, %d0
+    bne.s   .Linstall_round_record_ready
+    moveq   #68, %d0
+    bra.s   .Linstall_round_record_ready
+.Linstall_round2_record_ready:
     cmpi.w  #46, %d0
     bne.s   .Linstall_round_record_ready
     moveq   #45, %d0
@@ -295,7 +333,6 @@ fg_boundary_install:
     cmpi.w  #FG_BOUNDARY_RECORDS, %d0
     bhs     .Linstall_disable
     move.w  %d0, fg_boundary_pending_record
-    move.w  %d1, fg_boundary_pending_round
 
     lea     fg_boundary_packages, %a4
     move.w  %d0, %d1
@@ -304,11 +341,10 @@ fg_boundary_install:
     moveq   #FG_BOUNDARY_RECORD_ENTRY_BYTES, %d0
     bsr     .Linstall_require_package_range
     moveq   #0, %d2
-    move.w  (%a0)+, %d2                 /* first package */
-    move.w  (%a0), %d3                  /* variant count */
-    moveq   #0, %d1                     /* Build 0308 has no Plane-B Y variants. */
-    add.w   %d1, %d2                    /* package index */
-    move.w  %d1, fg_boundary_pending_variant
+    move.w  (%a0)+, %d2                 /* Plane-A package */
+    move.w  (%a0), %d3                  /* Plane-B residency package */
+    move.w  %d3, fg_boundary_pending_round
+    clr.w   fg_boundary_pending_variant
     move.w  %d2, fg_boundary_pending_package
     cmpi.w  #FG_BOUNDARY_PACKAGES, %d2
     bhs     .Linstall_package_index_fail
@@ -318,6 +354,8 @@ fg_boundary_install:
     /* The complete epoch vocabulary is already resident. Preserve the arcade record advance but
      * perform no Genesis graphics operation until the record->epoch table selects a new package. */
     cmp.w   fg_boundary_active_package, %d2
+    bne.s   .Linstall_epoch_change
+    cmp.w   fg_boundary_active_round, %d3
     bne.s   .Linstall_epoch_change
     /* Package identity is not stage-context identity: R1-S2 and R1-S3 share
      * package 5 but use distinct authored palette/descriptor visual assets.
@@ -369,41 +407,55 @@ fg_boundary_install:
     bsr     vdp_set_reg
 .Linstall_skip_display_off:
 
-    /* The first gameplay install reclaims frontend slots and installs the fixed Level-1
-     * Plane-B vocabulary. This is the only residency/name-table work performed for Plane B. */
+    /* A compiler-selected Plane-B residency context is installed at the same
+     * semantic record boundary as Plane A. R1/R2 each retain one fixed context;
+     * R3 uses the minimum four bounded contexts required by its 1,311-pattern
+     * round union. */
     move.w  fg_boundary_pending_round, %d0
     cmp.w   fg_boundary_active_round, %d0
-    bne.s   .Linstall_initial_round
+    bne.s   .Linstall_plane_b_change
     cmpi.w  #0xFFFF, fg_boundary_active_package
     bne     .Linstall_build_translation
-.Linstall_initial_round:
+.Linstall_plane_b_change:
+
+    cmpi.w  #0xFFFF, fg_boundary_active_round
+    beq.s   .Linstall_plane_b_translation_done
+    bsr     .Linstall_build_b_translation
+.Linstall_plane_b_translation_done:
 
     lea     fg_boundary_active_lut, %a0
     move.w  #(FG_BOUNDARY_LUT_WORDS - 1), %d7
 .Linstall_initial_clear_lut:
     clr.w   (%a0)+
     dbra    %d7, .Linstall_initial_clear_lut
-    /* FG_BOUNDARY_FIXED_B_OFFSET is > signed d16 in Build 0308.  Use an explicit 68000
-     * long add; a large displacement LEA lets GNU as emit a 68020 full extension word. */
     /* D5/D6 still own the selected Plane-A package's map/upload counts.  The
-     * fixed-B walk needs both registers temporarily; preserve the generated A
+     * Plane-B walk needs both registers temporarily; preserve the generated A
      * contract so .Linstall_maps consumes the complete package rather than a
-     * coincidental fixed-B-sized prefix. */
+     * coincidental Plane-B-sized prefix. */
     movem.l %d5-%d6, -(%sp)
+    moveq   #0, %d0
+    move.w  fg_boundary_pending_round, %d0
+    cmpi.w  #FG_BOUNDARY_B_PACKAGES, %d0
+    bhs     .Linstall_b_package_index_fail
+    lsl.l   #4, %d0
+    addi.l  #FG_BOUNDARY_B_DESC_OFFSET, %d0
+    lea     0(%a4,%d0.l), %a0
+    moveq   #FG_BOUNDARY_DESC_BYTES, %d0
+    bsr     .Linstall_require_package_range
+    move.l  (%a0)+, %d0                 /* Plane-B package-data offset */
+    move.w  (%a0)+, %d6                 /* map pairs */
+    move.w  (%a0)+, %d5                 /* upload pairs */
+    moveq   #0, %d7
+    move.w  (%a0), %d7                  /* identity pairs */
     movea.l %a4, %a0
-    cmpi.w  #2, fg_boundary_pending_round
-    beq.s   .Linstall_fixed_b_round2
-    adda.l  #FG_BOUNDARY_FIXED_B_R1_OFFSET, %a0
-    move.l  #FG_BOUNDARY_FIXED_B_R1_TOTAL_BYTES, %d0
-    move.w  #FG_BOUNDARY_FIXED_B_R1_MAP_COUNT, %d6
-    move.w  #FG_BOUNDARY_FIXED_B_R1_UPLOAD_COUNT, %d5
-    bra.s   .Linstall_fixed_b_selected
-.Linstall_fixed_b_round2:
-    adda.l  #FG_BOUNDARY_FIXED_B_R2_OFFSET, %a0
-    move.l  #FG_BOUNDARY_FIXED_B_R2_TOTAL_BYTES, %d0
-    move.w  #FG_BOUNDARY_FIXED_B_R2_MAP_COUNT, %d6
-    move.w  #FG_BOUNDARY_FIXED_B_R2_UPLOAD_COUNT, %d5
-.Linstall_fixed_b_selected:
+    adda.l  %d0, %a0
+    moveq   #0, %d0
+    move.w  %d6, %d0
+    moveq   #0, %d1
+    move.w  %d5, %d1
+    add.l   %d1, %d0
+    add.l   %d7, %d0
+    lsl.l   #2, %d0
     bsr     .Linstall_require_package_range
     movea.l %a0, %a2
     move.w  %d6, %d7
@@ -617,10 +669,11 @@ fg_boundary_install:
      * their established atomic publication here. */
     tst.b   genesistan_scene_present_pending
     bne.s   .Linstall_names_done
-    /* Plane A changes atomically. Plane B name DMA occurs only on an initial
-     * package install that is not the deferred gameplay-entry case. */
-    cmpi.w  #0xFFFF, fg_boundary_active_package
-    bne.s   .Linstall_plane_a_name
+    /* Plane A changes atomically. Plane B names also change atomically when
+     * its compiler-selected residency context changes. */
+    move.w  fg_boundary_pending_round, %d0
+    cmp.w   fg_boundary_active_round, %d0
+    beq.s   .Linstall_plane_a_name
     lea     staged_bg_buffer, %a0
     move.l  #VRAM_PLANE_B_BASE, %d0
     move.w  #PLANE_NAME_WORDS, %d1
@@ -728,6 +781,167 @@ fg_boundary_install:
     move.l  #0x504B4702, %d3             /* 'PKG' + package-index error 2 */
     .word   0x4AFC
 
+.Linstall_b_package_index_fail:
+    move.l  %d0, %d2
+    move.l  #0x504B4703, %d3             /* 'PKG' + Plane-B package index 3 */
+    .word   0x4AFC
+
+/* Build an exact old-B-slot -> identity -> new-B-slot translation and apply
+ * it to the one physical 64x32 Plane-B staging surface. The compiler proves
+ * that the incoming context includes the outgoing descriptor pair which can
+ * still be visible at the record seam. No logical map or chip RAM is kept. */
+.Linstall_build_b_translation:
+    movem.l %d0-%d7/%a0-%a3, -(%sp)
+
+    lea     fg_boundary_transition_scratch + FG_BOUNDARY_B_IDENTITY_SCRATCH, %a0
+    move.w  #(FG_BOUNDARY_B_PATTERN_IDENTITIES - 1), %d7
+.Linstall_clear_b_identity:
+    clr.w   (%a0)+
+    dbra    %d7, .Linstall_clear_b_identity
+
+    moveq   #0, %d0
+    move.w  fg_boundary_pending_round, %d0
+    cmpi.w  #FG_BOUNDARY_B_PACKAGES, %d0
+    bhs     .Linstall_b_package_index_fail
+    lsl.l   #4, %d0
+    addi.l  #FG_BOUNDARY_B_DESC_OFFSET, %d0
+    lea     0(%a4,%d0.l), %a0
+    moveq   #FG_BOUNDARY_DESC_BYTES, %d0
+    bsr     .Linstall_require_package_range
+    move.l  (%a0)+, %d4                 /* data offset */
+    moveq   #0, %d5
+    move.w  (%a0)+, %d5                 /* map count */
+    moveq   #0, %d6
+    move.w  (%a0)+, %d6                 /* upload count */
+    move.w  (%a0), %d7                  /* identity count */
+    movea.l %a4, %a3
+    adda.l  %d4, %a3
+    add.l   %d6, %d5
+    lsl.l   #2, %d5
+    adda.l  %d5, %a3
+    tst.w   %d7
+    beq.s   .Linstall_new_b_identities_done
+    subq.w  #1, %d7
+.Linstall_new_b_identity_loop:
+    move.w  (%a3)+, %d0                 /* new slot */
+    moveq   #0, %d1
+    move.w  (%a3)+, %d1                 /* exact-pattern identity */
+    add.w   %d1, %d1
+    lea     fg_boundary_transition_scratch + FG_BOUNDARY_B_IDENTITY_SCRATCH, %a0
+    move.w  %d0, 0(%a0,%d1.w)
+    dbra    %d7, .Linstall_new_b_identity_loop
+.Linstall_new_b_identities_done:
+
+    lea     fg_boundary_transition_scratch + FG_BOUNDARY_B_SLOT_TRANSLATION_SCRATCH, %a0
+    move.w  #(FG_BOUNDARY_SCRATCH_B_SLOT_WORDS - 1), %d7
+.Linstall_clear_b_slot_translation:
+    clr.w   (%a0)+
+    dbra    %d7, .Linstall_clear_b_slot_translation
+
+    moveq   #0, %d0
+    move.w  fg_boundary_active_round, %d0
+    cmpi.w  #FG_BOUNDARY_B_PACKAGES, %d0
+    bhs     .Linstall_b_package_index_fail
+    lsl.l   #4, %d0
+    addi.l  #FG_BOUNDARY_B_DESC_OFFSET, %d0
+    lea     0(%a4,%d0.l), %a0
+    moveq   #FG_BOUNDARY_DESC_BYTES, %d0
+    bsr     .Linstall_require_package_range
+    move.l  (%a0)+, %d4
+    moveq   #0, %d5
+    move.w  (%a0)+, %d5
+    moveq   #0, %d6
+    move.w  (%a0)+, %d6
+    move.w  (%a0), %d7
+    movea.l %a4, %a3
+    adda.l  %d4, %a3
+    add.l   %d6, %d5
+    lsl.l   #2, %d5
+    adda.l  %d5, %a3
+    tst.w   %d7
+    beq.s   .Linstall_old_b_identities_done
+    subq.w  #1, %d7
+.Linstall_old_b_identity_loop:
+    moveq   #0, %d0
+    move.w  (%a3)+, %d0                 /* old slot */
+    moveq   #0, %d1
+    move.w  (%a3)+, %d1                 /* exact-pattern identity */
+    add.w   %d1, %d1
+    lea     fg_boundary_transition_scratch + FG_BOUNDARY_B_IDENTITY_SCRATCH, %a0
+    move.w  0(%a0,%d1.w), %d2           /* new slot, or blank */
+    bsr     .Linstall_b_slot_compact_index
+    cmpi.w  #0xFFFF, %d0
+    beq.s   .Linstall_old_b_identity_next
+    add.w   %d0, %d0
+    lea     fg_boundary_transition_scratch + FG_BOUNDARY_B_SLOT_TRANSLATION_SCRATCH, %a0
+    move.w  %d2, 0(%a0,%d0.w)
+.Linstall_old_b_identity_next:
+    dbra    %d7, .Linstall_old_b_identity_loop
+.Linstall_old_b_identities_done:
+
+    lea     staged_bg_buffer, %a0
+    lea     fg_boundary_name_remap_b, %a1
+    lea     fg_boundary_name_unmapped_b, %a2
+    bsr     .Linstall_remap_plane_b
+    movem.l (%sp)+, %d0-%d7/%a0-%a3
+    rts
+
+.Linstall_remap_plane_b:
+    movem.l %d0-%d4/%a0-%a3, -(%sp)
+    move.w  #(PLANE_NAME_WORDS - 1), %d4
+.Linstall_remap_plane_b_loop:
+    move.w  (%a0), %d0
+    move.w  %d0, %d1
+    andi.w  #0x07FF, %d1
+    beq.s   .Linstall_remap_plane_b_next
+    move.w  %d0, %d3
+    move.w  %d1, %d0
+    bsr     .Linstall_b_slot_compact_index
+    cmpi.w  #0xFFFF, %d0
+    beq.s   .Linstall_remap_plane_b_next
+    add.w   %d0, %d0
+    lea     fg_boundary_transition_scratch + FG_BOUNDARY_B_SLOT_TRANSLATION_SCRATCH, %a3
+    move.w  0(%a3,%d0.w), %d2
+    andi.w  #0xF800, %d3
+    or.w    %d2, %d3
+    move.w  %d3, (%a0)
+    addq.l  #1, (%a1)
+    tst.w   %d2
+    bne.s   .Linstall_remap_plane_b_next
+    addq.l  #1, (%a2)
+.Linstall_remap_plane_b_next:
+    addq.l  #2, %a0
+    dbra    %d4, .Linstall_remap_plane_b_loop
+    movem.l (%sp)+, %d0-%d4/%a0-%a3
+    rts
+
+/* Convert a legal Plane-B pattern slot into the dense 0..853 transition-map
+ * index. Return 0xFFFF for Plane-A, sprite, or reserved VRAM slots. */
+.Linstall_b_slot_compact_index:
+    cmpi.w  #1, %d0
+    blo.s   .Linstall_b_slot_invalid
+    cmpi.w  #663, %d0
+    bhs.s   .Linstall_b_slot_range_2
+    subq.w  #1, %d0                    /* 1..662 -> 0..661 */
+    rts
+.Linstall_b_slot_range_2:
+    cmpi.w  #1664, %d0
+    blo.s   .Linstall_b_slot_invalid
+    cmpi.w  #1792, %d0
+    bhs.s   .Linstall_b_slot_range_3
+    subi.w  #1002, %d0                 /* 1664..1791 -> 662..789 */
+    rts
+.Linstall_b_slot_range_3:
+    cmpi.w  #1920, %d0
+    blo.s   .Linstall_b_slot_invalid
+    cmpi.w  #1984, %d0
+    bhs.s   .Linstall_b_slot_invalid
+    subi.w  #1130, %d0                 /* 1920..1983 -> 790..853 */
+    rts
+.Linstall_b_slot_invalid:
+    move.w  #0xFFFF, %d0
+    rts
+
 /* in: A0=2048-word final staged plane, A1=processed counter, A2=blanked counter.
  * Only the 11-bit Genesis pattern field changes; priority/palette/H/V bits are exact. */
 .Linstall_remap_plane:
@@ -774,7 +988,7 @@ fg_boundary_active_lut:                 .space (FG_BOUNDARY_LUT_WORDS * 2)
      * code -> VRAM slot. Identity map (FG_BOUNDARY_PATTERN_IDENTITIES words) followed by the
      * old-slot->new-slot translation map (FG_BOUNDARY_SLOT_COUNT words). Live only during an
      * fg_boundary_install; never read by normal-runtime rendering. */
-fg_boundary_transition_scratch:         .space ((FG_BOUNDARY_PATTERN_IDENTITIES + FG_BOUNDARY_SLOT_COUNT) * 2)
+fg_boundary_transition_scratch:         .space (FG_BOUNDARY_SCRATCH_TOTAL_WORDS * 2)
 fg_boundary_epoch_transitions:          .space 4
 fg_boundary_variant_selections:         .space 4
 fg_boundary_miss_a:                     .space 4

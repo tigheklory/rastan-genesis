@@ -1,0 +1,209 @@
+{
+ "PAL-R1-S1-PLANEA-OUTDOOR": {
+  "round": 1,
+  "env": "OUTDOOR",
+  "residency_contexts": 11,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E",
+   "0x00F"
+  ]
+ },
+ "PAL-R1-S1-PLANEA-CAVE-S4": {
+  "round": 1,
+  "env": "CAVE-S4",
+  "residency_contexts": 11,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E",
+   "0x00F"
+  ]
+ },
+ "PAL-R1-S1-PLANEA-CAVE-S5": {
+  "round": 1,
+  "env": "CAVE-S5",
+  "residency_contexts": 11,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E",
+   "0x00F"
+  ]
+ },
+ "PAL-R1-S1-PLANEA-CAVE-S6": {
+  "round": 1,
+  "env": "CAVE-S6",
+  "residency_contexts": 11,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E",
+   "0x00F"
+  ]
+ },
+ "PAL-R1-S2-PLANEA-CASTLE": {
+  "round": 1,
+  "env": "CASTLE",
+  "residency_contexts": 11,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E",
+   "0x00F"
+  ]
+ },
+ "PAL-R1-S3-PLANEA-BOSS": {
+  "round": 1,
+  "env": "BOSS-ROOM",
+  "residency_contexts": 11,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E",
+   "0x00F"
+  ]
+ },
+ "PAL-R2-S1-PLANEA-OUTDOOR": {
+  "round": 2,
+  "env": "OUTDOOR",
+  "residency_contexts": 4,
+  "bg_source_blocks": [
+   "0x00F",
+   "0x010"
+  ]
+ },
+ "PAL-R2-S2-PLANEA-CASTLE": {
+  "round": 2,
+  "env": "CASTLE",
+  "residency_contexts": 4,
+  "bg_source_blocks": [
+   "0x00F",
+   "0x010"
+  ]
+ },
+ "PAL-R2-S3-PLANEA-BOSS": {
+  "round": 2,
+  "env": "BOSS-ROOM",
+  "residency_contexts": 4,
+  "bg_source_blocks": [
+   "0x00F",
+   "0x010"
+  ]
+ },
+ "PAL-R3-S1-PLANEA-OUTDOOR": {
+  "round": 3,
+  "env": "OUTDOOR",
+  "residency_contexts": 4,
+  "bg_source_blocks": [
+   "0x010",
+   "0x011"
+  ]
+ },
+ "PAL-R3-S2-PLANEA-CASTLE": {
+  "round": 3,
+  "env": "CASTLE",
+  "residency_contexts": 5,
+  "bg_source_blocks": [
+   "0x010",
+   "0x011",
+   "0x012"
+  ]
+ },
+ "PAL-R3-S3-PLANEA-BOSS": {
+  "round": 3,
+  "env": "BOSS-ROOM",
+  "residency_contexts": 5,
+  "bg_source_blocks": [
+   "0x010",
+   "0x011",
+   "0x012"
+  ]
+ },
+ "PAL-R4-S1-PLANEA-OUTDOOR": {
+  "round": 4,
+  "env": "OUTDOOR",
+  "residency_contexts": 2,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E"
+  ]
+ },
+ "PAL-R4-S2-PLANEA-CASTLE": {
+  "round": 4,
+  "env": "CASTLE",
+  "residency_contexts": 2,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E"
+  ]
+ },
+ "PAL-R4-S3-PLANEA-BOSS": {
+  "round": 4,
+  "env": "BOSS-ROOM",
+  "residency_contexts": 2,
+  "bg_source_blocks": [
+   "0x00D",
+   "0x00E"
+  ]
+ },
+ "PAL-R5-S1-PLANEA-OUTDOOR": {
+  "round": 5,
+  "env": "OUTDOOR",
+  "residency_contexts": 1,
+  "bg_source_blocks": [
+   "0x011"
+  ]
+ },
+ "PAL-R5-S2-PLANEA-CASTLE": {
+  "round": 5,
+  "env": "CASTLE",
+  "residency_contexts": 10,
+  "bg_source_blocks": [
+   "0x010",
+   "0x011",
+   "0x013"
+  ]
+ },
+ "PAL-R5-S3-PLANEA-BOSS": {
+  "round": 5,
+  "env": "BOSS-ROOM",
+  "residency_contexts": 10,
+  "bg_source_blocks": [
+   "0x010",
+   "0x011",
+   "0x013"
+  ]
+ },
+ "PAL-R6-S1-PLANEA-OUTDOOR": {
+  "round": 6,
+  "env": "OUTDOOR",
+  "residency_contexts": 12,
+  "bg_source_blocks": [
+   "0x010",
+   "0x011",
+   "0x014",
+   "0x015",
+   "0x016"
+  ]
+ },
+ "PAL-R6-S2-PLANEA-CASTLE": {
+  "round": 6,
+  "env": "CASTLE",
+  "residency_contexts": 12,
+  "bg_source_blocks": [
+   "0x010",
+   "0x011",
+   "0x014",
+   "0x015",
+   "0x016"
+  ]
+ },
+ "PAL-R6-S3-PLANEA-BOSS": {
+  "round": 6,
+  "env": "BOSS-ROOM",
+  "residency_contexts": 12,
+  "bg_source_blocks": [
+   "0x010",
+   "0x011",
+   "0x014",
+   "0x015",
+   "0x016"
+  ]
+ }
+}

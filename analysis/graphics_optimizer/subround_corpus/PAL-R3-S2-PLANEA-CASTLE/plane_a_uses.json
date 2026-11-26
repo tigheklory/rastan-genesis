@@ -1,0 +1,11456 @@
+[
+ {
+  "tile_code": 5976,
+  "tile_code_hex": "0x1758",
+  "physical_pattern": "72ea49149328856a2049708ee2ad12fcae20cbf3ca5738ae1a7248973d7b63bc",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1292,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3968,
+    0
+   ],
+   [
+    3972,
+    0
+   ],
+   [
+    3976,
+    0
+   ],
+   [
+    3980,
+    0
+   ],
+   [
+    3984,
+    0
+   ],
+   [
+    3988,
+    0
+   ],
+   [
+    3992,
+    0
+   ],
+   [
+    3996,
+    0
+   ],
+   [
+    4000,
+    0
+   ],
+   [
+    4004,
+    0
+   ],
+   [
+    4008,
+    0
+   ],
+   [
+    4012,
+    0
+   ]
+  ],
+  "source_address": "0x02EB00"
+ },
+ {
+  "tile_code": 5977,
+  "tile_code_hex": "0x1759",
+  "physical_pattern": "44de7e487ea1846ec471152e0afaa57a72bde10dfdc4f00169b8615aa3914c5c",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1458,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3969,
+    0
+   ],
+   [
+    3973,
+    0
+   ],
+   [
+    3977,
+    0
+   ],
+   [
+    3981,
+    0
+   ],
+   [
+    3985,
+    0
+   ],
+   [
+    3989,
+    0
+   ],
+   [
+    3993,
+    0
+   ],
+   [
+    3997,
+    0
+   ],
+   [
+    4001,
+    0
+   ],
+   [
+    4005,
+    0
+   ],
+   [
+    4009,
+    0
+   ],
+   [
+    4013,
+    0
+   ]
+  ],
+  "source_address": "0x02EB20"
+ },
+ {
+  "tile_code": 5978,
+  "tile_code_hex": "0x175A",
+  "physical_pattern": "acadb21ce9325d057059d55d40640a746d2e4d29339a5b5b504f26c562204138",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 819,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3970,
+    0
+   ],
+   [
+    3974,
+    0
+   ],
+   [
+    3978,
+    0
+   ],
+   [
+    3982,
+    0
+   ],
+   [
+    3986,
+    0
+   ],
+   [
+    3990,
+    0
+   ],
+   [
+    3994,
+    0
+   ],
+   [
+    3998,
+    0
+   ],
+   [
+    4002,
+    0
+   ],
+   [
+    4006,
+    0
+   ],
+   [
+    4010,
+    0
+   ],
+   [
+    4014,
+    0
+   ]
+  ],
+  "source_address": "0x02EB40"
+ },
+ {
+  "tile_code": 5979,
+  "tile_code_hex": "0x175B",
+  "physical_pattern": "0d9fa131c3f1761174f14b855b77c89135da1d5ae4ed2b131c2d1cf2f7f88e18",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 639,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3971,
+    0
+   ],
+   [
+    3975,
+    0
+   ],
+   [
+    3979,
+    0
+   ],
+   [
+    3983,
+    0
+   ],
+   [
+    3987,
+    0
+   ],
+   [
+    3991,
+    0
+   ],
+   [
+    3995,
+    0
+   ],
+   [
+    3999,
+    0
+   ],
+   [
+    4003,
+    0
+   ],
+   [
+    4007,
+    0
+   ],
+   [
+    4011,
+    0
+   ],
+   [
+    4015,
+    0
+   ]
+  ],
+  "source_address": "0x02EB60"
+ },
+ {
+  "tile_code": 5980,
+  "tile_code_hex": "0x175C",
+  "physical_pattern": "81b8f8bd75442f4cf825b5bd8cdb3548963d4acc869c1f1f8df914cb12c9a1a7",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 644,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3968,
+    1
+   ],
+   [
+    3972,
+    1
+   ],
+   [
+    3976,
+    1
+   ],
+   [
+    3980,
+    1
+   ],
+   [
+    3984,
+    1
+   ],
+   [
+    3988,
+    1
+   ],
+   [
+    3992,
+    1
+   ],
+   [
+    3996,
+    1
+   ],
+   [
+    4000,
+    1
+   ],
+   [
+    4004,
+    1
+   ],
+   [
+    4008,
+    1
+   ],
+   [
+    4012,
+    1
+   ]
+  ],
+  "source_address": "0x02EB80"
+ },
+ {
+  "tile_code": 5981,
+  "tile_code_hex": "0x175D",
+  "physical_pattern": "9f65ec78d0a01239dbd308fa90b767b709814fba8cd17fa7485b533300192fd9",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1368,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3969,
+    1
+   ],
+   [
+    3973,
+    1
+   ],
+   [
+    3977,
+    1
+   ],
+   [
+    3981,
+    1
+   ],
+   [
+    3985,
+    1
+   ],
+   [
+    3989,
+    1
+   ],
+   [
+    3993,
+    1
+   ],
+   [
+    3997,
+    1
+   ],
+   [
+    4001,
+    1
+   ],
+   [
+    4005,
+    1
+   ],
+   [
+    4009,
+    1
+   ],
+   [
+    4013,
+    1
+   ]
+  ],
+  "source_address": "0x02EBA0"
+ },
+ {
+  "tile_code": 5982,
+  "tile_code_hex": "0x175E",
+  "physical_pattern": "1586a4cece660098ae93c38552d1b7175914e8ea1886ad3981909b2e63d82463",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1373,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3970,
+    1
+   ],
+   [
+    3974,
+    1
+   ],
+   [
+    3978,
+    1
+   ],
+   [
+    3982,
+    1
+   ],
+   [
+    3986,
+    1
+   ],
+   [
+    3990,
+    1
+   ],
+   [
+    3994,
+    1
+   ],
+   [
+    3998,
+    1
+   ],
+   [
+    4002,
+    1
+   ],
+   [
+    4006,
+    1
+   ],
+   [
+    4010,
+    1
+   ],
+   [
+    4014,
+    1
+   ]
+  ],
+  "source_address": "0x02EBC0"
+ },
+ {
+  "tile_code": 5983,
+  "tile_code_hex": "0x175F",
+  "physical_pattern": "3be8960300f10ee038323d50f61abd17e64993a70f24baf68b6017a80eb88078",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 639,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3971,
+    1
+   ],
+   [
+    3975,
+    1
+   ],
+   [
+    3979,
+    1
+   ],
+   [
+    3983,
+    1
+   ],
+   [
+    3987,
+    1
+   ],
+   [
+    3991,
+    1
+   ],
+   [
+    3995,
+    1
+   ],
+   [
+    3999,
+    1
+   ],
+   [
+    4003,
+    1
+   ],
+   [
+    4007,
+    1
+   ],
+   [
+    4011,
+    1
+   ],
+   [
+    4015,
+    1
+   ]
+  ],
+  "source_address": "0x02EBE0"
+ },
+ {
+  "tile_code": 5984,
+  "tile_code_hex": "0x1760",
+  "physical_pattern": "a3ed5536ac91d7b10cf62fd11dcb343a897feb01f31b0ae830d40b1c87dacda0",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 644,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3968,
+    2
+   ],
+   [
+    3972,
+    2
+   ],
+   [
+    3976,
+    2
+   ],
+   [
+    3980,
+    2
+   ],
+   [
+    3984,
+    2
+   ],
+   [
+    3988,
+    2
+   ],
+   [
+    3992,
+    2
+   ],
+   [
+    3996,
+    2
+   ],
+   [
+    4000,
+    2
+   ],
+   [
+    4004,
+    2
+   ],
+   [
+    4008,
+    2
+   ],
+   [
+    4012,
+    2
+   ]
+  ],
+  "source_address": "0x02EC00"
+ },
+ {
+  "tile_code": 5985,
+  "tile_code_hex": "0x1761",
+  "physical_pattern": "c87c158b4247014f2e97824a38cc2393c2131a083b5ec76bcb4a121d2c620d93",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 729,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3969,
+    2
+   ],
+   [
+    3973,
+    2
+   ],
+   [
+    3977,
+    2
+   ],
+   [
+    3981,
+    2
+   ],
+   [
+    3985,
+    2
+   ],
+   [
+    3989,
+    2
+   ],
+   [
+    3993,
+    2
+   ],
+   [
+    3997,
+    2
+   ],
+   [
+    4001,
+    2
+   ],
+   [
+    4005,
+    2
+   ],
+   [
+    4009,
+    2
+   ],
+   [
+    4013,
+    2
+   ]
+  ],
+  "source_address": "0x02EC20"
+ },
+ {
+  "tile_code": 5986,
+  "tile_code_hex": "0x1762",
+  "physical_pattern": "d43d745389f93bde4bb839b26fd9cdda863bcb716be00dbcb15e107186165995",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 639,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3970,
+    2
+   ],
+   [
+    3974,
+    2
+   ],
+   [
+    3978,
+    2
+   ],
+   [
+    3982,
+    2
+   ],
+   [
+    3986,
+    2
+   ],
+   [
+    3990,
+    2
+   ],
+   [
+    3994,
+    2
+   ],
+   [
+    3998,
+    2
+   ],
+   [
+    4002,
+    2
+   ],
+   [
+    4006,
+    2
+   ],
+   [
+    4010,
+    2
+   ],
+   [
+    4014,
+    2
+   ]
+  ],
+  "source_address": "0x02EC40"
+ },
+ {
+  "tile_code": 5987,
+  "tile_code_hex": "0x1763",
+  "physical_pattern": "3b5f891290c2407080a049d37926550ac82cdb8bd867ae09309c06e29c1f8098",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 639,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3971,
+    2
+   ],
+   [
+    3975,
+    2
+   ],
+   [
+    3979,
+    2
+   ],
+   [
+    3983,
+    2
+   ],
+   [
+    3987,
+    2
+   ],
+   [
+    3991,
+    2
+   ],
+   [
+    3995,
+    2
+   ],
+   [
+    3999,
+    2
+   ],
+   [
+    4003,
+    2
+   ],
+   [
+    4007,
+    2
+   ],
+   [
+    4011,
+    2
+   ],
+   [
+    4015,
+    2
+   ]
+  ],
+  "source_address": "0x02EC60"
+ },
+ {
+  "tile_code": 5988,
+  "tile_code_hex": "0x1764",
+  "physical_pattern": "74821976db3baef179c211bee68848f0cebe573d7a2e4c477fe21d6a1adf6562",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 81,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3988,
+    12
+   ],
+   [
+    3980,
+    16
+   ],
+   [
+    3968,
+    20
+   ],
+   [
+    3968,
+    24
+   ],
+   [
+    3968,
+    28
+   ],
+   [
+    3968,
+    32
+   ],
+   [
+    3968,
+    36
+   ],
+   [
+    4068,
+    4
+   ],
+   [
+    4068,
+    8
+   ],
+   [
+    4032,
+    12
+   ],
+   [
+    4032,
+    16
+   ],
+   [
+    4080,
+    24
+   ]
+  ],
+  "source_address": "0x02EC80"
+ },
+ {
+  "tile_code": 5989,
+  "tile_code_hex": "0x1765",
+  "physical_pattern": "b928aa6a26a95a5793d670ef8af6da11ec735b3216a261d9c35fe9d2c9263373",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 90,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3991,
+    12
+   ],
+   [
+    3983,
+    16
+   ],
+   [
+    3971,
+    20
+   ],
+   [
+    3971,
+    24
+   ],
+   [
+    3971,
+    28
+   ],
+   [
+    3971,
+    32
+   ],
+   [
+    3971,
+    36
+   ],
+   [
+    4071,
+    4
+   ],
+   [
+    4071,
+    8
+   ],
+   [
+    4035,
+    12
+   ],
+   [
+    4035,
+    16
+   ],
+   [
+    4083,
+    24
+   ]
+  ],
+  "source_address": "0x02ECA0"
+ },
+ {
+  "tile_code": 5990,
+  "tile_code_hex": "0x1766",
+  "physical_pattern": "8259a2da9b110af9ff4bd96bbd678555a99673f2b43c03321717fe2c2f5d1608",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 90,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3991,
+    13
+   ],
+   [
+    3983,
+    17
+   ],
+   [
+    3971,
+    21
+   ],
+   [
+    3971,
+    25
+   ],
+   [
+    3971,
+    29
+   ],
+   [
+    3971,
+    33
+   ],
+   [
+    3971,
+    37
+   ],
+   [
+    4071,
+    5
+   ],
+   [
+    4071,
+    9
+   ],
+   [
+    4035,
+    13
+   ],
+   [
+    4035,
+    17
+   ],
+   [
+    4083,
+    25
+   ]
+  ],
+  "source_address": "0x02ECC0"
+ },
+ {
+  "tile_code": 5991,
+  "tile_code_hex": "0x1767",
+  "physical_pattern": "138ee666aeb8ebd3a38a39ecc6a70f30cb87acc8951cadf0188769cc35e968be",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 90,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3991,
+    14
+   ],
+   [
+    3983,
+    18
+   ],
+   [
+    3971,
+    22
+   ],
+   [
+    3971,
+    26
+   ],
+   [
+    3971,
+    30
+   ],
+   [
+    3971,
+    34
+   ],
+   [
+    3971,
+    38
+   ],
+   [
+    4071,
+    6
+   ],
+   [
+    4071,
+    10
+   ],
+   [
+    4035,
+    14
+   ],
+   [
+    4035,
+    18
+   ],
+   [
+    4083,
+    26
+   ]
+  ],
+  "source_address": "0x02ECE0"
+ },
+ {
+  "tile_code": 5992,
+  "tile_code_hex": "0x1768",
+  "physical_pattern": "3a313af720891d265fa21c9515485d3f884581582eea2cf182a827a0d211b68e",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 90,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3991,
+    15
+   ],
+   [
+    3983,
+    19
+   ],
+   [
+    3971,
+    23
+   ],
+   [
+    3971,
+    27
+   ],
+   [
+    3971,
+    31
+   ],
+   [
+    3971,
+    35
+   ],
+   [
+    3971,
+    39
+   ],
+   [
+    4071,
+    7
+   ],
+   [
+    4071,
+    11
+   ],
+   [
+    4035,
+    15
+   ],
+   [
+    4035,
+    19
+   ],
+   [
+    4083,
+    27
+   ]
+  ],
+  "source_address": "0x02ED00"
+ },
+ {
+  "tile_code": 5993,
+  "tile_code_hex": "0x1769",
+  "physical_pattern": "fa98d4ec62bb053f09edd759211c9e5227898a8e6e26f5321c343f14e72c476d",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 85,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4016,
+    12
+   ],
+   [
+    4016,
+    16
+   ],
+   [
+    4000,
+    32
+   ],
+   [
+    3992,
+    36
+   ],
+   [
+    4076,
+    24
+   ],
+   [
+    4068,
+    28
+   ],
+   [
+    4112,
+    0
+   ],
+   [
+    4156,
+    4
+   ],
+   [
+    4156,
+    8
+   ],
+   [
+    4156,
+    12
+   ],
+   [
+    4156,
+    16
+   ],
+   [
+    4156,
+    20
+   ]
+  ],
+  "source_address": "0x02ED20"
+ },
+ {
+  "tile_code": 5994,
+  "tile_code_hex": "0x176A",
+  "physical_pattern": "0f58e6530c01db15ceba967522eea3515add0c38380bcbf2f0719c018a059868",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 85,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4016,
+    13
+   ],
+   [
+    4016,
+    17
+   ],
+   [
+    4000,
+    33
+   ],
+   [
+    3992,
+    37
+   ],
+   [
+    4076,
+    25
+   ],
+   [
+    4068,
+    29
+   ],
+   [
+    4112,
+    1
+   ],
+   [
+    4156,
+    5
+   ],
+   [
+    4156,
+    9
+   ],
+   [
+    4156,
+    13
+   ],
+   [
+    4156,
+    17
+   ],
+   [
+    4156,
+    21
+   ]
+  ],
+  "source_address": "0x02ED40"
+ },
+ {
+  "tile_code": 5995,
+  "tile_code_hex": "0x176B",
+  "physical_pattern": "7bf9b3db058a8b18da64099e2227ccd3fd3fda73c33a37218916cae991a21f27",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 85,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4016,
+    14
+   ],
+   [
+    4016,
+    18
+   ],
+   [
+    4000,
+    34
+   ],
+   [
+    3992,
+    38
+   ],
+   [
+    4076,
+    26
+   ],
+   [
+    4068,
+    30
+   ],
+   [
+    4112,
+    2
+   ],
+   [
+    4156,
+    6
+   ],
+   [
+    4156,
+    10
+   ],
+   [
+    4156,
+    14
+   ],
+   [
+    4156,
+    18
+   ],
+   [
+    4156,
+    22
+   ]
+  ],
+  "source_address": "0x02ED60"
+ },
+ {
+  "tile_code": 5996,
+  "tile_code_hex": "0x176C",
+  "physical_pattern": "a0029a3c43af00667f690120485ca5fb81929fb7c6ee0dc02a55562cdbb06d46",
+  "palette_bank": 13,
+  "palette_bank_hex": "0x00D",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 85,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4016,
+    15
+   ],
+   [
+    4016,
+    19
+   ],
+   [
+    4000,
+    35
+   ],
+   [
+    3992,
+    39
+   ],
+   [
+    4076,
+    27
+   ],
+   [
+    4068,
+    31
+   ],
+   [
+    4112,
+    3
+   ],
+   [
+    4156,
+    7
+   ],
+   [
+    4156,
+    11
+   ],
+   [
+    4156,
+    15
+   ],
+   [
+    4156,
+    19
+   ],
+   [
+    4156,
+    23
+   ]
+  ],
+  "source_address": "0x02ED80"
+ },
+ {
+  "tile_code": 2471,
+  "tile_code_hex": "0x09A7",
+  "physical_pattern": "02d449a31fbb267c8f352e9968a79e3e5fc95c1bbeaa502fd6454ebde5a4bedc",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 82,
+  "records": [
+   62,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3980,
+    26
+   ],
+   [
+    3981,
+    26
+   ],
+   [
+    3982,
+    26
+   ],
+   [
+    3983,
+    26
+   ],
+   [
+    3979,
+    27
+   ],
+   [
+    3980,
+    27
+   ],
+   [
+    3981,
+    27
+   ],
+   [
+    3982,
+    27
+   ],
+   [
+    3983,
+    27
+   ],
+   [
+    3984,
+    27
+   ],
+   [
+    3979,
+    28
+   ],
+   [
+    3984,
+    28
+   ]
+  ],
+  "source_address": "0x0134E0"
+ },
+ {
+  "tile_code": 5997,
+  "tile_code_hex": "0x176D",
+  "physical_pattern": "c1291afc20f36d1e1bb7d2f564dec6dd4dbc14a55e493ab5ebb3bfad7defc23f",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 505,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3996,
+    16
+   ],
+   [
+    4000,
+    16
+   ],
+   [
+    4004,
+    16
+   ],
+   [
+    4008,
+    16
+   ],
+   [
+    4012,
+    16
+   ],
+   [
+    3988,
+    20
+   ],
+   [
+    3992,
+    20
+   ],
+   [
+    3996,
+    20
+   ],
+   [
+    4000,
+    20
+   ],
+   [
+    4004,
+    20
+   ],
+   [
+    4008,
+    20
+   ],
+   [
+    4012,
+    20
+   ]
+  ],
+  "source_address": "0x02EDA0"
+ },
+ {
+  "tile_code": 5998,
+  "tile_code_hex": "0x176E",
+  "physical_pattern": "24d38f2f39bd40f6259b580ad1ea4ad2e5b7572a373da2ee05b27069b30b6d55",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 509,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3997,
+    16
+   ],
+   [
+    4001,
+    16
+   ],
+   [
+    4005,
+    16
+   ],
+   [
+    4009,
+    16
+   ],
+   [
+    4013,
+    16
+   ],
+   [
+    3989,
+    20
+   ],
+   [
+    3993,
+    20
+   ],
+   [
+    3997,
+    20
+   ],
+   [
+    4001,
+    20
+   ],
+   [
+    4005,
+    20
+   ],
+   [
+    4009,
+    20
+   ],
+   [
+    4013,
+    20
+   ]
+  ],
+  "source_address": "0x02EDC0"
+ },
+ {
+  "tile_code": 5999,
+  "tile_code_hex": "0x176F",
+  "physical_pattern": "1051925f175c2d0e3dcd7879d2bab0f652d77c7ef855e0aa6e1623ceb4bab09d",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 463,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3998,
+    16
+   ],
+   [
+    4002,
+    16
+   ],
+   [
+    4006,
+    16
+   ],
+   [
+    4010,
+    16
+   ],
+   [
+    4014,
+    16
+   ],
+   [
+    3990,
+    20
+   ],
+   [
+    3994,
+    20
+   ],
+   [
+    3998,
+    20
+   ],
+   [
+    4002,
+    20
+   ],
+   [
+    4006,
+    20
+   ],
+   [
+    4010,
+    20
+   ],
+   [
+    4014,
+    20
+   ]
+  ],
+  "source_address": "0x02EDE0"
+ },
+ {
+  "tile_code": 6000,
+  "tile_code_hex": "0x1770",
+  "physical_pattern": "ba041a65fd59455f447e24bbda3142c21a299408b3e5d82e8266310ce972f6dd",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 514,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3999,
+    16
+   ],
+   [
+    4003,
+    16
+   ],
+   [
+    4007,
+    16
+   ],
+   [
+    4011,
+    16
+   ],
+   [
+    4015,
+    16
+   ],
+   [
+    3991,
+    20
+   ],
+   [
+    3995,
+    20
+   ],
+   [
+    3999,
+    20
+   ],
+   [
+    4003,
+    20
+   ],
+   [
+    4007,
+    20
+   ],
+   [
+    4011,
+    20
+   ],
+   [
+    4015,
+    20
+   ]
+  ],
+  "source_address": "0x02EE00"
+ },
+ {
+  "tile_code": 6001,
+  "tile_code_hex": "0x1771",
+  "physical_pattern": "c748edd4251c36e078c3cf505b074750d7d3a455b8e6cc045543b74f516c0209",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 513,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3996,
+    17
+   ],
+   [
+    4000,
+    17
+   ],
+   [
+    4004,
+    17
+   ],
+   [
+    4008,
+    17
+   ],
+   [
+    4012,
+    17
+   ],
+   [
+    3988,
+    21
+   ],
+   [
+    3992,
+    21
+   ],
+   [
+    3996,
+    21
+   ],
+   [
+    4000,
+    21
+   ],
+   [
+    4004,
+    21
+   ],
+   [
+    4008,
+    21
+   ],
+   [
+    4012,
+    21
+   ]
+  ],
+  "source_address": "0x02EE20"
+ },
+ {
+  "tile_code": 6002,
+  "tile_code_hex": "0x1772",
+  "physical_pattern": "c586a903dc0da47d5e8dc4a44f7ae7f40301a04eed2374835cb26e3af72f3be5",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 498,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3997,
+    17
+   ],
+   [
+    4001,
+    17
+   ],
+   [
+    4005,
+    17
+   ],
+   [
+    4009,
+    17
+   ],
+   [
+    4013,
+    17
+   ],
+   [
+    3989,
+    21
+   ],
+   [
+    3993,
+    21
+   ],
+   [
+    3997,
+    21
+   ],
+   [
+    4001,
+    21
+   ],
+   [
+    4005,
+    21
+   ],
+   [
+    4009,
+    21
+   ],
+   [
+    4013,
+    21
+   ]
+  ],
+  "source_address": "0x02EE40"
+ },
+ {
+  "tile_code": 6003,
+  "tile_code_hex": "0x1773",
+  "physical_pattern": "de32ebc8b7bd5f6ee908074fa52349c597d69376e1c18882450d063f17507aee",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 463,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3998,
+    17
+   ],
+   [
+    4002,
+    17
+   ],
+   [
+    4006,
+    17
+   ],
+   [
+    4010,
+    17
+   ],
+   [
+    4014,
+    17
+   ],
+   [
+    3990,
+    21
+   ],
+   [
+    3994,
+    21
+   ],
+   [
+    3998,
+    21
+   ],
+   [
+    4002,
+    21
+   ],
+   [
+    4006,
+    21
+   ],
+   [
+    4010,
+    21
+   ],
+   [
+    4014,
+    21
+   ]
+  ],
+  "source_address": "0x02EE60"
+ },
+ {
+  "tile_code": 6004,
+  "tile_code_hex": "0x1774",
+  "physical_pattern": "8bb6f36abaa62d749aa63cdc977c1f4a9fd72f3da03e2c3526a837ee7607e514",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 514,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3999,
+    17
+   ],
+   [
+    4003,
+    17
+   ],
+   [
+    4007,
+    17
+   ],
+   [
+    4011,
+    17
+   ],
+   [
+    4015,
+    17
+   ],
+   [
+    3991,
+    21
+   ],
+   [
+    3995,
+    21
+   ],
+   [
+    3999,
+    21
+   ],
+   [
+    4003,
+    21
+   ],
+   [
+    4007,
+    21
+   ],
+   [
+    4011,
+    21
+   ],
+   [
+    4015,
+    21
+   ]
+  ],
+  "source_address": "0x02EE80"
+ },
+ {
+  "tile_code": 6005,
+  "tile_code_hex": "0x1775",
+  "physical_pattern": "a4e3dc6c8547e1e3ea51acb7816f424d1978ffd6b2a517acdcb3ca7d23c3cd31",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 513,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3996,
+    18
+   ],
+   [
+    4000,
+    18
+   ],
+   [
+    4004,
+    18
+   ],
+   [
+    4008,
+    18
+   ],
+   [
+    4012,
+    18
+   ],
+   [
+    3988,
+    22
+   ],
+   [
+    3992,
+    22
+   ],
+   [
+    3996,
+    22
+   ],
+   [
+    4000,
+    22
+   ],
+   [
+    4004,
+    22
+   ],
+   [
+    4008,
+    22
+   ],
+   [
+    4012,
+    22
+   ]
+  ],
+  "source_address": "0x02EEA0"
+ },
+ {
+  "tile_code": 6006,
+  "tile_code_hex": "0x1776",
+  "physical_pattern": "2e6391f9ee98c8d79530533926fc2c87af09e083160e2a1437660bdc39c05562",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 506,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3997,
+    18
+   ],
+   [
+    4001,
+    18
+   ],
+   [
+    4005,
+    18
+   ],
+   [
+    4009,
+    18
+   ],
+   [
+    4013,
+    18
+   ],
+   [
+    3989,
+    22
+   ],
+   [
+    3993,
+    22
+   ],
+   [
+    3997,
+    22
+   ],
+   [
+    4001,
+    22
+   ],
+   [
+    4005,
+    22
+   ],
+   [
+    4009,
+    22
+   ],
+   [
+    4013,
+    22
+   ]
+  ],
+  "source_address": "0x02EEC0"
+ },
+ {
+  "tile_code": 6007,
+  "tile_code_hex": "0x1777",
+  "physical_pattern": "fab27872af6c534fb637677b00e4cd6ce1b88d26b0286ebbdf2d0002ac0c180d",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 454,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3998,
+    18
+   ],
+   [
+    4002,
+    18
+   ],
+   [
+    4006,
+    18
+   ],
+   [
+    4010,
+    18
+   ],
+   [
+    4014,
+    18
+   ],
+   [
+    3990,
+    22
+   ],
+   [
+    3994,
+    22
+   ],
+   [
+    3998,
+    22
+   ],
+   [
+    4002,
+    22
+   ],
+   [
+    4006,
+    22
+   ],
+   [
+    4010,
+    22
+   ],
+   [
+    4014,
+    22
+   ]
+  ],
+  "source_address": "0x02EEE0"
+ },
+ {
+  "tile_code": 6008,
+  "tile_code_hex": "0x1778",
+  "physical_pattern": "ff068ded45496faee58bf25f4c467e0b2b26772b6aa110cb01b3064aff94aee0",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 514,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3999,
+    18
+   ],
+   [
+    4003,
+    18
+   ],
+   [
+    4007,
+    18
+   ],
+   [
+    4011,
+    18
+   ],
+   [
+    4015,
+    18
+   ],
+   [
+    3991,
+    22
+   ],
+   [
+    3995,
+    22
+   ],
+   [
+    3999,
+    22
+   ],
+   [
+    4003,
+    22
+   ],
+   [
+    4007,
+    22
+   ],
+   [
+    4011,
+    22
+   ],
+   [
+    4015,
+    22
+   ]
+  ],
+  "source_address": "0x02EF00"
+ },
+ {
+  "tile_code": 6009,
+  "tile_code_hex": "0x1779",
+  "physical_pattern": "193953432fd3832320394b7a6d9b50d0a36793b6f4661206bcb88450facef139",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 513,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3996,
+    19
+   ],
+   [
+    4000,
+    19
+   ],
+   [
+    4004,
+    19
+   ],
+   [
+    4008,
+    19
+   ],
+   [
+    4012,
+    19
+   ],
+   [
+    3988,
+    23
+   ],
+   [
+    3992,
+    23
+   ],
+   [
+    3996,
+    23
+   ],
+   [
+    4000,
+    23
+   ],
+   [
+    4004,
+    23
+   ],
+   [
+    4008,
+    23
+   ],
+   [
+    4012,
+    23
+   ]
+  ],
+  "source_address": "0x02EF20"
+ },
+ {
+  "tile_code": 6010,
+  "tile_code_hex": "0x177A",
+  "physical_pattern": "bec3f4450306994f06b323d16458eb41b8b55f0928f28f70e4f1d19de030bbff",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 506,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3997,
+    19
+   ],
+   [
+    4001,
+    19
+   ],
+   [
+    4005,
+    19
+   ],
+   [
+    4009,
+    19
+   ],
+   [
+    4013,
+    19
+   ],
+   [
+    3989,
+    23
+   ],
+   [
+    3993,
+    23
+   ],
+   [
+    3997,
+    23
+   ],
+   [
+    4001,
+    23
+   ],
+   [
+    4005,
+    23
+   ],
+   [
+    4009,
+    23
+   ],
+   [
+    4013,
+    23
+   ]
+  ],
+  "source_address": "0x02EF40"
+ },
+ {
+  "tile_code": 6011,
+  "tile_code_hex": "0x177B",
+  "physical_pattern": "ad3879fcb8a4a696b137f14159188de12494dcbe3c18db645fee33f1f841ac90",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 462,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3998,
+    19
+   ],
+   [
+    4002,
+    19
+   ],
+   [
+    4006,
+    19
+   ],
+   [
+    4010,
+    19
+   ],
+   [
+    4014,
+    19
+   ],
+   [
+    3990,
+    23
+   ],
+   [
+    3994,
+    23
+   ],
+   [
+    3998,
+    23
+   ],
+   [
+    4002,
+    23
+   ],
+   [
+    4006,
+    23
+   ],
+   [
+    4010,
+    23
+   ],
+   [
+    4014,
+    23
+   ]
+  ],
+  "source_address": "0x02EF60"
+ },
+ {
+  "tile_code": 6012,
+  "tile_code_hex": "0x177C",
+  "physical_pattern": "3c30b1ec56d8e37ebd3bb3c3c63089eda42c2a80cbc22f380e65eb3f32fbf9b8",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 505,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3999,
+    19
+   ],
+   [
+    4003,
+    19
+   ],
+   [
+    4007,
+    19
+   ],
+   [
+    4011,
+    19
+   ],
+   [
+    4015,
+    19
+   ],
+   [
+    3991,
+    23
+   ],
+   [
+    3995,
+    23
+   ],
+   [
+    3999,
+    23
+   ],
+   [
+    4003,
+    23
+   ],
+   [
+    4007,
+    23
+   ],
+   [
+    4011,
+    23
+   ],
+   [
+    4015,
+    23
+   ]
+  ],
+  "source_address": "0x02EF80"
+ },
+ {
+  "tile_code": 6013,
+  "tile_code_hex": "0x177D",
+  "physical_pattern": "266731e299e411686bbe8225b8a06578d9f09a30beba89a9b2097654fa16576c",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 214,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3992,
+    12
+   ],
+   [
+    3996,
+    12
+   ],
+   [
+    4000,
+    12
+   ],
+   [
+    4004,
+    12
+   ],
+   [
+    4008,
+    12
+   ],
+   [
+    4012,
+    12
+   ],
+   [
+    3984,
+    16
+   ],
+   [
+    3988,
+    16
+   ],
+   [
+    3992,
+    16
+   ],
+   [
+    3972,
+    20
+   ],
+   [
+    3976,
+    20
+   ],
+   [
+    3980,
+    20
+   ]
+  ],
+  "source_address": "0x02EFA0"
+ },
+ {
+  "tile_code": 6014,
+  "tile_code_hex": "0x177E",
+  "physical_pattern": "1ab687ec14955a21327257397417f77ff3e609cafdff21b320b65ac6e82be528",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 221,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3993,
+    12
+   ],
+   [
+    3997,
+    12
+   ],
+   [
+    4001,
+    12
+   ],
+   [
+    4005,
+    12
+   ],
+   [
+    4009,
+    12
+   ],
+   [
+    4013,
+    12
+   ],
+   [
+    3985,
+    16
+   ],
+   [
+    3989,
+    16
+   ],
+   [
+    3993,
+    16
+   ],
+   [
+    3973,
+    20
+   ],
+   [
+    3977,
+    20
+   ],
+   [
+    3981,
+    20
+   ]
+  ],
+  "source_address": "0x02EFC0"
+ },
+ {
+  "tile_code": 6015,
+  "tile_code_hex": "0x177F",
+  "physical_pattern": "2b792aed8288d3b4b3b6b69869e604c90a1550c360ca0c3a220a032ff74c2e08",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 180,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3994,
+    12
+   ],
+   [
+    3998,
+    12
+   ],
+   [
+    4002,
+    12
+   ],
+   [
+    4006,
+    12
+   ],
+   [
+    4010,
+    12
+   ],
+   [
+    4014,
+    12
+   ],
+   [
+    3986,
+    16
+   ],
+   [
+    3990,
+    16
+   ],
+   [
+    3994,
+    16
+   ],
+   [
+    3974,
+    20
+   ],
+   [
+    3978,
+    20
+   ],
+   [
+    3982,
+    20
+   ]
+  ],
+  "source_address": "0x02EFE0"
+ },
+ {
+  "tile_code": 6016,
+  "tile_code_hex": "0x1780",
+  "physical_pattern": "23e33b3c1dfabce440ac30d0bd98a7fc45b5593acd814310b3db0fb28bf172bf",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 222,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3995,
+    12
+   ],
+   [
+    3999,
+    12
+   ],
+   [
+    4003,
+    12
+   ],
+   [
+    4007,
+    12
+   ],
+   [
+    4011,
+    12
+   ],
+   [
+    4015,
+    12
+   ],
+   [
+    3987,
+    16
+   ],
+   [
+    3991,
+    16
+   ],
+   [
+    3995,
+    16
+   ],
+   [
+    3975,
+    20
+   ],
+   [
+    3979,
+    20
+   ],
+   [
+    3983,
+    20
+   ]
+  ],
+  "source_address": "0x02F000"
+ },
+ {
+  "tile_code": 6017,
+  "tile_code_hex": "0x1781",
+  "physical_pattern": "05a713b4a1ad41e5101817889bdfdcc255323aa03f61cfde2d5c8cdbb08dcb47",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 223,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3992,
+    13
+   ],
+   [
+    3996,
+    13
+   ],
+   [
+    4000,
+    13
+   ],
+   [
+    4004,
+    13
+   ],
+   [
+    4008,
+    13
+   ],
+   [
+    4012,
+    13
+   ],
+   [
+    3984,
+    17
+   ],
+   [
+    3988,
+    17
+   ],
+   [
+    3992,
+    17
+   ],
+   [
+    3972,
+    21
+   ],
+   [
+    3976,
+    21
+   ],
+   [
+    3980,
+    21
+   ]
+  ],
+  "source_address": "0x02F020"
+ },
+ {
+  "tile_code": 6018,
+  "tile_code_hex": "0x1782",
+  "physical_pattern": "31193cdef9b42f8b331109d439a453f9d62ee7a1675055418d4d4ba195b45024",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 213,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3993,
+    13
+   ],
+   [
+    3997,
+    13
+   ],
+   [
+    4001,
+    13
+   ],
+   [
+    4005,
+    13
+   ],
+   [
+    4009,
+    13
+   ],
+   [
+    4013,
+    13
+   ],
+   [
+    3985,
+    17
+   ],
+   [
+    3989,
+    17
+   ],
+   [
+    3993,
+    17
+   ],
+   [
+    3973,
+    21
+   ],
+   [
+    3977,
+    21
+   ],
+   [
+    3981,
+    21
+   ]
+  ],
+  "source_address": "0x02F040"
+ },
+ {
+  "tile_code": 6019,
+  "tile_code_hex": "0x1783",
+  "physical_pattern": "5cad954c09997113e1c16da9f71ea787a3b9a832a704fb1c725edb8b7ac35005",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 180,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3994,
+    13
+   ],
+   [
+    3998,
+    13
+   ],
+   [
+    4002,
+    13
+   ],
+   [
+    4006,
+    13
+   ],
+   [
+    4010,
+    13
+   ],
+   [
+    4014,
+    13
+   ],
+   [
+    3986,
+    17
+   ],
+   [
+    3990,
+    17
+   ],
+   [
+    3994,
+    17
+   ],
+   [
+    3974,
+    21
+   ],
+   [
+    3978,
+    21
+   ],
+   [
+    3982,
+    21
+   ]
+  ],
+  "source_address": "0x02F060"
+ },
+ {
+  "tile_code": 6020,
+  "tile_code_hex": "0x1784",
+  "physical_pattern": "05c33ca1a16a7044b2c7eb38c2390921f0b0ff04494c2eb9f27cd5bbedc2a964",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 222,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3995,
+    13
+   ],
+   [
+    3999,
+    13
+   ],
+   [
+    4003,
+    13
+   ],
+   [
+    4007,
+    13
+   ],
+   [
+    4011,
+    13
+   ],
+   [
+    4015,
+    13
+   ],
+   [
+    3987,
+    17
+   ],
+   [
+    3991,
+    17
+   ],
+   [
+    3995,
+    17
+   ],
+   [
+    3975,
+    21
+   ],
+   [
+    3979,
+    21
+   ],
+   [
+    3983,
+    21
+   ]
+  ],
+  "source_address": "0x02F080"
+ },
+ {
+  "tile_code": 6021,
+  "tile_code_hex": "0x1785",
+  "physical_pattern": "41433cf13de920eacc3e3f0ef276a7a4d9faf71ca024f371e3f3b18ebc48ac0e",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 223,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3992,
+    14
+   ],
+   [
+    3996,
+    14
+   ],
+   [
+    4000,
+    14
+   ],
+   [
+    4004,
+    14
+   ],
+   [
+    4008,
+    14
+   ],
+   [
+    4012,
+    14
+   ],
+   [
+    3984,
+    18
+   ],
+   [
+    3988,
+    18
+   ],
+   [
+    3992,
+    18
+   ],
+   [
+    3972,
+    22
+   ],
+   [
+    3976,
+    22
+   ],
+   [
+    3980,
+    22
+   ]
+  ],
+  "source_address": "0x02F0A0"
+ },
+ {
+  "tile_code": 6022,
+  "tile_code_hex": "0x1786",
+  "physical_pattern": "02da16a3370335080e6394fc3ca5797bcfa37236214e1fbe059ca48ba8f6efa4",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 222,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3993,
+    14
+   ],
+   [
+    3997,
+    14
+   ],
+   [
+    4001,
+    14
+   ],
+   [
+    4005,
+    14
+   ],
+   [
+    4009,
+    14
+   ],
+   [
+    4013,
+    14
+   ],
+   [
+    3985,
+    18
+   ],
+   [
+    3989,
+    18
+   ],
+   [
+    3993,
+    18
+   ],
+   [
+    3973,
+    22
+   ],
+   [
+    3977,
+    22
+   ],
+   [
+    3981,
+    22
+   ]
+  ],
+  "source_address": "0x02F0C0"
+ },
+ {
+  "tile_code": 6023,
+  "tile_code_hex": "0x1787",
+  "physical_pattern": "a662521fb07afb46a4faa0f67d946daa35eac0ce661b0f3e811c7176ade0c56c",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 172,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3994,
+    14
+   ],
+   [
+    3998,
+    14
+   ],
+   [
+    4002,
+    14
+   ],
+   [
+    4006,
+    14
+   ],
+   [
+    4010,
+    14
+   ],
+   [
+    4014,
+    14
+   ],
+   [
+    3986,
+    18
+   ],
+   [
+    3990,
+    18
+   ],
+   [
+    3994,
+    18
+   ],
+   [
+    3974,
+    22
+   ],
+   [
+    3978,
+    22
+   ],
+   [
+    3982,
+    22
+   ]
+  ],
+  "source_address": "0x02F0E0"
+ },
+ {
+  "tile_code": 6024,
+  "tile_code_hex": "0x1788",
+  "physical_pattern": "d38d5bb6cd32f8574dff52af549b24ba16b48336b7aa53aebc63b86971feb3ca",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 222,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3995,
+    14
+   ],
+   [
+    3999,
+    14
+   ],
+   [
+    4003,
+    14
+   ],
+   [
+    4007,
+    14
+   ],
+   [
+    4011,
+    14
+   ],
+   [
+    4015,
+    14
+   ],
+   [
+    3987,
+    18
+   ],
+   [
+    3991,
+    18
+   ],
+   [
+    3995,
+    18
+   ],
+   [
+    3975,
+    22
+   ],
+   [
+    3979,
+    22
+   ],
+   [
+    3983,
+    22
+   ]
+  ],
+  "source_address": "0x02F100"
+ },
+ {
+  "tile_code": 6025,
+  "tile_code_hex": "0x1789",
+  "physical_pattern": "d47fa66bb10a888f0b6a9628e0f3098cb8d66c083b06ee3e84ccfa7cde53ced2",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 223,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3992,
+    15
+   ],
+   [
+    3996,
+    15
+   ],
+   [
+    4000,
+    15
+   ],
+   [
+    4004,
+    15
+   ],
+   [
+    4008,
+    15
+   ],
+   [
+    4012,
+    15
+   ],
+   [
+    3984,
+    19
+   ],
+   [
+    3988,
+    19
+   ],
+   [
+    3992,
+    19
+   ],
+   [
+    3972,
+    23
+   ],
+   [
+    3976,
+    23
+   ],
+   [
+    3980,
+    23
+   ]
+  ],
+  "source_address": "0x02F120"
+ },
+ {
+  "tile_code": 6026,
+  "tile_code_hex": "0x178A",
+  "physical_pattern": "e0ac6783fa6b5fec6b7f437446e4db8e162e242ae9ab575c7b2e54546c394304",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 222,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3993,
+    15
+   ],
+   [
+    3997,
+    15
+   ],
+   [
+    4001,
+    15
+   ],
+   [
+    4005,
+    15
+   ],
+   [
+    4009,
+    15
+   ],
+   [
+    4013,
+    15
+   ],
+   [
+    3985,
+    19
+   ],
+   [
+    3989,
+    19
+   ],
+   [
+    3993,
+    19
+   ],
+   [
+    3973,
+    23
+   ],
+   [
+    3977,
+    23
+   ],
+   [
+    3981,
+    23
+   ]
+  ],
+  "source_address": "0x02F140"
+ },
+ {
+  "tile_code": 6027,
+  "tile_code_hex": "0x178B",
+  "physical_pattern": "a1fb15a58fa3a7379f486b1a48d7971c021d44a93b986f67e26aa52b872b2098",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 180,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3994,
+    15
+   ],
+   [
+    3998,
+    15
+   ],
+   [
+    4002,
+    15
+   ],
+   [
+    4006,
+    15
+   ],
+   [
+    4010,
+    15
+   ],
+   [
+    4014,
+    15
+   ],
+   [
+    3986,
+    19
+   ],
+   [
+    3990,
+    19
+   ],
+   [
+    3994,
+    19
+   ],
+   [
+    3974,
+    23
+   ],
+   [
+    3978,
+    23
+   ],
+   [
+    3982,
+    23
+   ]
+  ],
+  "source_address": "0x02F160"
+ },
+ {
+  "tile_code": 6028,
+  "tile_code_hex": "0x178C",
+  "physical_pattern": "117ffb5dd461e6f2ad1034addb99f827ea936f22f1985d888d9230b0329dcea0",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 214,
+  "records": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3995,
+    15
+   ],
+   [
+    3999,
+    15
+   ],
+   [
+    4003,
+    15
+   ],
+   [
+    4007,
+    15
+   ],
+   [
+    4011,
+    15
+   ],
+   [
+    4015,
+    15
+   ],
+   [
+    3987,
+    19
+   ],
+   [
+    3991,
+    19
+   ],
+   [
+    3995,
+    19
+   ],
+   [
+    3975,
+    23
+   ],
+   [
+    3979,
+    23
+   ],
+   [
+    3983,
+    23
+   ]
+  ],
+  "source_address": "0x02F180"
+ },
+ {
+  "tile_code": 6029,
+  "tile_code_hex": "0x178D",
+  "physical_pattern": "9da47b8d9147bfe5992dfd0dfd131dc8bc73b4f73e53b0eeb45c0cf62c41edee",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 8,
+  "records": [
+   62,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4016,
+    20
+   ],
+   [
+    4112,
+    4
+   ],
+   [
+    4096,
+    40
+   ],
+   [
+    4168,
+    60
+   ],
+   [
+    4168,
+    24
+   ],
+   [
+    4236,
+    32
+   ],
+   [
+    4240,
+    44
+   ],
+   [
+    4300,
+    44
+   ]
+  ],
+  "source_address": "0x02F1A0"
+ },
+ {
+  "tile_code": 6030,
+  "tile_code_hex": "0x178E",
+  "physical_pattern": "8660a446901fb102f508930bab09e06f7b99381d247fb161cc1f1430a35a4fe7",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 8,
+  "records": [
+   62,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4017,
+    21
+   ],
+   [
+    4113,
+    5
+   ],
+   [
+    4097,
+    41
+   ],
+   [
+    4169,
+    61
+   ],
+   [
+    4169,
+    25
+   ],
+   [
+    4237,
+    33
+   ],
+   [
+    4241,
+    45
+   ],
+   [
+    4301,
+    45
+   ]
+  ],
+  "source_address": "0x02F1C0"
+ },
+ {
+  "tile_code": 6031,
+  "tile_code_hex": "0x178F",
+  "physical_pattern": "1986f2a6ceb620e7b94b2197975524c64163e46f89b613c3c6421eabab17a4e0",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 8,
+  "records": [
+   62,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4018,
+    22
+   ],
+   [
+    4114,
+    6
+   ],
+   [
+    4098,
+    42
+   ],
+   [
+    4170,
+    62
+   ],
+   [
+    4170,
+    26
+   ],
+   [
+    4238,
+    34
+   ],
+   [
+    4242,
+    46
+   ],
+   [
+    4302,
+    46
+   ]
+  ],
+  "source_address": "0x02F1E0"
+ },
+ {
+  "tile_code": 6032,
+  "tile_code_hex": "0x1790",
+  "physical_pattern": "e7615b3b00a49c80c00f4e9e5562c0e7147dd52edbf70d1ad0a69e8928102a1d",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 8,
+  "records": [
+   62,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4019,
+    23
+   ],
+   [
+    4115,
+    7
+   ],
+   [
+    4099,
+    43
+   ],
+   [
+    4171,
+    63
+   ],
+   [
+    4171,
+    27
+   ],
+   [
+    4239,
+    35
+   ],
+   [
+    4243,
+    47
+   ],
+   [
+    4303,
+    47
+   ]
+  ],
+  "source_address": "0x02F200"
+ },
+ {
+  "tile_code": 6033,
+  "tile_code_hex": "0x1791",
+  "physical_pattern": "9978a355928f1e66eda59531a5da2a57e3c8668539affef3c7a2e47ef3157535",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 9,
+  "records": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4084,
+    24
+   ],
+   [
+    4124,
+    12
+   ],
+   [
+    4128,
+    16
+   ],
+   [
+    4136,
+    20
+   ],
+   [
+    4144,
+    24
+   ],
+   [
+    4200,
+    40
+   ],
+   [
+    4280,
+    60
+   ],
+   [
+    4340,
+    60
+   ],
+   [
+    4340,
+    12
+   ]
+  ],
+  "source_address": "0x02F220"
+ },
+ {
+  "tile_code": 6034,
+  "tile_code_hex": "0x1792",
+  "physical_pattern": "4cd57258d4eed4eb184b3723a1f3855402c13eacf26c5e6396bcca7679de67a0",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 9,
+  "records": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4085,
+    25
+   ],
+   [
+    4125,
+    13
+   ],
+   [
+    4129,
+    17
+   ],
+   [
+    4137,
+    21
+   ],
+   [
+    4145,
+    25
+   ],
+   [
+    4201,
+    41
+   ],
+   [
+    4281,
+    61
+   ],
+   [
+    4341,
+    61
+   ],
+   [
+    4341,
+    13
+   ]
+  ],
+  "source_address": "0x02F240"
+ },
+ {
+  "tile_code": 6035,
+  "tile_code_hex": "0x1793",
+  "physical_pattern": "ad90cae427c4a3f02fe7a3134d73f89aff3e88267e1a7346ea001f7abca6e93c",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 8,
+  "records": [
+   63,
+   64,
+   65,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4086,
+    26
+   ],
+   [
+    4126,
+    14
+   ],
+   [
+    4130,
+    18
+   ],
+   [
+    4138,
+    22
+   ],
+   [
+    4146,
+    26
+   ],
+   [
+    4202,
+    42
+   ],
+   [
+    4342,
+    62
+   ],
+   [
+    4342,
+    14
+   ]
+  ],
+  "source_address": "0x02F260"
+ },
+ {
+  "tile_code": 6036,
+  "tile_code_hex": "0x1794",
+  "physical_pattern": "493fc1d626bdaeceea6bf23c5c26b3b09adf196458101cf0bcf93ee15d9dcc47",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 9,
+  "records": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4087,
+    27
+   ],
+   [
+    4127,
+    15
+   ],
+   [
+    4131,
+    19
+   ],
+   [
+    4139,
+    23
+   ],
+   [
+    4147,
+    27
+   ],
+   [
+    4203,
+    43
+   ],
+   [
+    4283,
+    63
+   ],
+   [
+    4343,
+    63
+   ],
+   [
+    4343,
+    15
+   ]
+  ],
+  "source_address": "0x02F280"
+ },
+ {
+  "tile_code": 6037,
+  "tile_code_hex": "0x1795",
+  "physical_pattern": "5c0965815feeb7f3fa20c467631197cee7fb2a28f359b242092261bc2e221751",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3978,
+    24
+   ]
+  ],
+  "source_address": "0x02F2A0"
+ },
+ {
+  "tile_code": 6038,
+  "tile_code_hex": "0x1796",
+  "physical_pattern": "24a479d2c3dd66cf9d49fc638d31d32e246704ad8be2a894bbcf26054a9f17a5",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3979,
+    24
+   ]
+  ],
+  "source_address": "0x02F2C0"
+ },
+ {
+  "tile_code": 6039,
+  "tile_code_hex": "0x1797",
+  "physical_pattern": "ff40be68c0ea7d856a0233a72b0e6eb8f4fb8b8a3ecee354f887e7a552af0f8d",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3977,
+    25
+   ]
+  ],
+  "source_address": "0x02F2E0"
+ },
+ {
+  "tile_code": 6040,
+  "tile_code_hex": "0x1798",
+  "physical_pattern": "d24c30ed4c12b4412f6668dc2af1563f199ffb39c98f2b6973e197d5ab9e217a",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3978,
+    25
+   ]
+  ],
+  "source_address": "0x02F300"
+ },
+ {
+  "tile_code": 6041,
+  "tile_code_hex": "0x1799",
+  "physical_pattern": "c7f43b6113d04eea48dacd9d88e68f835b573b9c8dec2812be0786d5822b70e4",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3979,
+    25
+   ]
+  ],
+  "source_address": "0x02F320"
+ },
+ {
+  "tile_code": 6042,
+  "tile_code_hex": "0x179A",
+  "physical_pattern": "4909d68f3611a38298697f89b7aaacf92c5ffc9e5fda84f1dc190e7bc0927287",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3977,
+    26
+   ]
+  ],
+  "source_address": "0x02F340"
+ },
+ {
+  "tile_code": 6043,
+  "tile_code_hex": "0x179B",
+  "physical_pattern": "46fba7e70a04dc869133d9e6b6a9ff70ab0c0b3e7f12d813800f638017eab4de",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3978,
+    26
+   ]
+  ],
+  "source_address": "0x02F360"
+ },
+ {
+  "tile_code": 6044,
+  "tile_code_hex": "0x179C",
+  "physical_pattern": "7c919a9be924c02903ea8b386df3e7f48f2ba3c37bf4e75ba30707add3c2c625",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 2,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3981,
+    25
+   ],
+   [
+    3979,
+    26
+   ]
+  ],
+  "source_address": "0x02F380"
+ },
+ {
+  "tile_code": 6045,
+  "tile_code_hex": "0x179D",
+  "physical_pattern": "4c06d63fd678bbfbe7d06092f62f14e9891c5564155f2d715e526d132336c04a",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3977,
+    27
+   ]
+  ],
+  "source_address": "0x02F3A0"
+ },
+ {
+  "tile_code": 6046,
+  "tile_code_hex": "0x179E",
+  "physical_pattern": "152c7df01c94ff0cea3c1dbf03c15f206cd4e395b7c91b15db0d7b2755be21e6",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3978,
+    27
+   ]
+  ],
+  "source_address": "0x02F3C0"
+ },
+ {
+  "tile_code": 6047,
+  "tile_code_hex": "0x179F",
+  "physical_pattern": "39beb6eb99778312dff40933bf86b5802ae5dc6d00dd3aafc109e9763af91da3",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3980,
+    24
+   ]
+  ],
+  "source_address": "0x02F3E0"
+ },
+ {
+  "tile_code": 6048,
+  "tile_code_hex": "0x17A0",
+  "physical_pattern": "2af3739df9c8751d3c8ce1f6d007464a944fd113797a10107629fe4bb77109fe",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3981,
+    24
+   ]
+  ],
+  "source_address": "0x02F400"
+ },
+ {
+  "tile_code": 6049,
+  "tile_code_hex": "0x17A1",
+  "physical_pattern": "c1b5680b2d7f2bb5da9fd750a5c87559e4880a7979f7d15add06e19634ac43f0",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3982,
+    24
+   ]
+  ],
+  "source_address": "0x02F420"
+ },
+ {
+  "tile_code": 6050,
+  "tile_code_hex": "0x17A2",
+  "physical_pattern": "e71809685ed314b74e0e81be9889e766fc47f630b40552057139925f168c83c5",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3983,
+    24
+   ]
+  ],
+  "source_address": "0x02F440"
+ },
+ {
+  "tile_code": 6051,
+  "tile_code_hex": "0x17A3",
+  "physical_pattern": "4b5c39e867e8f53263735418cad99887f7b042991043319854196d5bc2bb49d2",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3980,
+    25
+   ]
+  ],
+  "source_address": "0x02F460"
+ },
+ {
+  "tile_code": 6052,
+  "tile_code_hex": "0x17A4",
+  "physical_pattern": "5af9599bf5b11809de54cce9880e293a960e330cfc97f14ef50c2737094a20d8",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3982,
+    25
+   ]
+  ],
+  "source_address": "0x02F480"
+ },
+ {
+  "tile_code": 6053,
+  "tile_code_hex": "0x17A5",
+  "physical_pattern": "0ea83c2c56597901711a12f5e9dd6e2cd2dea2a9a42faba619307d61b2349e26",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3983,
+    25
+   ]
+  ],
+  "source_address": "0x02F4A0"
+ },
+ {
+  "tile_code": 6054,
+  "tile_code_hex": "0x17A6",
+  "physical_pattern": "9a3f6de57c43419d967d66ae782e2372ebe0a335e3a94d6e6399cd8acf6a4dda",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3984,
+    24
+   ]
+  ],
+  "source_address": "0x02F4C0"
+ },
+ {
+  "tile_code": 6055,
+  "tile_code_hex": "0x17A7",
+  "physical_pattern": "7197d7a821150f3d0c5a0ace6468bcec5f6cf9a2a12a058d003c2e70e668fe4b",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3984,
+    25
+   ]
+  ],
+  "source_address": "0x02F4E0"
+ },
+ {
+  "tile_code": 6056,
+  "tile_code_hex": "0x17A8",
+  "physical_pattern": "e2267b306200b43fe0b8c4187af4657e70af39ad234d6b817bd650ecc6723fbf",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3985,
+    25
+   ]
+  ],
+  "source_address": "0x02F500"
+ },
+ {
+  "tile_code": 6057,
+  "tile_code_hex": "0x17A9",
+  "physical_pattern": "4ef2c3c671d44b9f15b6b14d67ab8f43012b3ec451149b476297f45f0d3eeee2",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3984,
+    26
+   ]
+  ],
+  "source_address": "0x02F520"
+ },
+ {
+  "tile_code": 6058,
+  "tile_code_hex": "0x17AA",
+  "physical_pattern": "6a1794530861ad0a657adee7b9bbc3956e22c70b2650fbd09893aa1f5b0b47f9",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3985,
+    26
+   ]
+  ],
+  "source_address": "0x02F540"
+ },
+ {
+  "tile_code": 6059,
+  "tile_code_hex": "0x17AB",
+  "physical_pattern": "999dafca1841e85b8d2d7a3d62663ea42122c0c2b67198bc3b483e91b884a4e8",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3986,
+    26
+   ]
+  ],
+  "source_address": "0x02F560"
+ },
+ {
+  "tile_code": 6060,
+  "tile_code_hex": "0x17AC",
+  "physical_pattern": "47753f7a4bb335af0932c5cf53d1145524027338b564c872373b05894763e0e3",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3985,
+    27
+   ]
+  ],
+  "source_address": "0x02F580"
+ },
+ {
+  "tile_code": 6061,
+  "tile_code_hex": "0x17AD",
+  "physical_pattern": "53fd9d909bf286b927628fc25670dbd908e02255c76242a4002dc6befd2d9536",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3986,
+    27
+   ]
+  ],
+  "source_address": "0x02F5A0"
+ },
+ {
+  "tile_code": 6062,
+  "tile_code_hex": "0x17AE",
+  "physical_pattern": "72e6afe610b53a120f4aa49165ac90420225b2edc753dfc0b61b8db22c394eb7",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3977,
+    28
+   ]
+  ],
+  "source_address": "0x02F5C0"
+ },
+ {
+  "tile_code": 6063,
+  "tile_code_hex": "0x17AF",
+  "physical_pattern": "643fcaee2d1e3b47920be8a1866ee20f5fdaf000c05834d448b52a75b3ea20dc",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3978,
+    28
+   ]
+  ],
+  "source_address": "0x02F5E0"
+ },
+ {
+  "tile_code": 6064,
+  "tile_code_hex": "0x17B0",
+  "physical_pattern": "2c8f43832dae01cddd44e43ede174e87d9a250b10ab450c4dbc60197d4c6b030",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 6,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3977,
+    29
+   ],
+   [
+    3986,
+    29
+   ],
+   [
+    3977,
+    33
+   ],
+   [
+    3986,
+    33
+   ],
+   [
+    3977,
+    37
+   ],
+   [
+    3986,
+    37
+   ]
+  ],
+  "source_address": "0x02F600"
+ },
+ {
+  "tile_code": 6065,
+  "tile_code_hex": "0x17B1",
+  "physical_pattern": "4a0fddf84809f1fc8b4df445a613035b2252d18cfe47f3a6fb6b0d1d9c0b2ce4",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 6,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3977,
+    30
+   ],
+   [
+    3986,
+    30
+   ],
+   [
+    3977,
+    34
+   ],
+   [
+    3986,
+    34
+   ],
+   [
+    3977,
+    38
+   ],
+   [
+    3986,
+    38
+   ]
+  ],
+  "source_address": "0x02F620"
+ },
+ {
+  "tile_code": 6066,
+  "tile_code_hex": "0x17B2",
+  "physical_pattern": "82499f24114217f759f638bcd35c1da5c74b06cf40b4303e477b29cb73507161",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 6,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3977,
+    31
+   ],
+   [
+    3986,
+    31
+   ],
+   [
+    3977,
+    35
+   ],
+   [
+    3986,
+    35
+   ],
+   [
+    3977,
+    39
+   ],
+   [
+    3986,
+    39
+   ]
+  ],
+  "source_address": "0x02F640"
+ },
+ {
+  "tile_code": 6067,
+  "tile_code_hex": "0x17B3",
+  "physical_pattern": "678a8da943501c45b9d94dd745d08ffec26b0661431199b274cfc49e95519ed8",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3985,
+    28
+   ]
+  ],
+  "source_address": "0x02F660"
+ },
+ {
+  "tile_code": 6068,
+  "tile_code_hex": "0x17B4",
+  "physical_pattern": "9521a69527ab79f7d02ebcbc2bc0efbf0ebf4a954abfc7fec4acb9e9613bc35e",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3986,
+    28
+   ]
+  ],
+  "source_address": "0x02F680"
+ },
+ {
+  "tile_code": 6069,
+  "tile_code_hex": "0x17B5",
+  "physical_pattern": "2b587d650e6478fe2dc476149a43cb3ea55a8972223cd6fcafffbce797adcfa4",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 4,
+  "records": [
+   62
+  ],
+  "coordinate_samples": [
+   [
+    3977,
+    32
+   ],
+   [
+    3986,
+    32
+   ],
+   [
+    3977,
+    36
+   ],
+   [
+    3986,
+    36
+   ]
+  ],
+  "source_address": "0x02F6A0"
+ },
+ {
+  "tile_code": 6070,
+  "tile_code_hex": "0x17B6",
+  "physical_pattern": "3d001869fa6db0622608cfaf56ff441021d23e1b3a003715d8dafb003f7dc9db",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 45,
+  "records": [
+   63,
+   64,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4090,
+    8
+   ],
+   [
+    4090,
+    12
+   ],
+   [
+    4090,
+    16
+   ],
+   [
+    4090,
+    20
+   ],
+   [
+    4090,
+    24
+   ],
+   [
+    4090,
+    28
+   ],
+   [
+    4090,
+    32
+   ],
+   [
+    4090,
+    36
+   ],
+   [
+    4090,
+    40
+   ],
+   [
+    4090,
+    44
+   ],
+   [
+    4090,
+    48
+   ],
+   [
+    4150,
+    8
+   ]
+  ],
+  "source_address": "0x02F6C0"
+ },
+ {
+  "tile_code": 6071,
+  "tile_code_hex": "0x17B7",
+  "physical_pattern": "5c6a46901484df3925434c39ae2f1bffbf48aa9ff853cf950f1067a2c4218a48",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 45,
+  "records": [
+   63,
+   64,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4090,
+    9
+   ],
+   [
+    4090,
+    13
+   ],
+   [
+    4090,
+    17
+   ],
+   [
+    4090,
+    21
+   ],
+   [
+    4090,
+    25
+   ],
+   [
+    4090,
+    29
+   ],
+   [
+    4090,
+    33
+   ],
+   [
+    4090,
+    37
+   ],
+   [
+    4090,
+    41
+   ],
+   [
+    4090,
+    45
+   ],
+   [
+    4090,
+    49
+   ],
+   [
+    4150,
+    9
+   ]
+  ],
+  "source_address": "0x02F6E0"
+ },
+ {
+  "tile_code": 6072,
+  "tile_code_hex": "0x17B8",
+  "physical_pattern": "6b7d7243adcf42255b5433d6412388c5fd243a6d85acf1c5f9ed8c74cdf7b677",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 44,
+  "records": [
+   63,
+   64,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4090,
+    10
+   ],
+   [
+    4090,
+    14
+   ],
+   [
+    4090,
+    18
+   ],
+   [
+    4090,
+    22
+   ],
+   [
+    4090,
+    26
+   ],
+   [
+    4090,
+    30
+   ],
+   [
+    4090,
+    34
+   ],
+   [
+    4090,
+    38
+   ],
+   [
+    4090,
+    42
+   ],
+   [
+    4090,
+    46
+   ],
+   [
+    4090,
+    50
+   ],
+   [
+    4150,
+    10
+   ]
+  ],
+  "source_address": "0x02F700"
+ },
+ {
+  "tile_code": 6073,
+  "tile_code_hex": "0x17B9",
+  "physical_pattern": "f3df7489a7ff47ab559fc574f516453ab33c4d3d6a690667615e7d7e621e1fda",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 44,
+  "records": [
+   63,
+   64,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4090,
+    11
+   ],
+   [
+    4090,
+    15
+   ],
+   [
+    4090,
+    19
+   ],
+   [
+    4090,
+    23
+   ],
+   [
+    4090,
+    27
+   ],
+   [
+    4090,
+    31
+   ],
+   [
+    4090,
+    35
+   ],
+   [
+    4090,
+    39
+   ],
+   [
+    4090,
+    43
+   ],
+   [
+    4090,
+    47
+   ],
+   [
+    4090,
+    51
+   ],
+   [
+    4150,
+    11
+   ]
+  ],
+  "source_address": "0x02F720"
+ },
+ {
+  "tile_code": 6074,
+  "tile_code_hex": "0x17BA",
+  "physical_pattern": "fe589453437fdec8bec8a59438002eea9c71b0436c1d466b481ebd46edcacb6f",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 41,
+  "records": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4090,
+    4
+   ],
+   [
+    4102,
+    0
+   ],
+   [
+    4150,
+    4
+   ],
+   [
+    4126,
+    32
+   ],
+   [
+    4134,
+    32
+   ],
+   [
+    4142,
+    32
+   ],
+   [
+    4166,
+    60
+   ],
+   [
+    4166,
+    56
+   ],
+   [
+    4166,
+    52
+   ],
+   [
+    4166,
+    48
+   ],
+   [
+    4166,
+    44
+   ],
+   [
+    4166,
+    28
+   ]
+  ],
+  "source_address": "0x02F740"
+ },
+ {
+  "tile_code": 6075,
+  "tile_code_hex": "0x17BB",
+  "physical_pattern": "b4209dd1745e0d41367acfb05f521b3d1891e5266c62d3ef7f6d1c8f0f4a2f65",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 41,
+  "records": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4090,
+    5
+   ],
+   [
+    4102,
+    1
+   ],
+   [
+    4150,
+    5
+   ],
+   [
+    4126,
+    33
+   ],
+   [
+    4134,
+    33
+   ],
+   [
+    4142,
+    33
+   ],
+   [
+    4166,
+    61
+   ],
+   [
+    4166,
+    57
+   ],
+   [
+    4166,
+    53
+   ],
+   [
+    4166,
+    49
+   ],
+   [
+    4166,
+    45
+   ],
+   [
+    4166,
+    29
+   ]
+  ],
+  "source_address": "0x02F760"
+ },
+ {
+  "tile_code": 6076,
+  "tile_code_hex": "0x17BC",
+  "physical_pattern": "94e22b6802d4c7cbc83ddb7a17d99555eaee4770065b8eada1d27a6293a2f15b",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 41,
+  "records": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4090,
+    6
+   ],
+   [
+    4102,
+    2
+   ],
+   [
+    4150,
+    6
+   ],
+   [
+    4126,
+    34
+   ],
+   [
+    4134,
+    34
+   ],
+   [
+    4142,
+    34
+   ],
+   [
+    4166,
+    62
+   ],
+   [
+    4166,
+    58
+   ],
+   [
+    4166,
+    54
+   ],
+   [
+    4166,
+    50
+   ],
+   [
+    4166,
+    46
+   ],
+   [
+    4166,
+    30
+   ]
+  ],
+  "source_address": "0x02F780"
+ },
+ {
+  "tile_code": 6077,
+  "tile_code_hex": "0x17BD",
+  "physical_pattern": "b6ba2db8cb4337e6e184f2fccc7ecb38a43a10117fb80036423ee4efc03ba877",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 42,
+  "records": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4090,
+    7
+   ],
+   [
+    4102,
+    3
+   ],
+   [
+    4150,
+    7
+   ],
+   [
+    4126,
+    35
+   ],
+   [
+    4134,
+    35
+   ],
+   [
+    4142,
+    35
+   ],
+   [
+    4166,
+    63
+   ],
+   [
+    4166,
+    59
+   ],
+   [
+    4166,
+    55
+   ],
+   [
+    4166,
+    51
+   ],
+   [
+    4166,
+    47
+   ],
+   [
+    4166,
+    31
+   ]
+  ],
+  "source_address": "0x02F7A0"
+ },
+ {
+  "tile_code": 6078,
+  "tile_code_hex": "0x17BE",
+  "physical_pattern": "ecd54a58ccf10a986485df7df4e4d53f5d7d110145edeb0c9c74dffb8d486c84",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4297,
+    4
+   ]
+  ],
+  "source_address": "0x02F7C0"
+ },
+ {
+  "tile_code": 6079,
+  "tile_code_hex": "0x17BF",
+  "physical_pattern": "da2d9e83093fd66e0dec8161644e821db9b8f13e313562533836b0034a65808e",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    4
+   ]
+  ],
+  "source_address": "0x02F7E0"
+ },
+ {
+  "tile_code": 6080,
+  "tile_code_hex": "0x17C0",
+  "physical_pattern": "e36dbd65c8ebd53ce2836a694af6f9c10c8f2c7375d40392e40e42f02fe8a8c9",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4299,
+    4
+   ]
+  ],
+  "source_address": "0x02F800"
+ },
+ {
+  "tile_code": 6081,
+  "tile_code_hex": "0x17C1",
+  "physical_pattern": "efb782423b5495d769dcf2ce2c15070dc7e2174291fd132cbfe4384b464c2ffb",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4297,
+    5
+   ],
+   [
+    4297,
+    6
+   ],
+   [
+    4297,
+    7
+   ]
+  ],
+  "source_address": "0x02F820"
+ },
+ {
+  "tile_code": 6082,
+  "tile_code_hex": "0x17C2",
+  "physical_pattern": "9c52e4ef3e15759aca20bfea82293dd3c35cc7223c218588bce28953f3abc717",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    5
+   ]
+  ],
+  "source_address": "0x02F840"
+ },
+ {
+  "tile_code": 6083,
+  "tile_code_hex": "0x17C3",
+  "physical_pattern": "255ff345270cd1d3cde220b34d7795fbea53086eef255140f6d214a0a4b845f4",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4299,
+    5
+   ]
+  ],
+  "source_address": "0x02F860"
+ },
+ {
+  "tile_code": 6084,
+  "tile_code_hex": "0x17C4",
+  "physical_pattern": "a3ee0b573ed5f53de7acbb1aa128d3a6159b9f220ceed73aaf08d59e01697f94",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    6
+   ]
+  ],
+  "source_address": "0x02F880"
+ },
+ {
+  "tile_code": 6085,
+  "tile_code_hex": "0x17C5",
+  "physical_pattern": "cae67464fdf30bd86a712bcb215cfe41409c8eeec82c7e714be6f81587fe1e7e",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4299,
+    6
+   ]
+  ],
+  "source_address": "0x02F8A0"
+ },
+ {
+  "tile_code": 6086,
+  "tile_code_hex": "0x17C6",
+  "physical_pattern": "ceb6579e5526de76728fb4e56f979c3d21b465410baad467b49155be9f497ffe",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    7
+   ]
+  ],
+  "source_address": "0x02F8C0"
+ },
+ {
+  "tile_code": 6087,
+  "tile_code_hex": "0x17C7",
+  "physical_pattern": "74490fd7c6193398723eca268bc5bcb8f76cb14f2d9c8a91d2f104e8fef45a72",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4299,
+    7
+   ]
+  ],
+  "source_address": "0x02F8E0"
+ },
+ {
+  "tile_code": 6088,
+  "tile_code_hex": "0x17C8",
+  "physical_pattern": "265cc43b2b508853837eaf787e15cab969502af5a238142d7dbec348529193c7",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 2,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4300,
+    4
+   ],
+   [
+    4304,
+    4
+   ]
+  ],
+  "source_address": "0x02F900"
+ },
+ {
+  "tile_code": 6089,
+  "tile_code_hex": "0x17C9",
+  "physical_pattern": "f3f4139835a08e61aa489ac8639de01177a80394d5aba657006147ccabdb6ffb",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 2,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4301,
+    4
+   ],
+   [
+    4305,
+    4
+   ]
+  ],
+  "source_address": "0x02F920"
+ },
+ {
+  "tile_code": 6090,
+  "tile_code_hex": "0x17CA",
+  "physical_pattern": "7bc3de2925fea5f1ab231bf4bf1a9971006b8a4dda61f1e9d6ea234d4224ab18",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4302,
+    4
+   ]
+  ],
+  "source_address": "0x02F940"
+ },
+ {
+  "tile_code": 6091,
+  "tile_code_hex": "0x17CB",
+  "physical_pattern": "a32ee9a276f67e20dbeaa7b35a53108401a4fb07492c46ed22ef98a65103cd07",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4303,
+    4
+   ]
+  ],
+  "source_address": "0x02F960"
+ },
+ {
+  "tile_code": 6092,
+  "tile_code_hex": "0x17CC",
+  "physical_pattern": "46db7e1d800462a7732d5af19e95d24a9956e96bc82665f2edc7fe7d06677432",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4300,
+    5
+   ]
+  ],
+  "source_address": "0x02F980"
+ },
+ {
+  "tile_code": 6093,
+  "tile_code_hex": "0x17CD",
+  "physical_pattern": "940517d77661ab94501d12ba5db7d8c5e5a0aea1f46e66d55972e912196fe580",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4301,
+    5
+   ]
+  ],
+  "source_address": "0x02F9A0"
+ },
+ {
+  "tile_code": 6094,
+  "tile_code_hex": "0x17CE",
+  "physical_pattern": "c84a4c9aff1e66a2710f8748e51b908dcf585cdd47d02764e183378e45528df3",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4302,
+    5
+   ]
+  ],
+  "source_address": "0x02F9C0"
+ },
+ {
+  "tile_code": 6095,
+  "tile_code_hex": "0x17CF",
+  "physical_pattern": "6420508965d26c28793c93435d24a5c88ef9c15b8cc655d967081635022eeeae",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4303,
+    5
+   ]
+  ],
+  "source_address": "0x02F9E0"
+ },
+ {
+  "tile_code": 6096,
+  "tile_code_hex": "0x17D0",
+  "physical_pattern": "4007e88c804a3a1e8262ca9cb259ea0988da646b4a3214d44dce1c1100354a4a",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4300,
+    6
+   ]
+  ],
+  "source_address": "0x02FA00"
+ },
+ {
+  "tile_code": 6097,
+  "tile_code_hex": "0x17D1",
+  "physical_pattern": "d835ea96ed2f86cdfb41467a4c9e6a13c9a12e567c471fa01f0e0c4b39fad1d9",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4301,
+    6
+   ]
+  ],
+  "source_address": "0x02FA20"
+ },
+ {
+  "tile_code": 6098,
+  "tile_code_hex": "0x17D2",
+  "physical_pattern": "e21f6bafdc4e1638aea4a99c20421235b2ab814386c532902db000fc31f68d1c",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4302,
+    6
+   ]
+  ],
+  "source_address": "0x02FA40"
+ },
+ {
+  "tile_code": 6099,
+  "tile_code_hex": "0x17D3",
+  "physical_pattern": "a2dafc4b0dccb7ab8ca3f4994579efb5e74f17d7b81687257598fd3577e6df6d",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4303,
+    6
+   ]
+  ],
+  "source_address": "0x02FA60"
+ },
+ {
+  "tile_code": 6100,
+  "tile_code_hex": "0x17D4",
+  "physical_pattern": "d95dcc2c7ebf133535d6639333580e2cbfd8a6f562c346a3ed9c835c08c97bca",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4300,
+    7
+   ]
+  ],
+  "source_address": "0x02FA80"
+ },
+ {
+  "tile_code": 6101,
+  "tile_code_hex": "0x17D5",
+  "physical_pattern": "1c416661b405931c9cca91c80452f3e1a4196122899244ad18daf9656785a257",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4301,
+    7
+   ]
+  ],
+  "source_address": "0x02FAA0"
+ },
+ {
+  "tile_code": 6102,
+  "tile_code_hex": "0x17D6",
+  "physical_pattern": "350212d637ed1cc0cb33f454175320118e6859a10304866fc56b1d86ad53a2fb",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4302,
+    7
+   ]
+  ],
+  "source_address": "0x02FAC0"
+ },
+ {
+  "tile_code": 6103,
+  "tile_code_hex": "0x17D7",
+  "physical_pattern": "c7f9ae395ddc85a40efaca527c8b8d67e2020f3086ea593aac5e5939bc9f5914",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4303,
+    7
+   ]
+  ],
+  "source_address": "0x02FAE0"
+ },
+ {
+  "tile_code": 6104,
+  "tile_code_hex": "0x17D8",
+  "physical_pattern": "40d184bda3ae7f18200b8ddc57624b4173d5927c7140c88222be83439649278b",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4306,
+    4
+   ]
+  ],
+  "source_address": "0x02FB00"
+ },
+ {
+  "tile_code": 6105,
+  "tile_code_hex": "0x17D9",
+  "physical_pattern": "03ce13f8d09a0aef87c8ae55c9285797c991b41cbf25ad7c1e8f507bb805d9a0",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4304,
+    5
+   ]
+  ],
+  "source_address": "0x02FB20"
+ },
+ {
+  "tile_code": 6106,
+  "tile_code_hex": "0x17DA",
+  "physical_pattern": "7d0d6f0ba48522914fbbd027d5bf64b624dc7906faeec163e608db594377ee77",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4305,
+    5
+   ]
+  ],
+  "source_address": "0x02FB40"
+ },
+ {
+  "tile_code": 6107,
+  "tile_code_hex": "0x17DB",
+  "physical_pattern": "20038ecdf2f02047f3cc6f2ed3b81c7b4e1ad7a0aa9c842bdc1b8021b29ad9b3",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4306,
+    5
+   ],
+   [
+    4306,
+    6
+   ],
+   [
+    4306,
+    7
+   ]
+  ],
+  "source_address": "0x02FB60"
+ },
+ {
+  "tile_code": 6108,
+  "tile_code_hex": "0x17DC",
+  "physical_pattern": "af2faa6280615332b00cc95a2c933e07e09089b6418487830bec33cfaf693743",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4304,
+    6
+   ]
+  ],
+  "source_address": "0x02FB80"
+ },
+ {
+  "tile_code": 6109,
+  "tile_code_hex": "0x17DD",
+  "physical_pattern": "992ed430680998827cf9a5b60e7ab54e2987a965fed1c823f72012b948278402",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4305,
+    6
+   ]
+  ],
+  "source_address": "0x02FBA0"
+ },
+ {
+  "tile_code": 6110,
+  "tile_code_hex": "0x17DE",
+  "physical_pattern": "0cdd913658b33c142fdcf6aefead5b4831f4970497d9564f54f95167dd2fca65",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4304,
+    7
+   ]
+  ],
+  "source_address": "0x02FBC0"
+ },
+ {
+  "tile_code": 6111,
+  "tile_code_hex": "0x17DF",
+  "physical_pattern": "28c0d8ad39f95bcab2a8ca511e6e7a7bd1987f472d81dd7348fa9fd17ca3940a",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4305,
+    7
+   ]
+  ],
+  "source_address": "0x02FBE0"
+ },
+ {
+  "tile_code": 6112,
+  "tile_code_hex": "0x17E0",
+  "physical_pattern": "be7b944240e160324808a5b9cc55cf61879b60e92a10f519ab90d9f7a2418b4d",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 12,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4297,
+    16
+   ],
+   [
+    4297,
+    12
+   ],
+   [
+    4297,
+    8
+   ],
+   [
+    4297,
+    17
+   ],
+   [
+    4297,
+    13
+   ],
+   [
+    4297,
+    9
+   ],
+   [
+    4297,
+    18
+   ],
+   [
+    4297,
+    14
+   ],
+   [
+    4297,
+    10
+   ],
+   [
+    4297,
+    19
+   ],
+   [
+    4297,
+    15
+   ],
+   [
+    4297,
+    11
+   ]
+  ],
+  "source_address": "0x02FC00"
+ },
+ {
+  "tile_code": 6113,
+  "tile_code_hex": "0x17E1",
+  "physical_pattern": "09328e4600703c5315f465af33d5547dab1ee5475130751e8f1640a14547829f",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    8
+   ]
+  ],
+  "source_address": "0x02FC20"
+ },
+ {
+  "tile_code": 6114,
+  "tile_code_hex": "0x17E2",
+  "physical_pattern": "135180fd27b3b251c6e823d4f57e026e94875a16aa7fb9503df927f400e9eae2",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4299,
+    8
+   ]
+  ],
+  "source_address": "0x02FC40"
+ },
+ {
+  "tile_code": 6115,
+  "tile_code_hex": "0x17E3",
+  "physical_pattern": "8eda417fcc04db0311515f603d1a10bcd24e53e4dc6d7555fa270c3a89b3dd2b",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    9
+   ]
+  ],
+  "source_address": "0x02FC60"
+ },
+ {
+  "tile_code": 6116,
+  "tile_code_hex": "0x17E4",
+  "physical_pattern": "34d0d5bdd199a2a032871b83d4b0e3434515e8ca612b0a855193448aa4b95258",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4299,
+    9
+   ]
+  ],
+  "source_address": "0x02FC80"
+ },
+ {
+  "tile_code": 6117,
+  "tile_code_hex": "0x17E5",
+  "physical_pattern": "83a591160734aed6496b6350f27763b2c70b136dae80b965f21877060b9a07d7",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    10
+   ]
+  ],
+  "source_address": "0x02FCA0"
+ },
+ {
+  "tile_code": 6118,
+  "tile_code_hex": "0x17E6",
+  "physical_pattern": "6f2d6e74dbcdc57e351910d05bde94fe8a0bd534f1ed3ca7f12e4e6f797aa7c6",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4299,
+    10
+   ]
+  ],
+  "source_address": "0x02FCC0"
+ },
+ {
+  "tile_code": 6119,
+  "tile_code_hex": "0x17E7",
+  "physical_pattern": "73130c2c70793a14325426b6409ac604379235c5b2aea50ec916ae4c144c4e57",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    11
+   ]
+  ],
+  "source_address": "0x02FCE0"
+ },
+ {
+  "tile_code": 6120,
+  "tile_code_hex": "0x17E8",
+  "physical_pattern": "e0a95a30c551bbcca1b5460ff0f869e9c63af0619eabb58a4369327694193f17",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4300,
+    8
+   ]
+  ],
+  "source_address": "0x02FD00"
+ },
+ {
+  "tile_code": 6121,
+  "tile_code_hex": "0x17E9",
+  "physical_pattern": "0f4609661f153b10f603af760378390104d99978c13a257d30e485ab40e131c5",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4301,
+    8
+   ]
+  ],
+  "source_address": "0x02FD20"
+ },
+ {
+  "tile_code": 6122,
+  "tile_code_hex": "0x17EA",
+  "physical_pattern": "19fae45c62db2e37662e6eb8d2837525fa56e0f338eb5717b3c46cb30f1e2769",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4302,
+    8
+   ]
+  ],
+  "source_address": "0x02FD40"
+ },
+ {
+  "tile_code": 6123,
+  "tile_code_hex": "0x17EB",
+  "physical_pattern": "7e658c2dffd5e76eaa202c6102734688dac919059cb9adc86c3146e2b4916a07",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4303,
+    8
+   ]
+  ],
+  "source_address": "0x02FD60"
+ },
+ {
+  "tile_code": 6124,
+  "tile_code_hex": "0x17EC",
+  "physical_pattern": "abe63799fcdb41dfaa101de87da7ba6c52dd5da6c6b9ddb71138e734c7ffaae3",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4300,
+    9
+   ]
+  ],
+  "source_address": "0x02FD80"
+ },
+ {
+  "tile_code": 6125,
+  "tile_code_hex": "0x17ED",
+  "physical_pattern": "4cb80583bee61dc88bcd23b4fc07929cbcd0fc96c48a0307c0b829a3338a65ec",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4301,
+    9
+   ]
+  ],
+  "source_address": "0x02FDA0"
+ },
+ {
+  "tile_code": 6126,
+  "tile_code_hex": "0x17EE",
+  "physical_pattern": "bc91118702b6cc3d82096fb88285b9572fdaadc503db495adb4a73a193cbf307",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4302,
+    9
+   ]
+  ],
+  "source_address": "0x02FDC0"
+ },
+ {
+  "tile_code": 6127,
+  "tile_code_hex": "0x17EF",
+  "physical_pattern": "76e3894eba70422c16ce093b3d196c2a6f2bfc7233eaeb82cb17d04f53d96289",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4303,
+    9
+   ]
+  ],
+  "source_address": "0x02FDE0"
+ },
+ {
+  "tile_code": 6128,
+  "tile_code_hex": "0x17F0",
+  "physical_pattern": "8147d53e2eb28a4c97b08d7161b534b5dc1e43c835e44aa727119d703573f4fc",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4304,
+    8
+   ]
+  ],
+  "source_address": "0x02FE00"
+ },
+ {
+  "tile_code": 6129,
+  "tile_code_hex": "0x17F1",
+  "physical_pattern": "f9e6f0ac919abba524eb26eabbf8b0c728cd83c49bc9cdd1cdcee293fa58fd56",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4305,
+    8
+   ]
+  ],
+  "source_address": "0x02FE20"
+ },
+ {
+  "tile_code": 6130,
+  "tile_code_hex": "0x17F2",
+  "physical_pattern": "81170b79510393d6a8e28a8db21777d4f917625516ffd5601313d0b9a51b2b14",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 12,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4306,
+    16
+   ],
+   [
+    4306,
+    12
+   ],
+   [
+    4306,
+    8
+   ],
+   [
+    4306,
+    17
+   ],
+   [
+    4306,
+    13
+   ],
+   [
+    4306,
+    9
+   ],
+   [
+    4306,
+    18
+   ],
+   [
+    4306,
+    14
+   ],
+   [
+    4306,
+    10
+   ],
+   [
+    4306,
+    19
+   ],
+   [
+    4306,
+    15
+   ],
+   [
+    4306,
+    11
+   ]
+  ],
+  "source_address": "0x02FE40"
+ },
+ {
+  "tile_code": 6131,
+  "tile_code_hex": "0x17F3",
+  "physical_pattern": "f991c771b702ee01dc025014b857bcd57490967939b4aa7ad62d6ae81dcae37d",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4304,
+    9
+   ]
+  ],
+  "source_address": "0x02FE60"
+ },
+ {
+  "tile_code": 6132,
+  "tile_code_hex": "0x17F4",
+  "physical_pattern": "04bc716cd156ce07c69dcf2346ebb0511a82c4e89b8581c04e8d2f263b7ae35c",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4305,
+    9
+   ]
+  ],
+  "source_address": "0x02FE80"
+ },
+ {
+  "tile_code": 6133,
+  "tile_code_hex": "0x17F5",
+  "physical_pattern": "2912f9275ccb7a345cd9683c2d3d2eca01607aecb4be7afb0f9e33108e56f511",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4304,
+    10
+   ]
+  ],
+  "source_address": "0x02FEA0"
+ },
+ {
+  "tile_code": 6134,
+  "tile_code_hex": "0x17F6",
+  "physical_pattern": "46c08498b8f6884ed585592491ebbfff7c3e09040c5dbaacb1e74fa1587790e3",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4305,
+    10
+   ]
+  ],
+  "source_address": "0x02FEC0"
+ },
+ {
+  "tile_code": 6135,
+  "tile_code_hex": "0x17F7",
+  "physical_pattern": "1bf2ab0bce7b17872f95198f36e9bc235064c51efa8ff384cc0564ecfdba1b91",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4305,
+    11
+   ]
+  ],
+  "source_address": "0x02FEE0"
+ },
+ {
+  "tile_code": 6136,
+  "tile_code_hex": "0x17F8",
+  "physical_pattern": "df7433384d569c327e92d121a769a99751cc8ec2446bfba5fdc46f4711c4566a",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 8,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4298,
+    16
+   ],
+   [
+    4298,
+    12
+   ],
+   [
+    4298,
+    17
+   ],
+   [
+    4298,
+    13
+   ],
+   [
+    4298,
+    18
+   ],
+   [
+    4298,
+    14
+   ],
+   [
+    4298,
+    19
+   ],
+   [
+    4298,
+    15
+   ]
+  ],
+  "source_address": "0x02FF00"
+ },
+ {
+  "tile_code": 6137,
+  "tile_code_hex": "0x17F9",
+  "physical_pattern": "0d546769b98ac83fcf3493c072f8a591d047d6e0d42670dc3e56ed355cc7ed7d",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 8,
+  "records": [
+   67
+  ],
+  "coordinate_samples": [
+   [
+    4305,
+    16
+   ],
+   [
+    4305,
+    12
+   ],
+   [
+    4305,
+    17
+   ],
+   [
+    4305,
+    13
+   ],
+   [
+    4305,
+    18
+   ],
+   [
+    4305,
+    14
+   ],
+   [
+    4305,
+    19
+   ],
+   [
+    4305,
+    15
+   ]
+  ],
+  "source_address": "0x02FF20"
+ },
+ {
+  "tile_code": 6170,
+  "tile_code_hex": "0x181A",
+  "physical_pattern": "afc93291a9d02e0a0aedf95eb362b90ebc8305bd0a32274ef077985ae88bf260",
+  "palette_bank": 14,
+  "palette_bank_hex": "0x00E",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 1,
+  "records": [
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4282,
+    62
+   ]
+  ],
+  "source_address": "0x030340"
+ },
+ {
+  "tile_code": 5997,
+  "tile_code_hex": "0x176D",
+  "physical_pattern": "c1291afc20f36d1e1bb7d2f564dec6dd4dbc14a55e493ab5ebb3bfad7defc23f",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4124,
+    44
+   ],
+   [
+    4128,
+    44
+   ],
+   [
+    4132,
+    44
+   ],
+   [
+    4136,
+    44
+   ],
+   [
+    4140,
+    44
+   ],
+   [
+    4144,
+    44
+   ],
+   [
+    4148,
+    44
+   ],
+   [
+    4152,
+    44
+   ],
+   [
+    4252,
+    20
+   ],
+   [
+    4256,
+    20
+   ],
+   [
+    4260,
+    20
+   ],
+   [
+    4264,
+    20
+   ]
+  ],
+  "source_address": "0x02EDA0"
+ },
+ {
+  "tile_code": 5998,
+  "tile_code_hex": "0x176E",
+  "physical_pattern": "24d38f2f39bd40f6259b580ad1ea4ad2e5b7572a373da2ee05b27069b30b6d55",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4125,
+    44
+   ],
+   [
+    4129,
+    44
+   ],
+   [
+    4133,
+    44
+   ],
+   [
+    4137,
+    44
+   ],
+   [
+    4141,
+    44
+   ],
+   [
+    4145,
+    44
+   ],
+   [
+    4149,
+    44
+   ],
+   [
+    4153,
+    44
+   ],
+   [
+    4253,
+    20
+   ],
+   [
+    4257,
+    20
+   ],
+   [
+    4261,
+    20
+   ],
+   [
+    4265,
+    20
+   ]
+  ],
+  "source_address": "0x02EDC0"
+ },
+ {
+  "tile_code": 5999,
+  "tile_code_hex": "0x176F",
+  "physical_pattern": "1051925f175c2d0e3dcd7879d2bab0f652d77c7ef855e0aa6e1623ceb4bab09d",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4126,
+    44
+   ],
+   [
+    4130,
+    44
+   ],
+   [
+    4138,
+    44
+   ],
+   [
+    4146,
+    44
+   ],
+   [
+    4150,
+    44
+   ],
+   [
+    4154,
+    44
+   ],
+   [
+    4254,
+    20
+   ],
+   [
+    4258,
+    20
+   ],
+   [
+    4262,
+    20
+   ],
+   [
+    4266,
+    20
+   ],
+   [
+    4270,
+    20
+   ],
+   [
+    4274,
+    20
+   ]
+  ],
+  "source_address": "0x02EDE0"
+ },
+ {
+  "tile_code": 6000,
+  "tile_code_hex": "0x1770",
+  "physical_pattern": "ba041a65fd59455f447e24bbda3142c21a299408b3e5d82e8266310ce972f6dd",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4127,
+    44
+   ],
+   [
+    4131,
+    44
+   ],
+   [
+    4135,
+    44
+   ],
+   [
+    4139,
+    44
+   ],
+   [
+    4143,
+    44
+   ],
+   [
+    4147,
+    44
+   ],
+   [
+    4151,
+    44
+   ],
+   [
+    4155,
+    44
+   ],
+   [
+    4255,
+    20
+   ],
+   [
+    4259,
+    20
+   ],
+   [
+    4263,
+    20
+   ],
+   [
+    4267,
+    20
+   ]
+  ],
+  "source_address": "0x02EE00"
+ },
+ {
+  "tile_code": 6001,
+  "tile_code_hex": "0x1771",
+  "physical_pattern": "c748edd4251c36e078c3cf505b074750d7d3a455b8e6cc045543b74f516c0209",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4124,
+    45
+   ],
+   [
+    4128,
+    45
+   ],
+   [
+    4132,
+    45
+   ],
+   [
+    4136,
+    45
+   ],
+   [
+    4140,
+    45
+   ],
+   [
+    4144,
+    45
+   ],
+   [
+    4148,
+    45
+   ],
+   [
+    4152,
+    45
+   ],
+   [
+    4252,
+    21
+   ],
+   [
+    4256,
+    21
+   ],
+   [
+    4260,
+    21
+   ],
+   [
+    4264,
+    21
+   ]
+  ],
+  "source_address": "0x02EE20"
+ },
+ {
+  "tile_code": 6002,
+  "tile_code_hex": "0x1772",
+  "physical_pattern": "c586a903dc0da47d5e8dc4a44f7ae7f40301a04eed2374835cb26e3af72f3be5",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4125,
+    45
+   ],
+   [
+    4129,
+    45
+   ],
+   [
+    4133,
+    45
+   ],
+   [
+    4137,
+    45
+   ],
+   [
+    4141,
+    45
+   ],
+   [
+    4145,
+    45
+   ],
+   [
+    4149,
+    45
+   ],
+   [
+    4153,
+    45
+   ],
+   [
+    4253,
+    21
+   ],
+   [
+    4257,
+    21
+   ],
+   [
+    4261,
+    21
+   ],
+   [
+    4265,
+    21
+   ]
+  ],
+  "source_address": "0x02EE40"
+ },
+ {
+  "tile_code": 6003,
+  "tile_code_hex": "0x1773",
+  "physical_pattern": "de32ebc8b7bd5f6ee908074fa52349c597d69376e1c18882450d063f17507aee",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4126,
+    45
+   ],
+   [
+    4130,
+    45
+   ],
+   [
+    4138,
+    45
+   ],
+   [
+    4146,
+    45
+   ],
+   [
+    4150,
+    45
+   ],
+   [
+    4154,
+    45
+   ],
+   [
+    4254,
+    21
+   ],
+   [
+    4258,
+    21
+   ],
+   [
+    4262,
+    21
+   ],
+   [
+    4266,
+    21
+   ],
+   [
+    4270,
+    21
+   ],
+   [
+    4274,
+    21
+   ]
+  ],
+  "source_address": "0x02EE60"
+ },
+ {
+  "tile_code": 6004,
+  "tile_code_hex": "0x1774",
+  "physical_pattern": "8bb6f36abaa62d749aa63cdc977c1f4a9fd72f3da03e2c3526a837ee7607e514",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4127,
+    45
+   ],
+   [
+    4131,
+    45
+   ],
+   [
+    4135,
+    45
+   ],
+   [
+    4139,
+    45
+   ],
+   [
+    4143,
+    45
+   ],
+   [
+    4147,
+    45
+   ],
+   [
+    4151,
+    45
+   ],
+   [
+    4155,
+    45
+   ],
+   [
+    4255,
+    21
+   ],
+   [
+    4259,
+    21
+   ],
+   [
+    4263,
+    21
+   ],
+   [
+    4267,
+    21
+   ]
+  ],
+  "source_address": "0x02EE80"
+ },
+ {
+  "tile_code": 6005,
+  "tile_code_hex": "0x1775",
+  "physical_pattern": "a4e3dc6c8547e1e3ea51acb7816f424d1978ffd6b2a517acdcb3ca7d23c3cd31",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4124,
+    46
+   ],
+   [
+    4128,
+    46
+   ],
+   [
+    4132,
+    46
+   ],
+   [
+    4136,
+    46
+   ],
+   [
+    4140,
+    46
+   ],
+   [
+    4144,
+    46
+   ],
+   [
+    4148,
+    46
+   ],
+   [
+    4152,
+    46
+   ],
+   [
+    4252,
+    22
+   ],
+   [
+    4256,
+    22
+   ],
+   [
+    4260,
+    22
+   ],
+   [
+    4264,
+    22
+   ]
+  ],
+  "source_address": "0x02EEA0"
+ },
+ {
+  "tile_code": 6006,
+  "tile_code_hex": "0x1776",
+  "physical_pattern": "2e6391f9ee98c8d79530533926fc2c87af09e083160e2a1437660bdc39c05562",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4125,
+    46
+   ],
+   [
+    4129,
+    46
+   ],
+   [
+    4133,
+    46
+   ],
+   [
+    4137,
+    46
+   ],
+   [
+    4141,
+    46
+   ],
+   [
+    4145,
+    46
+   ],
+   [
+    4149,
+    46
+   ],
+   [
+    4153,
+    46
+   ],
+   [
+    4253,
+    22
+   ],
+   [
+    4257,
+    22
+   ],
+   [
+    4261,
+    22
+   ],
+   [
+    4265,
+    22
+   ]
+  ],
+  "source_address": "0x02EEC0"
+ },
+ {
+  "tile_code": 6007,
+  "tile_code_hex": "0x1777",
+  "physical_pattern": "fab27872af6c534fb637677b00e4cd6ce1b88d26b0286ebbdf2d0002ac0c180d",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4126,
+    46
+   ],
+   [
+    4130,
+    46
+   ],
+   [
+    4138,
+    46
+   ],
+   [
+    4146,
+    46
+   ],
+   [
+    4150,
+    46
+   ],
+   [
+    4154,
+    46
+   ],
+   [
+    4254,
+    22
+   ],
+   [
+    4258,
+    22
+   ],
+   [
+    4262,
+    22
+   ],
+   [
+    4266,
+    22
+   ],
+   [
+    4270,
+    22
+   ],
+   [
+    4274,
+    22
+   ]
+  ],
+  "source_address": "0x02EEE0"
+ },
+ {
+  "tile_code": 6008,
+  "tile_code_hex": "0x1778",
+  "physical_pattern": "ff068ded45496faee58bf25f4c467e0b2b26772b6aa110cb01b3064aff94aee0",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4127,
+    46
+   ],
+   [
+    4131,
+    46
+   ],
+   [
+    4135,
+    46
+   ],
+   [
+    4139,
+    46
+   ],
+   [
+    4143,
+    46
+   ],
+   [
+    4147,
+    46
+   ],
+   [
+    4151,
+    46
+   ],
+   [
+    4155,
+    46
+   ],
+   [
+    4255,
+    22
+   ],
+   [
+    4259,
+    22
+   ],
+   [
+    4263,
+    22
+   ],
+   [
+    4267,
+    22
+   ]
+  ],
+  "source_address": "0x02EF00"
+ },
+ {
+  "tile_code": 6009,
+  "tile_code_hex": "0x1779",
+  "physical_pattern": "193953432fd3832320394b7a6d9b50d0a36793b6f4661206bcb88450facef139",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4124,
+    47
+   ],
+   [
+    4128,
+    47
+   ],
+   [
+    4132,
+    47
+   ],
+   [
+    4136,
+    47
+   ],
+   [
+    4140,
+    47
+   ],
+   [
+    4144,
+    47
+   ],
+   [
+    4148,
+    47
+   ],
+   [
+    4152,
+    47
+   ],
+   [
+    4252,
+    23
+   ],
+   [
+    4256,
+    23
+   ],
+   [
+    4260,
+    23
+   ],
+   [
+    4264,
+    23
+   ]
+  ],
+  "source_address": "0x02EF20"
+ },
+ {
+  "tile_code": 6010,
+  "tile_code_hex": "0x177A",
+  "physical_pattern": "bec3f4450306994f06b323d16458eb41b8b55f0928f28f70e4f1d19de030bbff",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4125,
+    47
+   ],
+   [
+    4129,
+    47
+   ],
+   [
+    4133,
+    47
+   ],
+   [
+    4137,
+    47
+   ],
+   [
+    4141,
+    47
+   ],
+   [
+    4145,
+    47
+   ],
+   [
+    4149,
+    47
+   ],
+   [
+    4153,
+    47
+   ],
+   [
+    4253,
+    23
+   ],
+   [
+    4257,
+    23
+   ],
+   [
+    4261,
+    23
+   ],
+   [
+    4265,
+    23
+   ]
+  ],
+  "source_address": "0x02EF40"
+ },
+ {
+  "tile_code": 6011,
+  "tile_code_hex": "0x177B",
+  "physical_pattern": "ad3879fcb8a4a696b137f14159188de12494dcbe3c18db645fee33f1f841ac90",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4126,
+    47
+   ],
+   [
+    4130,
+    47
+   ],
+   [
+    4138,
+    47
+   ],
+   [
+    4146,
+    47
+   ],
+   [
+    4150,
+    47
+   ],
+   [
+    4154,
+    47
+   ],
+   [
+    4254,
+    23
+   ],
+   [
+    4258,
+    23
+   ],
+   [
+    4262,
+    23
+   ],
+   [
+    4266,
+    23
+   ],
+   [
+    4270,
+    23
+   ],
+   [
+    4274,
+    23
+   ]
+  ],
+  "source_address": "0x02EF60"
+ },
+ {
+  "tile_code": 6012,
+  "tile_code_hex": "0x177C",
+  "physical_pattern": "3c30b1ec56d8e37ebd3bb3c3c63089eda42c2a80cbc22f380e65eb3f32fbf9b8",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 16,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4127,
+    47
+   ],
+   [
+    4131,
+    47
+   ],
+   [
+    4135,
+    47
+   ],
+   [
+    4139,
+    47
+   ],
+   [
+    4143,
+    47
+   ],
+   [
+    4147,
+    47
+   ],
+   [
+    4151,
+    47
+   ],
+   [
+    4155,
+    47
+   ],
+   [
+    4255,
+    23
+   ],
+   [
+    4259,
+    23
+   ],
+   [
+    4263,
+    23
+   ],
+   [
+    4267,
+    23
+   ]
+  ],
+  "source_address": "0x02EF80"
+ },
+ {
+  "tile_code": 6070,
+  "tile_code_hex": "0x17B6",
+  "physical_pattern": "3d001869fa6db0622608cfaf56ff441021d23e1b3a003715d8dafb003f7dc9db",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 2,
+  "records": [
+   64
+  ],
+  "coordinate_samples": [
+   [
+    4134,
+    44
+   ],
+   [
+    4142,
+    44
+   ]
+  ],
+  "source_address": "0x02F6C0"
+ },
+ {
+  "tile_code": 6071,
+  "tile_code_hex": "0x17B7",
+  "physical_pattern": "5c6a46901484df3925434c39ae2f1bffbf48aa9ff853cf950f1067a2c4218a48",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 2,
+  "records": [
+   64
+  ],
+  "coordinate_samples": [
+   [
+    4134,
+    45
+   ],
+   [
+    4142,
+    45
+   ]
+  ],
+  "source_address": "0x02F6E0"
+ },
+ {
+  "tile_code": 6072,
+  "tile_code_hex": "0x17B8",
+  "physical_pattern": "6b7d7243adcf42255b5433d6412388c5fd243a6d85acf1c5f9ed8c74cdf7b677",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 2,
+  "records": [
+   64
+  ],
+  "coordinate_samples": [
+   [
+    4134,
+    46
+   ],
+   [
+    4142,
+    46
+   ]
+  ],
+  "source_address": "0x02F700"
+ },
+ {
+  "tile_code": 6073,
+  "tile_code_hex": "0x17B9",
+  "physical_pattern": "f3df7489a7ff47ab559fc574f516453ab33c4d3d6a690667615e7d7e621e1fda",
+  "palette_bank": 15,
+  "palette_bank_hex": "0x00F",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 2,
+  "records": [
+   64
+  ],
+  "coordinate_samples": [
+   [
+    4134,
+    47
+   ],
+   [
+    4142,
+    47
+   ]
+  ],
+  "source_address": "0x02F720"
+ },
+ {
+  "tile_code": 5997,
+  "tile_code_hex": "0x176D",
+  "physical_pattern": "c1291afc20f36d1e1bb7d2f564dec6dd4dbc14a55e493ab5ebb3bfad7defc23f",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4124,
+    48
+   ],
+   [
+    4128,
+    48
+   ],
+   [
+    4132,
+    48
+   ],
+   [
+    4136,
+    48
+   ],
+   [
+    4140,
+    48
+   ],
+   [
+    4144,
+    48
+   ],
+   [
+    4148,
+    48
+   ],
+   [
+    4152,
+    48
+   ],
+   [
+    4256,
+    24
+   ],
+   [
+    4260,
+    24
+   ],
+   [
+    4264,
+    24
+   ],
+   [
+    4272,
+    24
+   ]
+  ],
+  "source_address": "0x02EDA0"
+ },
+ {
+  "tile_code": 5998,
+  "tile_code_hex": "0x176E",
+  "physical_pattern": "24d38f2f39bd40f6259b580ad1ea4ad2e5b7572a373da2ee05b27069b30b6d55",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4125,
+    48
+   ],
+   [
+    4129,
+    48
+   ],
+   [
+    4133,
+    48
+   ],
+   [
+    4137,
+    48
+   ],
+   [
+    4141,
+    48
+   ],
+   [
+    4145,
+    48
+   ],
+   [
+    4149,
+    48
+   ],
+   [
+    4153,
+    48
+   ],
+   [
+    4257,
+    24
+   ],
+   [
+    4261,
+    24
+   ],
+   [
+    4265,
+    24
+   ],
+   [
+    4273,
+    24
+   ]
+  ],
+  "source_address": "0x02EDC0"
+ },
+ {
+  "tile_code": 5999,
+  "tile_code_hex": "0x176F",
+  "physical_pattern": "1051925f175c2d0e3dcd7879d2bab0f652d77c7ef855e0aa6e1623ceb4bab09d",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4126,
+    48
+   ],
+   [
+    4130,
+    48
+   ],
+   [
+    4134,
+    48
+   ],
+   [
+    4138,
+    48
+   ],
+   [
+    4142,
+    48
+   ],
+   [
+    4146,
+    48
+   ],
+   [
+    4150,
+    48
+   ],
+   [
+    4154,
+    48
+   ],
+   [
+    4258,
+    24
+   ],
+   [
+    4262,
+    24
+   ],
+   [
+    4266,
+    24
+   ],
+   [
+    4274,
+    24
+   ]
+  ],
+  "source_address": "0x02EDE0"
+ },
+ {
+  "tile_code": 6000,
+  "tile_code_hex": "0x1770",
+  "physical_pattern": "ba041a65fd59455f447e24bbda3142c21a299408b3e5d82e8266310ce972f6dd",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4127,
+    48
+   ],
+   [
+    4131,
+    48
+   ],
+   [
+    4135,
+    48
+   ],
+   [
+    4139,
+    48
+   ],
+   [
+    4143,
+    48
+   ],
+   [
+    4147,
+    48
+   ],
+   [
+    4151,
+    48
+   ],
+   [
+    4155,
+    48
+   ],
+   [
+    4259,
+    24
+   ],
+   [
+    4263,
+    24
+   ],
+   [
+    4267,
+    24
+   ],
+   [
+    4275,
+    24
+   ]
+  ],
+  "source_address": "0x02EE00"
+ },
+ {
+  "tile_code": 6001,
+  "tile_code_hex": "0x1771",
+  "physical_pattern": "c748edd4251c36e078c3cf505b074750d7d3a455b8e6cc045543b74f516c0209",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4124,
+    49
+   ],
+   [
+    4128,
+    49
+   ],
+   [
+    4132,
+    49
+   ],
+   [
+    4136,
+    49
+   ],
+   [
+    4140,
+    49
+   ],
+   [
+    4144,
+    49
+   ],
+   [
+    4148,
+    49
+   ],
+   [
+    4152,
+    49
+   ],
+   [
+    4256,
+    25
+   ],
+   [
+    4260,
+    25
+   ],
+   [
+    4264,
+    25
+   ],
+   [
+    4272,
+    25
+   ]
+  ],
+  "source_address": "0x02EE20"
+ },
+ {
+  "tile_code": 6002,
+  "tile_code_hex": "0x1772",
+  "physical_pattern": "c586a903dc0da47d5e8dc4a44f7ae7f40301a04eed2374835cb26e3af72f3be5",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4125,
+    49
+   ],
+   [
+    4129,
+    49
+   ],
+   [
+    4133,
+    49
+   ],
+   [
+    4137,
+    49
+   ],
+   [
+    4141,
+    49
+   ],
+   [
+    4145,
+    49
+   ],
+   [
+    4149,
+    49
+   ],
+   [
+    4153,
+    49
+   ],
+   [
+    4257,
+    25
+   ],
+   [
+    4261,
+    25
+   ],
+   [
+    4265,
+    25
+   ],
+   [
+    4273,
+    25
+   ]
+  ],
+  "source_address": "0x02EE40"
+ },
+ {
+  "tile_code": 6003,
+  "tile_code_hex": "0x1773",
+  "physical_pattern": "de32ebc8b7bd5f6ee908074fa52349c597d69376e1c18882450d063f17507aee",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4126,
+    49
+   ],
+   [
+    4130,
+    49
+   ],
+   [
+    4134,
+    49
+   ],
+   [
+    4138,
+    49
+   ],
+   [
+    4142,
+    49
+   ],
+   [
+    4146,
+    49
+   ],
+   [
+    4150,
+    49
+   ],
+   [
+    4154,
+    49
+   ],
+   [
+    4258,
+    25
+   ],
+   [
+    4262,
+    25
+   ],
+   [
+    4266,
+    25
+   ],
+   [
+    4274,
+    25
+   ]
+  ],
+  "source_address": "0x02EE60"
+ },
+ {
+  "tile_code": 6004,
+  "tile_code_hex": "0x1774",
+  "physical_pattern": "8bb6f36abaa62d749aa63cdc977c1f4a9fd72f3da03e2c3526a837ee7607e514",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4127,
+    49
+   ],
+   [
+    4131,
+    49
+   ],
+   [
+    4135,
+    49
+   ],
+   [
+    4139,
+    49
+   ],
+   [
+    4143,
+    49
+   ],
+   [
+    4147,
+    49
+   ],
+   [
+    4151,
+    49
+   ],
+   [
+    4155,
+    49
+   ],
+   [
+    4259,
+    25
+   ],
+   [
+    4263,
+    25
+   ],
+   [
+    4267,
+    25
+   ],
+   [
+    4275,
+    25
+   ]
+  ],
+  "source_address": "0x02EE80"
+ },
+ {
+  "tile_code": 6005,
+  "tile_code_hex": "0x1775",
+  "physical_pattern": "a4e3dc6c8547e1e3ea51acb7816f424d1978ffd6b2a517acdcb3ca7d23c3cd31",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4124,
+    50
+   ],
+   [
+    4128,
+    50
+   ],
+   [
+    4132,
+    50
+   ],
+   [
+    4136,
+    50
+   ],
+   [
+    4140,
+    50
+   ],
+   [
+    4144,
+    50
+   ],
+   [
+    4148,
+    50
+   ],
+   [
+    4152,
+    50
+   ],
+   [
+    4256,
+    26
+   ],
+   [
+    4260,
+    26
+   ],
+   [
+    4264,
+    26
+   ],
+   [
+    4272,
+    26
+   ]
+  ],
+  "source_address": "0x02EEA0"
+ },
+ {
+  "tile_code": 6006,
+  "tile_code_hex": "0x1776",
+  "physical_pattern": "2e6391f9ee98c8d79530533926fc2c87af09e083160e2a1437660bdc39c05562",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4125,
+    50
+   ],
+   [
+    4129,
+    50
+   ],
+   [
+    4133,
+    50
+   ],
+   [
+    4137,
+    50
+   ],
+   [
+    4141,
+    50
+   ],
+   [
+    4145,
+    50
+   ],
+   [
+    4149,
+    50
+   ],
+   [
+    4153,
+    50
+   ],
+   [
+    4257,
+    26
+   ],
+   [
+    4261,
+    26
+   ],
+   [
+    4265,
+    26
+   ],
+   [
+    4273,
+    26
+   ]
+  ],
+  "source_address": "0x02EEC0"
+ },
+ {
+  "tile_code": 6007,
+  "tile_code_hex": "0x1777",
+  "physical_pattern": "fab27872af6c534fb637677b00e4cd6ce1b88d26b0286ebbdf2d0002ac0c180d",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4126,
+    50
+   ],
+   [
+    4130,
+    50
+   ],
+   [
+    4134,
+    50
+   ],
+   [
+    4138,
+    50
+   ],
+   [
+    4142,
+    50
+   ],
+   [
+    4146,
+    50
+   ],
+   [
+    4150,
+    50
+   ],
+   [
+    4154,
+    50
+   ],
+   [
+    4258,
+    26
+   ],
+   [
+    4262,
+    26
+   ],
+   [
+    4266,
+    26
+   ],
+   [
+    4274,
+    26
+   ]
+  ],
+  "source_address": "0x02EEE0"
+ },
+ {
+  "tile_code": 6008,
+  "tile_code_hex": "0x1778",
+  "physical_pattern": "ff068ded45496faee58bf25f4c467e0b2b26772b6aa110cb01b3064aff94aee0",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4127,
+    50
+   ],
+   [
+    4131,
+    50
+   ],
+   [
+    4135,
+    50
+   ],
+   [
+    4139,
+    50
+   ],
+   [
+    4143,
+    50
+   ],
+   [
+    4147,
+    50
+   ],
+   [
+    4151,
+    50
+   ],
+   [
+    4155,
+    50
+   ],
+   [
+    4259,
+    26
+   ],
+   [
+    4263,
+    26
+   ],
+   [
+    4267,
+    26
+   ],
+   [
+    4275,
+    26
+   ]
+  ],
+  "source_address": "0x02EF00"
+ },
+ {
+  "tile_code": 6009,
+  "tile_code_hex": "0x1779",
+  "physical_pattern": "193953432fd3832320394b7a6d9b50d0a36793b6f4661206bcb88450facef139",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4124,
+    51
+   ],
+   [
+    4128,
+    51
+   ],
+   [
+    4132,
+    51
+   ],
+   [
+    4136,
+    51
+   ],
+   [
+    4140,
+    51
+   ],
+   [
+    4144,
+    51
+   ],
+   [
+    4148,
+    51
+   ],
+   [
+    4152,
+    51
+   ],
+   [
+    4256,
+    27
+   ],
+   [
+    4260,
+    27
+   ],
+   [
+    4264,
+    27
+   ],
+   [
+    4272,
+    27
+   ]
+  ],
+  "source_address": "0x02EF20"
+ },
+ {
+  "tile_code": 6010,
+  "tile_code_hex": "0x177A",
+  "physical_pattern": "bec3f4450306994f06b323d16458eb41b8b55f0928f28f70e4f1d19de030bbff",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4125,
+    51
+   ],
+   [
+    4129,
+    51
+   ],
+   [
+    4133,
+    51
+   ],
+   [
+    4137,
+    51
+   ],
+   [
+    4141,
+    51
+   ],
+   [
+    4145,
+    51
+   ],
+   [
+    4149,
+    51
+   ],
+   [
+    4153,
+    51
+   ],
+   [
+    4257,
+    27
+   ],
+   [
+    4261,
+    27
+   ],
+   [
+    4265,
+    27
+   ],
+   [
+    4273,
+    27
+   ]
+  ],
+  "source_address": "0x02EF40"
+ },
+ {
+  "tile_code": 6011,
+  "tile_code_hex": "0x177B",
+  "physical_pattern": "ad3879fcb8a4a696b137f14159188de12494dcbe3c18db645fee33f1f841ac90",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4126,
+    51
+   ],
+   [
+    4130,
+    51
+   ],
+   [
+    4134,
+    51
+   ],
+   [
+    4138,
+    51
+   ],
+   [
+    4142,
+    51
+   ],
+   [
+    4146,
+    51
+   ],
+   [
+    4150,
+    51
+   ],
+   [
+    4154,
+    51
+   ],
+   [
+    4258,
+    27
+   ],
+   [
+    4262,
+    27
+   ],
+   [
+    4266,
+    27
+   ],
+   [
+    4274,
+    27
+   ]
+  ],
+  "source_address": "0x02EF60"
+ },
+ {
+  "tile_code": 6012,
+  "tile_code_hex": "0x177C",
+  "physical_pattern": "3c30b1ec56d8e37ebd3bb3c3c63089eda42c2a80cbc22f380e65eb3f32fbf9b8",
+  "palette_bank": 16,
+  "palette_bank_hex": "0x010",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 14,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4127,
+    51
+   ],
+   [
+    4131,
+    51
+   ],
+   [
+    4135,
+    51
+   ],
+   [
+    4139,
+    51
+   ],
+   [
+    4143,
+    51
+   ],
+   [
+    4147,
+    51
+   ],
+   [
+    4151,
+    51
+   ],
+   [
+    4155,
+    51
+   ],
+   [
+    4259,
+    27
+   ],
+   [
+    4263,
+    27
+   ],
+   [
+    4267,
+    27
+   ],
+   [
+    4275,
+    27
+   ]
+  ],
+  "source_address": "0x02EF80"
+ },
+ {
+  "tile_code": 5997,
+  "tile_code_hex": "0x176D",
+  "physical_pattern": "c1291afc20f36d1e1bb7d2f564dec6dd4dbc14a55e493ab5ebb3bfad7defc23f",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4128,
+    52
+   ],
+   [
+    4132,
+    52
+   ],
+   [
+    4136,
+    52
+   ],
+   [
+    4140,
+    52
+   ],
+   [
+    4144,
+    52
+   ],
+   [
+    4148,
+    52
+   ],
+   [
+    4152,
+    52
+   ],
+   [
+    4256,
+    28
+   ],
+   [
+    4264,
+    28
+   ],
+   [
+    4272,
+    28
+   ],
+   [
+    4280,
+    28
+   ]
+  ],
+  "source_address": "0x02EDA0"
+ },
+ {
+  "tile_code": 5998,
+  "tile_code_hex": "0x176E",
+  "physical_pattern": "24d38f2f39bd40f6259b580ad1ea4ad2e5b7572a373da2ee05b27069b30b6d55",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4129,
+    52
+   ],
+   [
+    4133,
+    52
+   ],
+   [
+    4137,
+    52
+   ],
+   [
+    4141,
+    52
+   ],
+   [
+    4145,
+    52
+   ],
+   [
+    4149,
+    52
+   ],
+   [
+    4153,
+    52
+   ],
+   [
+    4257,
+    28
+   ],
+   [
+    4265,
+    28
+   ],
+   [
+    4273,
+    28
+   ],
+   [
+    4281,
+    28
+   ]
+  ],
+  "source_address": "0x02EDC0"
+ },
+ {
+  "tile_code": 5999,
+  "tile_code_hex": "0x176F",
+  "physical_pattern": "1051925f175c2d0e3dcd7879d2bab0f652d77c7ef855e0aa6e1623ceb4bab09d",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4130,
+    52
+   ],
+   [
+    4134,
+    52
+   ],
+   [
+    4138,
+    52
+   ],
+   [
+    4142,
+    52
+   ],
+   [
+    4146,
+    52
+   ],
+   [
+    4150,
+    52
+   ],
+   [
+    4154,
+    52
+   ],
+   [
+    4258,
+    28
+   ],
+   [
+    4266,
+    28
+   ],
+   [
+    4274,
+    28
+   ],
+   [
+    4282,
+    28
+   ]
+  ],
+  "source_address": "0x02EDE0"
+ },
+ {
+  "tile_code": 6000,
+  "tile_code_hex": "0x1770",
+  "physical_pattern": "ba041a65fd59455f447e24bbda3142c21a299408b3e5d82e8266310ce972f6dd",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4131,
+    52
+   ],
+   [
+    4135,
+    52
+   ],
+   [
+    4139,
+    52
+   ],
+   [
+    4143,
+    52
+   ],
+   [
+    4147,
+    52
+   ],
+   [
+    4151,
+    52
+   ],
+   [
+    4155,
+    52
+   ],
+   [
+    4259,
+    28
+   ],
+   [
+    4267,
+    28
+   ],
+   [
+    4275,
+    28
+   ],
+   [
+    4283,
+    28
+   ]
+  ],
+  "source_address": "0x02EE00"
+ },
+ {
+  "tile_code": 6001,
+  "tile_code_hex": "0x1771",
+  "physical_pattern": "c748edd4251c36e078c3cf505b074750d7d3a455b8e6cc045543b74f516c0209",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4128,
+    53
+   ],
+   [
+    4132,
+    53
+   ],
+   [
+    4136,
+    53
+   ],
+   [
+    4140,
+    53
+   ],
+   [
+    4144,
+    53
+   ],
+   [
+    4148,
+    53
+   ],
+   [
+    4152,
+    53
+   ],
+   [
+    4256,
+    29
+   ],
+   [
+    4264,
+    29
+   ],
+   [
+    4272,
+    29
+   ],
+   [
+    4280,
+    29
+   ]
+  ],
+  "source_address": "0x02EE20"
+ },
+ {
+  "tile_code": 6002,
+  "tile_code_hex": "0x1772",
+  "physical_pattern": "c586a903dc0da47d5e8dc4a44f7ae7f40301a04eed2374835cb26e3af72f3be5",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4129,
+    53
+   ],
+   [
+    4133,
+    53
+   ],
+   [
+    4137,
+    53
+   ],
+   [
+    4141,
+    53
+   ],
+   [
+    4145,
+    53
+   ],
+   [
+    4149,
+    53
+   ],
+   [
+    4153,
+    53
+   ],
+   [
+    4257,
+    29
+   ],
+   [
+    4265,
+    29
+   ],
+   [
+    4273,
+    29
+   ],
+   [
+    4281,
+    29
+   ]
+  ],
+  "source_address": "0x02EE40"
+ },
+ {
+  "tile_code": 6003,
+  "tile_code_hex": "0x1773",
+  "physical_pattern": "de32ebc8b7bd5f6ee908074fa52349c597d69376e1c18882450d063f17507aee",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4130,
+    53
+   ],
+   [
+    4134,
+    53
+   ],
+   [
+    4138,
+    53
+   ],
+   [
+    4142,
+    53
+   ],
+   [
+    4146,
+    53
+   ],
+   [
+    4150,
+    53
+   ],
+   [
+    4154,
+    53
+   ],
+   [
+    4258,
+    29
+   ],
+   [
+    4266,
+    29
+   ],
+   [
+    4274,
+    29
+   ],
+   [
+    4282,
+    29
+   ]
+  ],
+  "source_address": "0x02EE60"
+ },
+ {
+  "tile_code": 6004,
+  "tile_code_hex": "0x1774",
+  "physical_pattern": "8bb6f36abaa62d749aa63cdc977c1f4a9fd72f3da03e2c3526a837ee7607e514",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4131,
+    53
+   ],
+   [
+    4135,
+    53
+   ],
+   [
+    4139,
+    53
+   ],
+   [
+    4143,
+    53
+   ],
+   [
+    4147,
+    53
+   ],
+   [
+    4151,
+    53
+   ],
+   [
+    4155,
+    53
+   ],
+   [
+    4259,
+    29
+   ],
+   [
+    4267,
+    29
+   ],
+   [
+    4275,
+    29
+   ],
+   [
+    4283,
+    29
+   ]
+  ],
+  "source_address": "0x02EE80"
+ },
+ {
+  "tile_code": 6005,
+  "tile_code_hex": "0x1775",
+  "physical_pattern": "a4e3dc6c8547e1e3ea51acb7816f424d1978ffd6b2a517acdcb3ca7d23c3cd31",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4128,
+    54
+   ],
+   [
+    4132,
+    54
+   ],
+   [
+    4136,
+    54
+   ],
+   [
+    4140,
+    54
+   ],
+   [
+    4144,
+    54
+   ],
+   [
+    4148,
+    54
+   ],
+   [
+    4152,
+    54
+   ],
+   [
+    4256,
+    30
+   ],
+   [
+    4264,
+    30
+   ],
+   [
+    4272,
+    30
+   ],
+   [
+    4280,
+    30
+   ]
+  ],
+  "source_address": "0x02EEA0"
+ },
+ {
+  "tile_code": 6006,
+  "tile_code_hex": "0x1776",
+  "physical_pattern": "2e6391f9ee98c8d79530533926fc2c87af09e083160e2a1437660bdc39c05562",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4129,
+    54
+   ],
+   [
+    4133,
+    54
+   ],
+   [
+    4137,
+    54
+   ],
+   [
+    4141,
+    54
+   ],
+   [
+    4145,
+    54
+   ],
+   [
+    4149,
+    54
+   ],
+   [
+    4153,
+    54
+   ],
+   [
+    4257,
+    30
+   ],
+   [
+    4265,
+    30
+   ],
+   [
+    4273,
+    30
+   ],
+   [
+    4281,
+    30
+   ]
+  ],
+  "source_address": "0x02EEC0"
+ },
+ {
+  "tile_code": 6007,
+  "tile_code_hex": "0x1777",
+  "physical_pattern": "fab27872af6c534fb637677b00e4cd6ce1b88d26b0286ebbdf2d0002ac0c180d",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4130,
+    54
+   ],
+   [
+    4134,
+    54
+   ],
+   [
+    4138,
+    54
+   ],
+   [
+    4142,
+    54
+   ],
+   [
+    4146,
+    54
+   ],
+   [
+    4150,
+    54
+   ],
+   [
+    4154,
+    54
+   ],
+   [
+    4258,
+    30
+   ],
+   [
+    4266,
+    30
+   ],
+   [
+    4274,
+    30
+   ],
+   [
+    4282,
+    30
+   ]
+  ],
+  "source_address": "0x02EEE0"
+ },
+ {
+  "tile_code": 6008,
+  "tile_code_hex": "0x1778",
+  "physical_pattern": "ff068ded45496faee58bf25f4c467e0b2b26772b6aa110cb01b3064aff94aee0",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4131,
+    54
+   ],
+   [
+    4135,
+    54
+   ],
+   [
+    4139,
+    54
+   ],
+   [
+    4143,
+    54
+   ],
+   [
+    4147,
+    54
+   ],
+   [
+    4151,
+    54
+   ],
+   [
+    4155,
+    54
+   ],
+   [
+    4259,
+    30
+   ],
+   [
+    4267,
+    30
+   ],
+   [
+    4275,
+    30
+   ],
+   [
+    4283,
+    30
+   ]
+  ],
+  "source_address": "0x02EF00"
+ },
+ {
+  "tile_code": 6009,
+  "tile_code_hex": "0x1779",
+  "physical_pattern": "193953432fd3832320394b7a6d9b50d0a36793b6f4661206bcb88450facef139",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4128,
+    55
+   ],
+   [
+    4132,
+    55
+   ],
+   [
+    4136,
+    55
+   ],
+   [
+    4140,
+    55
+   ],
+   [
+    4144,
+    55
+   ],
+   [
+    4148,
+    55
+   ],
+   [
+    4152,
+    55
+   ],
+   [
+    4256,
+    31
+   ],
+   [
+    4264,
+    31
+   ],
+   [
+    4272,
+    31
+   ],
+   [
+    4280,
+    31
+   ]
+  ],
+  "source_address": "0x02EF20"
+ },
+ {
+  "tile_code": 6010,
+  "tile_code_hex": "0x177A",
+  "physical_pattern": "bec3f4450306994f06b323d16458eb41b8b55f0928f28f70e4f1d19de030bbff",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4129,
+    55
+   ],
+   [
+    4133,
+    55
+   ],
+   [
+    4137,
+    55
+   ],
+   [
+    4141,
+    55
+   ],
+   [
+    4145,
+    55
+   ],
+   [
+    4149,
+    55
+   ],
+   [
+    4153,
+    55
+   ],
+   [
+    4257,
+    31
+   ],
+   [
+    4265,
+    31
+   ],
+   [
+    4273,
+    31
+   ],
+   [
+    4281,
+    31
+   ]
+  ],
+  "source_address": "0x02EF40"
+ },
+ {
+  "tile_code": 6011,
+  "tile_code_hex": "0x177B",
+  "physical_pattern": "ad3879fcb8a4a696b137f14159188de12494dcbe3c18db645fee33f1f841ac90",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4130,
+    55
+   ],
+   [
+    4134,
+    55
+   ],
+   [
+    4138,
+    55
+   ],
+   [
+    4142,
+    55
+   ],
+   [
+    4146,
+    55
+   ],
+   [
+    4150,
+    55
+   ],
+   [
+    4154,
+    55
+   ],
+   [
+    4258,
+    31
+   ],
+   [
+    4266,
+    31
+   ],
+   [
+    4274,
+    31
+   ],
+   [
+    4282,
+    31
+   ]
+  ],
+  "source_address": "0x02EF60"
+ },
+ {
+  "tile_code": 6012,
+  "tile_code_hex": "0x177C",
+  "physical_pattern": "3c30b1ec56d8e37ebd3bb3c3c63089eda42c2a80cbc22f380e65eb3f32fbf9b8",
+  "palette_bank": 17,
+  "palette_bank_hex": "0x011",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4131,
+    55
+   ],
+   [
+    4135,
+    55
+   ],
+   [
+    4139,
+    55
+   ],
+   [
+    4143,
+    55
+   ],
+   [
+    4147,
+    55
+   ],
+   [
+    4151,
+    55
+   ],
+   [
+    4155,
+    55
+   ],
+   [
+    4259,
+    31
+   ],
+   [
+    4267,
+    31
+   ],
+   [
+    4275,
+    31
+   ],
+   [
+    4283,
+    31
+   ]
+  ],
+  "source_address": "0x02EF80"
+ },
+ {
+  "tile_code": 6138,
+  "tile_code_hex": "0x17FA",
+  "physical_pattern": "d86d0cc9de71a3fa1114e53dba6879584364ce7c332e7a7608662ac50d8b6ec8",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4080,
+    32
+   ],
+   [
+    4080,
+    44
+   ],
+   [
+    4080,
+    52
+   ]
+  ],
+  "source_address": "0x02FF40"
+ },
+ {
+  "tile_code": 6139,
+  "tile_code_hex": "0x17FB",
+  "physical_pattern": "054ff1827f9505b1104431355fd8eea0756e82da9b58fa8383a41ba25d538a7e",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4081,
+    32
+   ],
+   [
+    4081,
+    44
+   ],
+   [
+    4081,
+    52
+   ]
+  ],
+  "source_address": "0x02FF60"
+ },
+ {
+  "tile_code": 6140,
+  "tile_code_hex": "0x17FC",
+  "physical_pattern": "b6a30af0094ec6bb425025aca4bcccca44ca880b525722585a5d9563bc1558e4",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4082,
+    32
+   ],
+   [
+    4082,
+    44
+   ],
+   [
+    4082,
+    52
+   ]
+  ],
+  "source_address": "0x02FF80"
+ },
+ {
+  "tile_code": 6141,
+  "tile_code_hex": "0x17FD",
+  "physical_pattern": "01b042f6ddfb3853d5f66afeaa4bd8c63d526833ea44c8b46718ae7992c032e9",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4083,
+    32
+   ],
+   [
+    4083,
+    44
+   ],
+   [
+    4083,
+    52
+   ]
+  ],
+  "source_address": "0x02FFA0"
+ },
+ {
+  "tile_code": 6142,
+  "tile_code_hex": "0x17FE",
+  "physical_pattern": "45b316e5bfb635759b943274458e6e320f8c6fd0c48226aaa78d8371913f90fe",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4080,
+    33
+   ],
+   [
+    4080,
+    45
+   ],
+   [
+    4080,
+    53
+   ]
+  ],
+  "source_address": "0x02FFC0"
+ },
+ {
+  "tile_code": 6143,
+  "tile_code_hex": "0x17FF",
+  "physical_pattern": "c1d95c3341fcc1f52a27622897e0d1c03ff9af85560bc76ca59760a75b072bb7",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4081,
+    33
+   ],
+   [
+    4081,
+    45
+   ],
+   [
+    4081,
+    53
+   ]
+  ],
+  "source_address": "0x02FFE0"
+ },
+ {
+  "tile_code": 6144,
+  "tile_code_hex": "0x1800",
+  "physical_pattern": "9059ee0c11c801f2dc6ba3d891214d6d24c07484f004a21cb03a07fd9e7290f8",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4082,
+    33
+   ],
+   [
+    4082,
+    45
+   ],
+   [
+    4082,
+    53
+   ]
+  ],
+  "source_address": "0x030000"
+ },
+ {
+  "tile_code": 6145,
+  "tile_code_hex": "0x1801",
+  "physical_pattern": "ddc6a58156a8f6d7d1dbfa7d70b864b83820e9f0f0c57b17bcab7bd0d8f7508a",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4083,
+    33
+   ],
+   [
+    4083,
+    45
+   ],
+   [
+    4083,
+    53
+   ]
+  ],
+  "source_address": "0x030020"
+ },
+ {
+  "tile_code": 6146,
+  "tile_code_hex": "0x1802",
+  "physical_pattern": "9fdcc49adee0543b87ab24d302563b6fb264a175e58da152d0c471889832f97d",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4080,
+    34
+   ],
+   [
+    4080,
+    46
+   ],
+   [
+    4080,
+    54
+   ]
+  ],
+  "source_address": "0x030040"
+ },
+ {
+  "tile_code": 6147,
+  "tile_code_hex": "0x1803",
+  "physical_pattern": "f821ede17e358de6f6a85a32392b6245c50818caac5435b2e0f8291777a4822e",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4081,
+    34
+   ],
+   [
+    4081,
+    46
+   ],
+   [
+    4081,
+    54
+   ]
+  ],
+  "source_address": "0x030060"
+ },
+ {
+  "tile_code": 6148,
+  "tile_code_hex": "0x1804",
+  "physical_pattern": "21b0be1432a5fbfb91b9b99e297895d931727061fe32a66d0080aff996ec1ed7",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4082,
+    34
+   ],
+   [
+    4082,
+    46
+   ],
+   [
+    4082,
+    54
+   ]
+  ],
+  "source_address": "0x030080"
+ },
+ {
+  "tile_code": 6149,
+  "tile_code_hex": "0x1805",
+  "physical_pattern": "5d4df89deb0965dd9eb0150371245c84f910756572055715fc47df755cf4baa5",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4083,
+    34
+   ],
+   [
+    4083,
+    46
+   ],
+   [
+    4083,
+    54
+   ]
+  ],
+  "source_address": "0x0300A0"
+ },
+ {
+  "tile_code": 6150,
+  "tile_code_hex": "0x1806",
+  "physical_pattern": "72e52223d94a9b5a6bdb7ece5de223c12e6010229322ab02e92dc32ef60b2ce2",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4080,
+    35
+   ],
+   [
+    4080,
+    47
+   ],
+   [
+    4080,
+    55
+   ]
+  ],
+  "source_address": "0x0300C0"
+ },
+ {
+  "tile_code": 6151,
+  "tile_code_hex": "0x1807",
+  "physical_pattern": "1e6d12c7646666572aafe425e04ca52077b1348307689678a352168b44ff13de",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4081,
+    35
+   ],
+   [
+    4081,
+    47
+   ],
+   [
+    4081,
+    55
+   ]
+  ],
+  "source_address": "0x0300E0"
+ },
+ {
+  "tile_code": 6152,
+  "tile_code_hex": "0x1808",
+  "physical_pattern": "090c4b49337e022f5c4789a9c661b00046403adef7f1a09bca502ccf5787963d",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4082,
+    35
+   ],
+   [
+    4082,
+    47
+   ],
+   [
+    4082,
+    55
+   ]
+  ],
+  "source_address": "0x030100"
+ },
+ {
+  "tile_code": 6153,
+  "tile_code_hex": "0x1809",
+  "physical_pattern": "aa09129446f126d626cd40e9ea524f8624c9387908fdfd4bdb8921feb4eaefb9",
+  "palette_bank": 18,
+  "palette_bank_hex": "0x012",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 3,
+  "records": [
+   63
+  ],
+  "coordinate_samples": [
+   [
+    4083,
+    35
+   ],
+   [
+    4083,
+    47
+   ],
+   [
+    4083,
+    55
+   ]
+  ],
+  "source_address": "0x030120"
+ },
+ {
+  "tile_code": 2267,
+  "tile_code_hex": "0x08DB",
+  "physical_pattern": "9f72ea0cf49536e3c66c787f705186df9a4378083753ae9536d65b3ad7fcddc4",
+  "palette_bank": 20,
+  "palette_bank_hex": "0x014",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 80,
+  "records": [
+   62,
+   67
+  ],
+  "coordinate_samples": [
+   [
+    3980,
+    28
+   ],
+   [
+    3981,
+    28
+   ],
+   [
+    3982,
+    28
+   ],
+   [
+    3983,
+    28
+   ],
+   [
+    3980,
+    29
+   ],
+   [
+    3981,
+    29
+   ],
+   [
+    3982,
+    29
+   ],
+   [
+    3983,
+    29
+   ],
+   [
+    3980,
+    30
+   ],
+   [
+    3981,
+    30
+   ],
+   [
+    3982,
+    30
+   ],
+   [
+    3983,
+    30
+   ]
+  ],
+  "source_address": "0x011B60"
+ },
+ {
+  "tile_code": 2362,
+  "tile_code_hex": "0x093A",
+  "physical_pattern": "0daa7edfe440332719bb66fdd89c00462835cf94c31db8977c5c45655c6a8342",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4128,
+    56
+   ],
+   [
+    4132,
+    56
+   ],
+   [
+    4136,
+    56
+   ],
+   [
+    4140,
+    56
+   ],
+   [
+    4144,
+    56
+   ],
+   [
+    4148,
+    56
+   ],
+   [
+    4152,
+    56
+   ],
+   [
+    4256,
+    32
+   ],
+   [
+    4264,
+    32
+   ],
+   [
+    4272,
+    32
+   ],
+   [
+    4280,
+    32
+   ]
+  ],
+  "source_address": "0x012740"
+ },
+ {
+  "tile_code": 2363,
+  "tile_code_hex": "0x093B",
+  "physical_pattern": "721c8dc6a1abb10ac5a5b257b39d0a2175fa5477e28fdab5253e790b7bc5dd5f",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4129,
+    56
+   ],
+   [
+    4133,
+    56
+   ],
+   [
+    4137,
+    56
+   ],
+   [
+    4141,
+    56
+   ],
+   [
+    4145,
+    56
+   ],
+   [
+    4149,
+    56
+   ],
+   [
+    4153,
+    56
+   ],
+   [
+    4257,
+    32
+   ],
+   [
+    4265,
+    32
+   ],
+   [
+    4273,
+    32
+   ],
+   [
+    4281,
+    32
+   ]
+  ],
+  "source_address": "0x012760"
+ },
+ {
+  "tile_code": 2364,
+  "tile_code_hex": "0x093C",
+  "physical_pattern": "27e3923230468a6f03661fecc69d11555c4e448fab30eaf9e65e18e8eb739e16",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4130,
+    56
+   ],
+   [
+    4134,
+    56
+   ],
+   [
+    4138,
+    56
+   ],
+   [
+    4142,
+    56
+   ],
+   [
+    4146,
+    56
+   ],
+   [
+    4150,
+    56
+   ],
+   [
+    4154,
+    56
+   ],
+   [
+    4258,
+    32
+   ],
+   [
+    4266,
+    32
+   ],
+   [
+    4274,
+    32
+   ],
+   [
+    4282,
+    32
+   ]
+  ],
+  "source_address": "0x012780"
+ },
+ {
+  "tile_code": 2365,
+  "tile_code_hex": "0x093D",
+  "physical_pattern": "90c5e751c69365e1441cc2ab14a0b1677ef615bf58b5994eedd156a3b8826e5d",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4131,
+    56
+   ],
+   [
+    4135,
+    56
+   ],
+   [
+    4139,
+    56
+   ],
+   [
+    4143,
+    56
+   ],
+   [
+    4147,
+    56
+   ],
+   [
+    4151,
+    56
+   ],
+   [
+    4155,
+    56
+   ],
+   [
+    4259,
+    32
+   ],
+   [
+    4267,
+    32
+   ],
+   [
+    4275,
+    32
+   ],
+   [
+    4283,
+    32
+   ]
+  ],
+  "source_address": "0x0127A0"
+ },
+ {
+  "tile_code": 2366,
+  "tile_code_hex": "0x093E",
+  "physical_pattern": "a4e9b96a381d35a0efc98421f46e8b5c9c8cc17c37212048abfd8860aa1111d4",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4128,
+    57
+   ],
+   [
+    4132,
+    57
+   ],
+   [
+    4136,
+    57
+   ],
+   [
+    4140,
+    57
+   ],
+   [
+    4144,
+    57
+   ],
+   [
+    4148,
+    57
+   ],
+   [
+    4152,
+    57
+   ],
+   [
+    4256,
+    33
+   ],
+   [
+    4264,
+    33
+   ],
+   [
+    4272,
+    33
+   ],
+   [
+    4280,
+    33
+   ]
+  ],
+  "source_address": "0x0127C0"
+ },
+ {
+  "tile_code": 2367,
+  "tile_code_hex": "0x093F",
+  "physical_pattern": "b75c35c250d519b4ff37d99d930a595028bd24f2fc07b2dd611b0f58f139624f",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4129,
+    57
+   ],
+   [
+    4133,
+    57
+   ],
+   [
+    4137,
+    57
+   ],
+   [
+    4141,
+    57
+   ],
+   [
+    4145,
+    57
+   ],
+   [
+    4149,
+    57
+   ],
+   [
+    4153,
+    57
+   ],
+   [
+    4257,
+    33
+   ],
+   [
+    4265,
+    33
+   ],
+   [
+    4273,
+    33
+   ],
+   [
+    4281,
+    33
+   ]
+  ],
+  "source_address": "0x0127E0"
+ },
+ {
+  "tile_code": 2368,
+  "tile_code_hex": "0x0940",
+  "physical_pattern": "8ed03a2775ac9ebbd42c4c47053bad2e7a408e9b2f57dcc072c97a1111c55e72",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4130,
+    57
+   ],
+   [
+    4134,
+    57
+   ],
+   [
+    4138,
+    57
+   ],
+   [
+    4142,
+    57
+   ],
+   [
+    4146,
+    57
+   ],
+   [
+    4150,
+    57
+   ],
+   [
+    4154,
+    57
+   ],
+   [
+    4258,
+    33
+   ],
+   [
+    4266,
+    33
+   ],
+   [
+    4274,
+    33
+   ],
+   [
+    4282,
+    33
+   ]
+  ],
+  "source_address": "0x012800"
+ },
+ {
+  "tile_code": 2369,
+  "tile_code_hex": "0x0941",
+  "physical_pattern": "26ceaf8c342db41a80a02aa608df55c7ec7dc2e0e663011db5ba9240f4938962",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4131,
+    57
+   ],
+   [
+    4135,
+    57
+   ],
+   [
+    4139,
+    57
+   ],
+   [
+    4143,
+    57
+   ],
+   [
+    4147,
+    57
+   ],
+   [
+    4151,
+    57
+   ],
+   [
+    4155,
+    57
+   ],
+   [
+    4259,
+    33
+   ],
+   [
+    4267,
+    33
+   ],
+   [
+    4275,
+    33
+   ],
+   [
+    4283,
+    33
+   ]
+  ],
+  "source_address": "0x012820"
+ },
+ {
+  "tile_code": 2370,
+  "tile_code_hex": "0x0942",
+  "physical_pattern": "5e7f8600e110d6da705cb4f3a4b39c6fe3f82fd964525c12b198c6bff0beb9f4",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4128,
+    58
+   ],
+   [
+    4132,
+    58
+   ],
+   [
+    4136,
+    58
+   ],
+   [
+    4140,
+    58
+   ],
+   [
+    4144,
+    58
+   ],
+   [
+    4148,
+    58
+   ],
+   [
+    4152,
+    58
+   ],
+   [
+    4256,
+    34
+   ],
+   [
+    4264,
+    34
+   ],
+   [
+    4272,
+    34
+   ],
+   [
+    4280,
+    34
+   ]
+  ],
+  "source_address": "0x012840"
+ },
+ {
+  "tile_code": 2371,
+  "tile_code_hex": "0x0943",
+  "physical_pattern": "d5d0cd818d28613a963e3d0d7f002868fea4740960e420afff0790b215c8b190",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4129,
+    58
+   ],
+   [
+    4133,
+    58
+   ],
+   [
+    4137,
+    58
+   ],
+   [
+    4141,
+    58
+   ],
+   [
+    4145,
+    58
+   ],
+   [
+    4149,
+    58
+   ],
+   [
+    4153,
+    58
+   ],
+   [
+    4257,
+    34
+   ],
+   [
+    4265,
+    34
+   ],
+   [
+    4273,
+    34
+   ],
+   [
+    4281,
+    34
+   ]
+  ],
+  "source_address": "0x012860"
+ },
+ {
+  "tile_code": 2372,
+  "tile_code_hex": "0x0944",
+  "physical_pattern": "6183c981a5f966e5d918bda74b931fdbdec0cb6e9ee6aff029f65ae9e1c13b5f",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4130,
+    58
+   ],
+   [
+    4134,
+    58
+   ],
+   [
+    4138,
+    58
+   ],
+   [
+    4142,
+    58
+   ],
+   [
+    4146,
+    58
+   ],
+   [
+    4150,
+    58
+   ],
+   [
+    4154,
+    58
+   ],
+   [
+    4258,
+    34
+   ],
+   [
+    4266,
+    34
+   ],
+   [
+    4274,
+    34
+   ],
+   [
+    4282,
+    34
+   ]
+  ],
+  "source_address": "0x012880"
+ },
+ {
+  "tile_code": 2373,
+  "tile_code_hex": "0x0945",
+  "physical_pattern": "a081ba3b49cece7b86aa5a50305a68ca6743ed5525c1ffca5c244cea8f5f38d5",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4131,
+    58
+   ],
+   [
+    4135,
+    58
+   ],
+   [
+    4139,
+    58
+   ],
+   [
+    4143,
+    58
+   ],
+   [
+    4147,
+    58
+   ],
+   [
+    4151,
+    58
+   ],
+   [
+    4155,
+    58
+   ],
+   [
+    4259,
+    34
+   ],
+   [
+    4267,
+    34
+   ],
+   [
+    4275,
+    34
+   ],
+   [
+    4283,
+    34
+   ]
+  ],
+  "source_address": "0x0128A0"
+ },
+ {
+  "tile_code": 2374,
+  "tile_code_hex": "0x0946",
+  "physical_pattern": "edfd22e42bfa1cedd146a1500ead4ad6988116d67a8fa1ca0e931cb4f41a6e23",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4128,
+    59
+   ],
+   [
+    4132,
+    59
+   ],
+   [
+    4136,
+    59
+   ],
+   [
+    4140,
+    59
+   ],
+   [
+    4144,
+    59
+   ],
+   [
+    4148,
+    59
+   ],
+   [
+    4152,
+    59
+   ],
+   [
+    4256,
+    35
+   ],
+   [
+    4264,
+    35
+   ],
+   [
+    4272,
+    35
+   ],
+   [
+    4280,
+    35
+   ]
+  ],
+  "source_address": "0x0128C0"
+ },
+ {
+  "tile_code": 2375,
+  "tile_code_hex": "0x0947",
+  "physical_pattern": "a58cb66a3f2f1f2fc974c4b1985172acd7ddc122609db94a2fd2a0cb9c3d7c89",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4129,
+    59
+   ],
+   [
+    4133,
+    59
+   ],
+   [
+    4137,
+    59
+   ],
+   [
+    4141,
+    59
+   ],
+   [
+    4145,
+    59
+   ],
+   [
+    4149,
+    59
+   ],
+   [
+    4153,
+    59
+   ],
+   [
+    4257,
+    35
+   ],
+   [
+    4265,
+    35
+   ],
+   [
+    4273,
+    35
+   ],
+   [
+    4281,
+    35
+   ]
+  ],
+  "source_address": "0x0128E0"
+ },
+ {
+  "tile_code": 2376,
+  "tile_code_hex": "0x0948",
+  "physical_pattern": "b93bd3e951837a5b1fde6352e911aa983fb91c900c36a1eb6dbc44cde6eb2c44",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4130,
+    59
+   ],
+   [
+    4134,
+    59
+   ],
+   [
+    4138,
+    59
+   ],
+   [
+    4142,
+    59
+   ],
+   [
+    4146,
+    59
+   ],
+   [
+    4150,
+    59
+   ],
+   [
+    4154,
+    59
+   ],
+   [
+    4258,
+    35
+   ],
+   [
+    4266,
+    35
+   ],
+   [
+    4274,
+    35
+   ],
+   [
+    4282,
+    35
+   ]
+  ],
+  "source_address": "0x012900"
+ },
+ {
+  "tile_code": 2377,
+  "tile_code_hex": "0x0949",
+  "physical_pattern": "5dcd52eb802217fc5b504ab287558fa06c39eef086430e290fa77451814b59dc",
+  "palette_bank": 22,
+  "palette_bank_hex": "0x016",
+  "flip": 0,
+  "priority_bits": null,
+  "map_cell_count": 11,
+  "records": [
+   64,
+   66
+  ],
+  "coordinate_samples": [
+   [
+    4131,
+    59
+   ],
+   [
+    4135,
+    59
+   ],
+   [
+    4139,
+    59
+   ],
+   [
+    4143,
+    59
+   ],
+   [
+    4147,
+    59
+   ],
+   [
+    4151,
+    59
+   ],
+   [
+    4155,
+    59
+   ],
+   [
+    4259,
+    35
+   ],
+   [
+    4267,
+    35
+   ],
+   [
+    4275,
+    35
+   ],
+   [
+    4283,
+    35
+   ]
+  ],
+  "source_address": "0x012920"
+ }
+]
