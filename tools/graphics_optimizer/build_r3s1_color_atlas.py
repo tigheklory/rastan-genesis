@@ -47,31 +47,208 @@ def sort_color(word):
     return (bool(s), h, s, v, word)
 
 
-def framed_sprite(frame, palette):
-    pieces = frame.get("pieces", [])
-    if not pieces:
-        return None
+@cache
+def sprite_tile(code):
+    return np.array(sprites.decode_tile(code), dtype=np.uint8)
+
+
+def flips(pixels):
+    return pixels, pixels[:, ::-1], pixels[::-1], pixels[::-1, ::-1]
+
+
+def graphic_key(pixels):
+    return pixels.shape, pixels.tobytes()
+
+
+def composite(pieces):
+    """Compose palette keys in the same SAT draw order as the previous preview."""
     x = min(p["x"] for p in pieces)
     y = min(p["y"] for p in pieces)
     width = max(p["x"] for p in pieces) + 16 - x
     height = max(p["y"] for p in pieces) + 16 - y
-    result = Image.new("RGBA", (width, height))
-    # Arcade PC090OJ draws higher SAT entries first.
+    result = np.zeros((height, width), dtype=np.uint16)
     for p in reversed(pieces):
-        tile = np.array(sprites.decode_tile(p["tile"]), dtype=np.uint8)
-        lut = np.array([(*palette[16 * p["bank"] + i]["arcade_rgb8"], 255 if i else 0)
-                        for i in range(16)], dtype=np.uint8)
-        if p["flip_x"]:
-            tile = tile[:, ::-1]
-        if p["flip_y"]:
-            tile = tile[::-1]
-        result.alpha_composite(Image.fromarray(lut[tile]), (p["x"] - x, p["y"] - y))
+        tile = flips(sprite_tile(p["tile"]))[int(p["flip_x"]) + 2 * int(p["flip_y"])]
+        dy, dx = p["y"] - y, p["x"] - x
+        region = result[dy:dy + 16, dx:dx + 16]
+        mask = tile != 0
+        region[mask] = (p["bank"] << 4) | tile[mask].astype(np.uint16)
+    rows, cols = np.nonzero(result)
+    return result[rows.min():rows.max() + 1, cols.min():cols.max() + 1] if rows.size else result[:0, :0]
+
+
+def png(pixels):
     stream = BytesIO()
-    result.save(stream, format="PNG", optimize=True)
-    return {"src": "data:image/png;base64," + encoded(stream.getvalue()),
-            "size": result.size, "selector": frame.get("animation"),
-            "equipment": frame.get("weapon_state"), "phase": frame.get("fire_phase"),
-            "entries": frame.get("entries", []), "note": frame.get("lifecycle_state")}
+    Image.fromarray(pixels).save(stream, format="PNG", optimize=True)
+    return "data:image/png;base64," + encoded(stream.getvalue())
+
+
+ENTITY_NAMES = {
+    "enemy.field.family4": "Horned Warrior",
+    "enemy.field.family6": "Skeleton Warrior",
+    "enemy.field.family8": "Valkyrie",
+    "enemy.field.family11": "Serpent",
+    "enemy.flying_demon": "Flying Demon · type 8",
+    "enemy.flying_demon.type9": "Flying Demon · type 9",
+    "effect.family1.attack_child": "Chimera attack effect",
+    "effect.family3.attack_child": "Four-Armed Insect attack effect",
+    "effect.field_attack_contact": "Enemy attack impact",
+    "effect.bat_death": "Bat death / pickup retirement",
+    "effect.generic_burst": "Generic burst / Flying Demon death",
+    "effect.player_hit_aux": "Rastan hit effect",
+    "effect.player_fire_shots": "Fire Sword projectiles",
+    "scripted.bat_leader": "Bat encounter weapon pickup · type 12",
+    "scripted.type13": "Scripted actor · type 13",
+    "hazard.r3.00f4": "Swinging rope · $00F4",
+    "hazard.r3.0224": "Pit flame · $0224",
+    "hazard.r3.0266": "Scripted hazard · $0266",
+    "hazard.r3.09ea": "Scripted hazard · $09EA",
+    "hazard.r3.0d06": "Unplaced hazard candidate · $0D06",
+    "hazard.r3.fire_child": "Scripted fire effect",
+}
+
+
+def selector_text(frame):
+    text = "$" + f"{frame['animation']:02X}" if frame.get("animation") is not None else "No selector"
+    if "position_step" in frame:
+        return f"{text} · step {frame['position_step']}"
+    if "pair_index" in frame:
+        return f"{text} · pair {frame['pair_index']} · torso {frame['torso_slot']} / legs {frame['leg_slot']}"
+    if frame.get("fire_phase") is not None:
+        return f"{text} · fire phase {frame['fire_phase']}"
+    return text
+
+
+STATE_NAMES = {"initial": "Initial", "ground": "Ground", "airborne": "Airborne",
+               "attack": "Attack", "special_motion": "Special movement",
+               "environmental_burst": "Splat (terrain-triggered burst)"}
+
+VISUAL_QUALIFICATIONS = {
+    "recognizable_gameplay": "Recognizable gameplay artwork",
+    "visual_identity_unresolved": "Source-backed preview · visual identity unresolved",
+    "conditional_generic_retirement": "Generic retirement output · on-screen occurrence unverified",
+}
+
+
+def sequence_labels(name, frame):
+    if "hazard_sequence" in frame:
+        seed = frame.get("seed_selector")
+        group = frame["hazard_sequence"]
+        qualification = VISUAL_QUALIFICATIONS.get(frame.get("visual_qualification"), "")
+        if frame.get("visual_qualification") == "conditional_generic_retirement":
+            group = "Conditional retirement output · " + group
+        details = [qualification]
+        if seed is not None:
+            details.append(f"Position update · seed ${seed:02X}")
+        return group, " · ".join(filter(None, details))
+    if "source_sequence" in frame:
+        phases = "Clock phase " + " / ".join(map(str, frame["clock_phases"]))
+        if frame["constructor_selector"]:
+            phases += " · constructor and live pose"
+        return frame["source_sequence"], phases
+    states = [STATE_NAMES.get(state, state.replace("_", " ").capitalize())
+              for state in frame.get("source_routes_by_state", {})]
+    if states:
+        if len(states) == 1:
+            return states[0], ""
+        title = "Shared movement and attack poses" if "Attack" in states else "Shared movement poses"
+        return title, ", ".join(states)
+    roles = sorted({route["role"] for route in frame.get("source_routes", [])})
+    if roles:
+        return ("Lead actor" if any(role.startswith("lead") for role in roles) else "Partner actor",
+                ", ".join(role.replace("_", " ") for role in roles))
+    if "lifecycle_state" in frame:
+        return frame["lifecycle_state"].replace("_", " ").capitalize(), ""
+    if "effect_mode" in frame:
+        return frame["effect_mode"].capitalize() + " hit sequence", ""
+    if "pair_index" in frame:
+        return "Body pairings · table $" + f"{frame['pose_table']:06X}", ""
+    if name.startswith("weapon."):
+        return ("Animated fire phases" if frame.get("fire_phase") is not None
+                else "Equipped poses"), ""
+    return "Decoded sequence", ""
+
+
+class SpriteGallery:
+    def __init__(self, palette):
+        self.palette = np.zeros((max(palette) + 1, 4), dtype=np.uint8)
+        for key, value in palette.items():
+            if key & 15:
+                self.palette[key] = (*value["arcade_rgb8"], 255)
+        self.image_ids = {}
+        self.images = []
+        self.index_ids = {}
+        self.mirror_ids = {}
+        self.palette_ids = {}
+
+    def image(self, pixels):
+        key = graphic_key(pixels)
+        if key not in self.image_ids:
+            self.image_ids[key] = len(self.images)
+            self.images.append({"src": png(pixels), "size": list(pixels.shape[1::-1])})
+        return self.image_ids[key]
+
+    def frame(self, name, frame, player_body):
+        pieces = frame.get("pieces")
+        if not pieces:
+            return None
+        surface = composite(pieces)
+        if not surface.size:
+            return None
+        indexed = (surface & 15).astype(np.uint8)
+        variants = [graphic_key(v) for v in flips(indexed)]
+        group, roles = sequence_labels(name, frame)
+        result = {
+            "render": self.image(self.palette[surface]),
+            "indexed": self.index_ids.setdefault(variants[0], len(self.index_ids)),
+            "mirror": self.mirror_ids.setdefault(min(variants), len(self.mirror_ids)),
+            "palette": self.palette_ids.setdefault(graphic_key((surface >> 4).astype(np.uint8)),
+                                                   len(self.palette_ids)),
+            "banks": sorted({p["bank"] for p in pieces}), "label": selector_text(frame),
+            "sequence": group, "roles": roles,
+            "tiles": sorted({p["tile"] for p in pieces if p["nonzero_pixel_counts"]}),
+            "entries": frame["entries"],
+        }
+        if "trigger_live_cursors" in frame:
+            result["triggers"] = frame["trigger_live_cursors"]
+        if "candidate_live_cursors" in frame:
+            result["candidate_hazard_cursors"] = frame["candidate_live_cursors"]
+        if "retained_through_live_cursor" in frame:
+            result["retained_through_live_cursor"] = frame["retained_through_live_cursor"]
+        if player_body is not None:
+            # Equip the overlay at the matching torso slot without altering the comparison.
+            context = composite(pieces + player_body["pieces"])
+            result["equipped"] = self.image(self.palette[context])
+            result["equipped_source"] = f"Rastan pair {player_body['pair_index']}"
+        if frame.get("opposite_facing_pieces"):
+            other = composite(frame["opposite_facing_pieces"])
+            result["opposite"] = self.image(self.palette[other])
+        return result
+
+    def component_groups(self, entities):
+        owners = defaultdict(set)
+        for name, entity in entities.items():
+            for tile in {tile for f in entity["frames"] for tile in f["tiles"]}:
+                owners[tile].add(name)
+        patterns = defaultdict(list)
+        for code in sorted(owners):
+            identity = min(p.tobytes() for p in flips(sprite_tile(code)))
+            patterns[identity].append(code)
+        return [{
+            "codes": [{
+                "tile": code, "owners": sorted(owners[code]),
+                "flip": next(name for name, pixels in zip(("Same", "H", "V", "H+V"), flips(sprite_tile(code)))
+                             if np.array_equal(pixels, sprite_tile(codes[0]))),
+            } for code in codes],
+            "image": self.image(self.neutral_tile(codes[0])), "reference": codes[0],
+        } for codes in patterns.values()
+            if len(codes) > 1 or len(owners[codes[0]]) > 1]
+
+    @staticmethod
+    def neutral_tile(code):
+        indexes = sprite_tile(code)
+        light = np.where(indexes, 50 + indexes * 12, 0).astype(np.uint8)
+        return np.stack((light, light, light, np.where(indexes, 255, 0).astype(np.uint8)), axis=-1)
 
 
 def packed_map(cells):
@@ -101,17 +278,55 @@ class Atlas:
         self.read_sprites()
 
     def read_sprites(self):
-        for name in load(SPRITES / "index.json")["entities"]:
-            entity = load(SPRITES / "entities" / f"{name}.json")
+        manifest = load(ROOT / "pc090oj_gameplay_workload_manifest.json")
+        names = {e["stable_id"]: e["canonical_name"] for e in manifest["objects"]}
+        index = load(SPRITES / "index.json")
+        evidence = {name: load(SPRITES / "entities" / f"{name}.json") for name in index["entities"]}
+        self.unplaced = {name: names.get(name, name) for name in index["unplaced_source_candidates"]
+                         if name not in evidence}
+        bodies = {}
+        for body in evidence["player.rastan"]["frames"]:
+            bodies.setdefault(body["torso_slot"], body)
+        self.gallery = SpriteGallery(self.sprite_data)
+        for name, entity in evidence.items():
+            if entity.get("appearance_scope") == "r3s2_reference":
+                continue
             self.entities[name] = {
+                "name": ENTITY_NAMES.get(name, names.get(name, name)),
                 "coverage": entity["frame_coverage"],
+                "conditional": name != "player.rastan" and not name.startswith("enemy.field."),
+                "records": [r for r, data in self.sprite_records.items()
+                            if name in data["decoded_frame_alternatives_by_entity"]],
                 "frames": [image for frame in entity["frames"]
-                           if (image := framed_sprite(frame, self.sprite_data))],
+                           if (image := self.gallery.frame(name, frame,
+                                                          bodies.get(frame.get("torso_slot"))
+                                                          if name.startswith("weapon.") else None))],
             }
+            assert len(self.entities[name]["frames"]) == entity["frame_count"], name
             for key in entity["used_entries_across_decoded_frames"]:
                 for record, data in self.sprite_records.items():
-                    if name in data["decoded_frame_alternatives_by_entity"]:
+                    sets = data["decoded_frame_alternatives_by_entity"].get(name, ())
+                    if any(key in keys for keys in sets):
                         self.uses["S"][key][record].add(name)
+        self.components = self.gallery.component_groups(self.entities)
+        pair = load(SPRITES / "flying_demon_pairs.json")
+        self.shared_sequences = []
+        aliases = {f["animation"]: composite(f["pieces"])
+                   for f in pair["death_frames_common_to_both_templates"]}
+        generic = evidence["effect.generic_burst"]["frames"]
+        if {f["animation"] for f in generic} == set(aliases) and all(
+            np.array_equal(composite(f["pieces"]), aliases[f["animation"]]) for f in generic
+        ):
+            self.shared_sequences.append({
+                "entity": "effect.generic_burst", "names": sorted(pair["templates"]),
+                "text": "Flying Demon types 8 and 9 use the same settled-bank death frames.",
+            })
+        self.shared_sequences.append({
+            "entity": "effect.ordinary_death",
+            "names": [name for name in evidence if name.startswith("enemy.field.")],
+            "text": "The field families share the ordinary death program. Splat (terrain-triggered burst) uses a separate sequence.",
+            "selectors": evidence["effect.ordinary_death"].get("selector_sequence", []),
+        })
 
     def value(self, key, state):
         a, b, mode8 = state
@@ -195,8 +410,17 @@ class Atlas:
         if r - 1 in self.sprite_records:
             adjacent = self.sprite_records[r - 1]
             retained_names.update(adjacent["field_families"] + adjacent["conditional_rewards"])
-        retained_keys = {k for name in retained_names
+        bat_encounter = s["bat_encounter"]
+        retained_keys = {k for name in retained_names - {"scripted.bat_leader"}
                          for keys in s["decoded_frame_alternatives_by_entity"][name] for k in keys}
+        if "scripted.bat_leader" in retained_names:
+            prior_triggers = set(bat_encounter["possible_retained_trigger_cursors"])
+            retained_keys.update(k for frame in self.entities["scripted.bat_leader"]["frames"]
+                                 if prior_triggers.intersection(frame["triggers"])
+                                 for k in frame["entries"])
+        for name, keys in s["hazards"]["retained_entries_by_entity"].items():
+            retained_names.add(name)
+            retained_keys.update(keys)
         resident = b["resident_descriptor_union"]
         seed_descriptors = b["individual_cursor_seed"]["descriptor_indexes"]
         self.collect_tiles(r, sorted(set(resident) | set(seed_descriptors)))
@@ -267,6 +491,7 @@ class Atlas:
         bounds.sort(key=lambda row: -len(row["rows"][3]))
         self.records[r] = {
             "sprite_cursor": s["schedule_live_cursor"],
+            "bat_encounter": bat_encounter,
             "opaque": not bound["allows_unoccluded_b"],
             "eligible": self.rows(eligible_a, eligible_b, self.words(eligible_keys)),
             "schedule": self.rows(self.words(backing_a), self.words(backing_b), self.words(current_keys)),
@@ -275,7 +500,7 @@ class Atlas:
             "sprite_names": sorted(s["decoded_frame_alternatives_by_entity"]),
             "schedule_names": sorted(set(s["field_families"] + s["conditional_rewards"] +
                                          s["scripted_trigger_candidates"] +
-                                         s["hazards"]["conditional_including_possible_retention"] +
+                                         s["hazards"]["conditional_current_neighborhood"] +
                                          s["effect_candidates"] +
                                          [s["player"], *s["equipment_exclusive_options"][1:]])
                                      - (retained_helpers - {name for name, info in
@@ -367,7 +592,9 @@ def main():
         print(f"Record {r}: {len(atlas.records[r]['witness'])} selectable witnesses", flush=True)
     columns = sorted(atlas.columns, key=sort_color)
     data = {"records": atlas.records, "columns": columns, "colors": {w: rgb(w) for w in columns},
-            "details": atlas.provenance(), "maps": atlas.maps, "entities": atlas.entities}
+            "details": atlas.provenance(), "maps": atlas.maps, "entities": atlas.entities,
+            "sprite_images": atlas.gallery.images, "components": atlas.components,
+            "shared_sequences": atlas.shared_sequences, "unplaced_sprites": atlas.unplaced}
     payload = json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
     OUT.mkdir(parents=True, exist_ok=True)
     atomic_write(OUT / "index.html", TEMPLATE.read_text().replace("<!-- ATLAS DATA -->", payload))

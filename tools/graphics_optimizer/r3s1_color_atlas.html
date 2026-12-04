@@ -60,15 +60,49 @@ table {border-spacing:0;font-size:12px;white-space:nowrap}
 .note.opaque {color:var(--accent)}
 .previews {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 figure {margin:0;min-width:0}
-canvas,.sprite-image {image-rendering:pixelated;background:repeating-conic-gradient(#242c31 0% 25%,#192126 0% 50%) 0 0/16px 16px}
+canvas {image-rendering:pixelated;background:repeating-conic-gradient(#242c31 0% 25%,#192126 0% 50%) 0 0/16px 16px}
 canvas {display:block;width:100%;height:auto;border:1px solid var(--rule)}
 figcaption {margin-top:3px;font-size:12px}
-.sprite-layout {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.sprite-image {display:block;min-width:64px;min-height:64px;padding:5px;object-fit:contain}
 .mono {font-family:ui-monospace,monospace}
 [hidden] {display:none!important}
 @media(max-width:930px) {.matrix-layout{grid-template-columns:minmax(0,1fr)}.inspector{max-height:260px}.grid{max-height:350px}}
 @media(max-width:620px) {:root{--rec:4.25rem;--layer:7.6rem}.previews{grid-template-columns:1fr}.grid .left{padding:0 4px}}
+#sprite-title {scroll-margin-top:16px}
+.gallery-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:12px 0;background:var(--rule);border:1px solid var(--rule)}
+.gallery-stats div {padding:9px 12px;background:var(--panel);font-size:12px;color:var(--muted)}
+.gallery-stats strong {display:block;font:650 24px/1.2 ui-monospace,monospace}
+.gallery-toggle {display:flex;align-items:center;gap:5px;min-height:36px}
+.gallery-toggle input {accent-color:var(--accent)}
+.gallery-panel {border-top:1px solid var(--rule);padding:9px 0}
+.gallery-panel>summary,.aliases summary {cursor:pointer;color:var(--accent)}
+.gallery-panel p {margin:6px 0}
+.entity-sheet {border-top:1px solid var(--rule);padding-top:10px;scroll-margin-top:12px}
+.entity-sheet h3 {font-size:18px;margin-bottom:2px}
+.entity-sheet h4 {margin:12px 0 6px;font-size:13px;color:var(--muted)}
+.entity-links {display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 15px;font-size:12px}
+.gallery a {color:var(--accent)}
+.contacts {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,204px),1fr));gap:8px}
+.frame-card {min-width:0;border:1px solid var(--rule);background:var(--panel);font-size:12px;border-radius:4px;scroll-margin-top:10px}
+.frame-card:target {outline:2px solid var(--accent)}
+.frame-stage {display:flex;align-items:center;justify-content:safe center;flex-wrap:wrap;gap:7px;min-height:138px;padding:5px;overflow:auto;
+  background:repeating-conic-gradient(#272e32 0% 25%,#1b2226 0% 50%) 0 0/16px 16px}
+.frame-stage img {display:block;image-rendering:pixelated;flex:none}
+.frame-meta {display:grid;gap:3px;padding:6px 8px;overflow-wrap:anywhere}
+.frame-meta .selector {color:var(--ink);font-weight:650}
+.frame-flags {display:flex;flex-wrap:wrap;gap:4px}
+.frame-flags span {padding:1px 4px;border-radius:2px;font-size:10px;color:var(--ink);background:#3a3528}
+.frame-flags .palette-flag {background:#2c3c4f}
+.frame-flags .mirror-flag {background:#46354d}
+.frame-flags .component-flag {background:#273e37}
+.aliases {font-size:11px}
+.aliases ul,.shared-list {margin:4px 0;padding-left:18px}
+.variants {display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.variants>* {flex:0 0 175px}
+.variant-strip {margin:10px 0;border-bottom:1px solid var(--rule)}
+.pattern-cards {display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.pattern-card {display:flex;align-items:start;gap:8px;padding:6px;border:1px solid var(--rule);font-size:12px;overflow-wrap:anywhere}
+.pattern-card .frame-stage {min-height:0}
+@media(max-width:620px) {.gallery-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.contacts{grid-template-columns:repeat(auto-fill,minmax(min(100%,174px),1fr))}}
 </style>
 </head>
 <body>
@@ -78,7 +112,7 @@ figcaption {margin-top:3px;font-size:12px}
   <p>Original arcade evidence · Backing records 46–61 · Genesis CRAM columns</p>
 </header>
 <section aria-labelledby="matrix-title">
-  <h2 id="matrix-title">Aligned color matrix</h2>
+  <h2 id="matrix-title">Unique Genesis 9-bit colors</h2>
   <div class="controls">
     <label>Dataset <select id="view">
       <option value="eligible">All eligible colors</option>
@@ -95,7 +129,7 @@ figcaption {margin-top:3px;font-size:12px}
   <p class="note" id="scope"></p>
   <div class="matrix-layout">
     <div class="grid" id="grid" tabindex="0" role="region" aria-label="Color matrix. Scroll horizontally to see all CRAM columns.">
-      <table aria-label="Fixed Genesis CRAM columns by backing record and layer">
+      <table aria-label="Unique Genesis 9-bit colors by backing record and layer">
         <thead id="matrix-head"></thead>
         <tbody id="matrix-body"></tbody>
       </table>
@@ -118,16 +152,37 @@ figcaption {margin-top:3px;font-size:12px}
     <figure><canvas id="image-ab" role="img" aria-label="Original arcade combined terrain"></canvas><figcaption>Combined terrain · A over B</figcaption></figure>
   </div>
 </section>
-<section aria-labelledby="sprite-title">
-  <h2 id="sprite-title">Decoded arcade sprite frames</h2>
+<section class="gallery" aria-labelledby="sprite-title">
+  <h2 id="sprite-title">Arcade sprite gallery</h2>
   <div class="controls">
-    <label>Eligible entity <select id="entity"></select></label>
-    <label>Decoded frame <select id="frame"></select></label>
+    <label>Gallery scope <select id="gallery-scope">
+      <option value="record">Selected backing record</option>
+      <option value="all">Entire R3-S1 audit</option>
+    </select></label>
+    <label id="gallery-record-field">Backing record <select id="gallery-record"></select></label>
+    <label class="gallery-toggle"><input id="unique-frames" type="checkbox"> Unique rendered frames only</label>
+    <label class="gallery-toggle"><input id="equipped-frames" type="checkbox"> Show matched weapon-in-hand previews</label>
   </div>
-  <figure class="sprite-layout">
-    <img id="sprite" class="sprite-image" alt="Selected decoded sprite composite">
-    <figcaption id="sprite-info"></figcaption>
-  </figure>
+  <p class="note" id="gallery-scope-note"></p>
+  <div class="gallery-stats" id="gallery-stats" aria-live="polite"></div>
+  <p class="note">Exact frame comparisons use assembled visible pixels. Shared physical patterns count tile codes used by multiple entities. Weapon-in-hand previews are excluded from duplicate counts.</p>
+  <p class="note">The orange swinging rope poses are recognizable gameplay artwork. Marker $6C is source-backed and its gameplay appearance remains unidentified. Generic retirement previews show conditional sprite writes with unverified on-screen visibility. Their colors remain in the conservative audit. The paired $6D actor's superseded $91 selector has no preview.</p>
+  <details class="gallery-panel" id="palette-variants">
+    <summary>Indexed graphics with different rendered palettes <span id="variant-count"></span></summary>
+    <div id="variant-groups"></div>
+  </details>
+  <details class="gallery-panel" id="shared-components">
+    <summary>Shared and mirrored component patterns <span id="component-count"></span></summary>
+    <p>Tile codes identify physical PC090OJ patterns. H, V and H+V indicate the exact hardware flip relative to the displayed reference pattern.</p>
+    <div class="pattern-cards" id="pattern-groups"></div>
+  </details>
+  <div id="shared-sequences"></div>
+  <details class="gallery-panel" id="unplaced-sprites" hidden>
+    <summary>Unplaced source candidates without decoded frames</summary>
+    <ul class="shared-list" id="unplaced-list"></ul>
+  </details>
+  <nav class="entity-links" id="entity-links" aria-label="Jump to entity"></nav>
+  <div id="entity-sheets"></div>
 </section>
 </main>
 <script type="application/json" id="atlas-data"><!-- ATLAS DATA --></script>
@@ -137,7 +192,7 @@ const data = JSON.parse(document.getElementById("atlas-data").textContent);
 const byId = id => document.getElementById(id);
 const record = byId("record"), view = byId("view"), witness = byId("witness");
 const player = byId("player"), bound = byId("bound"), geometry = byId("geometry");
-const entity = byId("entity"), frame = byId("frame");
+const galleryScope = byId("gallery-scope");
 const grid = byId("grid"), body = byId("matrix-body"), inspector = byId("inspector");
 const url = new URLSearchParams(location.search);
 const choices = Object.fromEntries(Object.keys(data.records).map(r => [r, {witness:0, bound:0, player:-1}]));
@@ -218,12 +273,7 @@ function renderControls() {
   byId("player-control").hidden = stateView() !== "witness" || !alternatives.length;
   options(player, [[-1, "Occupancy unresolved"], ...alternatives.map((p,i) =>
     [i, `${p.choice} · torso ${p.torso}`])], opt.player);
-  const previous = entity.value;
-  const names = stateView() === "retained" ? d.retained_names :
-    stateView() === "schedule" ? d.schedule_names : d.sprite_names;
-  options(entity, names.filter(name => data.entities[name]?.frames.length).map(n => [n,n]), previous);
-  if (!entity.value && entity.options.length) entity.selectedIndex = 0;
-  renderSpriteOptions();
+
 }
 function renderDetails(word) {
   chosenColor = word;
@@ -285,22 +335,164 @@ async function renderPreviews() {
     ctx.putImageData(image,0,0);
   }
 }
-function renderSpriteOptions() {
-  const item = data.entities[entity.value];
-  options(frame, (item?.frames || []).map((f,i) => [i, `Frame ${i+1}${f.selector == null ? "" : " · selector " + hexTile(f.selector)}${f.phase == null ? "" : " · phase " + f.phase}${f.note ? " · " + f.note : ""}`]), 0);
-  renderSprite();
+function escapeHTML(value) {
+  return String(value).replaceAll("&","&amp;").replaceAll("<","&lt;")
+    .replaceAll(">","&gt;").replaceAll('"',"&quot;");
 }
-function renderSprite() {
-  const item = data.entities[entity.value], sprite = byId("sprite");
-  const f = item?.frames[Number(frame.value)];
-  sprite.hidden = !f;
-  if (f) {
-    sprite.src = f.src;
-    sprite.width = f.size[0] * 2;
-    sprite.height = f.size[1] * 2;
-    sprite.alt = entity.value + " arcade composite";
+function grouped(items, key) {
+  const result = new Map();
+  for (const item of items) {
+    const id = key(item);
+    if (!result.has(id)) result.set(id, []);
+    result.get(id).push(item);
   }
-  byId("sprite-info").textContent = f ? item.coverage.replaceAll("_"," ") + " · settled arcade palette" : "No decoded sprite frame in this selection.";
+  return result;
+}
+function galleryImage(id, description) {
+  const image = data.sprite_images[id];
+  return '<img loading="lazy" src="' + image.src + '" width="' + image.size[0] * 2 +
+    '" height="' + image.size[1] * 2 + '" alt="' + escapeHTML(description) + '">';
+}
+function entityLink(name) {
+  return '<a href="#sheet-' + name + '">' + escapeHTML(data.entities[name].name) + "</a>";
+}
+function frameAliases(list) {
+  if (list.length < 2) return "";
+  const sequences = grouped(list, f => f.name + " · " + f.sequence);
+  return '<details class="aliases"><summary>' + list.length +
+    ' source alternatives</summary><ul>' + [...sequences].map(([label, frames]) =>
+      '<li><strong>' + escapeHTML(label) + "</strong> · " +
+      frames.map(f => escapeHTML(f.label + " [" + f.banks.map(hexTile).join("/") + "]" +
+        (f.roles ? " · " + f.roles : ""))).join(", ") + "</li>"
+    ).join("") + '</ul></details>';
+}
+function galleryFrames() {
+  const all = galleryScope.value === "all";
+  const d = selected();
+  const pool = all ? Object.keys(data.entities) : d.sprite_names;
+  const priority = ["player.", "weapon.", "enemy.", "scripted.", "reward.", "hazard.", "effect."];
+  const rank = name => priority.findIndex(prefix => name.startsWith(prefix));
+  const names = pool.filter(name => data.entities[name]?.frames.length).sort((a,b) =>
+    rank(a) - rank(b) || data.entities[a].name.localeCompare(data.entities[b].name));
+  const active = new Set(names);
+  const batTriggers = new Set([...d.bat_encounter.current_trigger_cursors,
+    ...d.bat_encounter.possible_retained_trigger_cursors]);
+  const frames = names.flatMap(id => data.entities[id].frames.flatMap((f,i) =>
+    (all || ((!f.triggers || f.triggers.some(cursor => batTriggers.has(cursor))) &&
+      (!f.candidate_hazard_cursors || (f.candidate_hazard_cursors[0] <= d.sprite_cursor &&
+        d.sprite_cursor <= (f.retained_through_live_cursor ?? Infinity)))))
+      ? [{...f, id, name: data.entities[id].name, anchor: "sprite-" + id + "-" + i}]
+      : []));
+  const rendered = grouped(frames, f => f.render);
+  const indexed = grouped(frames, f => f.indexed);
+  const mirrored = new Set([...grouped(frames, f => f.mirror)]
+    .filter(([, list]) => new Set(list.map(f => f.indexed)).size > 1).map(([key]) => key));
+  const palettes = [...indexed].filter(([, list]) =>
+    new Set(list.map(f => f.palette)).size > 1 && new Set(list.map(f => f.render)).size > 1);
+  const paletteKeys = new Set(palettes.map(([key]) => key));
+  const physical = new Set();
+  const differentCodes = [];
+  const components = data.components.flatMap(group => {
+    const codes = group.codes.map(c => ({...c, owners: c.owners.filter(n => active.has(n))}))
+      .filter(c => c.owners.length);
+    for (const c of codes) {
+      if (c.owners.length > 1) physical.add(c.tile);
+    }
+    if (codes.length > 1) differentCodes.push(...codes.map(c => c.tile));
+    return codes.length > 1 || codes.some(c => c.owners.length > 1) ? [{...group, codes}] : [];
+  });
+  const reused = new Set([...physical, ...differentCodes]);
+  return {all, d, names, active, frames, rendered, indexed, mirrored, palettes, paletteKeys, physical, components, reused};
+}
+function frameCard(frame, model, compare = false) {
+  const unique = byId("unique-frames").checked;
+  const equipped = byId("equipped-frames").checked && frame.equipped !== undefined && !compare;
+  const repeats = model.rendered.get(frame.render);
+  const badge = (name, label) => '<span class="' + name + '">' + label + '</span>';
+  const flags = compare ? "" :
+    (repeats.length > 1 ? badge("", "Exact repeat ×" + repeats.length) : "") +
+    (model.paletteKeys.has(frame.indexed) ? badge("palette-flag", "Palette variant") : "") +
+    (model.mirrored.has(frame.mirror) || frame.opposite !== undefined ? badge("mirror-flag", "Mirrored graphics") : "") +
+    (frame.tiles.some(code => model.reused.has(code)) ? badge("component-flag", "Shared component") : "");
+  const img = equipped ? frame.equipped : frame.render;
+  return '<figure class="frame-card"' + (compare ? "" : ' id="' + frame.anchor + '"') + '><div class="frame-stage">' +
+    galleryImage(img, frame.name + " " + frame.label) +
+    (!compare && frame.opposite !== undefined ? galleryImage(frame.opposite, "Saved opposite-facing pose") : "") +
+    '</div><figcaption class="frame-meta"><span class="selector">' +
+    (compare ? escapeHTML(frame.name) + " · " : "") + escapeHTML(frame.label) + '</span>' +
+    '<span>Source bank ' + frame.banks.map(hexTile).join(" / ") + '</span>' +
+    (equipped ? '<span>Weapon-in-hand preview · ' + frame.equipped_source + '</span>' : "") +
+    (!compare && frame.opposite !== undefined ? '<span>Both saved facings</span>' : "") +
+    (frame.roles ? '<span>' + escapeHTML(frame.roles) + '</span>' : "") +
+    (flags ? '<span class="frame-flags">' + flags + '</span>' : "") +
+    (unique && !compare ? frameAliases(repeats) : "") + '</figcaption></figure>';
+}
+function renderPaletteVariants(model) {
+  byId("variant-count").textContent = "· " + model.palettes.length + " groups";
+  const groups = byId("variant-groups");
+  groups.innerHTML = model.palettes.map(([, frames]) => {
+    const choices = [...grouped(frames, f => f.render).values()].map(group => group[0]);
+    return '<div class="variant-strip"><p>' + choices.length +
+      ' rendered variants · same indexed pixels</p><div class="variants">' +
+      choices.map(f => frameCard(f, model, true)).join("") + '</div></div>';
+  }).join("") || "<p>No palette variants in this scope.</p>";
+}
+function renderComponentGroups(model) {
+  byId("component-count").textContent = "· " + model.components.length + " groups";
+  byId("pattern-groups").innerHTML = model.components.map(group =>
+    '<div class="pattern-card"><div class="frame-stage">' + galleryImage(group.image, "Reference pattern") +
+    '</div><div><p>Reference ' + hexTile(group.reference) + '</p>' + group.codes.map(c =>
+      '<p><strong>' + hexTile(c.tile) + '</strong> · ' + c.flip + ' · ' +
+      c.owners.map(entityLink).join(", ") + '</p>').join("") + '</div></div>'
+  ).join("") || "<p>No shared component patterns in this scope.</p>";
+}
+function renderGallery() {
+  const model = galleryFrames(), unique = byId("unique-frames").checked;
+  const representatives = new Map([...model.rendered].map(([id,list]) => [id,list[0]]));
+  const byEntity = grouped(model.frames, f => f.id);
+  byId("gallery-record-field").hidden = model.all;
+  byId("gallery-record").value = record.value;
+  const unplaced = Object.values(data.unplaced_sprites);
+  byId("unplaced-sprites").hidden = !model.all || !unplaced.length;
+  byId("unplaced-list").innerHTML = unplaced.map(name => '<li>' + escapeHTML(name) + '</li>').join("");
+  byId("gallery-scope-note").textContent = model.all
+    ? "All decoded R3-S1 alternatives. Some appearances and frame sequences remain conditional or partial."
+    : "Backing record " + record.value + " · sprite schedule live cursor " + model.d.sprite_cursor +
+      " · includes possible retained actors and conditional events.";
+  byId("gallery-stats").innerHTML = [
+    [model.frames.length, "Original decoded frames"],
+    [model.indexed.size, "Unique indexed frames"],
+    [model.rendered.size, "Unique rendered frames"],
+    [model.physical.size, "Shared physical patterns"]
+  ].map(([n,label]) => '<div><strong>' + n + '</strong>' + label + '</div>').join("");
+  byId("entity-links").innerHTML = model.names.map(entityLink).join("");
+  byId("shared-sequences").innerHTML = '<ul class="shared-list">' + data.shared_sequences
+    .filter(item => model.active.has(item.entity) && item.names.some(name => model.active.has(name)))
+    .map(item => '<li>' + entityLink(item.entity) + " · " + escapeHTML(item.text) +
+      (item.selectors ? ' Selector order ' + item.selectors.map(hexTile).join(" → ") + "." : "") + '</li>').join("") +
+    '</ul>';
+  byId("entity-sheets").innerHTML = model.names.map(id => {
+    const item = data.entities[id], frames = byEntity.get(id);
+    const cards = unique ? frames.filter(f => representatives.get(f.render) === f) : frames;
+    const origin = !item.records.length ? "Appearance unresolved in the record workloads" :
+      item.conditional ? "Conditional appearance" : "Scheduled or player";
+    const placement = model.all && item.records.length ? " · audited eligible records " + item.records.join(", ") :
+      !model.all && model.d.retained_names.includes(id) && !model.d.schedule_names.includes(id)
+        ? " · possible retained actor" : "";
+    const coverage = item.coverage.startsWith("partial") ? " · partial frame coverage" : "";
+    const external = unique ? frames.filter(f => representatives.get(f.render).id !== id) : [];
+    const references = [...grouped(external, f => representatives.get(f.render).anchor)].map(([anchor, matches]) =>
+      '<a href="#' + anchor + '">' + matches.map(f => escapeHTML(f.label)).join(", ") + ' → ' +
+      escapeHTML(representatives.get(matches[0].render).name) + '</a>');
+    return '<section class="entity-sheet" id="sheet-' + id + '"><h3>' + escapeHTML(item.name) + '</h3>' +
+      '<p>' + frames.length + ' alternatives · ' + origin + placement + coverage + '</p>' +
+      [...grouped(cards, f => f.sequence)].map(([sequence, list]) => '<h4>' + escapeHTML(sequence) + '</h4>' +
+        '<div class="contacts">' + list.map(f => frameCard(f, model)).join("") + '</div>').join("") +
+      (references.length ? '<p class="entity-links">Selectors pictured under ' + references.join(" · ") + '</p>' : "") +
+      '</section>';
+  }).join("");
+  renderPaletteVariants(model);
+  renderComponentGroups(model);
 }
 function refresh(move = false) {
   renderControls();
@@ -309,6 +501,7 @@ function refresh(move = false) {
   renderPreviews().catch(error => { byId("pose").textContent = error.message; throw error; });
 }
 options(record, Object.keys(data.records).map(r => [r,r]), data.records[url.get("record")] ? url.get("record") : 54);
+options(byId("gallery-record"), Object.keys(data.records).map(r => [r,r]), record.value);
 if (Object.hasOwn(scopes, url.get("view"))) view.value = url.get("view");
 if (url.get("geometry") === "backing") geometry.value = "backing";
 const startupWitness = Number(url.get("witness"));
@@ -316,7 +509,7 @@ if (Number.isInteger(startupWitness) && selected().witness[startupWitness]) choi
 const startupColor = Number(url.get("color"));
 chosenColor = url.has("color") && data.columns.includes(startupColor) ? startupColor : selectedCase().rows[0][0];
 view.addEventListener("change", () => refresh());
-record.addEventListener("change", () => refresh(true));
+record.addEventListener("change", () => { refresh(true); renderGallery(); });
 witness.addEventListener("change", () => {
   choices[record.value].witness = Number(witness.value);
   choices[record.value].player = -1;
@@ -328,8 +521,14 @@ geometry.addEventListener("change", () => {
   byId("witness-control").hidden = stateView() !== "witness" && geometry.value !== "witness";
   renderPreviews();
 });
-entity.addEventListener("change", renderSpriteOptions);
-frame.addEventListener("change", renderSprite);
+galleryScope.addEventListener("change", renderGallery);
+byId("gallery-record").addEventListener("change", event => {
+  record.value = event.target.value;
+  refresh(true);
+  renderGallery();
+});
+byId("unique-frames").addEventListener("change", renderGallery);
+byId("equipped-frames").addEventListener("change", renderGallery);
 grid.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (button?.dataset.color) {
@@ -338,13 +537,14 @@ grid.addEventListener("click", event => {
   } else if (button?.dataset.record) {
     record.value = button.dataset.record;
     refresh();
+    renderGallery();
   }
 });
 refresh(true);
-if ([...entity.options].some(option => option.value === url.get("entity"))) {
-  entity.value = url.get("entity");
-  renderSpriteOptions();
-}
+if (url.get("gallery") === "all") galleryScope.value = "all";
+if (url.get("unique") === "1") byId("unique-frames").checked = true;
+renderGallery();
+if (url.get("compare") === "palette") byId("palette-variants").open = true;
 </script>
 </body>
 </html>

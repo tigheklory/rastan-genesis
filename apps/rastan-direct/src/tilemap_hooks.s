@@ -364,9 +364,37 @@ genesistan_hook_tilemap_plane_a_selector0_native:
 
     tst.b   plane_a_initial_ring_rebuild_active
     bne.s   .Lplane_a_sel0_strip_transition_done
+    tst.w   0x10AA(%a5)
+    bne.s   .Lplane_a_sel0_strip_transition_done
+    /* The post-fill redraw owns the completed record. If its graphics
+     * install left that record active, synchronize the incoming vocabulary
+     * at the first entering strip, before the descriptor group rolls over. */
+    move.w  0x013E(%a5), %d0
+    cmp.w   fg_boundary_active_record, %d0
+    beq.s   .Lplane_a_sel0_strip_step
+    bsr     fg_boundary_install
+.Lplane_a_sel0_strip_step:
+    move.w  0(%sp), %d0
     bsr     fg_boundary_transition_step
 .Lplane_a_sel0_strip_transition_done:
 
+    /* The retained descriptor cursor owns gameplay collision during both
+     * a scene fill and a streamed strip. The graphics package owner is
+     * independent and may still describe the previous presentation. */
+    moveq   #0, %d0
+    move.w  0x013E(%a5), %d0
+    cmpi.w  #FG_SEL0_STRIP_RECORDS, %d0
+    bhs.s   .Lplane_a_sel0_strip_camera
+    mulu.w  #12, %d0
+    lea     genesistan_plane_a_sel0_strip_metadata, %a0
+    moveq   #0, %d6
+    move.w  6(%a0,%d0.w), %d6
+    cmpi.w  #0xFFFF, %d6
+    beq.s   .Lplane_a_sel0_strip_camera
+    move.w  0(%sp), %d0
+    bsr     .Lplane_a_sel0_publish_collision
+
+.Lplane_a_sel0_strip_camera:
     move.w  ARCADE_PC080SN_SCROLL_Y_FG_OFFSET(%a5), %d0
     neg.w   %d0
     addq.w  #8, %d0
@@ -389,7 +417,6 @@ genesistan_hook_tilemap_plane_a_selector0_native:
     move.w  (%a0)+, %d3                 /* stable visual map ID */
     move.w  (%a0)+, %d4                 /* alternate package */
     move.w  (%a0)+, %d5                 /* alternate visual map ID */
-    move.w  (%a0)+, %d6                 /* compressed collision map ID */
     cmpi.w  #0xFFFF, %d3
     beq     .Lplane_a_sel0_strip_done
     cmpi.w  #0xFFFF, %d5
@@ -439,26 +466,6 @@ genesistan_hook_tilemap_plane_a_selector0_native:
 .Lplane_a_sel0_strip_visual_source_ready:
     dbra    %d7, .Lplane_a_sel0_strip_visual_loop
 
-    /* collision ID[(compressed record*64)+column] -> complete logical ring */
-    lsl.w   #6, %d6
-    add.w   0(%sp), %d6
-    add.w   %d6, %d6
-    lea     genesistan_plane_a_sel0_collision_column_ids, %a0
-    moveq   #0, %d4
-    move.w  0(%a0,%d6.w), %d4
-    lsl.l   #7, %d4
-    lea     genesistan_plane_a_sel0_collision_column_pool, %a1
-    lea     0(%a1,%d4.l), %a1
-    movea.l #ARCADE_COLLISION_MAP_BASE, %a6
-    move.w  0(%sp), %d0
-    add.w   %d0, %d0
-    adda.w  %d0, %a6
-    moveq   #63, %d7
-.Lplane_a_sel0_strip_collision_loop:
-    move.w  (%a1)+, (%a6)
-    adda.w  #128, %a6
-    dbra    %d7, .Lplane_a_sel0_strip_collision_loop
-
     move.w  0(%sp), %d0
     lea     fg_col_dirty, %a0
     cmpi.w  #32, %d0
@@ -492,6 +499,27 @@ genesistan_hook_tilemap_plane_a_selector0_native:
 .Lplane_a_sel0_strip_done:
     adda.w  #8, %sp
     movem.l (%sp)+, %d0-%d7/%a0-%a6
+    rts
+
+/* D6 = compressed gameplay collision record, D0.W = logical column. */
+.Lplane_a_sel0_publish_collision:
+    lsl.w   #6, %d6
+    add.w   %d0, %d6
+    add.w   %d6, %d6
+    lea     genesistan_plane_a_sel0_collision_column_ids, %a0
+    moveq   #0, %d4
+    move.w  0(%a0,%d6.w), %d4
+    lsl.l   #7, %d4
+    lea     genesistan_plane_a_sel0_collision_column_pool, %a1
+    lea     0(%a1,%d4.l), %a1
+    movea.l #ARCADE_COLLISION_MAP_BASE, %a6
+    add.w   %d0, %d0
+    adda.w  %d0, %a6
+    moveq   #63, %d7
+.Lplane_a_sel0_strip_collision_loop:
+    move.w  (%a1)+, (%a6)
+    adda.w  #128, %a6
+    dbra    %d7, .Lplane_a_sel0_strip_collision_loop
     rts
 .else
 genesistan_hook_tilemap_plane_a_selector0_native:

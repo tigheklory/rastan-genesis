@@ -1,0 +1,170 @@
+{
+  "fire_active_0": {
+    "flame_pixels": 2816,
+    "held_after_row": null,
+    "left": "original arcade",
+    "pose": {
+      "a_publications": 491,
+      "a_scroll": [
+        4080,
+        192
+      ],
+      "b_publications": 246,
+      "b_scroll": [
+        2040,
+        192
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 3,
+      "live_cursor": 54,
+      "seed_cursor": 46
+    },
+    "right": "Genesis candidate",
+    "scale": 2,
+    "source_state": "active_0"
+  },
+  "fire_active_1": {
+    "flame_pixels": 2816,
+    "held_after_row": null,
+    "left": "original arcade",
+    "pose": {
+      "a_publications": 491,
+      "a_scroll": [
+        4080,
+        192
+      ],
+      "b_publications": 246,
+      "b_scroll": [
+        2040,
+        192
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 3,
+      "live_cursor": 54,
+      "seed_cursor": 46
+    },
+    "right": "Genesis candidate",
+    "scale": 2,
+    "source_state": "active_1"
+  },
+  "fire_active_2": {
+    "flame_pixels": 2816,
+    "held_after_row": null,
+    "left": "original arcade",
+    "pose": {
+      "a_publications": 491,
+      "a_scroll": [
+        4080,
+        192
+      ],
+      "b_publications": 246,
+      "b_scroll": [
+        2040,
+        192
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 3,
+      "live_cursor": 54,
+      "seed_cursor": 46
+    },
+    "right": "Genesis candidate",
+    "scale": 2,
+    "source_state": "active_2"
+  },
+  "fire_held_1": {
+    "flame_pixels": 2816,
+    "held_after_row": 1,
+    "left": "original arcade",
+    "pose": {
+      "a_publications": 491,
+      "a_scroll": [
+        4080,
+        192
+      ],
+      "b_publications": 246,
+      "b_scroll": [
+        2040,
+        192
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 3,
+      "live_cursor": 54,
+      "seed_cursor": 46
+    },
+    "right": "Genesis candidate",
+    "scale": 2,
+    "source_state": "active_1"
+  },
+  "fire_initializer": {
+    "flame_pixels": 2816,
+    "held_after_row": null,
+    "left": "original arcade",
+    "pose": {
+      "a_publications": 491,
+      "a_scroll": [
+        4080,
+        192
+      ],
+      "b_publications": 246,
+      "b_scroll": [
+        2040,
+        192
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 3,
+      "live_cursor": 54,
+      "seed_cursor": 46
+    },
+    "right": "Genesis candidate",
+    "scale": 2,
+    "source_state": "initializer"
+  },
+  "first_fire": {
+    "flame_pixels": 88,
+    "held_after_row": null,
+    "left": "original arcade",
+    "pose": {
+      "a_publications": 471,
+      "a_scroll": [
+        3921,
+        192
+      ],
+      "b_publications": 236,
+      "b_scroll": [
+        1960,
+        192
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 3,
+      "live_cursor": 54,
+      "seed_cursor": 46
+    },
+    "right": "Genesis candidate",
+    "scale": 2,
+    "source_state": "initializer"
+  },
+  "prefire": {
+    "flame_pixels": 0,
+    "held_after_row": null,
+    "left": "original arcade",
+    "pose": {
+      "a_publications": 471,
+      "a_scroll": [
+        3920,
+        192
+      ],
+      "b_publications": 236,
+      "b_scroll": [
+        1960,
+        192
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 3,
+      "live_cursor": 54,
+      "seed_cursor": 46
+    },
+    "right": "Genesis candidate",
+    "scale": 2,
+    "source_state": "initializer"
+  }
+}

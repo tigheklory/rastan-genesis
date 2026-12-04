@@ -182,3 +182,102 @@ The seven scheduled families have 92 live alternatives and 28 conditional terrai
 ## NEXT ACTION — after 0201
 
 Continue at the remaining scripted hazard producer `$04AF1A`. Start from the cursor-56 gate already documented at `$041752/$041774`, follow the installed `$0224/$09EA` actor updates through `$040BAA` and `$03D054`, then decode the selected source components and any directly spawned child phases. The family-3 later movement phases are conditional on retention of the attack direction; the audit includes their full selector color set. Natural-start mode-8 eligibility, other scripted hazards, bat/type-13 closure, equipment timing, cross-segment actor survival and CRAM packing remain open.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0204
+
+Tighe's 0203 visual review failed the displayed Large Bat, Small Bat, type-12 leader and initial Chimera alternatives. Begin with constructor-to-SAT provenance for the bat pool and retain the 0201 hazard handoff.
+
+### NEXT ACTION
+
+Resolve record types 10–12 at the fixed-pool publisher, then check Chimera materialization and initial selector visibility.
+
+### 0204 bat selector and pickup checkpoint
+
+The R3 bat gates at live 48, 52, 56 and 60 clear the fixed type-12 slot and call `$045B18`. The constructors place Large Bat in A5+`$06C8`, the type-12 object in `$0708`, and Small Bat in `$09C8`. They load table `$045592` via `$04543E` and start in state 3. States 4–9 use the fixed-record dispatcher `$042102/$04213A → $042838`. The field-family tables at `$047140/$0473B8` previously applied to these records are a different dispatch.
+
+The live selector table at `$042A2C` contains offsets 0, 1, 2, 1. Large Bat uses base `$03F6`, selectors `$B6–$B8` and clock bits 3–4. Small Bat uses base `$0268`, selectors `$B9–$BB` and clock bits 2–3. Both use compositor 0 and embedded bank `$3E`. Their initial selectors remain legitimate because the fixed-slot publisher uses activity and the constructor seeds those same selectors before the live branch. Large Bat has four SAT entries in `$041DF6`; Small Bat has one in `$041E84`.
+
+Type 12 has base `$050B`, compositor 0 and four-entry publication through `$041DF6`. Its weapon silhouettes agree with the arcade semantics. `$045CE0` adds the gate's offset to `$BC`. `$042A46` adds the same offset to the live clock sequence. Contact at `$044AFE → $04495A` produces an equipment event, and `$054B28` sends it to the Fire Sword, Axe or Hammer grant. It has a visible pickup role. Live 48 and 60 select Axe offsets 3–5; live 52 selects Hammer offsets 6–8; live 56 selects Fire Sword offsets 0–2. Its embedded bank `$33` never uses pulse pen 3. The preexisting one-frame `$A8` death case for types 10–12 is valid because the route increments the phase twice per gated update.
+
+### NEXT ACTION
+
+Persist the fixed-pool selector slices and regenerate the bat and pickup entities. Finish the Chimera `$23` state-0 visibility proof and verify contact sheets.
+
+### 0204 Chimera materialization checkpoint
+
+`$04544E` seeds `$23` while the ordinary field actor is parked in state zero. The field SAT path at `$041E38` parks the entire slot during that state. On a floor match, `$04131A` sets the nonzero state and `$041332` immediately enters `$040BAA` in the same update. State changes at `$040A06` can select a ground branch, which also writes a live selector in that dispatch. In the initial airborne path, `$0473D4` seeds +`$0A` to 8, and `$0474F8` advances the counter and selects table index 1, yielding `$52`. No live Chimera selector branch returns `$23`. The audit now requires a live route for every ordinary field frame. The other field templates' initial numbers remain represented where a live branch independently emits them.
+
+Durable C is saved at `$0429F0/$045CE0/$041DF6/$04131A`. The analyzer has saved three Large Bat alternatives, three Small Bat alternatives, nine pickup alternatives and the 18 remaining Chimera alternatives. It exports the actual type-12 variant candidates per record.
+
+### 0204 regenerated audit and visual verification
+
+The decoder now uses the fixed-slot compositor mode, ROM graphics bases and SAT piece limits for both bats and the type-12 pickup. It preserves the two facing variants and the phase that revisits the middle animation selector. The pickup occupies one slot with one weapon variant at a time. Possible retention across later record boundaries remains conditional. The gallery calls the bank-retaining `$9D–$A0` sequence **Splat (terrain-triggered burst)**. The shared ordinary bank-`$30` death sequence stays separate.
+
+| Audit metric | 0203 | 0204 |
+|---|---:|---:|
+| Decoded frame alternatives | 534 | 511 |
+| Exact indexed composites | 295 | 271 |
+| Exact rendered composites | 326 | 302 |
+| Shared physical pattern codes | 89 | 42 |
+| Unique Genesis 9-bit color columns | 162 | 160 |
+| Record 47 eligible / current-schedule sprite colors | 60 / 59 | 41 / 40 |
+| Record 60 eligible / current-schedule sprite colors | 97 / 55 | 94 / 55 |
+
+CRAM words `$06CE` and `$0CA2` lose their last references after correcting the decoded graphics. All sixteen record workloads were regenerated. Matched terrain witnesses retain the prior terrain data. Simultaneous sprite occupancy is still partial.
+
+Visually inspected the Chrome captures for all six live bat poses, the nine type-12 weapon-pickup previews, the 18 Chimera alternatives, and the Splat sequence. The Chrome checks verified the record-specific gallery contents, the new deduplication totals, and swatch alignment and counts for 320 matrix rows across five dataset views. The offline analyzer and atlas generator reproduced the saved outputs byte-for-byte with different Python hash seeds. The new C slices and the updated constructor passed strict syntax checks, and refreshed coverage passed its guard. Verification used original ROM and static source evidence plus the rendered atlas.
+
+- [Updated Color Atlas](../../analysis/graphics_optimizer/r3s1_color_atlas/index.html)
+- [Chrome bat and weapon pickup contact sheets](../../analysis/graphics_optimizer/r3s1_color_atlas/corrected-bat-contact-sheets.png)
+- [Chrome Chimera contact sheet](../../analysis/graphics_optimizer/r3s1_color_atlas/corrected-chimera-contact-sheet.png)
+- [Sprite audit index](../../analysis/graphics_optimizer/r3s1_pc090oj_color_audit/index.json) and [coverage inventory](../../analysis/decompilation/c/function_coverage.csv)
+
+Run `python3 tools/graphics_optimizer/audit_r3s1_pc090oj.py` followed by `python3 tools/graphics_optimizer/build_r3s1_color_atlas.py` to regenerate the results.
+
+### NEXT ACTION — after 0204
+
+Resume the 0201 scripted hazard handoff at live cursor 56. Start at `$041752/$041774 → $04AF1A`, follow the installed `$0224/$09EA` actor updates through `$040BAA` and `$03D054`, then decode the selected components and directly spawned child phases. Type 13, natural-start mode 8, equipment timing, broader actor retention and full CRAM packing remain separate open work.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0207
+
+### NEXT ACTION
+
+Follow the cursor-56 gate through `$04AF1A`, then match live state dispatch to the sprite publishers before adding any frame alternatives. Preserve the 0204 corpus.
+
+### 0207 cursor-56 source checkpoint
+
+`$041752` runs after matching `$6E` at live 56. It clears or kills a four-slot range via `$043F52`, then arms A5+`$0288`. Phase 1 of `$04AF1A` waits for group 11. Phase 2 clears and installs `$0224/$54` at `$0348` and `$09EA/$6F` at `$03C8`. Phase 3 waits on that slot's state byte, then clears and installs `$09EA/$70` at `$0408` and `$0224/$55` at `$0388`. Installed hunters are state 0, so `$041E38` parks them. Only the matched nonzero states feed `$03D054`.
+
+`$043E8E` selects four clock phases. For markers `$54/$55`, the published mode-0 selectors include initial `$7B` and live `$7F–$86`. The related `$4C/$52/$53` route uses `$7B–$7E`, and `$67/$68/$69` use `$07–$0A` in compositor 2 when installed with that mode. `$6F/$70` instead select state `$15` and publish a `$F7` seed followed by `$F6` position changes. Coordinate-only program `$03C636` can reposition six slots although `$F7` seeds four, so the two remaining entries need a residency qualification. `$0266/$00F4` and the linked fire child have live selectors beyond the old constructor-only samples.
+
+### NEXT ACTION
+
+Implement coordinate-table decoding against the established SAT seeds for modes `$B0/$10/$90`. Save the published selector sets, distinguish unproven SAT contents from known pieces, then check the actual gallery.
+
+### 0207 decoded output checkpoint
+
+The five scoped entity files and sixteen workload files are regenerated. The exact state-26 selector tail uses `$7B–$7E` for markers `$4C/$53`, `$7F–$82` for `$52/$54`, `$83–$86` for `$55`, and `$07–$0A` for `$67–$69` in the established mode-2 routes. This supersedes the preliminary attribution of marker `$52` above.
+
+The `$09EA` checkpoint seed at `$04660A/$04661E` adds mode-2 `$27/$28` at markers `$71/$72`. `$0266` uses `$75/$76` on the marker-`$46` path, and `$91/$92` after `$67/$68` rearm to `$6C/$6D`. The mode-0 `$76` program modifies cap tile codes in SAT entries 0 and 5 at `$03C89A`, keeping the seed attributes. The mode-2 `$28` branch retains all its seed tile and attribute words. The fire child updates in auxiliary state 12 via `$042162`, uses mode 1 and one entry, and retires when the parent's marker byte changes. `$00F4` publishes the nine-piece light using 45 distinct selectors from the 90-step table at `$040FE0`. Its registration at `$041BEE` supports contact coordinates rather than palette replacement.
+
+### NEXT ACTION
+
+Verify the generated geometry and filters in Chrome. Document the unresolved prior contents of `$F6` SAT entries 4 and 5 and `$0D06` marker placement.
+
+### 0207 retirement checkpoint
+
+When the `$6E` gate finds one of its four slots already materialized, `$043F52 → $0448B2` sets state 15 and `+08=$FF`. The marker-actor branch at `$040E0E` can publish `$71–$73` with the same graphics base and compositor before retirement or replacement. The audit includes those conditional alternatives for existing mode-2 `$0224/$67/$68`, mode-0 `$0266/$6C/$6D` and the `$00F4` rope. Parked hunters clear directly. These alternatives share their parent's slot.
+
+The gallery has 694 rendered alternatives before deduplication. The 164-column matrix adds CRAM words `$0468/$0882/$08AA/$0ECC`. Backing record 55, scheduled with live cursor 56, has 90 eligible sprite colors and 68 in the current conditional neighborhood. Record 60 has 107 eligible and 53 current. Those are unions of alternatives, with conditional carry counted separately from current candidates. The 0204 non-hazard frame metadata and preview pixels and the saved terrain witnesses compare unchanged.
+
+### NEXT ACTION — after 0207
+
+Resolve prior tile and attribute writes for zero-based SAT indices 4 and 5 of mode-0 `$09EA/$F6`. Start at the full-write `$03C902` and park-only `$041EDE` branches for A5+`$03C8/$0408`, at arcade object RAM `$D005C0/$D005C8` and `$D00610/$D00618`. Include the upstream `$6E` slot A5+`$0488` at `$D006B0/$D006B8`. If static slot history remains ambiguous, use the existing original arcade actor/SAT verifier with a cursor-56 capture and compare the last writes before `$03C636`. Then resolve `$0D06` at `$04AE74 → $04AF0A`, starting with whether its `$73–$75` markers can be generated in R3-S1, since the backing marker census contains none.
+
+See the [0207 standalone report](Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0207_r3s1_scripted_hazard_audit.md).
+
+The Chrome contact sheets were visually inspected after the final regeneration. The ordinary pit-flame, linked-fire, spear, rising-spike and rope sequences show coherent poses. The `$0266/$91–$92` marker sequence and forced-retirement frames show fragments in isolation. Their component words follow the identified source branches. Exact on-screen occupation and terrain occlusion for those conditional routes remain unverified. Chrome checked 694 cards across the full gallery, including 439 unique indexed composites, 470 unique rendered composites and 63 shared physical pattern codes, and verified all 320 matrix rows across five views.
+
+### NEXT ACTION — after 0208
+
+The `$09EA/$F6` tail is parked in R3-S1 and `$0D06` stays latent while its markers are outside the S1 backing records. The `$0266/$6C` frame chain survives the batch's self-retiring `$6D` counterpart. The [0208 source qualification](Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0208_r3s1_hazard_source_qualification.md) records the corrected selectors and the actor-lifetime handoff at live cursors 55–56. The 0207 gallery is preserved alongside the regenerated one.

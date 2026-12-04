@@ -156,7 +156,7 @@ arcade_pc,raw_file,semantic_file,status,provenance,original_export_present,confi
 00047076,raw/00047004.c,rastan_r1_boss_palette_fade.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,DYNAMIC,"PROMT-0095: 0x46F84[source_nibble][A5+0x270] eight-step lookup"
 0004580c,raw/0004580c.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0186: R1 scripted-enemy appearance dispatcher fully decoded — per-prog13e/scr10cc gates, per-gate one-shot LATCH words (0x0250/0252/0258/025A/025C/025E/0260/0262/0264/026C), readiness probe 0x45D10, coordinate tails (anchor 0x0216/0x0218 and 0x035E/0x0362), sound cues 0x3A0EC, and type-13 perch props. Drives bat group 0x45B18 + Flying Demon 0x45342."
 00045efc,raw/00045efc.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: R2 scripted-enemy appearance dispatcher fully decoded — per-prog13e/scr10cc gates, one-shot latches, readiness 0x45D10, bat group 0x45B18 / Flying Demon 0x45342 (progs 27/30/34/37) / perch 0x45AA0 / 0x4BBCA spawner markers"
-0004ae62,,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: Round-3 scripted wrapper entry (bsrw 0x4AB54 gate, 0x4AFAE, hazard 0x4AF1A, phase 0x4AE74)"
+0004ae62,raw/0004ae62.c,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: Round-3 scripted wrapper entry (bsrw 0x4AB54 gate, 0x4AFAE, hazard 0x4AF1A, phase 0x4AE74)"
 0004ab54,,rastan_scripted_scene_dispatch.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0194: cursor-51 mode-9 arm and cursor-64 mode-8 arm verified; Flying Demon routes 65/59/51; complete dispatcher and tails not represented"
 0004b4b2,,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: Round-4 scripted wrapper entry (bsrw gate 0x4B170, 0x4B8DA, 0x4B872, 0x4B7B4, 0x4B6C8, 0x4B550, phase 0x4B4D0)"
 0004bd32,,rastan_scripted_scene_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,"PROMT-ID-0188: Round-5 scripted wrapper entry (bsrw 0x4B9C4, gate 0x4C22C, 0x4C168, 0x4C03C, 0x4BF9E, 0x4BECE, 0x4BDF8, phase 0x4BD70)"
@@ -218,3 +218,21 @@ arcade_pc,raw_file,semantic_file,status,provenance,original_export_present,confi
 00042ef8,raw/00042ef8.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0201: scoped attack selector tables and state controls for seven R3-S1 field families
 00042c86,raw/00042c86.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0201: type-0 and type-3 attack-child airborne selector tail
 0005988c,raw/0005988c.c,rastan_actor_palette.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,PROMT-ID-0201: two-row sparse player and item pen-3 publisher
+000429f0,raw/000429f0.c,rastan_actor_behavior.c,PARTIAL,RECONSTRUCTED_FROM_68000,NO,STATIC,PROMT-ID-0204: exact fixed-pool selector tail for record types 10 to 12
+00045ce0,raw/00045ce0.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,PROMT-ID-0204: visible bat-encounter weapon pickup constructor
+00041df6,raw/00041df6.c,rastan_actor_render.c,PARTIAL,RECONSTRUCTED_FROM_68000,YES,STATIC,PROMT-ID-0204: fixed four-entry slot and auxiliary one-entry publication gates
+0004131a,raw/0004131a.c,rastan_actor_materialization.c,PARTIAL,RECONSTRUCTED_FROM_68000,YES,STATIC,PROMT-ID-0204: ordinary materialization immediately dispatches the live selector
+0004af1a,raw/0004af1a.c,rastan_actor_subsystems.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,R3 cursor-56 paired hazard controller
+0004b118,raw/0004b118.c,rastan_actor_materialization.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,R3 encounter phase-6 light registration and placement
+0004354e,raw/0004354e.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,parent-linked fire construction and slot gate
+00042162,raw/00042162.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,parent-linked fire motion selector visibility and retirement
+000442ba,raw/000442ba.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,shared coordinate-phase countdown and selector tail
+00040e0e,raw/00040e0e.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,marker-hunter forced retirement frame sequence
+0003c636,raw/0003c636.c,rastan_actor_render.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,position-only short and long SAT paths
+0003c75c,raw/0003c75c.c,rastan_actor_render.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,eight-entry position-only SAT path
+00041854,raw/00041854.c,rastan_actor_materialization.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,Round-3 self-inclusive retirement gate and placement
+0004ae74,raw/0004ae74.c,rastan_actor_subsystems.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,Round-3 marker encounter phase and visibility gates
+0004af0a,raw/0004ae74.c,rastan_actor_materialization.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,base 0D06 parked hunter constructor
+00046790,raw/0004ae74.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,zero-variant constructor wrapper preserving state and selector
+00043f52,raw/00043f52.c,rastan_actor_lifecycle.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,active marker batch retirement versus latent actor clear
+00040b66,raw/00040b66.c,rastan_actor_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,ascending normal actor update and cooldown loop

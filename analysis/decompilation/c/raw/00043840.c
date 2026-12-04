@@ -14,5 +14,19 @@ void arcade_43840(uint8_t *r){
     arc_4092e(r); return;
 anim:
     if (B(r,0x09)!=0){ B(r,0x09)--; return; }
-    B(r,0x01)=0xf6;                                     /* anim -10 */
+    if (B(r,0x08)==0){
+        B(r,0x01)=0xf6;
+        B(r,0x08)=B(r,0x0b)?2:1;
+        B(r,0x09)=(uint8_t)(0x20+16*g_iter214);
+        if (!B(r,0x3f)){
+            B(r,0x3f)=1;
+            B(r,0x09)=(uint8_t)(8*g_iter214);
+        }
+    } else if (B(r,0x08)==1){
+        if (B(r,0x0b)==16) B(r,0x08)=0;
+        else { ++B(r,0x0b); B(r,0x09)=4; }
+    } else if (B(r,0x0b)){
+        --B(r,0x0b);
+        B(r,0x09)=4;
+    } else B(r,0x08)=0;
 }

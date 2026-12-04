@@ -1,7 +1,7 @@
 /* ORIGINAL ARCADE PC: 0x00045B18 scripted bat-group creator.
  * RECONSTRUCTED_FROM_68000. COMPLETE. NOT original Taito source.
  *
- * The caller supplies A4 and D0 for a leading rec_type-12 actor.  Unless
+ * The caller supplies A4 and D0 for a visible type-12 weapon pickup.  Unless
  * progression is 0x58, the routine clears and recreates one Large Bat in the
  * fixed A5+0x06C8 slot and one to three Small Bats in A5+0x09C8/0988/0948.
  * Round 2 substitutes rec_type 0x12/comp 1 in the 0x06C8 slot; every other
@@ -12,6 +12,7 @@
 extern void arcade_4092e(uint8_t *r);
 extern void arcade_4543e(uint8_t *r);
 extern void arcade_45cfc(uint8_t *r);
+extern void arcade_45ce0(uint8_t *r);
 extern void arcade_3a0ec(uint8_t cue);
 
 extern uint8_t *g_a5;
@@ -39,9 +40,7 @@ static void make_bat(uint8_t *r, uint8_t rec_type, uint8_t comp,
 void arcade_45b18(uint8_t *lead, uint16_t d0)
 {
     W(lead,0x1a)=d0;
-    B(lead,0x06)=0x0c; arcade_4543e(lead); B(lead,0x25)=B(g_a5,0x0254);
-    B(lead,0x01)=(uint8_t)(B(lead,0x01)+B(lead,0x25)); B(lead,0x26)=1;
-    arcade_45cfc(lead);
+    arcade_45ce0(lead);
     if (W(g_a5,0x013e)==0x58) return;
 
     uint8_t round=B(g_a5,0x0118);

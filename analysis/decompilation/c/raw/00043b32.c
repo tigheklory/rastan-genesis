@@ -1,10 +1,10 @@
 /* ORIGINAL ARCADE PC: 0x00043B32  state 0x1A MASTER 0x13e-banded chain dispatcher (largest).
  * RECONSTRUCTED_FROM_68000. Status: COMPLETE (full band matrix 0x43B32..0x43E8C decoded in H14).
  *
- * State 0x1A is the master marker-chain dispatcher. It rechecks the target marker (0x40E74); while
- * the marker is present it re-targets +0x0D and rewrites the visible base +0x1E according to a
+ * State 0x1A is the master marker-chain dispatcher. It rechecks the target marker (0x40E74); on
+ * mismatch it can re-target +0x0D and rewrite the visible base +0x1E according to a
  * PROGRESSION-BAND (A5+0x13E) x CURRENT-CHAR (+0x0D) matrix, then re-arms as a latent hunter
- * (0x4103A) so the record hunts the NEXT marker. prog>=0x87 or marker-gone -> 0x43E8E anim tail
+ * (0x4103A) so the record hunts the NEXT marker. prog>=0x87 or marker-match -> 0x43E8E anim tail
  * (anim = base-relative frame from +0x0D bands + (g_scr200&12)>>2). Chars 0x67/0x68 additionally
  * gate on the +0x742/+0x744 wall-proximity edge (0x43B3C..0x43BAE) before the matrix.
  *
@@ -36,10 +36,24 @@ static void rebase(uint8_t *r, uint16_t base, uint8_t next){
 
 void arcade_43b32(uint8_t *r){
     if (g_prog13e >= 0x87) goto anim;                 /* 0x43B38 */
-    /* chars 0x67/0x68 wall-proximity edge gate (0x43B3C..0x43BAC) elided to its net effect:
-       once past the edge, fall through to the band matrix; otherwise anim. */
-    if (arc_40e74(r)==0) goto anim;                   /* 0x43B4A marker gone -> anim */
-    uint16_t p=g_prog13e; uint8_t c=B(r,0x0d);
+    uint8_t c=B(r,0x0d);
+    if (!B(r,0x32)){
+        if (arc_40e74(r)==0) goto anim;
+        if (c!=0x67 && c!=0x68){
+            W(r,0x742)=0;
+            B(r,0x32)=1;
+            goto anim;
+        }
+    } else {
+        uint16_t x=W(r,0x742);
+        uint16_t y=W(r,0x1a)&0x1ff;
+        if (!(x>=0xffa0 && x<0xffb0)){
+            if (B(r,0x744)&0x80){
+                if (y<304 || y>=320) goto anim;
+            } else if (y<496) goto anim;
+        }
+    }
+    uint16_t p=g_prog13e;
     g_char22b=c;
     if (p<0x18){                                      /* band A */
         if (c==0x55){ /* sfx 0x25 */ }
@@ -93,6 +107,10 @@ void arcade_43b32(uint8_t *r){
     }
     return;
 anim:
-    /* 0x43E8E: anim = base-relative frame (7/0x7b/0x83/0x7f by +0x0D band) + (g_scr200&12)>>2 */
-    B(r,0x01) = (uint8_t)(0x07 + ((g_scr200 & 0x0c) >> 2));
+    c=B(r,0x0d);
+    uint8_t selector=0x7f;
+    if (c>=0x67) selector=7;
+    else if (c==0x4c || c==0x53) selector=0x7b;
+    else if (c==0x55) selector=0x83;
+    B(r,0x01) = (uint8_t)(selector + ((g_scr200 & 0x0c) >> 2)); /* $043E8E */
 }

@@ -1,5 +1,39 @@
 # AGENTS Log
 
+## [PROMT-ID-0229 — Andy — R3-S1 collision obstruction investigation (analysis only, no build)]
+
+* **Tighe directive:** Build 0583, R3-S1 — Layer A/B display but Rastan cannot progress beyond the first
+  segment (apparent collision obstruction). Find the source-level cause (incorrect offset, coordinate
+  transform, terrain-record selection, collision-data lookup, or other mistranslated hardware behavior).
+  Arcade authoritative. ANALYSIS ONLY: no source/collision patch, no diagnostic hooks, no ROM/counter, no
+  push; do not touch Cody's concurrent PROMT-ID-0228 work. Present evidence before any implementation.
+* **Starting state:** HEAD `a44709b7`, counter 583. Read-only.
+* **Done:** source-level comparison of the arcade collision ring (`0x0010DE00`→`0xFF1E00`, lookup
+  `collision_map_lookup_53a2e` `0x53A2E` via FG scroll `0x10AE/0x10B0`) against the Genesis selector-0 native
+  strip publisher (`tilemap_hooks.s` + `fg_tile_cache.s`) and its offline generator
+  (`compile_pc080sn_genesis.py`). Four checks computed from `maincpu.bin` + committed `pc080sn_boundary/*`:
+  **F1** R3-S1 records 46–61 are ALL selector-0 (same path as working R1; only {17,21,43,44,65,66,67} are
+  sel-1); **F2** decoded R3-S1 collision maps are authentic non-degenerate terrain (arcade `+0x20/+0x22`
+  channel, identical decode to R1/R2); **F3** strip metadata for 46–61 is valid (real collision ids 42–57, no
+  `0xFFFF` sentinel → publisher active, not bailing); **F4** reseed/scene-fill schedule matches source exactly
+  (mask records {16,22,39,45,62,68} == `scene_reinit` minus round entries; R3-S1 is one continuous horizontal
+  scene, correct). Ring column origin (`0x10CA/0x10CC` strip walk) is coordinate-consistent with the arcade
+  lookup by construction, round-agnostic.
+* **Result:** the offline/native collision DATA + selection + scheduling + coordinate path for R3-S1 are
+  **sound** — the suspected "missed offset during translation" is NOT present in the data path. Reframed to
+  **D**: remaining cause is runtime STATE at the stuck position. Ranked runtime hypotheses (unconfirmed):
+  (1) ring population vs. camera scroll / initial-ring seed, with **direct-entry vs. natural-progression** as
+  the key variable; (2) vertical probe-row / Y-scroll bias (Build 0378 showed the analogous R1 case was
+  arcade-CORRECT terrain); (3) post-process marks `0x5A29C/0x5A2EE`. No confirmed defect, no correction
+  established, no Cody handoff authorized.
+* **Next:** one bounded GENESIS-NTSC-MAME capture at the stuck R3-S1 state (reuse build0378/build0169
+  harnesses) recording record/package/player X·Y/FG scroll/strip indices + the ring word the lookup returns
+  vs. the F2 authentic terrain — discriminates ring-wrong (publish/scroll) from ring-correct (probe/terrain).
+  Not a broad trace campaign. Deliverable:
+  `docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0229_r3s1_collision_obstruction_investigation.md`.
+* **Invariants:** no source/spec/tool/ROM/build/counter change; no push; Cody/palette/audio untouched; OPEN-017
+  collision thread advanced, no issue status changed.
+
 ## [PROMT-ID-0190 — Andy — Round 3 integrated into the Palette Composer (R3-S1/S2/S3 authorable)]
 
 * **Tighe directive:** make all three Round-3 subrounds (R3-S1 recs 46–61, R3-S2 62–67, R3-S3 68) fully
@@ -56933,3 +56967,241 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181
 - Built the offline atlas from existing terrain, mode-8 and PC090OJ evidence. All 16 records share 162 fixed CRAM columns with source and trajectory drilldowns, saved viewport previews and sprite frames.
 - Verified the five matrix views in Chrome. Record 60 has 97 eligible sprite swatches and 55 current-schedule swatches. Matched views show zero visible Layer B colors at live 54–55 and label full sprite occupancy partial.
 - The [0202 working report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0202_r3s1_color_atlas.md) links the generator, atlas and screenshots. The 0201 handoff remains in place. No ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0203 — Color Atlas sprite gallery
+
+- Added whole-subround and selected-record contact sheets. The whole audit has 534 decoded alternatives, 295 exact indexed composites, 326 exact rendered composites and 89 shared physical tile codes.
+- The unique view preserves selector aliases. Palette and component panels show seven colored variant groups and exact H/V reuse. Chrome checked the gallery and the five unchanged matrix datasets.
+- The [0203 working report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0203_r3s1_sprite_gallery.md) links the atlas and screenshots. The 0201 handoff remains in place. No ROM or push.
+
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0204 — R3-S1 sprite decoder corrections
+
+- Corrected Large Bat to $B6–$B8 and Small Bat to $B9–$BB, both bank $3E. Type 12 is a visible weapon pickup with nine bank-$33 frame alternatives. Chimera $23 is a parked constructor selector. The initial airborne path publishes $52.
+- Regenerated the sprite audit and all sixteen record workloads. Chrome verified the corrected contact sheets and the 160-column atlas. The corpus now has 511 frame alternatives, 271 exact indexed composites, 302 exact rendered composites and 42 shared physical pattern codes.
+- The [0199 working report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0199_r3s1_pc090oj_color_audit.md) includes source evidence, screenshots and the preserved 0201 hazard continuation. No ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0207 — R3-S1 scripted hazard audit
+
+- Traced the cursor-56 marker gate into its two actor installations and decoded the pit-flame, positioned hazards, floor-spears, swinging-rope and linked-fire sequences. Extended the offline compositor with SAT-seeded position programs and saved conditional retirement alternatives.
+- The atlas now has 694 rendered alternatives before deduplication and 164 unique Genesis colors. All sixteen sprite workloads were regenerated and the Chrome contact sheets were visually checked. The 0204 non-hazard previews and saved terrain witnesses compare unchanged.
+- The [0207 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0207_r3s1_scripted_hazard_audit.md) links the evidence and names the remaining `$F6` SAT residency proof and `$0D06` marker reachability work. No ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0208 — R3-S1 scripted hazard source qualification
+
+- Proved that R3-S1's `$F6` branch updates the four entries fully seeded by `$F7`. The older entries remain parked. Source-qualified the `$0266/$6C` seed and position updates, its self-retiring `$6D` counterpart and retirement selector `$70`.
+- The `$0D06` constructor can install a latent hunter in S1. Its activation markers first occur in backing record 63. The 696-frame regenerated atlas holds 164 CRAM colors. The 694-frame atlas is preserved alongside it.
+- The [0208 source qualification](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0208_r3s1_hazard_source_qualification.md) links the Chrome contact sheet, the reconstructed C and the next actor-lifetime investigation. No ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0212 — R3-S1 hazard lifetimes
+
+- Proved original publication before ascending actor updates (`$041DAE/$040B66`). Qualified the two retirement batches (`$041854/$041752`), state-15 timing (`$040E0E`) and the two clear-before-replace phases (`$04AF1A`). The `$6D` self-retirement supersedes `$91` before publication. `$6C` can seed and move its eight entries, with ordinary live carry bounded through cursor 57. Checkpoint restart clears prior actors.
+- Updated the PC090OJ analyzer, hazard entities and per-record workloads, `hazard_lifetimes.json` and the atlas generator, template and output. Above live 57, retained `$0266` raw entry demand drops from 28 to 26. Aggregate Genesis swatch sets stay identical. Preserved the 0208 atlas and evidence. Chrome checked 696 alternatives, 164 columns, affected contact sheets and record filtering. Original preview pixels and terrain witnesses compare unchanged.
+- Added durable C for `$040B66/$04AE62` and refreshed coverage metadata. Strict C syntax and coverage guard passed. The [0212 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0212_r3s1_actor_lifetime_and_color_residency.md) records all four gallery qualifications. NEXT ACTION is the bounded `$04AF90 → $04AEE6/$04AF0A` cross-controller occupancy check before using exact simultaneous bounds for consolidation. No runtime traces, production changes, ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0213 — R3-S1 ownership closure and color handoff
+
+- Resolved the `$04AF90 → $04AEE6` state-byte alias mechanically. The clearing install parks `$0388/$55` with zero state. A later `$55` marker match can pass the gate if `$028A` is still phase 3. `$04AF0A/$046790/$045248` preserves old state and selector bytes in `$0308/$0348`, changes graphics base and mode, and parks Y. The 58 audited outgoing selector projections add no visible pixels at the next ordinary publish. Actual gameplay phase overlap remains conditional.
+- Added the `$046790` C reconstruction and coverage. Updated `hazard_lifetimes.json`, the three qualified hazard entity files, and the atlas generator, template and output. Preserved 0208 and archived 0212. The gallery distinguishes the 45 normal rope poses, 33 visually unidentified `$6C` cards and 12 generic retirement alternatives with unverified on-screen occurrence.
+- Strict C syntax, coverage, offline gate/field and ROM projection checks, gallery JavaScript and baseline comparisons passed. Workloads stayed byte-identical and the atlas holds 696 alternatives and 164 colors. Chrome launch was blocked by the WSL socket. See the [0213 handoff](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0213_r3s1_final_actor_ownership_and_color_handoff.md). NEXT ACTION is perceptually informed R3-S1 color consolidation using Tighe's authored R1-S1 decisions as a reference. No production, ROM, runtime trace or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0216 — R3-S1 regional color requirements
+
+- Joined 13,147 saved terrain references to the cave, green brick, exterior and fortress geography by last-written A column owner. Source boundaries occur inside backing 52, 56 and 61. Every saved fortress view overlaps the exterior. The largest matched A+B terrain viewport has 39 normalized colors. Sprite alternatives and conditional carry remain separate from matched terrain demand.
+- Verified the eight bank-9 rows and 128 actual words from `$05DD4E`. Pens 0 and 8 stay stable across the progression rows. The same row at two saved elevations exposes different colors. Layer B remains protected through live 54–55 occlusion and checkpoint reconstruction.
+- Added the regional JSON, offline generator and [0216 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0216_r3s1_regional_color_requirements.md). Regeneration, source boundaries, palette words and frozen sprite workload checks passed. No production, ROM, runtime trace or push. NEXT ACTION is analysis of Tighe's authored R1-S1 palette mappings and practical perceptual color-comparison criteria.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0222 — R3-S1 tile palette constraints
+
+- Extracted 2,172 packed 8×8 patterns, 3,224 native palette-qualified uses and 3,227 source-code uses. Preserved opaque/transparent semantics, distinct arcade color pairs, original/Genesis counts, 954 initializer and 1,009 any-state collision uses, and phase/retention provenance.
+- Joined the 0216 geography at 1,718 saved geometries. Qualified 16 bank-22 fire uses and 286 waterfall uses that consume mode-9 pens 14/15. Recorded the prompt's R1-S1 L2 requirement alongside the existing `.L59_water` L3 source caveat. Existing Layer B Line 2 stays protected.
+- Added the tile-constraint JSON, extractor and [0222 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0222_r3s1_tile_palette_constraints.md). ROM nibble and palette checks, audit comparison, live 54–55 occlusion and deterministic regeneration passed. NEXT ACTION is a small two-line terrain solver beginning with the cave. No production changes, ROM or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0223 — One cave viewport palette solver
+
+- Saved the exact live-49 cave fixture with 209 A and 415 B tile uses. Full packing is infeasible under the protected bank-10 L2 row and identity mapping. B tile `$10F0` pens 5/6 prove the collision at `$0420`. Exact A also has 84 colliding uses even though its 14 words fit L3.
+- Added the fixture builder, solver, independent checker, results and CRAM-value regression. Bounded substitutions preserved every A tile's distinctness on L3. The full candidate was independently rejected for the same 339 protected B collisions. One foreground lightness reversal and the perceptual metrics are documented. Regression, positive controls and deterministic regeneration passed.
+- The [0223 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0223_initial_cave_palette_solver.md) carries the exact witness, diagnostic palette and reproduction commands. NEXT ACTION is additional cave viewport states in a separate task. No production changes, build or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0227 — Stable progressive cave palettes
+
+- Verified 64 shared nonblank indexed hashes and arcade tile codes between cave bank 6/11 and exterior bank 7. The two cave scopes use 41 of them. Build 0417's saved effective waterfall evidence shows hardware L3 pens 14/15, with no new R3 line assignment inferred.
+- Corrected the live-49 fixture model by keeping L2 pen positions and adjusting only bank-10 CRAM slots 4 and 6. The independent checker passed all 624 live-49 uses. Both midpoint intervals pass with one palette, 1,094 stable retained uses and no midpoint-49 CRAM changes. The 1,125-source-pattern solution needs zero additional encoding copies.
+- Saved the fixture builder, progressive wrapper, shared-pattern and palette JSON, and the [0227 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0227_progressive_shared_pattern_palette_prototype.md). Color, stability and shared-pattern checks passed, including mutation controls and deterministic regeneration. Preserved original 0223 outputs. NEXT ACTION is review of the two configurations and mappings. No production changes, ROM, trace or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0228 — Initial cave palette extension
+
+- Extended the 0227 palette through the independent B seed and early parallax scopes. One palette covers entry through midpoint 50. Initial preparation changes five previously unused L2 words, leaves occupied L2 B words and all L3 words intact, and requires no midpoint CRAM changes.
+- Checked all 64 shared cave/exterior encodings for distinct source pens. Six earlier cave uses for three pattern codes now share compatible L2 assignments with the early black uses. No added encoding copies across 1,165 patterns. Separate source-pen identities remain available for the later exterior. Original 0227 artifacts reproduce unchanged.
+- Added the [handoff](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0228_initial_cave_palette_extension.md), requirements, result and extension wrapper. All five independent checks, the live-49 regression and deterministic regeneration passed. NEXT ACTION is animation trajectories for the next cave interval. No production changes, ROM, runtime trace or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0230 — Representative mode-9 trajectory support
+
+- Added separate static and writer-owned constraints to the existing slot fitter and checker. Source-derived tiles `A/0289/01B` and `A/0270/01D` share two complete opposite-pen trajectories on L3:14/15 in the selected live-52 pose scope. L3:8 holds their static color. Preserved eleven 0228 A uses and the complete L2 row.
+- All nine init, active and hold states passed. All five negative controls rejected the intended problems. Raw ROM palette provenance, stable mapping and deterministic outputs verified. The 0228 five-interval artifacts reproduce unchanged and still pass.
+- Saved the [0230 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0230_animated_palette_trajectory_support.md), source fixture and checked result. NEXT ACTION is the next midpoint waterfall approach configuration. No build, production changes, runtime trace, editor changes or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0231 — First waterfall configuration
+
+- Saved the full midpoint 50–51 source scope with 449 A and 847 B tile uses, 171 animated uses and eight tracks. B has independent bank-10 residency and all 29 previously occupied CRAM slots retain consumers, including L3:14/15.
+- Verified that four source-bank uses of one indexed `$0318` pattern have four distinct phase roles in the forward X and admitted Y model. All 16 L2/L3 bindings conflict. The independent phase-role certificate establishes the two-line bound with one stable encoding. No new palette or indexed copy emitted.
+- All preceding checks pass. Raw trajectory words, per-state counts and deterministic regeneration passed. Recorded downstream four-opaque-color firepit and flame-sprite treatment in the [0231 report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0231_first_waterfall_palette_configuration.md). NEXT ACTION is review of the full first waterfall scope. No editor or production change, trace, build or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0233 — First waterfall two-entry configuration
+
+- Traced arcade mode 9 callback order for R1 and R3 and the native Build 0334/0336 staged CRAM precedent. Bank $1D is last. The approved L3:14/15 model passes initialization, all four active phases and all holds for 171 uses over 108 exact source indexed hashes. Saved ownership bounds for seeds 46, 50 and 52, with ordinary visible pixel witnesses at publications 298 and 419.
+- Full midpoint 50–51 remains open. Two conditional 14-for-13 static shade witnesses and a failed bank-11 retained-pin fit are recorded. The verified prior five configurations, live-49 regression and historical 0231 certificate still pass. OPEN-006 gains evidence. No new registry decision or issue closure.
+- [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0233_first_waterfall_two_entry_palette_configuration.md). NEXT ACTION is review of two-entry ownership and the remaining static assignment before proceeding. Production, editor and ROM builds: none. Counter 583. No push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0234 — Joint cave and first-waterfall palette
+
+- Verified one stable encoding per source pattern across entry through midpoint 51 and the live-49 regression. Candidate keeps Plane B bank-10 identity, passes the full 449 A / 847 B first-waterfall inventory across nine palette states, and preserves separability for all 64 shared cave/exterior hashes.
+- Selected a zero-static-shading-reversal trial with 207 previous uses moved from L3 to L2 and one non-cooccurring shade pair above the earlier ΔE00 merge limit (16.523). The approved L3:14/15 writer and 0233 lease are preserved. Terrain comparison sheets and measured tradeoffs are in the [standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0234_joint_cave_waterfall_palette_optimization.md).
+- OPEN-006 gains offline evidence. NEXT ACTION is visual review of the candidate. No editor, runtime, ROM, audio or authored-palette change. No build or push. Counter 583.
+
+### MAME Exit Summary (2026-12-02 00:41:46)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-12-02 00:47:29)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0238 — R3-S1 collision ownership
+
+- Build 0583 selected collision map 0 during the 64-column record-46 scene fill. Build 0584 restores the complete entry image and is preserved. Build 0585 also repairs the first four entering columns by separating collision source selection from the graphics owner and synchronizing the existing graphics package before the first entering visual strip.
+- Genesis NTSC MAME 0585 matches all entry words and 19,481 direct / 19,387 R2-boss-transition cursor-47 player reads. Both routes reach cursor 48. The R1/R2 opener regressions passed with identical route samples. Full standard families and direct variants verified; isolated instrumented 0585 smoke run reached 1,798 frames after the first instrumented launch stalled.
+- OPEN-017 gains evidence and remains open pending human testing. [Report, hashes and direct-entry delivery](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0238_r3s1_collision_fix_build0584.md). NEXT ACTION is Tighe's test of 0585 S3-1. Counter 585. No progressive palette integration, commit or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0239 — Midpoint 51–52 palette compatibility
+
+- Reconstructed the ordinary reference for center X [2816,3328). The 0234 words and established mappings cover 1,434 of 1,454 uses, including all 286 animated waterfall uses and independent Plane B bank 10. The 64 exterior separation checks pass.
+- The 20 incoming bank-1 brick patterns are visible while L3:14/15 have waterfall ownership. Frozen L3 lacks opaque black. Frozen L2 preserves depth only with peak ΔE00 of at least 25.3194 or 25.7916, outside the existing quality limits. L3:4/5 remain unreferenced in the compatible subset.
+- [Standalone report, requirements and matching evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0239_midpoint_51_52_palette_compatibility.md). OPEN-006 gains evidence. Review before further optimization. Runtime tile-pattern and rope defects remain deferred. No build, production change or push, counter 585.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0240 — Cave-to-green-brick palette transition
+
+- The midpoint 51–52 candidate uses three released L3 words at 3/4/5 for opaque black and the first brick greens. All 607 A and 847 B uses pass the nine-state checker. Existing 0234 mappings, retained colors, all 64 cave/exterior separations and the original L3:14/15 waterfall ownership pass.
+- The seed-46 ring releases the last old user at publication 292 and first loads new users at 369, so the ordinary midpoint-51 switch at 311 is inside a reversal-safe interval. [Report, matched previews and machine-readable evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0240_cave_green_brick_palette_transition.md).
+- OPEN-006 gains offline evidence. No runtime, editor, authored profile, audio, ROM or counter changes. No build or push. NEXT ACTION is review before any work beyond midpoint 52.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0241 — Midpoint 52–53 progressive terrain palette
+
+- The 0240 words and stable mappings pass 476 A and 847 bank-10 B uses through midpoint 53 when bank 10 is the only exposed background. Earlier configurations and all 64 cave/exterior separations pass. Waterfall release is at A publications 420/164/36 after seeds 46/50/52. No fire tiles enter the conservative A overlap.
+- The paired reference and retreat envelope keeps bank 9 hidden. The arcade threshold workers admit a conditional B-only frontier lead. At the saved worker-state witness, both B banks are visible while the waterfall lease remains active. Exact sky words need ten additional colors and one opaque slot is free under the retained mapping. Gameplay reachability and mixed-bank allocation remain open.
+- [Report, machine-readable results and matched previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0241_midpoint_52_53_progressive_terrain_palette.md). OPEN-006 gains offline evidence. Review the conditional mixed-bank case before extending further. No production change, build or push. Counter 585.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0243 — R3-S1 scroll lock and Layer B reachability
+
+- The arcade left limit moves with Layer A's publication frontier. At the 0241 witness, the fixed-frontier accumulator envelope is A X 3176–3343, and the 3340/3338 pair is inside it. The player producer requires crossing the 80-pixel tracking band. ROM collision decoding shows a solid step on the rightward return.
+- Mixed bank exposure remains conditional. One ORIGINAL ARCADE MAME controller-input diagnostic reached cursor 48 and publication 89, short of target 398, without forcing camera or movement state. Preserve independent B progression, checkpoint reseed and relative luminance/contrast requirements for later palette work.
+- [Source, diagnostic and handoff](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0243_r3s1_scroll_lock_and_layer_b_reachability.md). OPEN-006 remains open. No production change, build or push. Counter 585.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0244 — Midpoint 53–54 progressive terrain palette
+
+- Layer A fire enters before midpoint 54 at ordinary A X 3921 (center X 4097), A/B publications 471/236. The conservative earliest A frontier is 470. Saved 16 flame uses and 128 placements with source palette states. Fire packing stopped.
+- The pre-fire 80-use candidate passes opaque color-depth and transparency checks, including 64 stable cave/exterior separations. Full A-ring opacity permits the five released-word changes from seed-46 publication 444. The candidate retains two source-proven fixed-word masonry shading conflicts. Prior configurations passed rechecks and the conditional mixed-bank case remains open.
+- [Requirements, candidate, shading evidence and previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0244_midpoint_53_54_progressive_terrain_palette.md). OPEN-006 remains open. No production change, build or push. Counter 585.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0245 — R3-S1 masonry color consistency
+
+- Identical bank-1 pen 8 previously produced cyan versus gray-green across adjacent bricks. Saturated blue on the slope came from pen 5 mapped to L3:7 `$0E40` in 12 uses, 106 visible pixels at A X 3920. The shared 11-pen index map and coherent bank realizations correct the differences.
+- Pre-fire clear shade inversions fall from 71 to zero. Mean log luminance-ratio error falls from 0.371 to 0.124. The corrected earlier fixtures and all 64 cave/exterior separations pass. Fire artifacts and stop boundary are preserved.
+- [Report, corrected mappings and enlarged comparisons](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0245_r3s1_masonry_color_mapping_correction.md). OPEN-006 remains open pending visual review. No production change, build or push. Counter 585.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0246 — R3-S1 two-color flame artwork
+
+- Reconciled A-0462–A-0477 with bank-`$16` ROM codes `$093A–$0949` and decoded 16 bank-`$30` pit-flame alternatives. Direct remap preserves transparency. The `$7D` composite retains 1,333 opaque pixels. Initializer terrain and sprites share `$006E/$00EE`.
+- Terrain mode 8 retains the original timing and holds in the proposed trajectory. Seven source color-role trajectories cannot be preserved exactly with two stable indices. Rows 1 and 2 share the candidate pair. Produced 1×/4× previews and indexed payloads, with 15 unique reduced terrain patterns and 16 sprite patterns.
+- [Report, mappings and comparisons](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0246_r3s1_two_color_flame_optimization.md). Approved 0245 masonry and the earlier flame boundary are preserved. OPEN-006 stays open. No final CRAM allocation, production change, build or push. Counter 585.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0247 — Mega EverDrive PRO contingency archive
+
+- Archived the Krikzz-linked Neverhood ZIP, original IPS and readme, v26.1202 EFU, and official support references under `third_party/krikzz/mega_everdrive_pro/originals/`. Verified the ZIP and recorded byte sizes and SHA-256 hashes. The originals are locally ignored because the release materials provide no explicit redistribution grant.
+- The firmware lifts the former launch limit. The title-specific IPS installs native 68000 code that streams 512 KiB banks from microSD through the cartridge. The IPS bounds its own requests to 168 logical banks. Krikzz has published no general streaming maximum in the reviewed release materials.
+- [Standalone reference and installation/removal instructions](docs/reference/krikzz_mega_everdrive_pro_expanded_rom_support.md). No production change, issue closure, installation, ROM build, counter change or push. Counter 585. R3-S1 remains at 0246 awaiting Tighe's flame-artwork review.
+
+### TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0246 — Preview verification
+
+- Reproduced the saved indexed candidate and corrected overlapping contact-sheet labels at native pixel scale. Verified the candidate JSON and both indexed payloads remained byte-identical. Visual acceptance remains with Tighe.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0248 — Midpoint 53–54 fire terrain candidate
+
+- Verified the local fit for 150 masonry and 16 accepted flame uses in all seven initializer, active and held states. L3:14/15 carry the approved flame ramp after the whole ring becomes opaque. No visible B occurs through the end frontier after that release on the three checked seed paths.
+- Progressive fit remains open. Twelve bank-1 aliases already consume L3:8 for pen 6 in 52–53. The local bank-2 equality fit uses index 1 for that pen, and borrowing L3:1 earlier fails depth for 70 uses per checked waterfall state. Saved the overlap, candidate, rejected trial and matched previews for review. Earlier archives recheck with their existing mappings.
+- [Report and artifacts](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0248_midpoint_53_54_fire_terrain_palette.md). OPEN-006 remains open. No production change, build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0249 — Stable firepit transition
+
+- Resolved the twelve-hash overlap. Sixteen earlier bank-`$06` patterns move to unchanged L2 words, allowing 75 cave-shadow hashes to use opaque black at L3:3 and the twelve masonry patterns to use L3:1 throughout. Earlier masonry colors and the 0248 fire palette remain intact.
+- The independent checks pass through midpoint 54, including waterfall and fire states, visible Layer B, and all 64 cave/exterior separations. No additional clear shade inversions were found in the affected checks. Saved an illustrative sprite composite using decoded `$0224` art, marker provenance and a separate static sprite ramp.
+- [Report, reproducible configurations and matched previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0249_r3s1_fire_transition_shared_mapping_resolution.md). OPEN-006 remains open. Conditional mixed B exposure stays deferred. No production change, ROM build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0250 — Midpoint 54–55 terrain palette
+
+- The resolved 0249 configuration extends through midpoint 55 with no new CRAM words, assignments or encodings. All 150 masonry and 16 flame uses pass across seven palette states. Earlier configurations and all 64 cave/exterior separations recheck successfully.
+- The 192 audited rings stay opaque on three seed paths. Independent Layer B progresses to bank-9 row 4 behind Layer A. Fire stays in the conservative aperture through the last frontier, so L3:14 and L3:15 retain their existing ownership.
+- [Report, results and matched previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0250_midpoint_54_55_progressive_terrain_palette.md). OPEN-006 remains open. Conditional mixed B exposure stays deferred. No production change, ROM build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0251 — Midpoint 55–56 terrain palette
+
+- Extended 0250 unchanged through natural seed-46 publication 585. Conservative sunset exposure starts at 586. Forward reference exposes bank-9 row 4 at 587. A separate bank-1 masonry/sunset fit passes 592–597 across three checked bank-9 rows.
+- Full interval remains open. Twelve bank-2 aliases need two equal words at the first sunset overlap, while later bank-7 rocks conflict with one-line color coherence and the returning L3:14 animated flame. Saved exact source witnesses and both partial fits. Earlier configurations and all 64 cave/exterior separations recheck successfully.
+- [Report and reproducible artifacts](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0251_midpoint_55_56_progressive_terrain_palette.md). OPEN-006 remains open. No production change, ROM build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0252 — First sunset masonry overlap
+
+- Continuous ordinary-path coverage now reaches publication 597 for seed 46 and 341/213 for seeds 50/52. Sharing four L2 words with retained masonry resolves all twelve equal-pen cases. The first sunset configuration writes nine free slots before exposure. The original sunset writer selects the row and holds it between events.
+- Revalidated the earlier cave palettes with one stable L2 permutation that preserves every earlier displayed word. The joint checker passes 642 eligible sunset uses and 116 A uses in all 21 palette-state combinations. All 64 cave/exterior separations pass. The candidate's rock shades are cooler in the matched previews.
+- [Report, mappings and previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0252_first_sunset_masonry_overlap_resolution.md). OPEN-006 and the conditional mixed-background question remain open. Exterior packing begins at 598 and is deferred. No production change, ROM build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0253 — Joint exterior and sunset palette
+
+- Verified a warmer bank-`$09` allocation from publication 592, after the old L2 masonry retires. All 15 sunset pens fit. Eleven incoming rock uses share static words with the sunset, and all 64 cave/exterior separations remain intact.
+- Continuous coverage still ends at 597. Forty-nine bank-`$07` uses require revision of the stable cave encodings or two-line placement. Saved the exact `$00BD/$00CD` shade conflict and the post-0252 pen-14 collision at index 11. Matched previews mark unresolved rock pixels.
+- [Report, partial candidate and terrain previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0253_joint_exterior_rock_sunset_palette.md). OPEN-006 and conditional mixed-background coverage remain open. No production change, build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0254 — Sunset continuity at the exterior handoff
+
+- Matched source pixels prove the 0253 handoff would recolor 4,680 retained B pixels at natural publications 591→592 with the same arcade palette row. The revised candidate stages thirteen pens before exposure and changes only hidden sky pens 10/11 at 592 after their old masonry consumers exit. The replacement changes zero retained colors in all three seed witnesses.
+- The checked palette covers through 597 and retains the eleven mapped exterior uses, all 64 cave/exterior separations and the approved fire artwork. The other 49 rock uses still conflict under the fixed mappings. The cooler shadows and the unresolved rock pixels are visible in the matched partial previews.
+- [Report and reproducible evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0254_exterior_rock_mapping_resolution.md). OPEN-006 remains open. No production change, build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0255 — Coherent cave/exterior rock encodings
+
+- Normalized pens 9, 10 and 13 across both cave rock groups. The reindexed cave keeps every former displayed word. All 64 shared-pattern separations pass, and all 60 bank-7 rock uses pass with a dedicated palette. Saved one packed mapping per physical hash.
+- The integrated sunset experiment preserves the no-recolor handoff but produces false green highlights and still overlaps the static rock pen at index 14. It is diagnostic. The 0254 continuous reference still ends at 597.
+- [Report, palette allocations and visual comparisons](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0255_coherent_shared_rock_index_mappings.md). OPEN-006 stays open. No production change, ROM build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0257 — Joint local exterior palette
+
+- Replaced the saturated first-sunset sharing word with muted `$0468`, starting in the opaque masonry prefix. Verified the 592-equivalent no-recolor handoff for all three seeds.
+- Packed all 60 exterior rock uses with retained masonry and fire on L3 while all 15 B pens fit on L2. Rock pen 14 moves to static L3:11. All 64 cave/exterior pen separations and all 21 combined palette-state checks pass.
+- A direct switch would recolor 38,084 visible masonry pixels at the last pre-exterior witness. The local palette needs the documented earlier masonry reallocation. Continuous verified reference ends at 597.
+- [Report and matched previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0257_intelligent_exterior_palette_allocation.md). OPEN-006 remains open. No production change, build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0258 — Stage exterior masonry from first use
+
+- The revised offline candidate passes ordinary-path staging and color depth through 630/374/246. It stages the final masonry words with the first cave-side use and preserves them through the exterior.
+- At every qualified frontier, the last possible bank-2 camera X precedes the first Layer B exposure by 130 pixels on all three seeds. L2 switches inside the 129 hidden positions. Publication 592 has no geography write. All exterior phase combinations and 64 rock separations pass.
+- [Report, mappings and matched previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0258_earlier_masonry_allocation_reconciliation.md). Visual review remains pending for cave hues and four small bank-4 shade inversions. OPEN-006 stays open. No production change, ROM build, counter change or push.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0260 — Persistent L0 terrain sharing feasibility
+
+- Verified all 16 saved Test 2.0 R1-S1 L0 words against the export, including the R1-S1 override L0:4 `$0EEE`. The active authored R1-S1 owner protects the line during gameplay. The current R3-S1 scene selector supplies no authored L0 asset.
+- The 0258 ordinary-path terrain candidate yields zero exact attribute-only moves, zero stable exact reindexes, and zero recovered L2/L3 slots. Nine exact reindex scope-uses of one black tile conflict with its live sunset alias. Coherent approximate trials reduce visual fidelity or require incompatible alias changes. Saved exact consumer accounting and matched arcade, 0258 and L0 previews.
+- [Report, swatches, mappings and comparisons](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0260_r3s1_persistent_L0_terrain_sharing.md). OPEN-006 remains open. No production change, ROM build, counter change or push. Counter 585.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0261 — Constrained L0 terrain previews
+
+- Rendered matched native and 2× terrain comparisons with the exact effective Test 2.0 R1-S1 L0. The four masonry trials use 3, 5, 6 and 4 colors in view. Cave ground and static platforms use 3 or 4. The two restricted exterior trials use 4 and 5, with the saved 9-color unrestricted comparison included.
+- Verified identical 0260 reference pixels and preserved the existing waterfall and flame presentation in the trial panels. Whole-group slot estimates at the preview configurations are 17 for masonry, 9 for cave ground, 0 for static platforms and 2 for exterior rock. Verified recovery is zero. Saved remaining consumers and shared-encoding conflicts.
+- [Report, comparison sheets and machine-readable mappings](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0261_constrained_L0_terrain_color_trials.md). OPEN-006 remains open. Counter 585. No production, profile or accepted allocation change, ROM build or push. Visual review remains with Tighe.
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0262 — Exterior L0 integration tradeoff
+
+- The preferred 0260 bank-`$07` mapping reproduces the exterior preview and preserves the 0258 cave colors. All 49 shared conflicts survive exact-color matching across the fixed L0/L2/L3 palettes and H/V flips. The split has 60 new and 11 displaced 4bpp payloads in the checked union, for a net 1,568 bytes. The exterior pattern set has no net slot increase with replacement.
+- L3:8 and L3:12 have no remaining checked exterior consumer in sunset rows 3–5 if authored L0 is made resident. Runtime recovery remains zero. The later backing inventory documents additional bank-`$07` uses and bank-`$1A` aliases without advancing the allocation. Keep 0258 as the working candidate through midpoint 56.
+- [Report, mappings and matched 1×/2× previews](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0262_exterior_ground_L0_integration.md). OPEN-006 remains open. Counter 585. No production or profile change, ROM build or push.

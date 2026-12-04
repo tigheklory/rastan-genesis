@@ -13,9 +13,10 @@ extern void arc_4103a(uint8_t *r);      /* consume/retire + re-arm as latent hun
 extern void arc_4092e(uint8_t *r);      /* generic step/retire (H7) */
 extern void arcade_43f52(uint8_t *r);   /* linked-part activator */
 extern uint16_t g_a5_286; extern uint8_t *g_a5_ptrbase;
+extern uint16_t g_a5_28a, g_a5_2a4;
 
-void arcade_40e88(uint8_t *r){
-    if (arc_40e74(r)==0) return;                 /* 0x40E8A marker still present: stay */
+/* $040E36 enters here directly after the state-15 retirement animation. */
+void arcade_40e8e(uint8_t *r){
     uint16_t prog = g_prog13e;                   /* 0x40E8E */
     if (prog < 0x18){                            /* 0x40E98..0x40EA2 */
         arc_4103a(r);
@@ -26,7 +27,14 @@ void arcade_40e88(uint8_t *r){
     if (prog < 0x2f){                            /* 0x40EAA..0x40ED2 */
         arc_4092e(r);
         g_a5_286=5; arcade_43f52(g_a5_ptrbase);  /* 5-part linked object at A5+0x308 */
+        g_a5_28a=1;
+        g_a5_2a4=1;
         return;
     }
     arc_4092e(r);                                /* 0x40ED4 prog>=0x2F: step only */
+}
+
+void arcade_40e88(uint8_t *r){
+    if (arc_40e74(r)!=0)
+        arcade_40e8e(r);
 }

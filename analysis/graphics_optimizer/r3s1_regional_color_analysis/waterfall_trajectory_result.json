@@ -1,0 +1,550 @@
+{
+  "attempts": [
+    {
+      "fit_found": false,
+      "line": 2,
+      "unprotected_opaque_slots": []
+    },
+    {
+      "fit_found": true,
+      "line": 3,
+      "unprotected_opaque_slots": [
+        8,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "candidate": {
+    "animated_destinations": {
+      "3/14": {
+        "active_words": [
+          "0x0AA6",
+          "0x0884",
+          "0x0AA6",
+          "0x0CC8"
+        ],
+        "track_ids": [
+          "447",
+          "478"
+        ],
+        "writer_domain": "r3s1-mode9"
+      },
+      "3/15": {
+        "active_words": [
+          "0x0AA6",
+          "0x0CC8",
+          "0x0AA6",
+          "0x0884"
+        ],
+        "track_ids": [
+          "446",
+          "479"
+        ],
+        "writer_domain": "r3s1-mode9"
+      }
+    },
+    "animation_domains": {
+      "r3s1-mode9": {
+        "activation": {
+          "activation_pc": "0x04ADC8",
+          "cursor": 51,
+          "disable_paths": [
+            {
+              "cursor": 54,
+              "pc": "0x04AD68"
+            },
+            {
+              "cursor": 58,
+              "minimum_scroll_step": 12,
+              "pc": "0x04ACC6"
+            }
+          ],
+          "minimum_scroll_step": 9,
+          "status": "reachable_in_subround"
+        },
+        "dispatcher_gate": "R3 and A5+$10B8 >= 160; cursor 51 arm also requires clear A5+$0260 latch",
+        "phase_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "phase_ticks": 8,
+        "reset_source": "arcade Round-3 initializer",
+        "stop_action": "retain_last_written_color",
+        "writer_arcade_pc": "0x0599B2"
+      }
+    },
+    "assignments": {
+      "A/0270/01D": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "14": 14,
+          "15": 15,
+          "9": 8
+        }
+      },
+      "A/0289/01B": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "14": 15,
+          "15": 14,
+          "9": 8
+        }
+      },
+      "A/1651/00B": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7
+        }
+      },
+      "A/166B/00B": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "4": 4,
+          "5": 5,
+          "7": 7
+        }
+      },
+      "A/166C/00B": {
+        "line": 3,
+        "pen_to_index": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7
+        }
+      },
+      "A/166D/00B": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "4": 4,
+          "5": 5,
+          "7": 7
+        }
+      },
+      "A/166E/00B": {
+        "line": 3,
+        "pen_to_index": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "7": 7
+        }
+      },
+      "A/1679/00B": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7
+        }
+      },
+      "A/167A/00B": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7
+        }
+      },
+      "A/1731/006": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "10": 10,
+          "11": 11,
+          "8": 12,
+          "9": 9
+        }
+      },
+      "A/1733/006": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "10": 10,
+          "11": 11,
+          "12": 12,
+          "8": 12,
+          "9": 9
+        }
+      },
+      "A/1736/006": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "10": 10,
+          "11": 11,
+          "12": 12,
+          "6": 6
+        }
+      },
+      "A/1737/006": {
+        "line": 3,
+        "pen_to_index": {
+          "0": 0,
+          "10": 10,
+          "11": 11,
+          "12": 12
+        }
+      }
+    },
+    "geographical_writes": {
+      "while_active": {},
+      "while_holding": {}
+    },
+    "palettes": {
+      "2": [
+        "0x0000",
+        "0x0000",
+        "0x0604",
+        "0x0680",
+        "0x0820",
+        "0x0420",
+        "0x0620",
+        "0x0660",
+        "0x0440",
+        "0x0640",
+        "0x0644",
+        "0x0AA6",
+        "0x0644",
+        "0x0422",
+        "0x0000",
+        "0x0A88"
+      ],
+      "3": [
+        "0x0000",
+        "0x0A64",
+        "0x0844",
+        "0x0642",
+        "0x0640",
+        "0x0622",
+        "0x0442",
+        "0x0024",
+        "0x0440",
+        "0x0AA6",
+        "0x0A86",
+        "0x0862",
+        "0x0644",
+        "0x0422",
+        "0x0AA6",
+        "0x0AA6"
+      ]
+    }
+  },
+  "checker": {
+    "states": {
+      "active_0": {
+        "animated_words": {
+          "3/14": "0x0AA6",
+          "3/15": "0x0AA6"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 2,
+          "A/0289/01B": 2
+        }
+      },
+      "active_1": {
+        "animated_words": {
+          "3/14": "0x0884",
+          "3/15": "0x0CC8"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 3,
+          "A/0289/01B": 3
+        }
+      },
+      "active_2": {
+        "animated_words": {
+          "3/14": "0x0AA6",
+          "3/15": "0x0AA6"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 2,
+          "A/0289/01B": 2
+        }
+      },
+      "active_3": {
+        "animated_words": {
+          "3/14": "0x0CC8",
+          "3/15": "0x0884"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 3,
+          "A/0289/01B": 3
+        }
+      },
+      "hold_after_0": {
+        "animated_words": {
+          "3/14": "0x0AA6",
+          "3/15": "0x0AA6"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 2,
+          "A/0289/01B": 2
+        }
+      },
+      "hold_after_1": {
+        "animated_words": {
+          "3/14": "0x0884",
+          "3/15": "0x0CC8"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 3,
+          "A/0289/01B": 3
+        }
+      },
+      "hold_after_2": {
+        "animated_words": {
+          "3/14": "0x0AA6",
+          "3/15": "0x0AA6"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 2,
+          "A/0289/01B": 2
+        }
+      },
+      "hold_after_3": {
+        "animated_words": {
+          "3/14": "0x0CC8",
+          "3/15": "0x0884"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 3,
+          "A/0289/01B": 3
+        }
+      },
+      "initialize": {
+        "animated_words": {
+          "3/14": "0x0AA6",
+          "3/15": "0x0AA6"
+        },
+        "checker": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "A": 13
+          }
+        },
+        "required_opaque_counts": {
+          "A/0270/01D": 2,
+          "A/0289/01B": 2
+        }
+      }
+    },
+    "status": "accepted",
+    "trajectory_errors": []
+  },
+  "fixture_sha256": "9f7c811715980a1879372bb9f4de29abb6b1f6ed839ec084a846b1cb8b701390",
+  "negative_checker_controls": {
+    "geography_overwrites_writer_state": {
+      "expected_failure_verified": true,
+      "state_errors": {},
+      "status": "rejected",
+      "trajectory_errors": [
+        {
+          "code": "geography_overwrites_writer_state",
+          "slot": "3/15",
+          "state": "while_holding"
+        }
+      ]
+    },
+    "incompatible_trajectories_share_slot": {
+      "expected_failure_verified": true,
+      "state_errors": {
+        "active_1": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "active_3": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "hold_after_1": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "hold_after_3": {
+          "ordinary_tile_distinction_failed": 1
+        }
+      },
+      "status": "rejected",
+      "trajectory_errors": [
+        {
+          "code": "animated_slot_ownership_mismatch",
+          "slot": "3/14"
+        },
+        {
+          "code": "incompatible_trajectories_share_slot",
+          "slot": "3/15"
+        },
+        {
+          "code": "animated_slot_ownership_mismatch",
+          "slot": "3/15"
+        }
+      ]
+    },
+    "indexed_mapping_changed_by_phase": {
+      "expected_failure_verified": true,
+      "state_errors": {},
+      "status": "rejected",
+      "trajectory_errors": [
+        {
+          "code": "indexed_mapping_changed_by_phase",
+          "phase": "active_1"
+        }
+      ]
+    },
+    "ordinary_tile_distinction_failed": {
+      "expected_failure_verified": true,
+      "state_errors": {
+        "active_1": {
+          "ordinary_tile_distinction_failed": 2
+        },
+        "hold_after_1": {
+          "ordinary_tile_distinction_failed": 2
+        }
+      },
+      "status": "rejected",
+      "trajectory_errors": [
+        {
+          "code": "animation_words_differ_from_source",
+          "slot": "3/14",
+          "track": "447"
+        },
+        {
+          "code": "animation_words_differ_from_source",
+          "slot": "3/14",
+          "track": "478"
+        }
+      ]
+    },
+    "static_consumer_on_animated_slot": {
+      "expected_failure_verified": true,
+      "state_errors": {
+        "active_0": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "active_1": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "active_2": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "active_3": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "hold_after_0": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "hold_after_1": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "hold_after_2": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "hold_after_3": {
+          "ordinary_tile_distinction_failed": 1
+        },
+        "initialize": {
+          "ordinary_tile_distinction_failed": 1
+        }
+      },
+      "status": "rejected",
+      "trajectory_errors": [
+        {
+          "code": "static_consumer_on_animated_slot",
+          "slot": "3/15"
+        }
+      ]
+    }
+  },
+  "status": "verified_feasible"
+}

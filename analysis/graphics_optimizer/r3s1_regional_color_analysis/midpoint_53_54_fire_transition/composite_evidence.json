@@ -1,0 +1,163 @@
+{
+  "actors": [
+    {
+      "actor_offset": "0x0408",
+      "collision_witness": {
+        "a_publications": 88,
+        "actor_scan_x": 327,
+        "camera_x": 857,
+        "camera_y": -3,
+        "live_cursor": 54,
+        "marker": {
+          "descriptor_rom_address": 193776,
+          "marker": 103,
+          "marker_rom_address": 48616,
+          "source_tile_xy": [
+            22,
+            47
+          ]
+        },
+        "retreat": 0,
+        "seed": 52
+      },
+      "illustrative_screen_anchor_xy": [
+        203,
+        104
+      ],
+      "marker": "0x67",
+      "projected_object_x_before_illustrative_alignment": 219,
+      "visible_piece_pixels": 556
+    },
+    {
+      "actor_offset": "0x03C8",
+      "collision_witness": {
+        "a_publications": 100,
+        "actor_scan_x": 327,
+        "camera_x": 953,
+        "camera_y": -3,
+        "live_cursor": 54,
+        "marker": {
+          "descriptor_rom_address": 220476,
+          "marker": 104,
+          "marker_rom_address": 48680,
+          "source_tile_xy": [
+            34,
+            59
+          ]
+        },
+        "retreat": 0,
+        "seed": 52
+      },
+      "illustrative_screen_anchor_xy": [
+        299,
+        200
+      ],
+      "marker": "0x68",
+      "projected_object_x_before_illustrative_alignment": 315,
+      "visible_piece_pixels": 556
+    }
+  ],
+  "cave_terrain_pose": {
+    "a_publications": 375,
+    "a_scroll": [
+      3152,
+      192
+    ],
+    "b_publications": 188,
+    "b_scroll": [
+      1576,
+      192
+    ],
+    "b_seed_descriptor": 112,
+    "bank9_row": 2,
+    "live_cursor": 52,
+    "seed_cursor": 46
+  },
+  "compositor": 2,
+  "pieces_in_sat_order": [
+    {
+      "bank": 48,
+      "component": "piece_0",
+      "flip_x": false,
+      "flip_y": false,
+      "nonzero_pixel_counts": {
+        "3": 21,
+        "4": 39,
+        "5": 81,
+        "6": 87,
+        "7": 19
+      },
+      "rom_byte_offset": 70912,
+      "tile": 554,
+      "x": -16,
+      "y": 0
+    },
+    {
+      "bank": 48,
+      "component": "piece_1",
+      "flip_x": false,
+      "flip_y": false,
+      "nonzero_pixel_counts": {
+        "3": 47,
+        "4": 8,
+        "5": 7
+      },
+      "rom_byte_offset": 70656,
+      "tile": 552,
+      "x": -16,
+      "y": -16
+    },
+    {
+      "bank": 48,
+      "component": "piece_2",
+      "flip_x": false,
+      "flip_y": false,
+      "nonzero_pixel_counts": {
+        "3": 38,
+        "4": 46,
+        "5": 44,
+        "6": 53,
+        "7": 20
+      },
+      "rom_byte_offset": 71040,
+      "tile": 555,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "bank": 48,
+      "component": "piece_3",
+      "flip_x": false,
+      "flip_y": false,
+      "nonzero_pixel_counts": {
+        "3": 37,
+        "4": 3,
+        "5": 3,
+        "7": 3
+      },
+      "rom_byte_offset": 70784,
+      "tile": 553,
+      "x": 0,
+      "y": -16
+    }
+  ],
+  "pose": {
+    "a_publications": 103,
+    "a_scroll": [
+      981,
+      232
+    ],
+    "b_publications": 52,
+    "b_scroll": [
+      570,
+      232
+    ],
+    "b_seed_descriptor": 124,
+    "bank9_row": 3,
+    "live_cursor": 54,
+    "seed_cursor": 52
+  },
+  "qualification": "The source marker rows and columns anchor the two pits. The sprite X origin is aligned 16 pixels left of the object-CPU projection for illustration. Actual SAT position, facing and phase were not captured.",
+  "selector": 8,
+  "terrain_mode8_row": 1
+}

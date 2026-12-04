@@ -9,7 +9,7 @@ are reported explicitly instead of being mis-decoded as general programs.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Iterable
 
@@ -179,6 +179,40 @@ def run_general(state: ActorRenderState, *, include_hidden: bool = False) -> lis
 
         pieces.append(SATPiece(word0 & 0xFFFF, y & 0xFFFF, tile & 0xFFFF, x & 0xFFFF))
     return pieces
+
+
+def reposition_round3_hazard(state: ActorRenderState, seed: list[SATPiece],
+                             step: int, live_cursor: int) -> list[SATPiece]:
+    """Apply the R3-S1 position program to known resident SAT entries."""
+    address = program_address(state.anim_index, state.compositor_selector)
+    mode = MAINCPU[address] & 0xF0
+    table = int.from_bytes(MAINCPU[address + 2:address + 6], "big")
+    replacements = {}
+    if mode == 0xB0:  # $03C636, ordinary Round-3 path below cursor $62
+        row = MAINCPU[table + 4 * step:table + 4 * step + 4]
+        positions = [(x, s8(y), y == 0xFF) for x, y in zip((0, 0, -16, -16), row)]
+    elif mode == 0x10 and state.compositor_selector == 2:  # $03C8BE
+        row = MAINCPU[table + 4 * step:table + 4 * step + 4]
+        positions = [(0, 0, False), (-16, 0, False)]
+        positions.extend((x, s8(y), y == 0) for x, y in
+                         zip((-8, -8, -16, -16, 0, 0), row + row[2:]))
+    elif mode == 0x10:  # $03C846, including the Round-3 cap tile stores at $03C89A
+        row = MAINCPU[table + 4 * step:table + 4 * step + 4]
+        offsets = [(0, False)] + [(s8(y), y == 0) for y in row]
+        positions = [(x, y, hidden) for x in (-8, -24) for y, hidden in offsets]
+        cap = 0x0A0D + (7 if live_cursor >= 63 else 0)
+        replacements = {0: cap + 1, 5: cap}
+    elif mode == 0x90:  # $03C75C
+        row = MAINCPU[table + 7 * step:table + 7 * step + 7]
+        positions = [(-8, -16, False)]
+        positions.extend((x, s8(y), y == 0xFF) for x, y in
+                         zip((-8, 0, -16, -8, -8, -8, -8), row))
+    else:
+        raise SpecialCompositorProgram(mode, address)
+    return [replace(p, x=(state.x_16 + x) & 0x1FF,
+                    y=0x180 if hidden else (state.y_1a + y) & 0x1FF,
+                    tile=replacements.get(i, p.tile), hidden=hidden)
+            for i, (p, (x, y, hidden)) in enumerate(zip(seed, positions))]
 
 
 def visible_pieces(state: ActorRenderState) -> list[SATPiece]:

@@ -1,0 +1,677 @@
+{
+  "bank6_only_shared_patterns": 57,
+  "selection": {
+    "cave_banks": [
+      6,
+      11
+    ],
+    "cave_records": [
+      46,
+      52
+    ],
+    "excludes_blank": true,
+    "exterior_bank": 7,
+    "exterior_records": [
+      56,
+      61
+    ]
+  },
+  "shared_arcade_tile_codes": [
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    201,
+    204,
+    205,
+    210,
+    212,
+    213,
+    214,
+    216,
+    217,
+    218,
+    220,
+    221,
+    222,
+    267,
+    269,
+    270,
+    271,
+    274,
+    278,
+    291,
+    293,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1052,
+    1053,
+    1054,
+    1056,
+    1057,
+    1058,
+    1060,
+    1061,
+    1062,
+    1064,
+    1065,
+    1066,
+    1076,
+    1077,
+    1078,
+    1079,
+    5815,
+    5816,
+    5817,
+    5818,
+    5819,
+    5820,
+    5821
+  ],
+  "shared_patterns": [
+    {
+      "cave_uses": [
+        "A/010D/006",
+        "A/010D/00B"
+      ],
+      "exterior_uses": [
+        "A/010D/007"
+      ],
+      "hash": "039605cbd604a3fbe8b853d8183c907d90badd6f49d6b5113962d3b87907470a"
+    },
+    {
+      "cave_uses": [
+        "A/00C7/006"
+      ],
+      "exterior_uses": [
+        "A/00C7/007"
+      ],
+      "hash": "07fd7cc70c48cd47eec5ea29aaaf133470f88be7f04e63361a1e73cd67aa68bf"
+    },
+    {
+      "cave_uses": [
+        "A/16B9/00B"
+      ],
+      "exterior_uses": [
+        "A/16B9/007"
+      ],
+      "hash": "0c92b733c12dad530f46bf5222093904a6b22ffbd671a3a2ee86f509c5459492"
+    },
+    {
+      "cave_uses": [
+        "A/0428/006"
+      ],
+      "exterior_uses": [
+        "A/0428/007"
+      ],
+      "hash": "14ec9d3735b4a1a728b7c54672a5fe59f5afb2b395f16b61cc8edf5b876b573f"
+    },
+    {
+      "cave_uses": [
+        "A/00C1/006"
+      ],
+      "exterior_uses": [
+        "A/00C1/007"
+      ],
+      "hash": "15950ffb043679fc2dfa75ed6c1096e56f489dc6473cbe364a84b28c4f552ad0"
+    },
+    {
+      "cave_uses": [
+        "A/040A/006"
+      ],
+      "exterior_uses": [
+        "A/040A/007"
+      ],
+      "hash": "15d9569dbf92800ab0de99f80fd118f845be7e81a9369bdbd3ee202aa15a9541"
+    },
+    {
+      "cave_uses": [
+        "A/00C3/006"
+      ],
+      "exterior_uses": [
+        "A/00C3/007"
+      ],
+      "hash": "18a22f884bd58c1f658b363f31518c9fef93e99a95aa861f02e381e75746dafe"
+    },
+    {
+      "cave_uses": [
+        "A/0435/006"
+      ],
+      "exterior_uses": [
+        "A/0435/007"
+      ],
+      "hash": "24c7a7dc5330142baeee22b8a3f991b272bd2064e4220625cbdbf847ea15738e"
+    },
+    {
+      "cave_uses": [
+        "A/040E/006"
+      ],
+      "exterior_uses": [
+        "A/040E/007"
+      ],
+      "hash": "2cde8f392ada5e80800e979a4a437c7bfea5ce9b4a1dcffa1bbfd2e52e91d0a2"
+    },
+    {
+      "cave_uses": [
+        "A/0429/006"
+      ],
+      "exterior_uses": [
+        "A/0429/007"
+      ],
+      "hash": "2d54a3b1bfd68029a6e4df706514f9807763ecf4d6cd94d80acdc2ca9046ddd7"
+    },
+    {
+      "cave_uses": [
+        "A/0422/006"
+      ],
+      "exterior_uses": [
+        "A/0422/007"
+      ],
+      "hash": "3493bd506aff16b176b576e1c33a6d19857630feed7bf03c522b31dde164591b"
+    },
+    {
+      "cave_uses": [
+        "A/00C4/006"
+      ],
+      "exterior_uses": [
+        "A/00C4/007"
+      ],
+      "hash": "357d6a08e4b326a2bb7b9aa0586d1d9fa57873ec7da58ce7163e32182eb7e2bd"
+    },
+    {
+      "cave_uses": [
+        "A/0426/006"
+      ],
+      "exterior_uses": [
+        "A/0426/007"
+      ],
+      "hash": "39b21ab29d36d02ca750f8b9c38afafd7056378ce432eb29f91348cc92a651da"
+    },
+    {
+      "cave_uses": [
+        "A/00D9/006",
+        "A/00D9/00B"
+      ],
+      "exterior_uses": [
+        "A/00D9/007"
+      ],
+      "hash": "3bed8031e6003b47e1ced9f79e19dd25c763420572537192a4a60bd44454773d"
+    },
+    {
+      "cave_uses": [
+        "A/00DA/006"
+      ],
+      "exterior_uses": [
+        "A/00DA/007"
+      ],
+      "hash": "45a327a136a17eb75fb3f176e1b14a08f7255d38f1c9ca70e72508ac1813d58c"
+    },
+    {
+      "cave_uses": [
+        "A/00CC/006",
+        "A/00CC/00B"
+      ],
+      "exterior_uses": [
+        "A/00CC/007"
+      ],
+      "hash": "4b0d7ed3bb57aa560877f20adea41d3d7c644a74202237f59553851f5f8bcb05"
+    },
+    {
+      "cave_uses": [
+        "A/042A/006"
+      ],
+      "exterior_uses": [
+        "A/042A/007"
+      ],
+      "hash": "53920f74799f238f96f96ab6c646a89a720e5596d51933ca70bb13e454b05af3"
+    },
+    {
+      "cave_uses": [
+        "A/00C2/006"
+      ],
+      "exterior_uses": [
+        "A/00C2/007"
+      ],
+      "hash": "54089e85c86af626a0f2fb5254ee4d38fb2073e106c509980df03b6172b5d1c7"
+    },
+    {
+      "cave_uses": [
+        "A/0434/006"
+      ],
+      "exterior_uses": [
+        "A/0434/007"
+      ],
+      "hash": "549eb8b9f66fa2a5a11bd40da3b365ceadd4d7e0a9b0c14144351a1694c3677f"
+    },
+    {
+      "cave_uses": [
+        "A/040D/006"
+      ],
+      "exterior_uses": [
+        "A/040D/007"
+      ],
+      "hash": "5d70c9e376c8fe9be0a3bebecc92471fbfa1e2445833f85c3494b689cb0753b8"
+    },
+    {
+      "cave_uses": [
+        "A/00D5/006",
+        "A/00D5/00B"
+      ],
+      "exterior_uses": [
+        "A/00D5/007"
+      ],
+      "hash": "687eb406b4ff68f7731fec84dc7818b14fe8a2d8fb714a99d6062297944e1f90"
+    },
+    {
+      "cave_uses": [
+        "A/00C6/006"
+      ],
+      "exterior_uses": [
+        "A/00C6/007"
+      ],
+      "hash": "6cd32288c81d24ec41d124fb6623a758ce8c11075be637dfccd2ca341fb58fb8"
+    },
+    {
+      "cave_uses": [
+        "A/00DC/006"
+      ],
+      "exterior_uses": [
+        "A/00DC/007"
+      ],
+      "hash": "70162c929963020ccd1df632f2c3667541272992bee27ba0b3a979ea2a53fffb"
+    },
+    {
+      "cave_uses": [
+        "A/0409/006"
+      ],
+      "exterior_uses": [
+        "A/0409/007"
+      ],
+      "hash": "72b62191dc087493eac4ed29590d3651eed1c26342b337d370e98d34ecf60417"
+    },
+    {
+      "cave_uses": [
+        "A/00C0/006"
+      ],
+      "exterior_uses": [
+        "A/00C0/007"
+      ],
+      "hash": "7e67ad8b2c646897d2efdf7192e48d13ba136a7d8dd29e100815f109d80865c7"
+    },
+    {
+      "cave_uses": [
+        "A/0125/006"
+      ],
+      "exterior_uses": [
+        "A/0125/007"
+      ],
+      "hash": "864be22e3ccb7bce3602f89bb35f2650843ec1f88501fa1639da05513016e1d2"
+    },
+    {
+      "cave_uses": [
+        "A/0123/006"
+      ],
+      "exterior_uses": [
+        "A/0123/007"
+      ],
+      "hash": "88ea6548f795c64c67b91bf3fb02268a78f68aefcc946dc81cb7f7083db594d6"
+    },
+    {
+      "cave_uses": [
+        "A/041C/006"
+      ],
+      "exterior_uses": [
+        "A/041C/007"
+      ],
+      "hash": "898caf18cbd0865c21118141f2cab52858706945fca9b664442d73f48281f4fe"
+    },
+    {
+      "cave_uses": [
+        "A/0424/006"
+      ],
+      "exterior_uses": [
+        "A/0424/007"
+      ],
+      "hash": "8bcda07bccbbc66b858833f71b1ee2e58219acc61f0799fc0b5f10643783ed8e"
+    },
+    {
+      "cave_uses": [
+        "A/040B/006"
+      ],
+      "exterior_uses": [
+        "A/040B/007"
+      ],
+      "hash": "8cbdff0e2b56e00526a3ccc95d5c9085299f3481624fba5bfe00b506edc4ecde"
+    },
+    {
+      "cave_uses": [
+        "A/00D4/006",
+        "A/00D4/00B"
+      ],
+      "exterior_uses": [
+        "A/00D4/007"
+      ],
+      "hash": "8cf76841650e7a2c2cfacbf20406cec68e48c7e988979d5bf7882fc15054d6a5"
+    },
+    {
+      "cave_uses": [
+        "A/041D/006"
+      ],
+      "exterior_uses": [
+        "A/041D/007"
+      ],
+      "hash": "8efa8fdabb298b24cce7e0d46feb43064fcc83efbd413ab20309a1445eea8fc7"
+    },
+    {
+      "cave_uses": [
+        "A/16BB/00B"
+      ],
+      "exterior_uses": [
+        "A/16BB/007"
+      ],
+      "hash": "8f5ee1ad2f1d5d05b4e110cbb4e7c57b1e58ba43cdabb1804875954d7d1d022d"
+    },
+    {
+      "cave_uses": [
+        "A/00C5/006",
+        "A/00C5/00B"
+      ],
+      "exterior_uses": [
+        "A/00C5/007"
+      ],
+      "hash": "96966a22880f42be1e4f54913b6eff3fa40acccd7447f561ed24433faa52df38"
+    },
+    {
+      "cave_uses": [
+        "A/0112/006",
+        "A/0112/00B"
+      ],
+      "exterior_uses": [
+        "A/0112/007"
+      ],
+      "hash": "9a0faef65d6f8cbcc4ef69ebc420d0d10d0957ee003a190ad15dd3761788b5b6"
+    },
+    {
+      "cave_uses": [
+        "A/16BD/00B"
+      ],
+      "exterior_uses": [
+        "A/16BD/007"
+      ],
+      "hash": "9b2633f0d34f2fd48804092b407e74988dbf896c240ec970a3cdcc5bd6c51cda"
+    },
+    {
+      "cave_uses": [
+        "A/041E/006"
+      ],
+      "exterior_uses": [
+        "A/041E/007"
+      ],
+      "hash": "a0ffc90e7674c0917f2ab77df758fe3783d0be5acef4582e520f6ce4a67c85e2"
+    },
+    {
+      "cave_uses": [
+        "A/0421/006"
+      ],
+      "exterior_uses": [
+        "A/0421/007"
+      ],
+      "hash": "a548976f56e81ec9f3c0742624e88e4e0749a13c638709e34602bcbd5debd112"
+    },
+    {
+      "cave_uses": [
+        "A/0116/006",
+        "A/0116/00B"
+      ],
+      "exterior_uses": [
+        "A/0116/007"
+      ],
+      "hash": "a8ff9c1b5da5fc3272186a32231e0fb56b4141dd4ae6e14342b008634f8ea0c3"
+    },
+    {
+      "cave_uses": [
+        "A/00BD/006"
+      ],
+      "exterior_uses": [
+        "A/00BD/007"
+      ],
+      "hash": "b27a76c44e189678052cf6735904ea7734321d54a26d8fa9278b3fdf808d2ca6"
+    },
+    {
+      "cave_uses": [
+        "A/00C9/006",
+        "A/00C9/00B"
+      ],
+      "exterior_uses": [
+        "A/00C9/007"
+      ],
+      "hash": "b5e102cb63ea329455767a139ff189f9bf589f4a0a14ccff04c08d91fab598c1"
+    },
+    {
+      "cave_uses": [
+        "A/010F/006"
+      ],
+      "exterior_uses": [
+        "A/010F/007"
+      ],
+      "hash": "b894d5552ab27f44fa4ec2f88757d232d23c39f892932ab59b2e75f34fecb7cf"
+    },
+    {
+      "cave_uses": [
+        "A/0436/006"
+      ],
+      "exterior_uses": [
+        "A/0436/007"
+      ],
+      "hash": "bbb5ca3a34830be809aa79c2c2aab7bc7bfb882a9c6ba60503c178828846ae43"
+    },
+    {
+      "cave_uses": [
+        "A/0410/006"
+      ],
+      "exterior_uses": [
+        "A/0410/007"
+      ],
+      "hash": "c70831798caaf6a170f3674899580598d75ad3b96caea66bc0a564cba8d02d36"
+    },
+    {
+      "cave_uses": [
+        "A/010E/006"
+      ],
+      "exterior_uses": [
+        "A/010E/007"
+      ],
+      "hash": "ccaea53db5bb3f729a1c95874498c33e824fd9d771a01a9ec4476f737764e71c"
+    },
+    {
+      "cave_uses": [
+        "A/16BA/00B"
+      ],
+      "exterior_uses": [
+        "A/16BA/007"
+      ],
+      "hash": "d594b703fc38a281f4527b7ff3d1f503d63ee4cb4aa75347e0e7b33f7788c6c9"
+    },
+    {
+      "cave_uses": [
+        "A/00BF/006"
+      ],
+      "exterior_uses": [
+        "A/00BF/007"
+      ],
+      "hash": "daa031dc9e32adb0cd6c5f6803eb4aad4955bc4ebd773ec179d9416a20e4c442"
+    },
+    {
+      "cave_uses": [
+        "A/040C/006"
+      ],
+      "exterior_uses": [
+        "A/040C/007"
+      ],
+      "hash": "de6fc7e2d7be4637d4feb167de7851d64ae7e12fac7b5e8d575f68df71852f37"
+    },
+    {
+      "cave_uses": [
+        "A/040F/006"
+      ],
+      "exterior_uses": [
+        "A/040F/007"
+      ],
+      "hash": "e332b86d997b17f1c3bd5f310d9e65ea40bcfd57952c2c9bb5eb3f587337ae66"
+    },
+    {
+      "cave_uses": [
+        "A/0425/006"
+      ],
+      "exterior_uses": [
+        "A/0425/007"
+      ],
+      "hash": "e403659453944869ab78953becc543e0f042898e5d91f6c9650197604af5a3db"
+    },
+    {
+      "cave_uses": [
+        "A/0437/006"
+      ],
+      "exterior_uses": [
+        "A/0437/007"
+      ],
+      "hash": "e7b3c26fc06848078c627760be7df24d1d78886f4838ee747d49061ee4fcf3a1"
+    },
+    {
+      "cave_uses": [
+        "A/16B7/00B"
+      ],
+      "exterior_uses": [
+        "A/16B7/007"
+      ],
+      "hash": "e83f8b3ce1d499eddfb2fcb78845a30182f661edda9d374f986584f4e63c3d2e"
+    },
+    {
+      "cave_uses": [
+        "A/00D2/006",
+        "A/00D2/00B"
+      ],
+      "exterior_uses": [
+        "A/00D2/007"
+      ],
+      "hash": "e8f51a57f5d4b8a8c76c34c5e880382012b254dab62c579963c1af33fe4d678d"
+    },
+    {
+      "cave_uses": [
+        "A/00DD/006"
+      ],
+      "exterior_uses": [
+        "A/00DD/007"
+      ],
+      "hash": "e906e879c6da76b3b0e7fd941fd709310ac6de063f31316897a492a2907a9633"
+    },
+    {
+      "cave_uses": [
+        "A/00BE/006"
+      ],
+      "exterior_uses": [
+        "A/00BE/007"
+      ],
+      "hash": "ea2e65211f6e63804991bb84352022bb9b20de2aca446343193ff5856f110bac"
+    },
+    {
+      "cave_uses": [
+        "A/010B/006"
+      ],
+      "exterior_uses": [
+        "A/010B/007"
+      ],
+      "hash": "ec1bf4c82f907545d8c8a2051dcd2e5ff481b0d1be4d1d7517b0b22cb693e47c"
+    },
+    {
+      "cave_uses": [
+        "A/0408/006"
+      ],
+      "exterior_uses": [
+        "A/0408/007"
+      ],
+      "hash": "ee795417845ac254dcc00ed900454bec675dd6567fd574f3af60e8bd2b9f6bac"
+    },
+    {
+      "cave_uses": [
+        "A/00DE/006"
+      ],
+      "exterior_uses": [
+        "A/00DE/007"
+      ],
+      "hash": "efd7681725ef0e4775f1175fa36d6df627661112fb7d0492d16196fb050a16a1"
+    },
+    {
+      "cave_uses": [
+        "A/00D8/006",
+        "A/00D8/00B"
+      ],
+      "exterior_uses": [
+        "A/00D8/007"
+      ],
+      "hash": "f8870ddf1ff65c1604e11ba9cc0d73fd4f8abc0eac98d5794afd08df5e6f864f"
+    },
+    {
+      "cave_uses": [
+        "A/16B8/00B"
+      ],
+      "exterior_uses": [
+        "A/16B8/007"
+      ],
+      "hash": "f908b3dce6d6a168ec9ebf649ec088bb4ad27539bd584671c43c640dc0458084"
+    },
+    {
+      "cave_uses": [
+        "A/00CD/006",
+        "A/00CD/00B"
+      ],
+      "exterior_uses": [
+        "A/00CD/007"
+      ],
+      "hash": "f96c886b5523979c25de54bd58b805e7323d0d39a9e60462e2776b42579ee83e"
+    },
+    {
+      "cave_uses": [
+        "A/0420/006"
+      ],
+      "exterior_uses": [
+        "A/0420/007"
+      ],
+      "hash": "fd2b4c19b3814877e6306326cdce1f60b573c0092e15ee0117a4b5c016c149ce"
+    },
+    {
+      "cave_uses": [
+        "A/00D6/006",
+        "A/00D6/00B"
+      ],
+      "exterior_uses": [
+        "A/00D6/007"
+      ],
+      "hash": "fe332d7abe0a31ffc0cf56066f610f696e4e177e451f422f9ca09d911e5bfb90"
+    },
+    {
+      "cave_uses": [
+        "A/16BC/00B"
+      ],
+      "exterior_uses": [
+        "A/16BC/007"
+      ],
+      "hash": "ffc92930715983bbf8d4108b5bcd5423244909335193d34f9b46eb6b2f1108a7"
+    }
+  ],
+  "source": "tile_color_constraints.json"
+}

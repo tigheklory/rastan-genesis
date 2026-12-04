@@ -237,8 +237,11 @@ def field_frames(slot):
             if route not in sources[value][state]:
                 sources[value][state].append(route)
 
-    add("initial", slot["template"], [slot["animation"]],
-        "Parked during state 0. Retained if materialization has not yet assigned a new pose.")
+    # Field constructor selectors are parked by $041E38. When materialized,
+    # $041332 dispatches immediately and the live path supplies a selector.
+    if family == 1:
+        add("initial", 0x04751E, [ROM[0x047531] + 35],
+            "First airborne update via $0473D4/$0474F8 starts at table index 1")
     addr, selectors = FIELD_GROUND[family]
     add("ground", addr, selectors, "Ground movement states at $047140")
     addr, count, base = FIELD_AIR[family]
@@ -302,6 +305,135 @@ def entity(eid, frames, origin, coverage, **extra):
     return data
 
 
+def hazard_frames(base, comp, selectors, sequence, evidence, cursors, *, budget=10,
+                  visual_qualification=None):
+    for selector in selectors:
+        result = exact_slot_frame(base, comp, selector, evidence, budgets=(budget,))
+        if visual_qualification:
+            result["visual_qualification"] = visual_qualification
+        yield {**result, "hazard_sequence": sequence, "candidate_live_cursors": cursors}
+
+
+def hazard_positions(base, comp, seed_selector, selector, steps, sequence, evidence, cursors):
+    seed = vm.visible_pieces(vm.ActorRenderState(base, seed_selector, comp, facing_02=1,
+                                                piece_budget=10))
+    state = vm.ActorRenderState(base, selector, comp)
+    for step in steps:
+        components = vm.reposition_round3_hazard(state, seed, step, cursors[0])
+        pieces = [piece(p.tile & 0x1FFF, signed9(p.x), signed9(p.y), p.hflip, p.vflip,
+                        p.palette, f"sat_{i}") for i, p in enumerate(components) if not p.hidden]
+        result = frame({"base": base, "compositor": comp, "animation": selector,
+                        "program_rom_address": vm.program_address(selector, comp),
+                        "seed_selector": seed_selector, "position_step": step, "evidence": evidence,
+                        "physical_slot_piece_budgets": [10], "candidate_live_cursors": cursors,
+                        "hazard_sequence": sequence}, pieces)
+        if not pieces:
+            result["decode_status"] = "no_known_visible_pieces"
+        yield result
+
+
+def hazard_frame_is_retained(frame, cursor):
+    starts = frame.get("candidate_live_cursors")
+    return bool(starts and starts[0] < cursor <= frame.get("retained_through_live_cursor", LAST + 1))
+
+
+def scripted_hazard_entities():
+    # Cursor lists identify supported activation/placement neighborhoods. Later
+    # retention is separately admitted as a conservative possibility in workloads.
+    flame = 0x0224
+    shaft = 0x09EA
+    column = 0x0266
+    torch = 0x00F4
+    early = [54, 55, 56]
+    gate = [56, 57]
+    late = [59, 60, 61]
+    kill_selectors = range(0x70, 0x74)
+    retirement = "conditional_generic_retirement"
+    kill_route = ("$043F52/$0448B2 → $040E0E; +08 starts at $FF, then wraps to zero. "
+                  "One materialized slot until clear or replacement.")
+    pairs = [
+        (flame, 0, range(0x7B, 0x7F), "Pit flame · standard cycle",
+         "$041940/$043E8E: $4C/$53; initial $7B also precedes the $52/$54/$55 cycles", early + [57]),
+        (flame, 0, range(0x7F, 0x83), "Pit flame · markers $52/$54",
+         "$04AFAE/$04AF48 → $041940/$043EC0; four clock phases after activation", [55, *gate]),
+        (flame, 0, range(0x83, 0x87), "Pit flame · marker $55",
+         "$04AF90/$041940/$043EB6; phase 3 of the encounter requires the $6F slot state", gate),
+        (flame, 2, range(7, 11), "Pit flame · markers $67–$69",
+         "$04AFAE/$0437A4 → $041602/$043EA4; mode 2, four clock phases", early),
+    ]
+    flame_frames = [f for route in pairs for f in hazard_frames(*route)]
+    flame_frames.extend(hazard_frames(flame, 2, kill_selectors, "Base $0224 · markers $67/$68",
+                                      "$041854 or $041752 → " + kill_route, [55, *gate],
+                                      visual_qualification=retirement))
+    yield entity("hazard.r3.0224", flame_frames,
+                 "$04AF1A/$04AFAE and linked marker chains", "source_decoded_visible_routes", base=flame)
+
+    shaft_routes = [
+        (0, 0xF7, 0xF6, range(17), "Marker $6E–$70 seed and travel",
+         "$04174A/$04391A → $03C674; $F7 seeds and $F6 moves exactly four entries in R3-S1", gate),
+        (2, 0x27, 0x28, range(32), "Rising spike · markers $71/$72",
+         "$04660A/$04661E or $043D44 → $0414FA/$04430C → $03C8BE", late),
+    ]
+    yield entity("hazard.r3.09ea", (f for comp, seed, selector, steps, seq, pc, cursors in shaft_routes
+                                    for f in (*hazard_frames(shaft, comp, [seed], seq, pc, cursors),
+                                              *hazard_positions(shaft, comp, seed, selector, steps, seq, pc, cursors))),
+                 "$04AF1A and $04660A checkpoint branch", "source_decoded_visible_routes",
+                 base=shaft, sat_residency={
+                     "seed_full_entries": [0, 1, 2, 3], "position_entries": [0, 1, 2, 3],
+                     "unmodified_parked_entries": [4, 5, 6, 7, 8, 9], "parked_y": 0x180,
+                     "long_branch": "Round 2 or live cursor $62/$63; outside R3-S1",
+                 },
+                 occupancy="Conditional on marker match. $F6 never exposes the prior contents of entries 4 and 5 in R3-S1.")
+
+    column_routes = [
+        (0x75, 0x76, "Floor spears · marker $46", "$041A66/$04AFAE → $04430C/$03C830", early),
+        (0x91, 0x92, "Marker $6C · $91 graphics and $92 position updates",
+         "$043C6E → $041846/$044114/$03C75C; $0408 survives $041854. "
+         "$03C8/$6D self-retires on this pair route.", [55, 56]),
+    ]
+    column_frames = [f for seed, selector, seq, pc, cursors in column_routes
+                     for f in (*hazard_frames(column, 0, [seed], seq, pc, cursors),
+                               *hazard_positions(column, 0, seed, selector, range(32), seq, pc, cursors))]
+    # The backing-55 marker disappears when record 56 fully replaces the ring.
+    # Allow one publication carrying the preceding update at live cursor 57.
+    for pose in column_frames:
+        if pose["animation"] in (0x91, 0x92):
+            pose["retained_through_live_cursor"] = 57
+            pose["visual_qualification"] = "visual_identity_unresolved"
+    column_frames.extend(hazard_frames(column, 0, kill_selectors, "Base $0266 · markers $6C/$6D",
+                                       "$041854 or $041752 → " + kill_route, [55, *gate],
+                                       visual_qualification=retirement))
+    yield entity("hazard.r3.0266", column_frames,
+                 "$04AFAE and $043C6A/$043C82", "source_decoded_visible_routes", base=column)
+
+    table = ROM[0x040FE0:0x04103A]
+    torch_frames = [{**f, "schedule_table_steps": [i for i, value in enumerate(table) if value == selector]}
+                    for selector in sorted(set(table))
+                    for f in hazard_frames(torch, 0, [selector], "Swinging rope animation",
+                                           "$04B118/$041BCA → $040F3C, 90-byte table at $040FE0", [55, 56],
+                                           visual_qualification="recognizable_gameplay")]
+    torch_frames.extend(hazard_frames(torch, 0, kill_selectors, "Outgoing slot with base $00F4",
+                                      "$041854 or $041752 → " + kill_route, [55, *gate],
+                                      visual_qualification=retirement))
+    yield entity("hazard.r3.00f4", torch_frames, "$04B118/$041BCA → $041BEE",
+                 "source_decoded_visible_routes", base=torch, selector_table_rom_address=0x040FE0,
+                 selector_table_steps=len(table))
+
+    child = 0x0D5C
+    yield entity("hazard.r3.fire_child",
+                 hazard_frames(child, 1, range(0xF0, 0xF3), "Parent-linked fire",
+                               "$04160C/$0419A2 → $04354E → $042162/$042CE8", early + [57], budget=1),
+                 "$04354E", "source_decoded_visible_routes", base=child,
+                 occupancy="Free auxiliary slot required. Parent marker byte must still match and the child visibility byte must be clear.")
+
+    yield entity("hazard.r3.0d06",
+                 [program_frame(0x0D06, 2, 0x29, "$041484; reference for the record-63 markers")],
+                 "$04AF0A", "reference_excluded_from_r3s1", base=0x0D06,
+                 appearance_scope="r3s2_reference",
+                 s1_state="The $73 hunter can be installed but remains parked.",
+                 first_matching_backing_record=63)
+
+
 def attack_frames():
     for selector in (*range(3), *range(4, 9)):
         address = 0x05DA5E + 24 * selector
@@ -324,7 +456,7 @@ def source_enemies():
         ("enemy.flying_demon.type9", [59], 0x04ACDA, None, "latch $0268 and selector 1"),
         ("enemy.large_bat", [48, 52, 56, 60], 0x045B18, None, "type 10 follower"),
         ("enemy.small_bat", [48, 52, 56, 60], 0x045B18, None, "type 11 follower"),
-        ("scripted.bat_leader", [48, 52, 56, 60], 0x045CE0, None, "type 12 leader; visibility open"),
+        ("scripted.bat_leader", [48, 52, 56, 60], 0x045CE0, None, "type 12 visible weapon pickup; offset selected by R3 gate"),
         ("scripted.type13", [47, 58, 61], 0x045AA0, None, "conditional perch/prop; live cursor and position gates"),
     ]
 
@@ -333,6 +465,44 @@ def record_type(rtype):
     address = 0x045592 + (rtype - 8) * 8
     return word(address), ROM[address + 3]
 
+
+
+# Immediate values written to A5+$0254 by the four R3-S1 encounter gates.
+BAT_GATE_OFFSETS = {cursor: word(pc + 2) for cursor, pc in (
+    (48, 0x04AE00), (52, 0x04ADA0), (56, 0x04AD52), (60, 0x04AC90),
+)}
+BAT_PICKUP_NAMES = {0: "Fire Sword pickup", 3: "Axe pickup", 6: "Hammer pickup"}
+BAT_FIXED_SLOTS = {10: (0x06C8, 4, 0x041DF6), 11: (0x09C8, 1, 0x041E84),
+                   12: (0x0708, 4, 0x041DF6)}
+BAT_PHASE_OFFSETS = tuple(ROM[0x042A2C:0x042A30])
+
+
+def bat_fixed_frames(rtype):
+    """Decode the fixed-slot constructor and its live selector tail."""
+    base, initial = record_type(rtype)
+    slot, budget, publisher = BAT_FIXED_SLOTS[rtype]
+    options = BAT_PICKUP_NAMES if rtype == 12 else {0: "Wing cycle"}
+    reader = {10: 0x0429F6, 11: 0x042A36, 12: 0x042A46}[rtype]
+    for offset, name in options.items():
+        phases = defaultdict(list)
+        for phase, delta in enumerate(BAT_PHASE_OFFSETS):
+            phases[initial + offset + delta].append(phase)
+        for selector, clocks in sorted(phases.items()):
+            proof = f"${reader:06X} → ${publisher:06X} → $03D054"
+            f = exact_slot_frame(base, 0, selector, proof, budgets=(budget,))
+            opposite = program_frame(base, 0, selector, proof, budget=budget, facing=0)
+            assert opposite["entries"] == f["entries"]
+            assert any(p["nonzero_pixel_counts"] for p in f["pieces"])
+            assert {p["bank"] for p in f["pieces"]} == {0x33 if rtype == 12 else 0x3E}
+            yield {**f, "source_sequence": name, "clock_phases": clocks,
+                   "clock_mask": 0x18 if rtype == 10 else 0x0C,
+                   "constructor_selector": selector == initial + offset,
+                   "publisher": publisher, "fixed_slot": slot, "pickup_offset": offset if rtype == 12 else None,
+                   "trigger_live_cursors": [c for c, variant in BAT_GATE_OFFSETS.items()
+                                            if rtype != 12 or variant == offset],
+                   "opposite_facing_pieces": [
+                       {**p, "x": p["x"] + 16 - word(0x10)} for p in opposite["pieces"]
+                   ]}
 
 
 def demon_frames(rtype):
@@ -477,25 +647,23 @@ def main():
                                    record_type=rtype, piece_budget_per_slot=13,
                                    death_frames_pointer="flying_demon_pairs.json")
             continue
-        if rtype == 10:
-            options += list(range(0x2D, 0x3D))  # $04762E, two eight-frame cycles
-            for start, end in ((0x472AC, 0x472B6), (0x472E0, 0x472F0),
-                               (0x47300, 0x4730E), (0x47320, 0x4732C),
-                               (0x47332, 0x4733E), (0x476E0, 0x476F0)):
-                options += [v + 0x2D for v in ROM[start:end]]
-        elif rtype == 11:
-            options += [0xB5, 0xB6, 0xB7, 0xB8]  # $04733E / $04765C
-        elif rtype == 12:
-            options += [initial + offset for offset in (0, 3, 6)]
+        if rtype in BAT_FIXED_SLOTS:
+            slot, budget, _ = BAT_FIXED_SLOTS[rtype]
+            entities[eid] = entity(eid, bat_fixed_frames(rtype),
+                                   "$045B18 → $042102/$042838 → $041DAE",
+                                   "source_closed_fixed_slot_selector_domain",
+                                   record_type=rtype, fixed_slot=slot, piece_budget_per_slot=budget,
+                                   death_frames_entity="effect.bat_death")
+            continue
         entities[eid] = entity(eid, (program_frame(base, 0, a, "$04543E and scripted motion selector")
-                                      for a in sorted(set(options))),
+                                      for a in options),
                                "$04AE62 scripted wrapper", "partial_initial_and_selected_motion",
                                record_type=rtype)
     demon_pair_data(entities)
     effects = [
         ("effect.ordinary_death", 0x0A73, 2,
          sorted(set(DEATH_SELECTORS)), "$040CE4/$040D20 clears override"),
-        ("effect.bat_death", 0x0275, 0, [0xA8], "$042ABC bat death route"),
+        ("effect.bat_death", 0x0275, 0, [0xA8], "$042ABC/$042B68 bat death and type-12 pickup retirement effect"),
         ("effect.generic_burst", 0x0275, 0, range(0x9D, 0xA1), "$040DD8/$042ABC burst route"),
         ("effect.special019d", 0x019D, 0, (0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F),
          "$042ABC type<8, including type-3 odd selectors"),
@@ -525,23 +693,8 @@ def main():
                                "source_decoded_field_effect_selector_domain",
                                parent_families=families, pool_a5_offset=0x0748, pool_capacity=11,
                                occupancy="conditional on trigger and free slot; independent of parent slot")
-    hazards = [
-        ("hazard.r3.0224", 0x0224, "$04AF1A/$04AFAE", [(0, 0x7B), (2, 7)],
-         "$041940 markers $54/$55/$4C and $041602 markers $67/$68"),
-        ("hazard.r3.09ea", 0x09EA, "$04AF1A", [(0, 0xF7)],
-         "$041742–$04174A markers $6F/$70 in Round 3"),
-        ("hazard.r3.0266", 0x0266, "$04AE74/$04AFAE", [(0, 0x75)],
-         "$041A66 marker $46"),
-        ("hazard.r3.0d06", 0x0D06, "$04AF0A", [(2, 0x29)],
-         "$041484 markers $73–$75; marker placement/retarget still open"),
-        ("hazard.r3.00f4", 0x00F4, "$04B118", [(0, 0)],
-         "$04B144 sets animation 0 before $0461B4; $041BEE registers its sprite slot"),
-        ("hazard.r3.fire_child", 0x0D5C, "$04160C → $04354E", [(1, 0xF0)],
-         "First emitted child frame; conditional on a free auxiliary slot"),
-    ]
-    for eid, base, install, selectors, evidence in hazards:
-        entities[eid] = entity(eid, (program_frame(base, c, a, evidence) for c, a in selectors),
-                               install, "partial_marker_initial_visual_selector", base=base)
+    for hazard in scripted_hazard_entities():
+        entities[hazard["entity"]] = hazard
     write_workloads(entities, schedules)
 
 
@@ -657,7 +810,7 @@ def write_workloads(entities, schedules):
                           "pending": "Other actors and equipment selector timelines"})
     field_scope = [e for name, e in entities.items()
                    if name.startswith(("enemy.field.", "reward."))
-                   or "parent_families" in e or name == "effect.ordinary_death"]
+                   or "parent_families" in e or name in ("effect.ordinary_death", "scripted.bat_leader")]
     affected_pen = 0x33 * 16 + 3
     assert all(affected_pen not in e["used_entries_across_decoded_frames"] for e in field_scope)
     scripts = source_enemies()
@@ -676,12 +829,66 @@ def write_workloads(entities, schedules):
                                   "hazard_set_56": {"live_cursor": 56,
                                                     "arm": "$041752, parameter $6E → $041774",
                                                     "consumer": "$04AF1A, group >= 11",
+                                                    "first_install": {"$0348": "$0224/$54", "$03C8": "$09EA/$6F"},
+                                                    "second_gate": "A5+$03CD nonzero",
+                                                    "second_install": {"$0408": "$09EA/$70", "$0388": "$0224/$55"},
+                                                    "publisher": "$041E30/$03EFBE → $03D054",
                                                     "entities": ["hazard.r3.0224", "hazard.r3.09ea"]},
-                                  "other_positions": "R3 wrapper stages through $021C/$028A still conditional"})
+                                  "hazard_0d06_placement": {
+                                      "arm": "$041854 while materializing $6C/$6D",
+                                      "phase_2": "$04AEC8 can install a parked $73 hunter in S1",
+                                      "phase_3_gate": "$04AEE6 tests the state byte at A5+$038D",
+                                      "first_marker_backing_record": 63,
+                                      "dynamic_s1_collision_marker_bytes": [0x46, 0x4f],
+                                      "checkpoint_hunter_dispatch": "$04533C → $04650E → $0465B2",
+                                  }})
     markers = {r: list(marker_cells(r)) for r in schedules}
     assert {0x66} <= {m["marker"] for m in markers[53]}
     assert {0x67, 0x68} <= {m["marker"] for m in markers[54]}
     assert {0x6E} <= {m["marker"] for m in markers[56]}
+    assert any(m["marker"] == 0x6c for m in markers[55])
+    assert all(m["marker"] != 0x6c for m in markers[56])
+    save("hazard_lifetimes.json", {
+        "schema": "arcade_color_audit_v1", **FINGERPRINTS,
+        "scope_live_cursors": [55, 56],
+        "publish_then_update": ["$03A03A/$041F30/$041DAE", "$041F0E/$040B66",
+                                "$0450D8/$04AE62"],
+        "batch_order": [
+            {"pc": "$041854", "slots": [0x0308, 0x0348, 0x0388, 0x03c8],
+             "note": "$03C8/$6D is inside its own batch and $0408/$6C is outside"},
+            {"pc": "$041752", "slots": [0x0348, 0x0388, 0x03c8, 0x0408],
+             "note": "Trigger $6E at $0488 runs after all four updates"},
+        ],
+        "exclusive_replacements": [
+            {"pc": "$04AF48", "condition": "phase 2 after group >= 11",
+             "hunters": {"$0348": "$0224/$54", "$03C8": "$09EA/$6F"}},
+            {"pc": "$04AF76", "condition": "phase 3 and A5+$03CD != 0",
+             "hunters": {"$0388": "$0224/$55", "$0408": "$09EA/$70"}},
+        ],
+        "retirement": {"selectors": [0x70, 0x71, 0x72, 0x73], "selector_update_calls": [1, 7, 13, 19],
+                       "normal_clear_update_call": 25, "qualifier": "Uninterrupted state 15. Re-arming resets counter."},
+        "marker_6c": {"live_slot": 0x0408, "last_marker_backing_record": 55,
+                      "last_retained_live_cursor": 57,
+                      "last_use": "Marker mismatch at $044082 or earlier forced retirement/replacement"},
+        "checkpoint": {"clear": "$03A582/$03A592", "reseed": "$04533C/$0465B2",
+                       "old_slot_carry": False},
+        "cross_controller_gate": {
+            "status": "mechanism_resolved_gameplay_overlap_conditional",
+            "gate": "$04AEE6 tests A5+$038D when $028A is still phase 3",
+            "install_pass": "$04AF90 clears $0388 through $04092E and leaves +05 zero",
+            "later_pass": "$55 marker match at $0418F4/$04191A sets +05 to $1A",
+            "replacement": {"$0308": "$0D06/$75", "$0348": "$0D06/$74"},
+            "constructor": "$04AF0A/$046790/$045248 replaces base and mode, sets Y=$0180, preserves +01/+05",
+            "publication": "Zero state parks all entries. Nonzero state can keep the old selector with the new base and mode. Tested outgoing programs project outside the viewport.",
+            "normal_0d06_activation_in_r3s1": False,
+        },
+        "superseded_output": {"$03C8/$6D": "$91 superseded before ordinary publication"},
+    })
+    later_markers = {r: Counter(m["marker"] for m in marker_cells(r)) for r in (62, 63)}
+    d06_markers = {0x73, 0x74, 0x75}
+    assert all(d06_markers.isdisjoint(m["marker"] for m in cells) for cells in markers.values())
+    assert d06_markers.isdisjoint(later_markers[62])
+    assert all(later_markers[63][m] == 2 for m in d06_markers)
     save("marker_corpus.json", {"schema": "arcade_color_audit_v1", **FINGERPRINTS,
                                 "backing_records": markers,
                                 "mode8_handoff": {"arm_chain": ["0x041662", "0x04AFAE", "0x0415A4"],
@@ -731,25 +938,47 @@ def write_workloads(entities, schedules):
                         for state in sorted({f["lifecycle_state"] for f in data["frames"]})
                     },
                 }
-        hazard_candidates = set()
-        if cursor >= 53:
-            hazard_candidates.update(("hazard.r3.0224", "hazard.r3.0266", "hazard.r3.fire_child"))
-        if cursor >= 54:
-            hazard_candidates.add("hazard.r3.00f4")
-        if cursor >= 56:
-            hazard_candidates.add("hazard.r3.09ea")
-        if (created | carried) & {"enemy.large_bat", "enemy.small_bat"}:
+        hazard_current = {name for name, e in entities.items() if name.startswith("hazard.")
+                          and any(cursor in f.get("candidate_live_cursors", []) for f in e["frames"])}
+        hazard_retained_entries = {
+            name: sorted({key for f in e["frames"] if hazard_frame_is_retained(f, cursor)
+                          for key in f.get("entries", [])})
+            for name, e in entities.items() if name.startswith("hazard.")
+        }
+        hazard_retained_entries = {name: keys for name, keys in hazard_retained_entries.items() if keys}
+        hazard_retained = set(hazard_retained_entries)
+        hazard_candidates = hazard_current | hazard_retained
+        if (created | carried) & {"enemy.large_bat", "enemy.small_bat", "scripted.bat_leader"}:
             effects.add("effect.bat_death")
         names = field | rewards | previous | prior_field | prior_rewards | created | carried | effects | hazard_candidates
         player = {"player.rastan", *(k for k in entities if k.startswith("weapon."))}
         names |= player
-        keys = sorted({k for name in names for k in entities[name]["used_entries_across_decoded_frames"]})
+        pickup = "scripted.bat_leader"
+        bat_current = [cursor] if cursor in BAT_GATE_OFFSETS else []
+        bat_retained = [c for c in BAT_GATE_OFFSETS if c < cursor]
+
+        def eligible_frames(name, current_only=False):
+            frames = entities[name]["frames"]
+            if name in hazard_candidates:
+                if current_only:
+                    return [f for f in frames if cursor in f["candidate_live_cursors"]]
+                return [f for f in frames if cursor in f["candidate_live_cursors"]
+                        or hazard_frame_is_retained(f, cursor)]
+            if name != pickup:
+                return frames
+            allowed = set(bat_current if current_only else bat_current + bat_retained)
+            return [f for f in frames if allowed.intersection(f["trigger_live_cursors"])]
+
+        keys = sorted({key for name in names for f in eligible_frames(name) for key in f.get("entries", [])})
         current_effects = effects - {name for name, data in field_aux.items()
                                      if not data["current_parent_candidates"]}
-        current = sorted({k for name in field | rewards | created | current_effects | player | hazard_candidates
-                          for k in entities[name]["used_entries_across_decoded_frames"]})
+        if not bat_current:
+            current_effects.discard("effect.bat_death")
+        current = sorted({key for name in field | rewards | created | current_effects | player | hazard_current
+                          for f in eligible_frames(name, True) for key in f.get("entries", [])})
         broad = [bank * 16 + pen for bank in range(0x30, 0x40) for pen in range(1, 16)]
-        observed_frame_groups = {name: sorted(entry_sets(entities[name])) for name in sorted(names)}
+        observed_frame_groups = {name: sorted({tuple(f["entries"]) for f in eligible_frames(name) if "entries" in f})
+                                 for name in sorted(names)}
         lifecycles = []
         for slot in slots:
             family = f"enemy.field.family{slot['family']}"
@@ -780,6 +1009,13 @@ def write_workloads(entities, schedules):
                 "adjacent_possible_survivors": sorted(previous - field - rewards),
                 "farther_carryover_without_lifetime_proof": sorted((prior_field | prior_rewards) - previous),
                 "scripted_trigger_candidates": sorted(created), "scripted_possible_survivors": sorted(carried),
+                "bat_encounter": {
+                    "current_trigger_cursors": bat_current,
+                    "possible_retained_trigger_cursors": bat_retained,
+                    "weapon_pickup_slot": BAT_FIXED_SLOTS[12][0],
+                    "weapon_pickup_one_variant_per_slot": True,
+                    "possible_pickup_offsets": sorted({BAT_GATE_OFFSETS[c] for c in bat_current + bat_retained}),
+                },
                 "flying_demon_pair_state": {
                     "source": "flying_demon_pairs.json",
                     "trigger_templates": sorted(e for e in created if e.startswith("enemy.flying_demon")),
@@ -789,8 +1025,13 @@ def write_workloads(entities, schedules):
                 "effect_candidates": sorted(effects), "field_auxiliary_alternatives": field_aux, "player": "player.rastan",
                 "equipment_exclusive_options": ["no_overlay", *sorted(player - {"player.rastan"})],
                 "hazards": {"confirmed_branch_arm_cursor56": cursor == 56,
+                            "conditional_current_neighborhood": sorted(hazard_current),
+                            "conditional_possible_retention": sorted(hazard_retained),
+                            "retained_entries_by_entity": hazard_retained_entries,
+                            "slot_lifetime_evidence": "hazard_lifetimes.json",
                             "conditional_including_possible_retention": sorted(hazard_candidates),
-                            "unplaced": ["hazard.r3.0d06"]},
+                            "unplaced": [],
+                            "parked_reference": ["hazard.r3.0d06"]},
                 "backing_source_markers": markers[r],
                 "cursor_source_markers": markers.get(cursor, []),
                 "unplaced_pending": unresolved,

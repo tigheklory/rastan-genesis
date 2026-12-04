@@ -1,7 +1,7 @@
 /* ORIGINAL ARCADE PC: 0x00040EDE materialized-actor state 0x20 handler (0x40BAA[0x20]).
  * RECONSTRUCTED_FROM_68000. Status: COMPLETE.
  * State 0x20 is the TORCH / FIRE light-source actor materialized by 0x41BCA ('O'/'P'/'Q').
- *   round==1 & +0x34 in [-384,512): 0x40F52 register light + progress retarget
+ *   round==1 & unsigned +0x34 in [0x0200,0xFE80): 0x40F52 register light + progress retarget
  *   else recheck +0x0E cell (0x40E74): still present -> animate from 90-frame table 0x40FE0
  *                                      gone       -> 0x40F52 register + retarget chain
  * 0x40F52 writes the light-source record (A5+0x1282 + 6*+0x2F = 0xFF; +0x2F==2 also A5+0x1280),
@@ -38,20 +38,23 @@ static void light_register_40f52(uint8_t *r){
     if (prog<0x18){ arc_4092e(r); return; }
     if (prog<0x27){ arc_4103a(r); W(r,0x1e)=0x09ea; B(r,0x0d)=0x61; return; }
     if (prog<0x4e){ arc_4092e(r); return; }
-    if (prog<0x54){ arc_4092e(r); return; }
+    if (prog>=0x54){ arc_4092e(r); return; }
     arc_4103a(r); W(r,0x1e)=0x09ea; B(r,0x0d)=0x71; B(r,0x38)=2;
 }
 
 void arcade_40ede(uint8_t *r){
     if (g_round==1){                                   /* 0x40EDE */
-        int16_t v=(int16_t)W(r,0x34);
-        if (!(v>=-384 && v<512)){ /* out of band -> fall to recheck */ }
-        else { light_register_40f52(r); return; }      /* 0x40F52 */
+        uint16_t v=W(r,0x34);
+        if (v >= 512 && v < 0xfe80){ light_register_40f52(r); return; }
     }
     if (arc_40e74(r)!=0){ light_register_40f52(r); return; }  /* 0x40EFA marker gone */
     /* 0x40F02 still present: off-screen boundary + animate */
-    int16_t d3=(int16_t)W(r,0x16);
-    if (!((uint16_t)d3<376) && !((uint16_t)d3<0xffb8)) { /* 0x40F0C off-screen: fall to frame step */ }
+    uint16_t x=W(r,0x16);
+    if (x >= 376 && x < 0xffb8){
+        B(r,0x08)=0;
+        B(r,0x01)=anim_40fe0[0];
+        return;
+    }
     if (--B(r,0x09)!=0) return;                         /* 0x40F12 frame countdown */
     B(r,0x09) = (B(r,0x2f)&1)? 3 : 2;
     if (++B(r,0x08) >= 90) B(r,0x08)=0;
