@@ -25,8 +25,16 @@ HERE = os.path.dirname(__file__)
 CORP = os.path.join(ROOT, "analysis/graphics_optimizer/round1_phase1_corpus")
 ORACLE = os.path.join(ROOT, "analysis/graphics_optimizer/arcade_graphics_oracle")
 ANALYZER = os.path.join(ROOT, "analysis/graphics_optimizer/round1_phase1")
-POLICY_DIR = os.path.join(ROOT, "analysis/graphics_optimizer/editor_policy")
+# PROMT-ID-0287: RASTAN_PALETTE_POLICY_DIR points a server at a DISPOSABLE profile directory for
+# write tests.  The canonical directory is the default; nothing else changes.
+CANONICAL_POLICY_DIR = os.path.join(ROOT, "analysis/graphics_optimizer/editor_policy")
+POLICY_DIR = os.environ.get("RASTAN_PALETTE_POLICY_DIR") or CANONICAL_POLICY_DIR
 os.makedirs(POLICY_DIR, exist_ok=True)
+import threading as _threading
+import profile_resolution as _pr     # PROMT-ID-0287: the ONE shared palette-profile/v2 resolver
+_SAVE_LOCK = _threading.Lock()
+_COLORS = _pr.ArcadeColorSource()
+_GFX = _pr.SourceGraphics()
 LV3 = [0, 36, 73, 109, 146, 182, 219, 255]
 _SPR = None
 
@@ -3052,8 +3060,12 @@ class Hd(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if u.path in ("/", "/index.html"):
             return self._s(200, open(os.path.join(HERE, "index.html"), "rb").read(), "text/html")
+        if u.path == "/progressive.js":
+            return self._s(200, open(os.path.join(HERE, "progressive.js"), "rb").read(), "application/javascript")
         if u.path.endswith(".js"):
             return self._s(200, open(os.path.join(HERE, "app.js"), "rb").read(), "application/javascript")
+        if u.path.startswith("/api/progressive/"):
+            return self._progressive_get(u.path, q)
         if u.path.endswith(".css"):
             return self._s(200, open(os.path.join(HERE, "style.css"), "rb").read(), "text/css")
         if u.path == "/api/oracle":
@@ -3186,7 +3198,22 @@ class Hd(BaseHTTPRequestHandler):
             return self._s(200, json.dumps(cov).encode())
         if u.path == "/api/policy":
             pid = q.get("p", ["baseline_current"])[0]
-            pol = loadj(os.path.join(POLICY_DIR, pid + ".json"), default_profile(pid))
+            if not _pr.PROFILE_ID_RE.fullmatch(pid or ""):
+                return self._s(400, json.dumps({"error": "invalid profile id %r" % pid}).encode())
+            path = os.path.join(POLICY_DIR, pid + ".json")
+            if not os.path.isfile(path):
+                if pid == "baseline_current":
+                    return self._s(200, json.dumps(_backfill_policy(default_profile(pid))).encode())
+                # PROMT-ID-0287: an explicitly selected missing profile is an error, never a default.
+                return self._s(404, json.dumps({"error": "profile %s does not exist" % pid}).encode())
+            pol = loadj(path, None)
+            if not isinstance(pol, dict) or _pr.schema_kind(pol) != "legacy":
+                try:
+                    lp = _pr.load_profile(path)     # v2 / unknown: strict (duplicate keys rejected)
+                except _pr.ProfileError as e:
+                    return self._s(422, json.dumps({"error": "profile %s cannot be read: %s" % (pid, e)}).encode())
+                return self._s(200, json.dumps(_v2_view(lp)).encode())
+            # legacy v0.2 / v0.4 / palette-profile/v1: unchanged legacy behavior (never rewritten)
             return self._s(200, json.dumps(_backfill_policy(pol)).encode())
         if u.path == "/api/render":
             try:
@@ -3250,7 +3277,31 @@ class Hd(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        raw_body = self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}"
+        try:
+            body = _pr.loads_strict(raw_body)
+        except _pr.ProfileError as e:
+            return self._s(400, json.dumps({"error": str(e)}).encode())
+        if u.path in ("/api/phase_automap", "/api/scene_palette", "/api/solve"):
+            # PROMT-ID-0287 minimum release: automatic mutation of a palette-profile/v2 profile is
+            # disabled server-side until it can enforce the full protected-role contract.  Legacy
+            # automation is unchanged.
+            ppid = body.get("profile")
+            if ppid and _pr.PROFILE_ID_RE.fullmatch(str(ppid)):
+                ppath = os.path.join(POLICY_DIR, ppid + ".json")
+                if os.path.isfile(ppath) and _pr.schema_kind(loadj(ppath, {}) or {}) != "legacy":
+                    return self._s(409, json.dumps({"error": "automatic operations are disabled for "
+                                   "palette-profile/v2 profile %s; use manual progressive edits" % ppid,
+                                   "disabled_v2_automatic_operation": u.path}).encode())
+        if u.path in ("/api/progressive/resolve", "/api/progressive/render", "/api/progressive/subscribers",
+                      "/api/progressive/scenes"):
+            params = {k: [str(v)] for k, v in (body.get("params") or {}).items() if v is not None}
+            params["p"] = [str(body.get("profile_id") or "")]
+            return self._progressive_get(u.path, params, body.get("working"), via_post=True)
+        if u.path == "/api/progressive/edit":
+            return self._progressive_edit(body)
+        if u.path == "/api/profile/branch":
+            return self._branch_v2(body)
         if u.path == "/api/phase_automap":
             line = int(body.get("line", -1))
             if line in RESERVED_LINES or line not in (0, 1, 2, 3):
@@ -3310,6 +3361,16 @@ class Hd(BaseHTTPRequestHandler):
             pid = (body.get("profile_id") or "").strip()
             if not pid or pid == "baseline_current":
                 return self._s(400, b'{"error":"immutable baseline cannot be overwritten"}')
+            if not _pr.PROFILE_ID_RE.fullmatch(pid):
+                return self._s(400, json.dumps({"error": "profile file names are limited to profile IDs "
+                               "(letters, digits, _ and -): %r" % pid}).encode())
+            ppath = os.path.join(POLICY_DIR, pid + ".json")
+            stored = loadj(ppath, None) if os.path.isfile(ppath) else None
+            if body.get("schema") == _pr.SCHEMA_V2 or (isinstance(stored, dict)
+                                                     and _pr.schema_kind(stored) != "legacy"):
+                return self._save_v2(pid, body)
+            if body.get("schema") not in (None,) + _pr.LEGACY_SCHEMAS:
+                return self._s(400, json.dumps({"error": "unsupported profile schema %r" % body.get("schema")}).encode())
             # LINE-2 PROTECTION (server-authoritative): a mapping may REUSE an existing arcade Layer-B
             # color (reference an occupied Line-2 index) but may NEVER author/overwrite a Line-2 color.
             # So reserved-line mappings are allowed only when every target index is a populated Layer-B
@@ -3360,8 +3421,345 @@ class Hd(BaseHTTPRequestHandler):
             return self._s(200, json.dumps({"ok": True, "profile_id": pid}).encode())
         return self._s(404, b'{"error":"nf"}')
 
+    # ---------------------------------------------------------------- PROMT-ID-0287 v2 endpoints
+    def _png(self, data, as_json):
+        if as_json:
+            import base64
+            return self._s(200, json.dumps({"png_base64": base64.b64encode(data).decode()}).encode())
+        return self._s(200, data, "image/png")
+
+    def _err(self, code, message, **extra):
+        return self._s(code, json.dumps({"error": message, **extra}).encode())
+
+    def _load_v2_for(self, pid):
+        if not pid or not _pr.PROFILE_ID_RE.fullmatch(pid):
+            raise _pr.ProfileError("invalid profile id %r" % pid)
+        lp = _cached_profile(os.path.join(POLICY_DIR, pid + ".json"))
+        if lp.kind != "v2":
+            raise _pr.ProfileError("profile %s is not palette-profile/v2 (schema %r)" % (pid, lp.schema))
+        return lp
+
+    def _save_v2(self, pid, body):
+        meta = body.get("_save") or {}
+        new = _pr.strip_decoration(body)
+        with _SAVE_LOCK:
+            path = os.path.join(POLICY_DIR, pid + ".json")
+            if not os.path.isfile(path):
+                return self._err(409, "create a palette-profile/v2 profile by branching an existing v2 "
+                                      "profile (POST /api/profile/branch)")
+            try:
+                old = _pr.load_profile(path)
+            except _pr.ProfileError as e:
+                return self._err(422, "stored profile cannot be read: %s" % e)
+            if old.kind != "v2" or old.read_only:
+                return self._err(403, "profile %s is read-only (schema %r)" % (pid, old.schema))
+            if meta.get("base_sha256") != old.sha256:
+                return self._err(409, "stale save rejected: profile %s changed since it was loaded" % pid,
+                                 stale=True, current_sha256=old.sha256)
+            if new.get("profile_id") != pid or new.get("schema") != _pr.SCHEMA_V2:
+                return self._err(400, "a v2 save must keep profile_id %s and schema %s" % (pid, _pr.SCHEMA_V2))
+            for k in ("purpose", "inheritance", "parent_sha256"):
+                if (new.get("progressive") or {}).get(k) != old.profile["progressive"].get(k):
+                    return self._err(400, "progressive.%s is profile identity and cannot be changed by a save" % k)
+            op = meta.get("operation", "manual")
+            if op != "manual":
+                return self._err(403, "automatic palette-profile/v2 mutation is disabled (minimum release); "
+                                      "operation %r rejected" % op)
+            try:
+                _pr.validate_v2(new, purpose="authoring", colors=_COLORS)
+                changes = _pr.write_set(old.profile, new)
+                bch = _pr.binding_changes(old.profile, new)
+                _pr.check_write_set(new["progressive"]["scenes"], changes, bch, op, old.profile)
+                for c in bch:
+                    if c["after"]:
+                        _pr.verify_binding_payload(c["after"], _GFX)
+                touched = {(c["scene"], c["geography"], c["sunset"], c["state"]) for c in changes}
+                for sid, gid, row, st in sorted(touched, key=str):
+                    _pr.check_black(new, _pr.resolve(new, sid, gid, row, st), _COLORS)
+            except _pr.ProfileError as e:
+                return self._err(422, "v2 save rejected: %s" % e, errors=e.errors)
+            sha = _publish_profile(pid, new)
+        return self._s(200, json.dumps({"ok": True, "profile_id": pid, "sha256": sha,
+                                        "write_set_size": len(changes), "binding_changes": len(bch)}).encode())
+
+    def _progressive_edit(self, body):
+        pid = body.get("profile_id")
+        edit = body.get("edit") or {}
+        commit = bool(body.get("commit"))
+        with _SAVE_LOCK:
+            try:
+                lp = self._load_v2_for(pid)
+            except _pr.ProfileError as e:
+                return self._err(404, str(e))
+            if commit and body.get("base_sha256") != lp.sha256:
+                return self._err(409, "stale edit rejected: profile %s changed since it was loaded" % pid,
+                                 stale=True, current_sha256=lp.sha256)
+            if lp.read_only:
+                return self._err(403, "profile %s is read-only" % pid)
+            before = lp.profile
+            working = body.get("working")
+            if working is not None and not commit:
+                # Plan against the editor's unsaved working copy (undo/redo stays client-side); the
+                # later Save re-validates the whole document against the stored revision.
+                before = _pr.strip_decoration(working)
+                if before.get("profile_id") != pid or before.get("schema") != _pr.SCHEMA_V2:
+                    return self._err(400, "working copy does not match profile %s" % pid)
+            try:
+                if before is not lp.profile:
+                    _pr.validate_v2(before, purpose="authoring", colors=_COLORS)
+                plan = _pr.plan_edit(before, edit, _COLORS)
+            except _pr.ProfileError as e:
+                return self._err(422, "edit rejected: %s" % e, errors=e.errors)
+            sha = _publish_profile(pid, plan["profile"]) if commit else None
+        out = {k: plan[k] for k in ("write_set", "binding_changes", "subscribers", "consumers", "notes",
+                                    "visible_duplicates")}
+        out.update(ok=True, committed=commit, sha256=sha, write_set_size=len(plan["write_set"]))
+        out["write_set"] = plan["write_set"][:400]
+        if not commit:
+            out["profile"] = plan["profile"]
+        return self._s(200, json.dumps(out).encode())
+
+    def _branch_v2(self, body):
+        src, new_id = body.get("source"), (body.get("profile_id") or "").strip()
+        with _SAVE_LOCK:
+            try:
+                lp = self._load_v2_for(src)
+                if not _pr.PROFILE_ID_RE.fullmatch(new_id):
+                    raise _pr.ProfileError("invalid profile id %r" % new_id)
+                if os.path.exists(os.path.join(POLICY_DIR, new_id + ".json")):
+                    raise _pr.ProfileError("profile %s already exists" % new_id)
+                child = _pr.branch_v2(lp, new_id, body.get("display_name"))
+                if new_id == _pr.PRODUCTION_PROFILE_ID and child["progressive"]["purpose"] != "production":
+                    raise _pr.ProfileError("a %s profile cannot take the production identity %s"
+                                           % (child["progressive"]["purpose"], new_id))
+                _pr.validate_v2(child, purpose="authoring", colors=_COLORS)
+            except _pr.ProfileError as e:
+                return self._err(422, "branch rejected: %s" % e)
+            sha = _publish_profile(new_id, child)
+        return self._s(200, json.dumps({"ok": True, "profile_id": new_id, "sha256": sha,
+                                        "parent": src, "parent_sha256": lp.sha256}).encode())
+
+    def _progressive_get(self, path, q, working=None, via_post=False):
+        pid = q.get("p", [""])[0]
+        as_json = via_post
+        try:
+            lp = self._load_v2_for(pid)
+            prof = lp.profile
+            if working is not None:
+                # Unsaved editor working copy (validated, never written): previews follow live edits.
+                prof = _pr.strip_decoration(working)
+                if prof.get("profile_id") != pid or prof.get("schema") != _pr.SCHEMA_V2:
+                    raise _pr.ProfileError("working copy does not match profile %s" % pid)
+                _pr.validate_v2(prof, purpose="authoring", colors=_COLORS)
+            ext = prof["progressive"]
+            if path == "/api/progressive/scenes":
+                return self._s(200, json.dumps({"profile_id": pid, "sha256": lp.sha256,
+                                                "purpose": ext["purpose"],
+                                                "scenes": {sid: _scene_summary(sc) for sid, sc in ext["scenes"].items()}}).encode())
+            sid = q.get("scene", [""])[0]
+            gid = q.get("geo", [""])[0]
+            sunset = q.get("sunset", [""])[0] or None
+            state = q.get("state", ["initializer"])[0] or "initializer"
+            if path == "/api/progressive/resolve":
+                res = _pr.resolve(prof, sid, gid, sunset, state)
+                scene = ext["scenes"][sid]
+                bind = ext["bindings"]
+                consumers = {}
+                for use, bid in sorted(res.assignments.items()):
+                    b = bind[bid]
+                    for pen, idx in b["index_map"].items():
+                        if idx:
+                            consumers.setdefault(_pr.slot_key(b["line"], idx), []).append(
+                                {"use": use, "binding": bid, "family": b["family"], "pen": int(pen)})
+                for s, v in res.slots.items():
+                    v["rgb8"] = _cram_rgb(v["word"])
+                    v["consumers"] = consumers.get(s, [])
+                    line = int(s.split("/")[0])
+                    v["auto_protected"] = line in scene["policy"]["auto_protected_lines"]
+                    v["manual_editable"] = _pr.authorize(scene, s, "manual", res.leases,
+                                                         "event" if s in res.leases else "static") is None
+                    v["inherited_line"] = str(line) in scene["inherit_lines"]
+                dup = _pr.visible_duplicates(prof, sid, gid, {"sunset": sunset, "state": state})
+                notes = []
+                try:
+                    notes = _pr.check_black(prof, res, _COLORS)
+                except _pr.ProfileError as e:
+                    notes = ["OPAQUE-BLACK VIOLATION: " + m for m in e.errors]
+                bindings = {bid: {k: bind[bid][k] for k in ("family", "use", "line", "index_map", "status",
+                                                             "source_code", "source_bank", "opaque_pens",
+                                                             "transparent_pens", "payload")}
+                                 | {k: bind[bid][k] for k in ("exception", "equivalence", "source_decision") if k in bind[bid]}
+                            for bid in sorted(set(res.assignments.values()))}
+                return self._s(200, json.dumps({
+                    "scene": sid, "geography": gid, "sunset": res.sunset, "state": state,
+                    "words": res.words, "cram_sha256": res.cram_sha256, "slots": res.slots,
+                    "assignments": res.assignments, "leases": res.leases, "bindings": bindings,
+                    "visible_duplicates": dup, "notes": notes, "sha256": lp.sha256}).encode())
+            if path == "/api/progressive/subscribers":
+                slot = q.get("slot", [""])[0]
+                geo = ext["scenes"][sid]["geographies"][gid]
+                val = geo["tpl"].get(slot)
+                if sunset and slot in (geo["sunset"].get(sunset) or {}).get("tpl", {}):
+                    val = geo["sunset"][sunset]["tpl"][slot]
+                if state in geo["animation"] and slot in geo["animation"][state]:
+                    val = geo["animation"][state][slot]
+                shared_id = val[1:] if isinstance(val, str) and val.startswith("@") else None
+                subs = _pr.shared_subscribers(prof, shared_id) if shared_id else []
+                line = int(slot.split("/")[0])
+                donor = ext["scenes"][sid]["inherit_lines"].get(str(line))
+                return self._s(200, json.dumps({
+                    "slot": slot, "value": val, "shared_id": shared_id, "subscribers": subs,
+                    "geographies": sorted({s["geography"] for s in subs}),
+                    "donor_chain": donor, "donor_subscribers": _pr.donor_subscribers(prof, donor[-1], line) if donor else [],
+                    "consumers": _pr.slot_consumers(prof, sid, gid, slot, sunset, state),
+                    "owner": geo["leases"].get(slot, "static")}).encode())
+            if path == "/api/progressive/render":
+                res = _pr.resolve(prof, sid, gid, sunset, state)
+                z = max(1, min(16, int(q.get("z", ["4"])[0])))
+                if "binding" in q:
+                    b = ext["bindings"][q["binding"][0]]
+                    return self._png(_render_binding(b, res, z), as_json)
+                scene = ext["scenes"][sid]
+                uid = q.get("usage", [""])[0]
+                entry = (scene.get("sprite_assignments") or {}).get(uid)
+                if entry is None and uid in (scene.get("sprite_samples") or {}):
+                    entry = scene["sprite_samples"][uid]["pieces"]
+                if entry is None:
+                    return self._err(404, "unknown sprite usage %s" % uid)
+                return self._png(_render_pieces(entry, ext["bindings"], res, z), as_json)
+            return self._err(404, "nf")
+        except _pr.ProfileError as e:
+            return self._err(422, str(e), errors=e.errors)
+        except (KeyError, ValueError) as e:
+            return self._err(400, "bad request: %s" % e)
+
     def log_message(self, *a):
         pass
+
+
+_LV = [0, 36, 73, 109, 146, 182, 219, 255]   # same Genesis level table as app.js
+_PROFILE_CACHE = {}
+_PIXEL_CACHE = {}
+
+
+def _cached_profile(path):
+    """Strictly-loaded profile, re-read whenever the file's identity (mtime/size/inode) changes.
+    Callers that mutate must deep-copy (plan_edit and branch_v2 already do)."""
+    st = os.stat(path)
+    key = (st.st_mtime_ns, st.st_size, st.st_ino)
+    hit = _PROFILE_CACHE.get(path)
+    if hit and hit[0] == key:
+        return hit[1]
+    lp = _pr.load_profile(path)
+    _PROFILE_CACHE[path] = (key, lp)
+    return lp
+
+
+def _indexed_pixels(b):
+    key = (b["family"], b["source_code"], b["payload"])
+    px = _PIXEL_CACHE.get(key)
+    if px is None:
+        px = _PIXEL_CACHE[key] = _GFX.indexed_pixels(b)
+    return px
+
+
+def _cram_rgb(word):
+    w = int(word, 16)
+    return [_LV[(w >> 1) & 7], _LV[(w >> 5) & 7], _LV[(w >> 9) & 7]]
+
+
+def _publish_profile(pid, profile):
+    """Atomically publish a validated v2 profile, then its manifest entry (sha/schema/revision)."""
+    data = _pr.canonical_bytes(_pr.strip_decoration(profile))
+    _pr.atomic_write_bytes(os.path.join(POLICY_DIR, pid + ".json"), data)
+    sha = _pr.sha256(data)
+    mpath = os.path.join(POLICY_DIR, "profile_manifest.json")
+    man = loadj(mpath, {"profiles": []})
+    entries = {p["profile_id"]: p for p in man.get("profiles", [])}
+    prev = entries.get(pid, {})
+    entries[pid] = {"profile_id": pid, "display_name": profile.get("display_name", pid),
+                    "parent": profile.get("parent"), "schema": profile.get("schema"),
+                    "purpose": (profile.get("progressive") or {}).get("purpose"),
+                    "sha256": sha, "modified": time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "revision": prev.get("revision", 0) + 1}
+    man["profiles"] = list(entries.values())
+    _pr.atomic_write_bytes(mpath, (json.dumps(man, indent=1) + "\n").encode())
+    return sha
+
+
+def _v2_view(lp):
+    """GET view: the STORED profile bytes' content plus clearly separated decoration (never saved)."""
+    view = dict(lp.profile)
+    view["schema_stored"] = lp.schema
+    view["schema_normalized"] = lp.schema if lp.kind == "v2" else None
+    view["_v2"] = {"base_sha256": lp.sha256, "kind": lp.kind, "read_only": lp.read_only, "notes": lp.notes,
+                   "purpose": (lp.profile.get("progressive") or {}).get("purpose"),
+                   "automatic_operations": "disabled for palette-profile/v2 (minimum release)",
+                   "decoration_keys": sorted(_pr.DECORATION_KEYS)}
+    return view
+
+
+def _scene_summary(scene):
+    geos = {}
+    for gid, geo in sorted(scene["geographies"].items()):
+        geos[gid] = {"sunset_rows": sorted(geo["sunset"], key=int), "states": _pr.geography_states(geo),
+                     "leases": geo["leases"], "activation": geo["activation"],
+                     "assignments": len(geo["assignments"]),
+                     "residency": {k: geo["residency"][k] for k in ("preload", "retain", "release")}}
+    return {"geographies": geos, "policy": scene["policy"], "original_events": scene["original_events"],
+            "inherit_lines": scene["inherit_lines"], "context_chain": scene["context_chain"],
+            "lifecycle": scene["lifecycle"], "coverage": scene["coverage"],
+            "pending_allocations": scene["pending_allocations"],
+            "provisional_bindings": scene["provisional_bindings"],
+            "sprite_usages": sorted(scene.get("sprite_assignments") or {}) or sorted(scene.get("sprite_samples") or {}),
+            "sprite_usage_kind": "sprite_assignments" if scene.get("sprite_assignments") else "sprite_samples (reference)"}
+
+
+def _render_binding(b, res, z):
+    """Effective preview of one binding: offline indexed pixels coloured by the RESOLVED line words."""
+    px = _indexed_pixels(b)
+    n = 16 if b["family"] == "sprite" else 8
+    line = res.line(b["line"])
+    W = H = n * z + 2
+    rows = [[30, 30, 38] * W for _ in range(H)]
+    for y in range(n):
+        for x in range(n):
+            v = px[y * n + x]
+            if v:
+                c = _cram_rgb(line[v])
+                for dy in range(z):
+                    r = rows[1 + y * z + dy]
+                    for dx in range(z):
+                        r[(1 + x * z + dx) * 3:(1 + x * z + dx) * 3 + 3] = c
+    return png(W, H, rows)
+
+
+def _render_pieces(pieces, bindings, res, z):
+    """Effective sprite composite: existing piece order/geometry/flips, each piece on its binding's
+    line through its index map.  The first piece is drawn last (highest SAT priority on top)."""
+    if not pieces:
+        return png(2, 2, [[30, 30, 38] * 2 for _ in range(2)])
+    minx = min(p["x"] for p in pieces); miny = min(p["y"] for p in pieces)
+    W = (max(p["x"] for p in pieces) + 16 - minx) * z + 2
+    H = (max(p["y"] for p in pieces) + 16 - miny) * z + 2
+    rows = [[30, 30, 38] * W for _ in range(H)]
+    for p in reversed(pieces):
+        b = bindings[p["binding"]]
+        px = _indexed_pixels(b)
+        line = res.line(b["line"])
+        ox = (p["x"] - minx) * z + 1; oy = (p["y"] - miny) * z + 1
+        for y in range(16):
+            sy = 15 - y if p["flip_y"] else y
+            for x in range(16):
+                sx = 15 - x if p["flip_x"] else x
+                v = px[sy * 16 + sx]
+                if v:
+                    c = _cram_rgb(line[v])
+                    for dy in range(z):
+                        r = rows[oy + y * z + dy]
+                        for dx in range(z):
+                            r[(ox + x * z + dx) * 3:(ox + x * z + dx) * 3 + 3] = c
+    return png(W, H, rows)
 
 
 def _active_profile():

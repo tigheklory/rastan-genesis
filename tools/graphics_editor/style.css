@@ -1,18 +1,29 @@
 *{box-sizing:border-box}
-body{margin:0;font:13px/1.4 system-ui,sans-serif;background:#14141a;color:#e6e6ea}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;font:13px/1.4 system-ui,sans-serif;background:#14141a;color:#e6e6ea}
+body>*{flex-shrink:0}
 header{padding:8px 12px;background:#1d1d26;border-bottom:1px solid #333;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 header .v{color:#ffcf6b}.sep{color:#555}.ro{color:#8a8;margin-left:auto;font-size:11px}
 .status{color:#7cf;font-size:12px}
 select,input,button{background:#26263200;background:#262632;color:#e6e6ea;border:1px solid #444;border-radius:4px;padding:3px 7px;font-size:12px}
 button{cursor:pointer}button:hover{background:#33334a}
-#main{display:flex;height:calc(100vh - 84px)}
-#left{width:250px;border-right:1px solid #333;overflow:auto;background:#191921}
-#center{flex:1;overflow:auto;padding:10px}
-#right{width:360px;border-left:1px solid #333;overflow:auto;padding:10px;background:#191921}
+#main{display:flex;flex:1;min-height:240px}
+#left{width:250px;flex-shrink:0;border-right:1px solid #333;overflow:auto;background:#191921}
+#center{flex:1;min-width:0;overflow:auto;padding:10px}
+#right{width:360px;min-width:220px;border-left:1px solid #333;overflow:auto;padding:10px;background:#191921}
+.progressive-scope .legacy-palette-panel,.progressive-scope #subroundpanel,.progressive-scope #foot{display:none}
+.progressive-palette{overflow-x:auto;padding:3px}
+.progressive-palette-row{display:grid;grid-template-columns:110px repeat(16,30px);align-items:center;gap:3px;width:max-content}
+.progressive-palette-row .sw{width:30px;height:32px}
+@media(max-width:760px){
+ #main{flex:none;flex-direction:column;min-height:0}
+ #left,#center,#right{flex:none;width:100%;min-width:0}
+ #left{max-height:32dvh}
+ #center,#right{max-height:70dvh}
+}
 h3{margin:12px 0 6px;font-size:12px;color:#ffcf6b;text-transform:uppercase;letter-spacing:.5px}
 .dim{color:#888;text-transform:none;font-weight:normal;font-size:11px}
-.tabs{display:flex;border-bottom:1px solid #333}
-.tabs button{border:0;border-radius:0;flex:1;background:#191921;color:#aaa}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #333}
+.tabs button{border:0;border-radius:0;flex:1 0 auto;background:#191921;color:#aaa}
 .tabs button.on{background:#262632;color:#ffcf6b;border-bottom:2px solid #ffcf6b}
 .row{padding:5px 8px;border-bottom:1px solid #23232c;cursor:pointer;font-size:12px}
 .row:hover{background:#22222c}.row.sel{background:#2a2a3a;color:#ffcf6b}

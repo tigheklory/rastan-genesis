@@ -8,6 +8,10 @@
     .global palette_route_lookup
 
     .include "pc090oj_config.inc"
+    .include "../../build/pc080sn_boundary/boundary_constants.inc"
+
+    .extern r3_cave_water_valuation
+    .extern r3_masonry_fire_valuation
 
     .extern genesistan_current_scene_id
     .extern staged_palette_words
@@ -165,6 +169,48 @@ palette_route_lookup:
 genesistan_palette_hook_59ad4:
     movem.l %d0-%d7/%a0-%a2, -(%sp)
     moveq   #0, %d5
+
+.if FG_PROGRESSIVE_CAVE_CRAM
+    cmpi.b  #1, genesistan_current_scene_id
+    bne.s   .L59_other_owner
+    cmpi.w  #46, 0x1242(%a5)
+    blo.s   .L59_other_owner
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .L59_other_owner
+
+    /* $0599B2 calls the sparse writer for bank $1D with row (phase+1)&3.
+     * $059962 supplies mode-8 bank $16 directly in source phase order.
+     * Keep the latest resolved row while the original writer stops or
+     * continues beyond the native lease. VBlank selects the active owner. */
+    cmpi.w  #0x001D, %d0
+    bne.s   .L59_r3_fire
+    cmpi.w  #9, 0x12ee(%a5)
+    bne.s   .L59_other_owner
+    cmpi.l  #0x08CC0488, 28(%a0)        /* $059B7A sparse table */
+    bne.s   .L59_other_owner
+    move.w  %d1, %d2
+    addq.w  #3, %d2
+    andi.w  #3, %d2
+    addq.w  #1, %d2
+    move.b  %d2, r3_cave_water_valuation
+    bra.s   .L59_r3_changed
+.L59_r3_fire:
+    cmpi.w  #0x0016, %d0
+    bne.s   .L59_other_owner
+    cmpi.w  #8, 0x12ee(%a5)
+    bne.s   .L59_other_owner
+    cmpi.l  #0x0FE80FFF, 12(%a0)        /* $059B1A sparse table */
+    bne.s   .L59_other_owner
+    cmpi.w  #3, %d1
+    bhs.s   .L59_other_owner
+    move.w  %d1, %d2
+    addq.w  #1, %d2
+    move.b  %d2, r3_masonry_fire_valuation
+.L59_r3_changed:
+    moveq   #1, %d5
+    bra.w   .L59_done
+.L59_other_owner:
+.endif
 
     /* PROMT-ID-0132: current-round gameplay Layer-B ownership of Genesis CRAM Line 2.
      * In the authored gameplay scene (scene_id==1) the retained per-stage loader supplies this

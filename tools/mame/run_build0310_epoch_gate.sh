@@ -13,8 +13,9 @@ BUILD_TAG=$3
 TRACE_DIR=${4:-"$ROOT/states/traces/build${BUILD_TAG}_phase1_epoch_gate_$(date +%Y%m%d_%H%M%S)"}
 SCRIPT="$ROOT/tools/mame/scripts/build0310_epoch_gate.lua"
 CONSTANTS="$ROOT/build/pc080sn_boundary/boundary_constants.inc"
+BOUNDARY_REPORT="$ROOT/build/pc080sn_boundary/boundary_report.json"
 
-for required in "$ROM" "$SYMBOLS" "$SCRIPT" "$CONSTANTS"; do
+for required in "$ROM" "$SYMBOLS" "$SCRIPT" "$CONSTANTS" "$BOUNDARY_REPORT"; do
     if [[ ! -s "$required" ]]; then
         echo "ERROR: required epoch-gate input missing or empty: $required" >&2
         exit 1
@@ -25,13 +26,20 @@ mkdir -p "$TRACE_DIR"
 printf '%s\n' "$TRACE_DIR" > "$ROOT/build/rastan-direct/phase1_epoch_gate_latest.txt"
 
 # One representative production handoff for each generated Phase-1 residency epoch/transition.
-# Keep these package expectations synchronized with boundary_report.json's authoritative
-# record_to_package array. PROMT-ID-0183 appends two stable Round-3 epochs before the
-# four Round-1 transition packages, shifting those transition ids to 11..14.
-# record:epoch:package
-#   0 -> epoch0/pkg0 ; 3 -> epoch1/pkg8 (rope transition) ; 4 -> epoch2/pkg9 (waterfall transition) ;
-#   5 -> epoch2/pkg2 (stable) ; 11 -> epoch3/pkg10 ; 13 -> epoch4/pkg11
-cases=("0:0:0" "3:1:11" "4:2:12" "5:2:2" "11:3:13" "13:4:14")
+# R3 residency additions can renumber the R1 transition packages. The static
+# transition gate verifies the layout, and this gate checks the runtime choice.
+case_rows=$(python3 - "$BOUNDARY_REPORT" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1]) as source:
+    report = json.load(source)
+for record, epoch in ((0, 0), (3, 1), (4, 2), (5, 2), (11, 3), (13, 4)):
+    assert report["record_to_epoch"][record] == epoch
+    print(f"{record}:{epoch}:{report['record_to_package'][record]}")
+PY
+)
+mapfile -t cases <<< "$case_rows"
 for entry in "${cases[@]}"; do
     IFS=: read -r record epoch package <<< "$entry"
     case_dir="$TRACE_DIR/epoch_${epoch}_record_${record}"

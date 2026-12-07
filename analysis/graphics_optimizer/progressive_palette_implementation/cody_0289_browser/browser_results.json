@@ -1,0 +1,116 @@
+{
+ "error": null,
+ "passed": 15,
+ "platform": "headless Google Chrome (Windows host) driven over the DevTools protocol; real DOM controls of the live Palette Composer served from WSL",
+ "promt": "PROMT-ID-0287",
+ "results": [
+  {
+   "check": "v2 profile selected in the real profile selector loads through the v2 path",
+   "detail": "palette-profile/v2 (reference) \u00b7 parent Test_3_0 \u00b7 snapshot \u00b7 rev 937606706714 \u00b7 automatic operations disabled",
+   "n": 1,
+   "pass": true
+  },
+  {
+   "check": "Progressive tab lists the scene's geographies",
+   "detail": "20 geographies",
+   "n": 2,
+   "pass": true
+  },
+  {
+   "check": "original animation-state selector changes the displayed effective L3:14 (writer badge shown)",
+   "detail": "3/14 0x0AA6 \u00b7 writer:waterfall \u00b7 5 consumer(s) -> 3/14 0x0884 \u00b7 writer:waterfall \u00b7 5 consumer(s)",
+   "n": 3,
+   "pass": true
+  },
+  {
+   "check": "progressive scope shows a single effective palette and hides legacy controls",
+   "detail": "",
+   "n": 14,
+   "pass": true
+  },
+  {
+   "check": "short and narrow viewport keeps all swatches reachable without shrinking them",
+   "detail": "",
+   "n": 15,
+   "pass": true
+  },
+  {
+   "check": "original sunset-row selector is separate from the animation state and changes L2",
+   "detail": "",
+   "n": 4,
+   "pass": true
+  },
+  {
+   "check": "tile AND sprite previews render through the selected effective configuration",
+   "detail": "32 images; 18 sprite usages; tile A/02DE/01B/L3/d5734cedff40",
+   "n": 5,
+   "pass": true
+  },
+  {
+   "check": "shared edit: subscriber/write-set preview shown before Apply; peer geography follows",
+   "detail": "badge=3/3 0x0684 \u00b7 shared @terrain.3.3.0684 peer=0x0444 preview=write set: 123 effective change(s) across 123 configuration(s)\n46-47/initializer, 47-48/initializer, 48-49/initializer, 49-50/initializer, 51_52/active_0, 51_52/active_1, 51_52/active_2, 51_52/active_3, 51_52/held_after_0, 51_52/held_after_1, 51_52/held_after_2, 51_52/held_after_3, 51_52/initializer, 52_53_qualified/active_0, 52_53_qualified/active_1, 52_53_qualified/active_2, 52_53_qualified/active_3, 52_53_qualified/held_after_0, 52_53_qualified/held_after_1, 52_53_qualified/held_after_2, 52_53_qualified/held_after_3, 52_53_qualified/initializer, 53_54/active_0, 53_54/active_1, 53_54/active_2, 53_54/held_after_0, 53_54/held_after_1, 53_54/held_after_2, 53_54/initializer, 54_55/active_0, 54",
+   "n": 6,
+   "pass": true
+  },
+  {
+   "check": "local geography edit does not alter another geography",
+   "detail": "",
+   "n": 7,
+   "pass": true
+  },
+  {
+   "check": "manual L0 edit through the linked donor propagates to other R3 geographies",
+   "detail": "",
+   "n": 8,
+   "pass": true
+  },
+  {
+   "check": "automatic operation in the UI is refused for v2",
+   "detail": [
+    "Automatic palette operations are disabled for palette-profile/v2 profiles (minimum release). Manual palette and mapping edits remain available."
+   ],
+   "n": 9,
+   "pass": true
+  },
+  {
+   "check": "mapping editor applies a local index-map edit with a regenerated payload identity",
+   "detail": "A/0112/006/L2/b145630c15e7 -> A/0112/006/L2/4f6589530dcd",
+   "n": 10,
+   "pass": true
+  },
+  {
+   "check": "undo/redo restore and reapply progressive data",
+   "detail": "A/0112/006/L2/b145630c15e7 / A/0112/006/L2/4f6589530dcd",
+   "n": 11,
+   "pass": true
+  },
+  {
+   "check": "Save then Reload persists shared ID, local override, L0 donor edit and mapping edit",
+   "detail": [
+    "@terrain.3.3.0684",
+    "0x0444",
+    "0x0222",
+    "0x0444",
+    "A/0112/006/L2/4f6589530dcd"
+   ],
+   "n": 12,
+   "pass": true
+  },
+  {
+   "check": "legacy Test 2.0 loads in the same UI (legacy editor, progressive tab declines)",
+   "detail": "",
+   "n": 13,
+   "pass": true
+  }
+ ],
+ "screenshots": [
+  "01_waterfall_active_1.png",
+  "02_shared_edit_preview.png",
+  "03_mapping_edit.png",
+  "04_legacy_test_2_0.png"
+ ],
+ "status": "PASS",
+ "tool": "verify_progressive_browser.py",
+ "total": 15,
+ "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+}

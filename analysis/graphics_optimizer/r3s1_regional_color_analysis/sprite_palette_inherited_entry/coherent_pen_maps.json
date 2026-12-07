@@ -1,0 +1,335 @@
+{
+  "object:item.reward.kind11": {
+    "choices": {
+      "fixed_L0": {
+        "line": 0,
+        "mapping": {
+          "772": 11,
+          "773": 12,
+          "775": 4,
+          "776": 1,
+          "777": 2
+        },
+        "provenance": "coherent fixed-word mockup"
+      },
+      "inherited": {
+        "index_passthrough_source_keys": [],
+        "line": 1,
+        "mapping": {
+          "772": 11,
+          "773": 1,
+          "775": 9,
+          "776": 12,
+          "777": 14
+        },
+        "provenance": "object:item.reward.kind11"
+      }
+    },
+    "primary": "inherited"
+  },
+  "object:player.rastan": {
+    "choices": {
+      "fixed_L1": {
+        "line": 1,
+        "mapping": {
+          "817": 12,
+          "818": 9,
+          "819": 9,
+          "820": 11,
+          "821": 10,
+          "822": 10,
+          "823": 10,
+          "824": 1,
+          "825": 11,
+          "826": 3,
+          "827": 4,
+          "828": 13,
+          "829": 7,
+          "830": 2,
+          "831": 11
+        },
+        "provenance": "coherent fixed-word mockup"
+      },
+      "inherited": {
+        "index_passthrough_source_keys": [],
+        "line": 0,
+        "mapping": {
+          "817": 1,
+          "818": 4,
+          "819": 9,
+          "820": 8,
+          "821": 10,
+          "822": 6,
+          "823": 5,
+          "824": 12,
+          "825": 11,
+          "826": 15,
+          "827": 14,
+          "828": 3,
+          "829": 2,
+          "830": 13,
+          "831": 7
+        },
+        "provenance": "object:player.rastan"
+      }
+    },
+    "primary": "inherited"
+  },
+  "object:weapon.axe": {
+    "choices": {
+      "inherited": {
+        "index_passthrough_source_keys": [
+          823
+        ],
+        "line": 0,
+        "mapping": {
+          "817": 1,
+          "818": 4,
+          "822": 6,
+          "823": 7,
+          "826": 15,
+          "827": 14,
+          "828": 3,
+          "829": 2,
+          "831": 7
+        },
+        "provenance": "object:weapon.axe"
+      },
+      "shared_bank_completion": {
+        "completion_source_keys": [
+          823
+        ],
+        "line": 0,
+        "mapping": {
+          "817": 1,
+          "818": 4,
+          "822": 6,
+          "823": 5,
+          "826": 15,
+          "827": 14,
+          "828": 3,
+          "829": 2,
+          "831": 7
+        },
+        "provenance": "authored weapon with missing bank-$33 pens from the authored body map"
+      }
+    },
+    "primary": "shared_bank_completion"
+  },
+  "object:weapon.fire_sword": {
+    "choices": {
+      "inherited": {
+        "index_passthrough_source_keys": [
+          822,
+          831
+        ],
+        "line": 0,
+        "mapping": {
+          "818": 4,
+          "822": 6,
+          "824": 12,
+          "825": 11,
+          "828": 3,
+          "829": 2,
+          "831": 15
+        },
+        "provenance": "object:weapon.fire_sword"
+      },
+      "shared_bank_completion": {
+        "completion_source_keys": [
+          822,
+          831
+        ],
+        "line": 0,
+        "mapping": {
+          "818": 4,
+          "822": 6,
+          "824": 12,
+          "825": 11,
+          "828": 3,
+          "829": 2,
+          "831": 7
+        },
+        "provenance": "authored weapon with missing bank-$33 pens from the authored body map"
+      }
+    },
+    "primary": "shared_bank_completion"
+  },
+  "object:weapon.hammer": {
+    "choices": {
+      "fixed_L1": {
+        "line": 1,
+        "mapping": {
+          "817": 12,
+          "818": 9,
+          "822": 10,
+          "828": 13,
+          "829": 7,
+          "831": 11
+        },
+        "provenance": "coherent fixed-word mockup"
+      },
+      "inherited": {
+        "index_passthrough_source_keys": [],
+        "line": 0,
+        "mapping": {
+          "817": 1,
+          "818": 4,
+          "822": 6,
+          "828": 3,
+          "829": 2,
+          "831": 7
+        },
+        "provenance": "object:weapon.hammer"
+      }
+    },
+    "primary": "inherited"
+  },
+  "object:weapon.sword": {
+    "choices": {
+      "fixed_L1": {
+        "line": 1,
+        "mapping": {
+          "817": 12,
+          "818": 9,
+          "822": 10,
+          "828": 13,
+          "829": 7
+        },
+        "provenance": "coherent fixed-word mockup"
+      },
+      "inherited": {
+        "index_passthrough_source_keys": [
+          822
+        ],
+        "line": 0,
+        "mapping": {
+          "817": 1,
+          "818": 4,
+          "822": 6,
+          "828": 3,
+          "829": 2
+        },
+        "provenance": "object:weapon.sword"
+      }
+    },
+    "primary": "inherited"
+  },
+  "unassigned_warm_effects": {
+    "choices": {
+      "fixed_L0": {
+        "line": 0,
+        "mapping": {
+          "770": 6,
+          "771": 11,
+          "772": 11,
+          "773": 12,
+          "774": 12,
+          "775": 4
+        },
+        "provenance": "coherent fixed-word mockup"
+      },
+      "fixed_L1": {
+        "line": 1,
+        "mapping": {
+          "770": 10,
+          "771": 11,
+          "772": 11,
+          "773": 1,
+          "774": 1,
+          "775": 9
+        },
+        "provenance": "coherent fixed-word mockup"
+      }
+    },
+    "primary": "fixed_L0"
+  },
+  "usage:chimera:bank0x34": {
+    "choices": {
+      "fixed_L1": {
+        "line": 1,
+        "mapping": {
+          "833": 11,
+          "834": 11,
+          "835": 10,
+          "836": 1,
+          "837": 3,
+          "838": 9,
+          "839": 3,
+          "840": 10,
+          "841": 11,
+          "842": 4,
+          "843": 12,
+          "844": 3,
+          "845": 2,
+          "846": 1
+        },
+        "provenance": "coherent fixed-word mockup"
+      },
+      "inherited": {
+        "index_passthrough_source_keys": [],
+        "line": 0,
+        "mapping": {
+          "833": 11,
+          "834": 7,
+          "835": 6,
+          "836": 12,
+          "837": 9,
+          "838": 4,
+          "839": 2,
+          "840": 5,
+          "841": 8,
+          "842": 14,
+          "843": 1,
+          "844": 15,
+          "845": 13,
+          "846": 9
+        },
+        "provenance": "usage:chimera:bank0x34"
+      }
+    },
+    "primary": "inherited"
+  },
+  "usage:lizardman:bank0x36": {
+    "choices": {
+      "fixed_L0": {
+        "line": 0,
+        "mapping": {
+          "865": 12,
+          "866": 13,
+          "867": 15,
+          "868": 14,
+          "869": 15,
+          "870": 2,
+          "871": 2,
+          "872": 4,
+          "873": 4,
+          "874": 6,
+          "875": 8,
+          "876": 10
+        },
+        "provenance": "coherent fixed-word mockup"
+      },
+      "inherited": {
+        "index_passthrough_source_keys": [],
+        "line": 1,
+        "mapping": {
+          "865": 1,
+          "866": 2,
+          "867": 3,
+          "868": 4,
+          "869": 5,
+          "870": 7,
+          "871": 6,
+          "872": 8,
+          "873": 9,
+          "874": 10,
+          "875": 11,
+          "876": 12
+        },
+        "provenance": "usage:lizardman:bank0x36"
+      }
+    },
+    "primary": "inherited"
+  }
+}

@@ -1,0 +1,669 @@
+{
+  "event": {
+    "address_space": "original arcade 68000",
+    "arm": "A5+$13B0 == 1",
+    "arm_pc": "0x055C22",
+    "clcs_palette_address_range": [
+      "0x200120",
+      "0x20013F"
+    ],
+    "clcs_writer_pc": "0x059AD4",
+    "consumer_pc": "0x059DE8",
+    "destination_bank": 9,
+    "hold": "unarmed tick retains last loaded row and native configuration",
+    "round3_row_table": "0x05DD4E",
+    "round_index": 2,
+    "row5_start": "0x05DDEE",
+    "selection": "ROM byte $05E24E + (A5+$013E), stored at A5+$13AE"
+  },
+  "excluded": "conditional mixed bank-9/bank-10 reversal and arbitrary accumulated B skew",
+  "ordinary_reference_witnesses": {
+    "46": {
+      "-1": {
+        "after": {
+          "a_publications": 638,
+          "a_scroll": [
+            5263,
+            248
+          ],
+          "b_publications": 320,
+          "b_scroll": [
+            2631,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 638,
+          "a_scroll": [
+            5262,
+            248
+          ],
+          "b_publications": 319,
+          "b_scroll": [
+            2630,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "first_rock_reference": {
+          "a_publications": 599,
+          "a_scroll": [
+            4945,
+            248
+          ],
+          "b_publications": 300,
+          "b_scroll": [
+            2472,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "through": {
+          "a_publications": 758,
+          "a_scroll": [
+            6223,
+            248
+          ],
+          "b_publications": 380,
+          "b_scroll": [
+            3111,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 46
+        }
+      },
+      "0": {
+        "after": {
+          "a_publications": 638,
+          "a_scroll": [
+            5262,
+            248
+          ],
+          "b_publications": 320,
+          "b_scroll": [
+            2631,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 638,
+          "a_scroll": [
+            5261,
+            248
+          ],
+          "b_publications": 319,
+          "b_scroll": [
+            2630,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "first_rock_reference": {
+          "a_publications": 599,
+          "a_scroll": [
+            4945,
+            248
+          ],
+          "b_publications": 300,
+          "b_scroll": [
+            2472,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "through": {
+          "a_publications": 758,
+          "a_scroll": [
+            6223,
+            248
+          ],
+          "b_publications": 380,
+          "b_scroll": [
+            3111,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 46
+        }
+      },
+      "1": {
+        "after": {
+          "a_publications": 638,
+          "a_scroll": [
+            5263,
+            248
+          ],
+          "b_publications": 320,
+          "b_scroll": [
+            2632,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 638,
+          "a_scroll": [
+            5262,
+            248
+          ],
+          "b_publications": 319,
+          "b_scroll": [
+            2631,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "first_rock_reference": {
+          "a_publications": 599,
+          "a_scroll": [
+            4945,
+            248
+          ],
+          "b_publications": 300,
+          "b_scroll": [
+            2473,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 46
+        },
+        "through": {
+          "a_publications": 758,
+          "a_scroll": [
+            6223,
+            248
+          ],
+          "b_publications": 380,
+          "b_scroll": [
+            3112,
+            248
+          ],
+          "b_seed_descriptor": 112,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 46
+        }
+      }
+    },
+    "50": {
+      "-1": {
+        "after": {
+          "a_publications": 383,
+          "a_scroll": [
+            3217,
+            248
+          ],
+          "b_publications": 192,
+          "b_scroll": [
+            1688,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 383,
+          "a_scroll": [
+            3216,
+            248
+          ],
+          "b_publications": 191,
+          "b_scroll": [
+            1687,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "first_rock_reference": {
+          "a_publications": 343,
+          "a_scroll": [
+            2897,
+            248
+          ],
+          "b_publications": 172,
+          "b_scroll": [
+            1528,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "through": {
+          "a_publications": 502,
+          "a_scroll": [
+            4175,
+            248
+          ],
+          "b_publications": 251,
+          "b_scroll": [
+            2167,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 50
+        }
+      },
+      "0": {
+        "after": {
+          "a_publications": 383,
+          "a_scroll": [
+            3216,
+            248
+          ],
+          "b_publications": 192,
+          "b_scroll": [
+            1688,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 382,
+          "a_scroll": [
+            3215,
+            248
+          ],
+          "b_publications": 191,
+          "b_scroll": [
+            1687,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "first_rock_reference": {
+          "a_publications": 343,
+          "a_scroll": [
+            2897,
+            248
+          ],
+          "b_publications": 172,
+          "b_scroll": [
+            1528,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "through": {
+          "a_publications": 502,
+          "a_scroll": [
+            4175,
+            248
+          ],
+          "b_publications": 251,
+          "b_scroll": [
+            2167,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 50
+        }
+      },
+      "1": {
+        "after": {
+          "a_publications": 382,
+          "a_scroll": [
+            3215,
+            248
+          ],
+          "b_publications": 192,
+          "b_scroll": [
+            1688,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 382,
+          "a_scroll": [
+            3214,
+            248
+          ],
+          "b_publications": 191,
+          "b_scroll": [
+            1687,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "first_rock_reference": {
+          "a_publications": 343,
+          "a_scroll": [
+            2897,
+            248
+          ],
+          "b_publications": 172,
+          "b_scroll": [
+            1529,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 50
+        },
+        "through": {
+          "a_publications": 502,
+          "a_scroll": [
+            4175,
+            248
+          ],
+          "b_publications": 252,
+          "b_scroll": [
+            2168,
+            248
+          ],
+          "b_seed_descriptor": 120,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 50
+        }
+      }
+    },
+    "52": {
+      "-1": {
+        "after": {
+          "a_publications": 255,
+          "a_scroll": [
+            2193,
+            248
+          ],
+          "b_publications": 128,
+          "b_scroll": [
+            1176,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 255,
+          "a_scroll": [
+            2192,
+            248
+          ],
+          "b_publications": 127,
+          "b_scroll": [
+            1175,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "first_rock_reference": {
+          "a_publications": 215,
+          "a_scroll": [
+            1873,
+            248
+          ],
+          "b_publications": 108,
+          "b_scroll": [
+            1016,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "through": {
+          "a_publications": 374,
+          "a_scroll": [
+            3151,
+            248
+          ],
+          "b_publications": 187,
+          "b_scroll": [
+            1655,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 52
+        }
+      },
+      "0": {
+        "after": {
+          "a_publications": 255,
+          "a_scroll": [
+            2192,
+            248
+          ],
+          "b_publications": 128,
+          "b_scroll": [
+            1176,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 254,
+          "a_scroll": [
+            2191,
+            248
+          ],
+          "b_publications": 127,
+          "b_scroll": [
+            1175,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "first_rock_reference": {
+          "a_publications": 215,
+          "a_scroll": [
+            1873,
+            248
+          ],
+          "b_publications": 108,
+          "b_scroll": [
+            1016,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "through": {
+          "a_publications": 374,
+          "a_scroll": [
+            3151,
+            248
+          ],
+          "b_publications": 187,
+          "b_scroll": [
+            1655,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 52
+        }
+      },
+      "1": {
+        "after": {
+          "a_publications": 254,
+          "a_scroll": [
+            2191,
+            248
+          ],
+          "b_publications": 128,
+          "b_scroll": [
+            1176,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 5,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "arcade_row_selector_byte_address": "0x05E286",
+        "before": {
+          "a_publications": 254,
+          "a_scroll": [
+            2190,
+            248
+          ],
+          "b_publications": 127,
+          "b_scroll": [
+            1175,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "first_rock_reference": {
+          "a_publications": 215,
+          "a_scroll": [
+            1873,
+            248
+          ],
+          "b_publications": 108,
+          "b_scroll": [
+            1017,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 4,
+          "live_cursor": 56,
+          "seed_cursor": 52
+        },
+        "through": {
+          "a_publications": 374,
+          "a_scroll": [
+            3151,
+            248
+          ],
+          "b_publications": 188,
+          "b_scroll": [
+            1656,
+            248
+          ],
+          "b_seed_descriptor": 124,
+          "bank9_row": 5,
+          "live_cursor": 58,
+          "seed_cursor": 52
+        }
+      }
+    }
+  },
+  "retained_foreground_owner_check": {
+    "56_57_3": {
+      "A_use_count": 148,
+      "L2_A_consumers": []
+    },
+    "56_57_4": {
+      "A_use_count": 148,
+      "L2_A_consumers": []
+    },
+    "56_57_5": {
+      "A_use_count": 148,
+      "L2_A_consumers": []
+    },
+    "57_58_3": {
+      "A_use_count": 156,
+      "L2_A_consumers": []
+    },
+    "57_58_4": {
+      "A_use_count": 156,
+      "L2_A_consumers": []
+    },
+    "57_58_5": {
+      "A_use_count": 156,
+      "L2_A_consumers": []
+    },
+    "exterior_3": {
+      "A_use_count": 139,
+      "L2_A_consumers": []
+    },
+    "exterior_4": {
+      "A_use_count": 139,
+      "L2_A_consumers": []
+    },
+    "exterior_5": {
+      "A_use_count": 139,
+      "L2_A_consumers": []
+    }
+  }
+}

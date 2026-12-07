@@ -109,7 +109,7 @@
 </div>
 <div id="main">
   <aside id="left">
-    <div class="tabs"><button data-t="objects" class="on">Sprites</button><button data-t="layera">Layer A</button><button data-t="contexts">Contexts</button><button data-t="palettes">Palettes</button></div>
+    <div class="tabs"><button data-t="objects" class="on">Sprites</button><button data-t="layera">Layer A</button><button data-t="contexts">Contexts</button><button data-t="palettes">Palettes</button><button data-t="progressive" title="palette-profile/v2 progressive scenes">Progressive</button></div>
     <div id="list"></div>
   </aside>
   <section id="center">
@@ -121,14 +121,19 @@
     <div id="previews"></div>
   </section>
   <aside id="right">
-    <h3>Genesis target palette <span class="dim">(4 lines × 16; click an entry)</span></h3>
-    <div id="genlines"></div>
+    <div class="legacy-palette-panel">
+      <h3>Genesis target palette <span class="dim">(4 lines × 16; click an entry)</span></h3>
+      <div id="genlines"></div>
+    </div>
     <h3>Properties / Editor</h3>
     <div id="props"></div>
-    <h3>Validation</h3>
-    <div id="valid"></div>
+    <div class="legacy-palette-panel">
+      <h3>Validation</h3>
+      <div id="valid"></div>
+    </div>
   </aside>
 </div>
 <footer id="foot"></footer>
-<script src="/app.js?v=0158"></script>
+<script src="/app.js?v=0289"></script>
+<script src="/progressive.js?v=0289"></script>
 </body></html>

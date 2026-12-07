@@ -1,0 +1,1878 @@
+{
+  "additional_graphics_bytes": 0,
+  "approved_payload_sha256": {
+    "sprite": "b0c58d2b305de452ae1f16bc0b892481172d19827e7c83a9f30f35ce373f1058",
+    "terrain": "14d3ff40284cef98ed0ba0e1cc29ab9afef3a058784edb386ed57b7520161091"
+  },
+  "contrast_by_state": {
+    "held_after_row_0": {
+      "Baseline": {
+        "delta_e00": 48.2478,
+        "highlight": "0x00EE",
+        "relative_luminance_ratio": 2.7456,
+        "warm": "0x006E"
+      },
+      "Option A": {
+        "delta_e00": 48.0337,
+        "highlight": "0x02EE",
+        "relative_luminance_ratio": 2.7493,
+        "warm": "0x006E"
+      },
+      "Option B": {
+        "delta_e00": 47.4534,
+        "highlight": "0x04EE",
+        "relative_luminance_ratio": 2.7594,
+        "warm": "0x006E"
+      }
+    },
+    "held_after_row_1": {
+      "Baseline": {
+        "delta_e00": 36.1651,
+        "highlight": "0x00EE",
+        "relative_luminance_ratio": 2.1497,
+        "warm": "0x008E"
+      },
+      "Option A": {
+        "delta_e00": 36.0272,
+        "highlight": "0x02EE",
+        "relative_luminance_ratio": 2.1526,
+        "warm": "0x008E"
+      },
+      "Option B": {
+        "delta_e00": 35.6705,
+        "highlight": "0x04EE",
+        "relative_luminance_ratio": 2.1605,
+        "warm": "0x008E"
+      }
+    },
+    "held_after_row_2": {
+      "Baseline": {
+        "delta_e00": 36.1651,
+        "highlight": "0x00EE",
+        "relative_luminance_ratio": 2.1497,
+        "warm": "0x008E"
+      },
+      "Option A": {
+        "delta_e00": 36.0272,
+        "highlight": "0x02EE",
+        "relative_luminance_ratio": 2.1526,
+        "warm": "0x008E"
+      },
+      "Option B": {
+        "delta_e00": 35.6705,
+        "highlight": "0x04EE",
+        "relative_luminance_ratio": 2.1605,
+        "warm": "0x008E"
+      }
+    },
+    "initializer": {
+      "Baseline": {
+        "delta_e00": 48.2478,
+        "highlight": "0x00EE",
+        "relative_luminance_ratio": 2.7456,
+        "warm": "0x006E"
+      },
+      "Option A": {
+        "delta_e00": 48.0337,
+        "highlight": "0x02EE",
+        "relative_luminance_ratio": 2.7493,
+        "warm": "0x006E"
+      },
+      "Option B": {
+        "delta_e00": 47.4534,
+        "highlight": "0x04EE",
+        "relative_luminance_ratio": 2.7594,
+        "warm": "0x006E"
+      }
+    },
+    "mode8_row_0": {
+      "Baseline": {
+        "delta_e00": 48.2478,
+        "highlight": "0x00EE",
+        "relative_luminance_ratio": 2.7456,
+        "warm": "0x006E"
+      },
+      "Option A": {
+        "delta_e00": 48.0337,
+        "highlight": "0x02EE",
+        "relative_luminance_ratio": 2.7493,
+        "warm": "0x006E"
+      },
+      "Option B": {
+        "delta_e00": 47.4534,
+        "highlight": "0x04EE",
+        "relative_luminance_ratio": 2.7594,
+        "warm": "0x006E"
+      }
+    },
+    "mode8_row_1": {
+      "Baseline": {
+        "delta_e00": 36.1651,
+        "highlight": "0x00EE",
+        "relative_luminance_ratio": 2.1497,
+        "warm": "0x008E"
+      },
+      "Option A": {
+        "delta_e00": 36.0272,
+        "highlight": "0x02EE",
+        "relative_luminance_ratio": 2.1526,
+        "warm": "0x008E"
+      },
+      "Option B": {
+        "delta_e00": 35.6705,
+        "highlight": "0x04EE",
+        "relative_luminance_ratio": 2.1605,
+        "warm": "0x008E"
+      }
+    },
+    "mode8_row_2": {
+      "Baseline": {
+        "delta_e00": 36.1651,
+        "highlight": "0x00EE",
+        "relative_luminance_ratio": 2.1497,
+        "warm": "0x008E"
+      },
+      "Option A": {
+        "delta_e00": 36.0272,
+        "highlight": "0x02EE",
+        "relative_luminance_ratio": 2.1526,
+        "warm": "0x008E"
+      },
+      "Option B": {
+        "delta_e00": 35.6705,
+        "highlight": "0x04EE",
+        "relative_luminance_ratio": 2.1605,
+        "warm": "0x008E"
+      }
+    },
+    "sprite_static": {
+      "Baseline": {
+        "delta_e00": 48.2478,
+        "highlight": "0x00EE",
+        "relative_luminance_ratio": 2.7456,
+        "warm": "0x006E"
+      },
+      "Option A": {
+        "delta_e00": 48.0337,
+        "highlight": "0x02EE",
+        "relative_luminance_ratio": 2.7493,
+        "warm": "0x006E"
+      },
+      "Option B": {
+        "delta_e00": 47.4534,
+        "highlight": "0x04EE",
+        "relative_luminance_ratio": 2.7594,
+        "warm": "0x006E"
+      }
+    }
+  },
+  "exterior_context": {
+    "pose": {
+      "a_publications": 638,
+      "a_scroll": [
+        5262,
+        248
+      ],
+      "b_publications": 320,
+      "b_scroll": [
+        2631,
+        248
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 5,
+      "live_cursor": 56,
+      "seed_cursor": 46
+    },
+    "sprite_overlay": false,
+    "terrain_highlight_pixels": 17055
+  },
+  "new_physical_encodings": 0,
+  "options": {
+    "Baseline": {
+      "sprite_preview_local_index_2": "0x00EE",
+      "sprite_preview_ramp": [
+        "0x006E",
+        "0x00EE"
+      ],
+      "terrain_L3_15": "0x00EE",
+      "terrain_states": {
+        "held_after_row_0": [
+          "0x006E",
+          "0x00EE"
+        ],
+        "held_after_row_1": [
+          "0x008E",
+          "0x00EE"
+        ],
+        "held_after_row_2": [
+          "0x008E",
+          "0x00EE"
+        ],
+        "initializer": [
+          "0x006E",
+          "0x00EE"
+        ],
+        "mode8_row_0": [
+          "0x006E",
+          "0x00EE"
+        ],
+        "mode8_row_1": [
+          "0x008E",
+          "0x00EE"
+        ],
+        "mode8_row_2": [
+          "0x008E",
+          "0x00EE"
+        ]
+      }
+    },
+    "Option A": {
+      "sprite_preview_local_index_2": "0x02EE",
+      "sprite_preview_ramp": [
+        "0x006E",
+        "0x02EE"
+      ],
+      "terrain_L3_15": "0x02EE",
+      "terrain_states": {
+        "held_after_row_0": [
+          "0x006E",
+          "0x02EE"
+        ],
+        "held_after_row_1": [
+          "0x008E",
+          "0x02EE"
+        ],
+        "held_after_row_2": [
+          "0x008E",
+          "0x02EE"
+        ],
+        "initializer": [
+          "0x006E",
+          "0x02EE"
+        ],
+        "mode8_row_0": [
+          "0x006E",
+          "0x02EE"
+        ],
+        "mode8_row_1": [
+          "0x008E",
+          "0x02EE"
+        ],
+        "mode8_row_2": [
+          "0x008E",
+          "0x02EE"
+        ]
+      }
+    },
+    "Option B": {
+      "sprite_preview_local_index_2": "0x04EE",
+      "sprite_preview_ramp": [
+        "0x006E",
+        "0x04EE"
+      ],
+      "terrain_L3_15": "0x04EE",
+      "terrain_states": {
+        "held_after_row_0": [
+          "0x006E",
+          "0x04EE"
+        ],
+        "held_after_row_1": [
+          "0x008E",
+          "0x04EE"
+        ],
+        "held_after_row_2": [
+          "0x008E",
+          "0x04EE"
+        ],
+        "initializer": [
+          "0x006E",
+          "0x04EE"
+        ],
+        "mode8_row_0": [
+          "0x006E",
+          "0x04EE"
+        ],
+        "mode8_row_1": [
+          "0x008E",
+          "0x04EE"
+        ],
+        "mode8_row_2": [
+          "0x008E",
+          "0x04EE"
+        ]
+      }
+    }
+  },
+  "pit_composite": {
+    "placement_evidence": "0249 marker-anchored illustrative composite",
+    "pose": {
+      "a_publications": 103,
+      "a_scroll": [
+        981,
+        232
+      ],
+      "b_publications": 52,
+      "b_scroll": [
+        570,
+        232
+      ],
+      "b_seed_descriptor": 124,
+      "bank9_row": 3,
+      "live_cursor": 54,
+      "seed_cursor": 52
+    },
+    "sprite_warm_word": "0x006E",
+    "terrain_warm_word": "0x008E"
+  },
+  "sprite_ownership": "Bank-$30 source with trial-local highlight only. No final Genesis sprite CRAM slot assigned.",
+  "sprite_unchanged_alternatives": [
+    "0/$7B",
+    "0/$7C",
+    "0/$7D",
+    "0/$7E",
+    "0/$7F",
+    "0/$80",
+    "0/$81",
+    "0/$82",
+    "0/$83",
+    "0/$84",
+    "0/$85",
+    "0/$86",
+    "2/$07",
+    "2/$08",
+    "2/$09",
+    "2/$0A"
+  ],
+  "status": "mockup_only_pending_visual_review",
+  "terrain_highlight_ownership_by_scope": {
+    "53_54": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "54_55": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "55_56_opaque_prefix": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "56_57_3": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "56_57_4": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "56_57_5": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "57_58_3": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "57_58_4": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "57_58_5": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "exterior_3": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "exterior_4": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    },
+    "exterior_5": {
+      "L3_15_uses": [
+        "A/093A/016",
+        "A/093B/016",
+        "A/093C/016",
+        "A/093D/016",
+        "A/093E/016",
+        "A/093F/016",
+        "A/0940/016",
+        "A/0941/016",
+        "A/0942/016",
+        "A/0943/016",
+        "A/0944/016",
+        "A/0945/016",
+        "A/0946/016",
+        "A/0947/016",
+        "A/0948/016",
+        "A/0949/016"
+      ],
+      "mode8_destination": "3/14",
+      "mode8_initializer": "0x006E",
+      "mode8_writer": {
+        "active_words": [
+          "0x006E",
+          "0x008E",
+          "0x008E"
+        ],
+        "track_ids": [
+          "0246_reduced_warm"
+        ],
+        "writer_domain": "arcade_mode_8"
+      }
+    }
+  },
+  "terrain_writer": {
+    "activation_routes": [
+      {
+        "arm_live_cursor": 53,
+        "constructor_anchor_x_range_inclusive": [
+          112,
+          119
+        ],
+        "markers": [
+          102,
+          103
+        ],
+        "pcs": [
+          288242,
+          267874,
+          307220,
+          307264,
+          267684
+        ],
+        "seed_live_cursor_range": [
+          50,
+          53
+        ]
+      },
+      {
+        "conditions": "$68 sets slot $03C8 state; three prerequisite slots then clear",
+        "markers": [
+          104,
+          76
+        ],
+        "pcs": [
+          307244,
+          307290,
+          307326,
+          307384,
+          268556
+        ]
+      },
+      {
+        "conditions": "$65 and $69 retarget on collision marker expiry. $6E arms at cursor 56. Group >=11, then $6F activation precedes creation of $55.",
+        "markers": [
+          101,
+          105,
+          110,
+          111,
+          85
+        ],
+        "pcs": [
+          288222,
+          276370,
+          277668,
+          268114,
+          307002,
+          307046,
+          307098,
+          268556
+        ]
+      }
+    ],
+    "clock_period_ticks": 24,
+    "disabled_holds_last_state_and_clock": true,
+    "owner_arcade_pc": [
+      "0x059962",
+      "0x059AD4"
+    ],
+    "reset": {
+      "arcade_bank_reload": [
+        367904,
+        286076
+      ],
+      "clock_and_mode": 329082,
+      "seed_57_reopens_with_default_bank": true
+    },
+    "row_period_ticks": 8,
+    "sparse_rows": [
+      {
+        "entries": [
+          {
+            "arcade_rgb8": [
+              0,
+              0,
+              0
+            ],
+            "arcade_xbgr555": "0x0000",
+            "genesis_cram": "0x0000",
+            "genesis_rgb8": [
+              0,
+              0,
+              0
+            ],
+            "genesis_rgb9": [
+              0,
+              0,
+              0
+            ],
+            "rom_0rgb": "0x0000",
+            "rom_address": "0x04F41A"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              115,
+              0
+            ],
+            "arcade_xbgr555": "0x01DE",
+            "genesis_cram": "0x006E",
+            "genesis_rgb8": [
+              255,
+              109,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              3,
+              0
+            ],
+            "rom_0rgb": "0x0F70",
+            "rom_address": "0x059B1C"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              132,
+              0
+            ],
+            "arcade_xbgr555": "0x021E",
+            "genesis_cram": "0x008E",
+            "genesis_rgb8": [
+              255,
+              146,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              4,
+              0
+            ],
+            "rom_0rgb": "0x0F80",
+            "rom_address": "0x059B1E"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              165,
+              0
+            ],
+            "arcade_xbgr555": "0x029E",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FA0",
+            "rom_address": "0x059B20"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              214,
+              0
+            ],
+            "arcade_xbgr555": "0x035E",
+            "genesis_cram": "0x00CE",
+            "genesis_rgb8": [
+              255,
+              219,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              6,
+              0
+            ],
+            "rom_0rgb": "0x0FD0",
+            "rom_address": "0x059B22"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              132
+            ],
+            "arcade_xbgr555": "0x43DE",
+            "genesis_cram": "0x08EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              146
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              4
+            ],
+            "rom_0rgb": "0x0FF8",
+            "rom_address": "0x04F424"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              231,
+              132
+            ],
+            "arcade_xbgr555": "0x439E",
+            "genesis_cram": "0x08EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              146
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              4
+            ],
+            "rom_0rgb": "0x0FE8",
+            "rom_address": "0x059B26"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              247
+            ],
+            "arcade_xbgr555": "0x7BDE",
+            "genesis_cram": "0x0EEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              255
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              7
+            ],
+            "rom_0rgb": "0x0FFF",
+            "rom_address": "0x059B28"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              214
+            ],
+            "arcade_xbgr555": "0x6BDE",
+            "genesis_cram": "0x0CEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              219
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              6
+            ],
+            "rom_0rgb": "0x0FFD",
+            "rom_address": "0x059B2A"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              181
+            ],
+            "arcade_xbgr555": "0x5BDE",
+            "genesis_cram": "0x0AEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              182
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              5
+            ],
+            "rom_0rgb": "0x0FFB",
+            "rom_address": "0x059B2C"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              165
+            ],
+            "arcade_xbgr555": "0x53DE",
+            "genesis_cram": "0x0AEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              182
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              5
+            ],
+            "rom_0rgb": "0x0FFA",
+            "rom_address": "0x059B2E"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              148
+            ],
+            "arcade_xbgr555": "0x4BDE",
+            "genesis_cram": "0x08EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              146
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              4
+            ],
+            "rom_0rgb": "0x0FF9",
+            "rom_address": "0x059B30"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              165,
+              0
+            ],
+            "arcade_xbgr555": "0x029E",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FA0",
+            "rom_address": "0x059B32"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              181,
+              0
+            ],
+            "arcade_xbgr555": "0x02DE",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FB0",
+            "rom_address": "0x059B34"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              214,
+              0
+            ],
+            "arcade_xbgr555": "0x035E",
+            "genesis_cram": "0x00CE",
+            "genesis_rgb8": [
+              255,
+              219,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              6,
+              0
+            ],
+            "rom_0rgb": "0x0FD0",
+            "rom_address": "0x059B36"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              0
+            ],
+            "arcade_xbgr555": "0x03DE",
+            "genesis_cram": "0x00EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              0
+            ],
+            "rom_0rgb": "0x0FF0",
+            "rom_address": "0x059B38"
+          }
+        ],
+        "kept_pens": [
+          0,
+          5
+        ],
+        "row": 0,
+        "write_at_tick": 0
+      },
+      {
+        "entries": [
+          {
+            "arcade_rgb8": [
+              0,
+              0,
+              0
+            ],
+            "arcade_xbgr555": "0x0000",
+            "genesis_cram": "0x0000",
+            "genesis_rgb8": [
+              0,
+              0,
+              0
+            ],
+            "genesis_rgb9": [
+              0,
+              0,
+              0
+            ],
+            "rom_0rgb": "0x0000",
+            "rom_address": "0x04F41A"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              165,
+              0
+            ],
+            "arcade_xbgr555": "0x029E",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FA0",
+            "rom_address": "0x059B3C"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              181,
+              0
+            ],
+            "arcade_xbgr555": "0x02DE",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FB0",
+            "rom_address": "0x059B3E"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              214,
+              0
+            ],
+            "arcade_xbgr555": "0x035E",
+            "genesis_cram": "0x00CE",
+            "genesis_rgb8": [
+              255,
+              219,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              6,
+              0
+            ],
+            "rom_0rgb": "0x0FD0",
+            "rom_address": "0x059B40"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              0
+            ],
+            "arcade_xbgr555": "0x03DE",
+            "genesis_cram": "0x00EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              0
+            ],
+            "rom_0rgb": "0x0FF0",
+            "rom_address": "0x059B42"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              132
+            ],
+            "arcade_xbgr555": "0x43DE",
+            "genesis_cram": "0x08EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              146
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              4
+            ],
+            "rom_0rgb": "0x0FF8",
+            "rom_address": "0x04F424"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              181
+            ],
+            "arcade_xbgr555": "0x5BDE",
+            "genesis_cram": "0x0AEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              182
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              5
+            ],
+            "rom_0rgb": "0x0FFB",
+            "rom_address": "0x059B46"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              198
+            ],
+            "arcade_xbgr555": "0x63DE",
+            "genesis_cram": "0x0CEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              219
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              6
+            ],
+            "rom_0rgb": "0x0FFC",
+            "rom_address": "0x059B48"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              115,
+              0
+            ],
+            "arcade_xbgr555": "0x01DE",
+            "genesis_cram": "0x006E",
+            "genesis_rgb8": [
+              255,
+              109,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              3,
+              0
+            ],
+            "rom_0rgb": "0x0F70",
+            "rom_address": "0x059B4A"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              132,
+              0
+            ],
+            "arcade_xbgr555": "0x021E",
+            "genesis_cram": "0x008E",
+            "genesis_rgb8": [
+              255,
+              146,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              4,
+              0
+            ],
+            "rom_0rgb": "0x0F80",
+            "rom_address": "0x059B4C"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              165,
+              0
+            ],
+            "arcade_xbgr555": "0x029E",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FA0",
+            "rom_address": "0x059B4E"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              214,
+              0
+            ],
+            "arcade_xbgr555": "0x035E",
+            "genesis_cram": "0x00CE",
+            "genesis_rgb8": [
+              255,
+              219,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              6,
+              0
+            ],
+            "rom_0rgb": "0x0FD0",
+            "rom_address": "0x059B50"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              214
+            ],
+            "arcade_xbgr555": "0x6BDE",
+            "genesis_cram": "0x0CEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              219
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              6
+            ],
+            "rom_0rgb": "0x0FFD",
+            "rom_address": "0x059B52"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              181
+            ],
+            "arcade_xbgr555": "0x5BDE",
+            "genesis_cram": "0x0AEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              182
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              5
+            ],
+            "rom_0rgb": "0x0FFB",
+            "rom_address": "0x059B54"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              231,
+              165
+            ],
+            "arcade_xbgr555": "0x539E",
+            "genesis_cram": "0x0AEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              182
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              5
+            ],
+            "rom_0rgb": "0x0FEA",
+            "rom_address": "0x059B56"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              148
+            ],
+            "arcade_xbgr555": "0x4BDE",
+            "genesis_cram": "0x08EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              146
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              4
+            ],
+            "rom_0rgb": "0x0FF9",
+            "rom_address": "0x059B58"
+          }
+        ],
+        "kept_pens": [
+          0,
+          5
+        ],
+        "row": 1,
+        "write_at_tick": 8
+      },
+      {
+        "entries": [
+          {
+            "arcade_rgb8": [
+              0,
+              0,
+              0
+            ],
+            "arcade_xbgr555": "0x0000",
+            "genesis_cram": "0x0000",
+            "genesis_rgb8": [
+              0,
+              0,
+              0
+            ],
+            "genesis_rgb9": [
+              0,
+              0,
+              0
+            ],
+            "rom_0rgb": "0x0000",
+            "rom_address": "0x04F41A"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              214
+            ],
+            "arcade_xbgr555": "0x6BDE",
+            "genesis_cram": "0x0CEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              219
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              6
+            ],
+            "rom_0rgb": "0x0FFD",
+            "rom_address": "0x059B5C"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              181
+            ],
+            "arcade_xbgr555": "0x5BDE",
+            "genesis_cram": "0x0AEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              182
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              5
+            ],
+            "rom_0rgb": "0x0FFB",
+            "rom_address": "0x059B5E"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              165
+            ],
+            "arcade_xbgr555": "0x53DE",
+            "genesis_cram": "0x0AEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              182
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              5
+            ],
+            "rom_0rgb": "0x0FFA",
+            "rom_address": "0x059B60"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              148
+            ],
+            "arcade_xbgr555": "0x4BDE",
+            "genesis_cram": "0x08EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              146
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              4
+            ],
+            "rom_0rgb": "0x0FF9",
+            "rom_address": "0x059B62"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              132
+            ],
+            "arcade_xbgr555": "0x43DE",
+            "genesis_cram": "0x08EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              146
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              4
+            ],
+            "rom_0rgb": "0x0FF8",
+            "rom_address": "0x04F424"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              181
+            ],
+            "arcade_xbgr555": "0x5BDE",
+            "genesis_cram": "0x0AEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              182
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              5
+            ],
+            "rom_0rgb": "0x0FFB",
+            "rom_address": "0x059B46"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              198
+            ],
+            "arcade_xbgr555": "0x63DE",
+            "genesis_cram": "0x0CEE",
+            "genesis_rgb8": [
+              255,
+              255,
+              219
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              6
+            ],
+            "rom_0rgb": "0x0FFC",
+            "rom_address": "0x059B48"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              165,
+              0
+            ],
+            "arcade_xbgr555": "0x029E",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FA0",
+            "rom_address": "0x059B6A"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              181,
+              0
+            ],
+            "arcade_xbgr555": "0x02DE",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FB0",
+            "rom_address": "0x059B6C"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              214,
+              0
+            ],
+            "arcade_xbgr555": "0x035E",
+            "genesis_cram": "0x00CE",
+            "genesis_rgb8": [
+              255,
+              219,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              6,
+              0
+            ],
+            "rom_0rgb": "0x0FD0",
+            "rom_address": "0x059B6E"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              247,
+              0
+            ],
+            "arcade_xbgr555": "0x03DE",
+            "genesis_cram": "0x00EE",
+            "genesis_rgb8": [
+              255,
+              255,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              7,
+              0
+            ],
+            "rom_0rgb": "0x0FF0",
+            "rom_address": "0x059B70"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              115,
+              0
+            ],
+            "arcade_xbgr555": "0x01DE",
+            "genesis_cram": "0x006E",
+            "genesis_rgb8": [
+              255,
+              109,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              3,
+              0
+            ],
+            "rom_0rgb": "0x0F70",
+            "rom_address": "0x059B72"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              132,
+              0
+            ],
+            "arcade_xbgr555": "0x021E",
+            "genesis_cram": "0x008E",
+            "genesis_rgb8": [
+              255,
+              146,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              4,
+              0
+            ],
+            "rom_0rgb": "0x0F80",
+            "rom_address": "0x059B74"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              165,
+              0
+            ],
+            "arcade_xbgr555": "0x029E",
+            "genesis_cram": "0x00AE",
+            "genesis_rgb8": [
+              255,
+              182,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              5,
+              0
+            ],
+            "rom_0rgb": "0x0FA0",
+            "rom_address": "0x059B76"
+          },
+          {
+            "arcade_rgb8": [
+              247,
+              214,
+              0
+            ],
+            "arcade_xbgr555": "0x035E",
+            "genesis_cram": "0x00CE",
+            "genesis_rgb8": [
+              255,
+              219,
+              0
+            ],
+            "genesis_rgb9": [
+              7,
+              6,
+              0
+            ],
+            "rom_0rgb": "0x0FD0",
+            "rom_address": "0x059B78"
+          }
+        ],
+        "kept_pens": [
+          0,
+          5,
+          6,
+          7
+        ],
+        "row": 2,
+        "write_at_tick": 16
+      }
+    ],
+    "stops": [
+      {
+        "before_route_67": true,
+        "cursor": 54,
+        "latch": 618,
+        "pc": 306536,
+        "requires_frontier_at_least": 160
+      },
+      {
+        "cursor": 58,
+        "latch": 602,
+        "minimum_group": 12,
+        "pc": 306374,
+        "requires_frontier_at_least": 160
+      }
+    ]
+  }
+}

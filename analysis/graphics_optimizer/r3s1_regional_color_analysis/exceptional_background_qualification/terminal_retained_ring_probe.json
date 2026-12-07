@@ -1,0 +1,111 @@
+{
+  "new_words_or_encodings_for_tested_ring": false,
+  "ordinary_result_sha256": "5abe277cc2be131653ec09957470cd83f018010c861e6377f5e0c89cce5331d5",
+  "poses": {
+    "46": {
+      "B_pattern_bank_uses": 894,
+      "B_publication": 481,
+      "checks": {
+        "2": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "B": 169
+          }
+        },
+        "3": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "B": 725
+          }
+        }
+      },
+      "ring_source_columns": [
+        2273,
+        2336
+      ]
+    },
+    "50": {
+      "B_pattern_bank_uses": 894,
+      "B_publication": 353,
+      "checks": {
+        "2": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "B": 169
+          }
+        },
+        "3": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "B": 725
+          }
+        }
+      },
+      "ring_source_columns": [
+        2273,
+        2336
+      ]
+    },
+    "52": {
+      "B_pattern_bank_uses": 894,
+      "B_publication": 289,
+      "checks": {
+        "2": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "B": 169
+          }
+        },
+        "3": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "B": 725
+          }
+        }
+      },
+      "ring_source_columns": [
+        2273,
+        2336
+      ]
+    },
+    "57": {
+      "B_pattern_bank_uses": 894,
+      "B_publication": 129,
+      "checks": {
+        "2": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "B": 169
+          }
+        },
+        "3": {
+          "errors": [],
+          "errors_by_code": {},
+          "status": "accepted",
+          "tile_checks_passed_by_layer": {
+            "B": 725
+          }
+        }
+      },
+      "ring_source_columns": [
+        2273,
+        2336
+      ]
+    }
+  },
+  "status": "hypothetical_one_extra_strip_only"
+}

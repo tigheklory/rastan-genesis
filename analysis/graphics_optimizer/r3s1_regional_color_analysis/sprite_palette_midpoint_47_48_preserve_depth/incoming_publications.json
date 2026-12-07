@@ -1,0 +1,3474 @@
+{
+  "effect.bat_death": [
+    {
+      "animation": 168,
+      "base": 629,
+      "compositor": 0,
+      "decode_status": "decoded",
+      "entries": [
+        770,
+        771,
+        772
+      ],
+      "evidence": "$042ABC/$042B68 bat death and type-12 pickup retirement effect",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 48,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "163d678f44d15d57b08134bfcf3b5a3bb6edc9b412ad0254468f619319b08f65",
+            "nonzero_pixel_counts": {
+              "2": 18,
+              "3": 27,
+              "4": 7
+            },
+            "rom_byte_offset": 80640,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11
+            },
+            "tile": 630,
+            "x": -8,
+            "y": -8
+          }
+        ]
+      },
+      "override_nibble": null,
+      "program_rom_address": 256124,
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 3,
+        "genesis_cram": 3
+      }
+    }
+  ],
+  "enemy.large_bat": [
+    {
+      "animation": 182,
+      "base": 1014,
+      "clock_mask": 24,
+      "clock_phases": [
+        0
+      ],
+      "compositor": 0,
+      "constructor_selector": true,
+      "decode_status": "decoded",
+      "entries": [
+        995,
+        999,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ],
+      "evidence": "$0429F6 \u2192 $041DF6 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "49b108c6eda6942f0ad5afc970ca118f8a43b2de3563f9f76e6e56410dea3f85",
+            "nonzero_pixel_counts": {
+              "10": 20,
+              "11": 49,
+              "12": 25,
+              "13": 55,
+              "14": 2,
+              "7": 8
+            },
+            "rom_byte_offset": 130048,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 1016,
+            "x": 0,
+            "y": -8
+          },
+          {
+            "bank": 62,
+            "component": "piece_1",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "dc894a83780e3731921e70b6fa48a5bd024d4f124718aed5f22f7ee060ab939d",
+            "nonzero_pixel_counts": {
+              "10": 4,
+              "11": 40,
+              "12": 62,
+              "13": 32,
+              "3": 2
+            },
+            "rom_byte_offset": 129792,
+            "source_pen_to_index": {
+              "3": 11,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1014,
+            "x": 0,
+            "y": -24
+          },
+          {
+            "bank": 62,
+            "component": "piece_2",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "2676c592931a056de26bad5b787a13c49a7957e0a44ef447c6fd8d919caf20bb",
+            "nonzero_pixel_counts": {
+              "10": 18,
+              "11": 22,
+              "13": 90,
+              "7": 1
+            },
+            "rom_byte_offset": 130176,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "13": 10
+            },
+            "tile": 1017,
+            "x": -16,
+            "y": -8
+          },
+          {
+            "bank": 62,
+            "component": "piece_3",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "6ab1b91a6af9bb24284cc81d67354b0077791b53d2259ce9a25c9fbc35f41cda",
+            "nonzero_pixel_counts": {
+              "10": 40,
+              "11": 37,
+              "13": 86
+            },
+            "rom_byte_offset": 129920,
+            "source_pen_to_index": {
+              "10": 6,
+              "11": 5,
+              "13": 10
+            },
+            "tile": 1015,
+            "x": -16,
+            "y": -24
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "49b108c6eda6942f0ad5afc970ca118f8a43b2de3563f9f76e6e56410dea3f85",
+            "nonzero_pixel_counts": {
+              "10": 20,
+              "11": 49,
+              "12": 25,
+              "13": 55,
+              "14": 2,
+              "7": 8
+            },
+            "rom_byte_offset": 130048,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 1016,
+            "x": -17,
+            "y": -8
+          },
+          {
+            "bank": 62,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "dc894a83780e3731921e70b6fa48a5bd024d4f124718aed5f22f7ee060ab939d",
+            "nonzero_pixel_counts": {
+              "10": 4,
+              "11": 40,
+              "12": 62,
+              "13": 32,
+              "3": 2
+            },
+            "rom_byte_offset": 129792,
+            "source_pen_to_index": {
+              "3": 11,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1014,
+            "x": -17,
+            "y": -24
+          },
+          {
+            "bank": 62,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "2676c592931a056de26bad5b787a13c49a7957e0a44ef447c6fd8d919caf20bb",
+            "nonzero_pixel_counts": {
+              "10": 18,
+              "11": 22,
+              "13": 90,
+              "7": 1
+            },
+            "rom_byte_offset": 130176,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "13": 10
+            },
+            "tile": 1017,
+            "x": -1,
+            "y": -8
+          },
+          {
+            "bank": 62,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "6ab1b91a6af9bb24284cc81d67354b0077791b53d2259ce9a25c9fbc35f41cda",
+            "nonzero_pixel_counts": {
+              "10": 40,
+              "11": 37,
+              "13": 86
+            },
+            "rom_byte_offset": 129920,
+            "source_pen_to_index": {
+              "10": 6,
+              "11": 5,
+              "13": 10
+            },
+            "tile": 1015,
+            "x": -1,
+            "y": -24
+          }
+        ]
+      },
+      "fixed_slot": 1736,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "pickup_offset": null,
+      "program_rom_address": 256306,
+      "publisher": 269814,
+      "source_sequence": "Wing cycle",
+      "trigger_live_cursors": [
+        48,
+        52,
+        56,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 7,
+        "genesis_cram": 7
+      }
+    },
+    {
+      "animation": 183,
+      "base": 1014,
+      "clock_mask": 24,
+      "clock_phases": [
+        1,
+        3
+      ],
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        995,
+        999,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ],
+      "evidence": "$0429F6 \u2192 $041DF6 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "9f6f71b170cf31a438c30ec01484ee6cac6ac151d900c3894a834ae9c9e93525",
+            "nonzero_pixel_counts": {
+              "10": 22,
+              "11": 46,
+              "12": 11,
+              "13": 43,
+              "14": 2,
+              "7": 18
+            },
+            "rom_byte_offset": 130304,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 1018,
+            "x": 0,
+            "y": -8
+          },
+          {
+            "bank": 62,
+            "component": "piece_1",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "60c51f021337563f24b3a5e14bf286eeae71c8df53b6a921958bb2e4fe943994",
+            "nonzero_pixel_counts": {
+              "10": 25,
+              "11": 33,
+              "12": 21,
+              "13": 3,
+              "3": 12,
+              "7": 12
+            },
+            "rom_byte_offset": 130432,
+            "source_pen_to_index": {
+              "3": 11,
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1019,
+            "x": -16,
+            "y": -8
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "9f6f71b170cf31a438c30ec01484ee6cac6ac151d900c3894a834ae9c9e93525",
+            "nonzero_pixel_counts": {
+              "10": 22,
+              "11": 46,
+              "12": 11,
+              "13": 43,
+              "14": 2,
+              "7": 18
+            },
+            "rom_byte_offset": 130304,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 1018,
+            "x": -17,
+            "y": -8
+          },
+          {
+            "bank": 62,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "60c51f021337563f24b3a5e14bf286eeae71c8df53b6a921958bb2e4fe943994",
+            "nonzero_pixel_counts": {
+              "10": 25,
+              "11": 33,
+              "12": 21,
+              "13": 3,
+              "3": 12,
+              "7": 12
+            },
+            "rom_byte_offset": 130432,
+            "source_pen_to_index": {
+              "3": 11,
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1019,
+            "x": -1,
+            "y": -8
+          }
+        ]
+      },
+      "fixed_slot": 1736,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "pickup_offset": null,
+      "program_rom_address": 256323,
+      "publisher": 269814,
+      "source_sequence": "Wing cycle",
+      "trigger_live_cursors": [
+        48,
+        52,
+        56,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 7,
+        "genesis_cram": 7
+      }
+    },
+    {
+      "animation": 184,
+      "base": 1014,
+      "clock_mask": 24,
+      "clock_phases": [
+        2
+      ],
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        999,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ],
+      "evidence": "$0429F6 \u2192 $041DF6 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "5df8ff192697e19b19df5ec4ce593ade4827f72b3368e929d69312306cae52f3",
+            "nonzero_pixel_counts": {
+              "10": 50,
+              "11": 23,
+              "12": 1,
+              "13": 7,
+              "7": 26
+            },
+            "rom_byte_offset": 130816,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1022,
+            "x": 0,
+            "y": 8
+          },
+          {
+            "bank": 62,
+            "component": "piece_1",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "a4aa5baafb15eb7afb3216bce294e80c4284a8b47e04045844412f83b4878390",
+            "nonzero_pixel_counts": {
+              "10": 39,
+              "11": 46,
+              "12": 36,
+              "13": 36,
+              "14": 2,
+              "7": 14
+            },
+            "rom_byte_offset": 130560,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 1020,
+            "x": 0,
+            "y": -8
+          },
+          {
+            "bank": 62,
+            "component": "piece_2",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "d4ed9cf1cd2e84e7be5a4a62bf59d4e1db66abd40facf921d28329cec36374fc",
+            "nonzero_pixel_counts": {
+              "11": 23,
+              "12": 66,
+              "13": 21
+            },
+            "rom_byte_offset": 130944,
+            "source_pen_to_index": {
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1023,
+            "x": -16,
+            "y": 8
+          },
+          {
+            "bank": 62,
+            "component": "piece_3",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "4b123425b06b937ce9b04b70d749769069854268403c7fca232089981c3fcb90",
+            "nonzero_pixel_counts": {
+              "11": 6,
+              "12": 52,
+              "13": 10
+            },
+            "rom_byte_offset": 130688,
+            "source_pen_to_index": {
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1021,
+            "x": -16,
+            "y": -8
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "5df8ff192697e19b19df5ec4ce593ade4827f72b3368e929d69312306cae52f3",
+            "nonzero_pixel_counts": {
+              "10": 50,
+              "11": 23,
+              "12": 1,
+              "13": 7,
+              "7": 26
+            },
+            "rom_byte_offset": 130816,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1022,
+            "x": -17,
+            "y": 8
+          },
+          {
+            "bank": 62,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "a4aa5baafb15eb7afb3216bce294e80c4284a8b47e04045844412f83b4878390",
+            "nonzero_pixel_counts": {
+              "10": 39,
+              "11": 46,
+              "12": 36,
+              "13": 36,
+              "14": 2,
+              "7": 14
+            },
+            "rom_byte_offset": 130560,
+            "source_pen_to_index": {
+              "7": 1,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 1020,
+            "x": -17,
+            "y": -8
+          },
+          {
+            "bank": 62,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "d4ed9cf1cd2e84e7be5a4a62bf59d4e1db66abd40facf921d28329cec36374fc",
+            "nonzero_pixel_counts": {
+              "11": 23,
+              "12": 66,
+              "13": 21
+            },
+            "rom_byte_offset": 130944,
+            "source_pen_to_index": {
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1023,
+            "x": -1,
+            "y": 8
+          },
+          {
+            "bank": 62,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "4b123425b06b937ce9b04b70d749769069854268403c7fca232089981c3fcb90",
+            "nonzero_pixel_counts": {
+              "11": 6,
+              "12": 52,
+              "13": 10
+            },
+            "rom_byte_offset": 130688,
+            "source_pen_to_index": {
+              "11": 5,
+              "12": 3,
+              "13": 10
+            },
+            "tile": 1021,
+            "x": -1,
+            "y": -8
+          }
+        ]
+      },
+      "fixed_slot": 1736,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "pickup_offset": null,
+      "program_rom_address": 256332,
+      "publisher": 269814,
+      "source_sequence": "Wing cycle",
+      "trigger_live_cursors": [
+        48,
+        52,
+        56,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    }
+  ],
+  "enemy.small_bat": [
+    {
+      "animation": 185,
+      "base": 616,
+      "clock_mask": 12,
+      "clock_phases": [
+        0
+      ],
+      "compositor": 0,
+      "constructor_selector": true,
+      "decode_status": "decoded",
+      "entries": [
+        995,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ],
+      "evidence": "$042A36 \u2192 $041E84 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "f0fe24efedf6507e3ecbf5f02e4029ca2aac630166838a6f7620d21d751649c8",
+            "nonzero_pixel_counts": {
+              "10": 20,
+              "11": 67,
+              "12": 26,
+              "13": 42,
+              "14": 1,
+              "3": 3
+            },
+            "rom_byte_offset": 78848,
+            "source_pen_to_index": {
+              "3": 11,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 616,
+            "x": -8,
+            "y": -8
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "f0fe24efedf6507e3ecbf5f02e4029ca2aac630166838a6f7620d21d751649c8",
+            "nonzero_pixel_counts": {
+              "10": 20,
+              "11": 67,
+              "12": 26,
+              "13": 42,
+              "14": 1,
+              "3": 3
+            },
+            "rom_byte_offset": 78848,
+            "source_pen_to_index": {
+              "3": 11,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 616,
+            "x": -9,
+            "y": -8
+          }
+        ]
+      },
+      "fixed_slot": 2504,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        1
+      ],
+      "pickup_offset": null,
+      "program_rom_address": 256349,
+      "publisher": 269956,
+      "source_sequence": "Wing cycle",
+      "trigger_live_cursors": [
+        48,
+        52,
+        56,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    },
+    {
+      "animation": 186,
+      "base": 616,
+      "clock_mask": 12,
+      "clock_phases": [
+        1,
+        3
+      ],
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        995,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ],
+      "evidence": "$042A36 \u2192 $041E84 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "bfe500aaa339700a989c96476f8299429a88e09eba893a6b29d831f1c7b2f0f1",
+            "nonzero_pixel_counts": {
+              "10": 19,
+              "11": 46,
+              "12": 26,
+              "13": 31,
+              "14": 1,
+              "3": 1
+            },
+            "rom_byte_offset": 78976,
+            "source_pen_to_index": {
+              "3": 11,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 617,
+            "x": -8,
+            "y": -6
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "bfe500aaa339700a989c96476f8299429a88e09eba893a6b29d831f1c7b2f0f1",
+            "nonzero_pixel_counts": {
+              "10": 19,
+              "11": 46,
+              "12": 26,
+              "13": 31,
+              "14": 1,
+              "3": 1
+            },
+            "rom_byte_offset": 78976,
+            "source_pen_to_index": {
+              "3": 11,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 617,
+            "x": -9,
+            "y": -6
+          }
+        ]
+      },
+      "fixed_slot": 2504,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        1
+      ],
+      "pickup_offset": null,
+      "program_rom_address": 256354,
+      "publisher": 269956,
+      "source_sequence": "Wing cycle",
+      "trigger_live_cursors": [
+        48,
+        52,
+        56,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    },
+    {
+      "animation": 187,
+      "base": 616,
+      "clock_mask": 12,
+      "clock_phases": [
+        2
+      ],
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        995,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006
+      ],
+      "evidence": "$042A36 \u2192 $041E84 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "bfe500aaa339700a989c96476f8299429a88e09eba893a6b29d831f1c7b2f0f1",
+            "nonzero_pixel_counts": {
+              "10": 19,
+              "11": 46,
+              "12": 26,
+              "13": 31,
+              "14": 1,
+              "3": 1
+            },
+            "rom_byte_offset": 79104,
+            "source_pen_to_index": {
+              "3": 11,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 618,
+            "x": -8,
+            "y": 0
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 62,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "bfe500aaa339700a989c96476f8299429a88e09eba893a6b29d831f1c7b2f0f1",
+            "nonzero_pixel_counts": {
+              "10": 19,
+              "11": 46,
+              "12": 26,
+              "13": 31,
+              "14": 1,
+              "3": 1
+            },
+            "rom_byte_offset": 79104,
+            "source_pen_to_index": {
+              "3": 11,
+              "10": 6,
+              "11": 5,
+              "12": 3,
+              "13": 10,
+              "14": 7
+            },
+            "tile": 618,
+            "x": -9,
+            "y": 0
+          }
+        ]
+      },
+      "fixed_slot": 2504,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        1
+      ],
+      "pickup_offset": null,
+      "program_rom_address": 256359,
+      "publisher": 269956,
+      "source_sequence": "Wing cycle",
+      "trigger_live_cursors": [
+        48,
+        52,
+        56,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    }
+  ],
+  "scripted.bat_leader": [
+    {
+      "animation": 191,
+      "base": 1291,
+      "clock_mask": 12,
+      "clock_phases": [
+        0
+      ],
+      "compositor": 0,
+      "constructor_selector": true,
+      "decode_status": "decoded",
+      "entries": [
+        817,
+        818,
+        822,
+        823,
+        826,
+        827,
+        828,
+        829,
+        831
+      ],
+      "evidence": "$042A46 \u2192 $041DF6 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 51,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "5bfabc1677ed82a3804af87ebf66275e03668d93fe8f6db791db43a0c5820187",
+            "nonzero_pixel_counts": {
+              "1": 9,
+              "12": 13,
+              "13": 10,
+              "2": 15
+            },
+            "rom_byte_offset": 166272,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "12": 3,
+              "13": 2
+            },
+            "tile": 1299,
+            "x": 13,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_1",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "38e02d3327e05c1e7f40ee7c2474b5154d195255c2eebacb173df1059ec14bd4",
+            "nonzero_pixel_counts": {
+              "1": 5,
+              "10": 14,
+              "11": 10,
+              "12": 8,
+              "13": 5,
+              "15": 4,
+              "2": 6,
+              "6": 5,
+              "7": 10
+            },
+            "rom_byte_offset": 166144,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "6": 6,
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1298,
+            "x": -3,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_2",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "904381b9052827cdebc34396790480ac7e7d27455aa797f5c787765a087889be",
+            "nonzero_pixel_counts": {
+              "10": 4,
+              "11": 2,
+              "12": 1,
+              "13": 3,
+              "15": 7,
+              "7": 9
+            },
+            "rom_byte_offset": 166016,
+            "source_pen_to_index": {
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1297,
+            "x": -11,
+            "y": -2
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 51,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "5bfabc1677ed82a3804af87ebf66275e03668d93fe8f6db791db43a0c5820187",
+            "nonzero_pixel_counts": {
+              "1": 9,
+              "12": 13,
+              "13": 10,
+              "2": 15
+            },
+            "rom_byte_offset": 166272,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "12": 3,
+              "13": 2
+            },
+            "tile": 1299,
+            "x": -30,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "38e02d3327e05c1e7f40ee7c2474b5154d195255c2eebacb173df1059ec14bd4",
+            "nonzero_pixel_counts": {
+              "1": 5,
+              "10": 14,
+              "11": 10,
+              "12": 8,
+              "13": 5,
+              "15": 4,
+              "2": 6,
+              "6": 5,
+              "7": 10
+            },
+            "rom_byte_offset": 166144,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "6": 6,
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1298,
+            "x": -14,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "904381b9052827cdebc34396790480ac7e7d27455aa797f5c787765a087889be",
+            "nonzero_pixel_counts": {
+              "10": 4,
+              "11": 2,
+              "12": 1,
+              "13": 3,
+              "15": 7,
+              "7": 9
+            },
+            "rom_byte_offset": 166016,
+            "source_pen_to_index": {
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1297,
+            "x": -6,
+            "y": -2
+          }
+        ]
+      },
+      "fixed_slot": 1800,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "pickup_offset": 3,
+      "program_rom_address": 256391,
+      "publisher": 269814,
+      "source_sequence": "Axe pickup",
+      "trigger_live_cursors": [
+        48,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 9,
+        "genesis_cram": 9
+      }
+    },
+    {
+      "animation": 192,
+      "base": 1291,
+      "clock_mask": 12,
+      "clock_phases": [
+        1,
+        3
+      ],
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        817,
+        818,
+        822,
+        823,
+        826,
+        827,
+        828,
+        829,
+        831
+      ],
+      "evidence": "$042A46 \u2192 $041DF6 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 51,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "2aeba9b664bf22494c264386e1df47a0eea1aedc316e7d7a5814579410fb4bec",
+            "nonzero_pixel_counts": {
+              "1": 9,
+              "12": 15,
+              "13": 10,
+              "2": 20
+            },
+            "rom_byte_offset": 166400,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "12": 3,
+              "13": 2
+            },
+            "tile": 1300,
+            "x": 13,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_1",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "38e02d3327e05c1e7f40ee7c2474b5154d195255c2eebacb173df1059ec14bd4",
+            "nonzero_pixel_counts": {
+              "1": 5,
+              "10": 14,
+              "11": 10,
+              "12": 8,
+              "13": 5,
+              "15": 4,
+              "2": 6,
+              "6": 5,
+              "7": 10
+            },
+            "rom_byte_offset": 166144,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "6": 6,
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1298,
+            "x": -3,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_2",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "904381b9052827cdebc34396790480ac7e7d27455aa797f5c787765a087889be",
+            "nonzero_pixel_counts": {
+              "10": 4,
+              "11": 2,
+              "12": 1,
+              "13": 3,
+              "15": 7,
+              "7": 9
+            },
+            "rom_byte_offset": 166016,
+            "source_pen_to_index": {
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1297,
+            "x": -11,
+            "y": -2
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 51,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "2aeba9b664bf22494c264386e1df47a0eea1aedc316e7d7a5814579410fb4bec",
+            "nonzero_pixel_counts": {
+              "1": 9,
+              "12": 15,
+              "13": 10,
+              "2": 20
+            },
+            "rom_byte_offset": 166400,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "12": 3,
+              "13": 2
+            },
+            "tile": 1300,
+            "x": -30,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "38e02d3327e05c1e7f40ee7c2474b5154d195255c2eebacb173df1059ec14bd4",
+            "nonzero_pixel_counts": {
+              "1": 5,
+              "10": 14,
+              "11": 10,
+              "12": 8,
+              "13": 5,
+              "15": 4,
+              "2": 6,
+              "6": 5,
+              "7": 10
+            },
+            "rom_byte_offset": 166144,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "6": 6,
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1298,
+            "x": -14,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "904381b9052827cdebc34396790480ac7e7d27455aa797f5c787765a087889be",
+            "nonzero_pixel_counts": {
+              "10": 4,
+              "11": 2,
+              "12": 1,
+              "13": 3,
+              "15": 7,
+              "7": 9
+            },
+            "rom_byte_offset": 166016,
+            "source_pen_to_index": {
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1297,
+            "x": -6,
+            "y": -2
+          }
+        ]
+      },
+      "fixed_slot": 1800,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "pickup_offset": 3,
+      "program_rom_address": 256404,
+      "publisher": 269814,
+      "source_sequence": "Axe pickup",
+      "trigger_live_cursors": [
+        48,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 9,
+        "genesis_cram": 9
+      }
+    },
+    {
+      "animation": 193,
+      "base": 1291,
+      "clock_mask": 12,
+      "clock_phases": [
+        2
+      ],
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        817,
+        818,
+        822,
+        823,
+        826,
+        827,
+        828,
+        829,
+        831
+      ],
+      "evidence": "$042A46 \u2192 $041DF6 \u2192 $03D054",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 51,
+            "component": "piece_0",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "e316dd24bd4e9e840487d56e7afffa202a9ffbf5a32d9fedd4ec3530a0972d75",
+            "nonzero_pixel_counts": {
+              "1": 9,
+              "12": 19,
+              "13": 10,
+              "2": 23
+            },
+            "rom_byte_offset": 166528,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "12": 3,
+              "13": 2
+            },
+            "tile": 1301,
+            "x": 13,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_1",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "38e02d3327e05c1e7f40ee7c2474b5154d195255c2eebacb173df1059ec14bd4",
+            "nonzero_pixel_counts": {
+              "1": 5,
+              "10": 14,
+              "11": 10,
+              "12": 8,
+              "13": 5,
+              "15": 4,
+              "2": 6,
+              "6": 5,
+              "7": 10
+            },
+            "rom_byte_offset": 166144,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "6": 6,
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1298,
+            "x": -3,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_2",
+            "flip_x": false,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "904381b9052827cdebc34396790480ac7e7d27455aa797f5c787765a087889be",
+            "nonzero_pixel_counts": {
+              "10": 4,
+              "11": 2,
+              "12": 1,
+              "13": 3,
+              "15": 7,
+              "7": 9
+            },
+            "rom_byte_offset": 166016,
+            "source_pen_to_index": {
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1297,
+            "x": -11,
+            "y": -2
+          }
+        ],
+        "opposite": [
+          {
+            "bank": 51,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "e316dd24bd4e9e840487d56e7afffa202a9ffbf5a32d9fedd4ec3530a0972d75",
+            "nonzero_pixel_counts": {
+              "1": 9,
+              "12": 19,
+              "13": 10,
+              "2": 23
+            },
+            "rom_byte_offset": 166528,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "12": 3,
+              "13": 2
+            },
+            "tile": 1301,
+            "x": -30,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "38e02d3327e05c1e7f40ee7c2474b5154d195255c2eebacb173df1059ec14bd4",
+            "nonzero_pixel_counts": {
+              "1": 5,
+              "10": 14,
+              "11": 10,
+              "12": 8,
+              "13": 5,
+              "15": 4,
+              "2": 6,
+              "6": 5,
+              "7": 10
+            },
+            "rom_byte_offset": 166144,
+            "source_pen_to_index": {
+              "1": 1,
+              "2": 4,
+              "6": 6,
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1298,
+            "x": -14,
+            "y": 14
+          },
+          {
+            "bank": 51,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "904381b9052827cdebc34396790480ac7e7d27455aa797f5c787765a087889be",
+            "nonzero_pixel_counts": {
+              "10": 4,
+              "11": 2,
+              "12": 1,
+              "13": 3,
+              "15": 7,
+              "7": 9
+            },
+            "rom_byte_offset": 166016,
+            "source_pen_to_index": {
+              "7": 5,
+              "10": 15,
+              "11": 14,
+              "12": 3,
+              "13": 2,
+              "15": 7
+            },
+            "tile": 1297,
+            "x": -6,
+            "y": -2
+          }
+        ]
+      },
+      "fixed_slot": 1800,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "pickup_offset": 3,
+      "program_rom_address": 256417,
+      "publisher": 269814,
+      "source_sequence": "Axe pickup",
+      "trigger_live_cursors": [
+        48,
+        60
+      ],
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 9,
+        "genesis_cram": 9
+      }
+    }
+  ],
+  "scripted.type13": [
+    {
+      "animation": 197,
+      "base": 3423,
+      "compositor": 0,
+      "constructor_selector": true,
+      "decode_status": "decoded",
+      "entries": [
+        962,
+        963,
+        964,
+        965,
+        966,
+        971
+      ],
+      "evidence": "$04543E initializer",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 60,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "e19365dd866d830c70d0232059d496323e60e9110840bccbbc2e53806b91c1e2",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 438528,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "5": 2,
+              "6": 10
+            },
+            "tile": 3426,
+            "x": -17,
+            "y": 0
+          },
+          {
+            "bank": 60,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "0516cd748a9d8950a877698aaea82957d4694ce01e24732e95251b390b586807",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 438272,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3424,
+            "x": -17,
+            "y": -16
+          },
+          {
+            "bank": 60,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "4c2620c3efcee4ba67c2a8dd9e98e3efa1ab46ae8711483fabef5215c1e0e540",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 438400,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10
+            },
+            "tile": 3425,
+            "x": -1,
+            "y": 0
+          },
+          {
+            "bank": 60,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "db989e20a4f3e2cbeab3b3274613004e6af245b97de252dacdea1ee231abeb4c",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 438144,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3423,
+            "x": -1,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "program_rom_address": 256445,
+      "publisher": 269814,
+      "source_sequence": "Perch prop",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 4
+      }
+    },
+    {
+      "animation": 244,
+      "base": 3423,
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        1010,
+        1011,
+        1012,
+        1013,
+        1014
+      ],
+      "evidence": "$042698 clock \u2192 $041DF6, budget 4",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 63,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 1,
+            "native_cell_sha256": "359e919b656873bbaac5e59b9d9d4ece17b9ca9c9804fd68873be41760f4588f",
+            "nonzero_pixel_counts": {
+              "2": 35,
+              "3": 8,
+              "4": 34,
+              "5": 9,
+              "6": 17
+            },
+            "rom_byte_offset": 442112,
+            "source_pen_to_index": {
+              "2": 7,
+              "3": 14,
+              "4": 3,
+              "5": 13,
+              "6": 8
+            },
+            "tile": 3454,
+            "x": -17,
+            "y": 0
+          },
+          {
+            "bank": 63,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 1,
+            "native_cell_sha256": "953f207921080920e79d1983d9dd07e989a6ae6d91f62c07f2abf2f32f6f57ed",
+            "nonzero_pixel_counts": {
+              "2": 23,
+              "3": 11,
+              "4": 10,
+              "5": 8,
+              "6": 37
+            },
+            "rom_byte_offset": 441856,
+            "source_pen_to_index": {
+              "2": 7,
+              "3": 14,
+              "4": 3,
+              "5": 13,
+              "6": 8
+            },
+            "tile": 3452,
+            "x": -17,
+            "y": -16
+          },
+          {
+            "bank": 63,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 1,
+            "native_cell_sha256": "a5e95f1d4b878ed1fc8d3ba8ddf000421261a769d8aad7b3df53c2b059f2f58e",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 441600,
+            "source_pen_to_index": {
+              "2": 7,
+              "3": 14,
+              "4": 3,
+              "5": 13,
+              "6": 8
+            },
+            "tile": 3450,
+            "x": -17,
+            "y": -32
+          },
+          {
+            "bank": 63,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 1,
+            "native_cell_sha256": "4d3e6fbe6d4b06aab7f93b61d33276084a69fe2ba9261b0231482401e35a7145",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 441344,
+            "source_pen_to_index": {
+              "2": 7,
+              "3": 14,
+              "5": 13,
+              "6": 8
+            },
+            "tile": 3448,
+            "x": -17,
+            "y": -48
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "program_rom_address": 257626,
+      "publisher": 269814,
+      "source_sequence": "Perch prop",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 5,
+        "genesis_cram": 5
+      }
+    },
+    {
+      "animation": 245,
+      "base": 3423,
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        962,
+        963,
+        964,
+        965,
+        966,
+        971,
+        978,
+        979,
+        980,
+        981,
+        982,
+        987
+      ],
+      "evidence": "$042698 clock \u2192 $041DF6, budget 4",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 61,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 1,
+            "native_cell_sha256": "f8c58df544891bd8ad7c2ca4c2ba8c68b5dd096f6c0a83bcf78ebc057f8c46c6",
+            "nonzero_pixel_counts": {
+              "2": 18,
+              "3": 18,
+              "4": 18,
+              "5": 24,
+              "6": 15,
+              "11": 10
+            },
+            "rom_byte_offset": 441728,
+            "source_pen_to_index": {
+              "2": 12,
+              "3": 2,
+              "4": 7,
+              "5": 14,
+              "6": 4,
+              "11": 11
+            },
+            "tile": 3451,
+            "x": -17,
+            "y": 0
+          },
+          {
+            "bank": 61,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 1,
+            "native_cell_sha256": "f8c58df544891bd8ad7c2ca4c2ba8c68b5dd096f6c0a83bcf78ebc057f8c46c6",
+            "nonzero_pixel_counts": {
+              "2": 18,
+              "3": 18,
+              "4": 18,
+              "5": 24,
+              "6": 15,
+              "11": 10
+            },
+            "rom_byte_offset": 441728,
+            "source_pen_to_index": {
+              "2": 12,
+              "3": 2,
+              "4": 7,
+              "5": 14,
+              "6": 4,
+              "11": 11
+            },
+            "tile": 3451,
+            "x": -1,
+            "y": 0
+          },
+          {
+            "bank": 60,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "8af0eb04c2e6d8e09ba79cad2394af1d1554ff742bb422906f0a89a06fd264d7",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 439296,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3432,
+            "x": -17,
+            "y": -32
+          },
+          {
+            "bank": 60,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "507e3acaddddb74bec4ecceeee10e5342ae70b9db033719468aa640a81be2f7b",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 439552,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3434,
+            "x": -17,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "program_rom_address": 257659,
+      "publisher": 269814,
+      "source_sequence": "Perch prop",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 12,
+        "genesis_cram": 10
+      }
+    },
+    {
+      "animation": 247,
+      "base": 3423,
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        962,
+        963,
+        964,
+        965,
+        966,
+        971
+      ],
+      "evidence": "$042698 clock \u2192 $041DF6, budget 4",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 60,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "8af0eb04c2e6d8e09ba79cad2394af1d1554ff742bb422906f0a89a06fd264d7",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 439296,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3432,
+            "x": -17,
+            "y": -32
+          },
+          {
+            "bank": 60,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "507e3acaddddb74bec4ecceeee10e5342ae70b9db033719468aa640a81be2f7b",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 439552,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3434,
+            "x": -17,
+            "y": -16
+          },
+          {
+            "bank": 60,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "2d6e7690412c1069fb55a3d3dbe90c52bfdd485609f13d85d0fe838bf7bfba03",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 439168,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10
+            },
+            "tile": 3431,
+            "x": -1,
+            "y": -32
+          },
+          {
+            "bank": 60,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "6d3c05a4d42ad376223deaf487e7adf1288a454fb7338d469a7948afcad2f6d7",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 439424,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "5": 2,
+              "6": 10
+            },
+            "tile": 3433,
+            "x": -1,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "program_rom_address": 257691,
+      "publisher": 269814,
+      "source_sequence": "Perch prop",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 4
+      }
+    },
+    {
+      "animation": 201,
+      "base": 3423,
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        802,
+        803,
+        804,
+        805,
+        806,
+        811
+      ],
+      "evidence": "$042698 clock \u2192 $041DF6, budget 4",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 50,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "9e471dc77d8db0b1b65f3b06a3b9b514255aba43b6a28a022f00c386b51dbde1",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 438144,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3423,
+            "x": -1,
+            "y": -33
+          },
+          {
+            "bank": 50,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "811d008cf6958387a0cb9d7d43dd4e14f1c6148536ff37b6fd522140d3f30342",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 438272,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3424,
+            "x": -17,
+            "y": -33
+          },
+          {
+            "bank": 50,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "cf43900ff280f3a37a1891f621fe656056d8c215543298c4b91a384282350006",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 438400,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3425,
+            "x": -1,
+            "y": -17
+          },
+          {
+            "bank": 50,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "ad180f3ca8aff9e172fdeb38c2615af3ac037037f6c3a1b0a68d3fb43efb7783",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 438528,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3426,
+            "x": -17,
+            "y": -17
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "program_rom_address": 256513,
+      "publisher": 269814,
+      "source_sequence": "Perch prop",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    },
+    {
+      "animation": 202,
+      "base": 3423,
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        802,
+        803,
+        804,
+        805,
+        806,
+        811
+      ],
+      "evidence": "$042698 clock \u2192 $041DF6, budget 4",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 50,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "9e471dc77d8db0b1b65f3b06a3b9b514255aba43b6a28a022f00c386b51dbde1",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 438144,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3423,
+            "x": -1,
+            "y": -32
+          },
+          {
+            "bank": 50,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "811d008cf6958387a0cb9d7d43dd4e14f1c6148536ff37b6fd522140d3f30342",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 438272,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3424,
+            "x": -17,
+            "y": -32
+          },
+          {
+            "bank": 50,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "cf43900ff280f3a37a1891f621fe656056d8c215543298c4b91a384282350006",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 438400,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3425,
+            "x": -1,
+            "y": -16
+          },
+          {
+            "bank": 50,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "ad180f3ca8aff9e172fdeb38c2615af3ac037037f6c3a1b0a68d3fb43efb7783",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 438528,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3426,
+            "x": -17,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "program_rom_address": 256542,
+      "publisher": 269814,
+      "source_sequence": "Perch prop",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    },
+    {
+      "animation": 203,
+      "base": 3423,
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        802,
+        803,
+        804,
+        805,
+        806,
+        811
+      ],
+      "evidence": "$042698 clock \u2192 $041DF6, budget 4",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 50,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "9e471dc77d8db0b1b65f3b06a3b9b514255aba43b6a28a022f00c386b51dbde1",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 438144,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3423,
+            "x": -1,
+            "y": -33
+          },
+          {
+            "bank": 50,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "811d008cf6958387a0cb9d7d43dd4e14f1c6148536ff37b6fd522140d3f30342",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 438272,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3424,
+            "x": -17,
+            "y": -33
+          },
+          {
+            "bank": 50,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "cf43900ff280f3a37a1891f621fe656056d8c215543298c4b91a384282350006",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 438400,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3425,
+            "x": -1,
+            "y": -17
+          },
+          {
+            "bank": 50,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "ad180f3ca8aff9e172fdeb38c2615af3ac037037f6c3a1b0a68d3fb43efb7783",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 438528,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3426,
+            "x": -17,
+            "y": -17
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "program_rom_address": 256567,
+      "publisher": 269814,
+      "source_sequence": "Perch prop",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    },
+    {
+      "animation": 204,
+      "base": 3423,
+      "compositor": 0,
+      "constructor_selector": false,
+      "decode_status": "decoded",
+      "entries": [
+        802,
+        803,
+        804,
+        805,
+        806,
+        811
+      ],
+      "evidence": "$042698 clock \u2192 $041DF6, budget 4",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 50,
+            "component": "piece_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "9e471dc77d8db0b1b65f3b06a3b9b514255aba43b6a28a022f00c386b51dbde1",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 438144,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3423,
+            "x": -1,
+            "y": -32
+          },
+          {
+            "bank": 50,
+            "component": "piece_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "811d008cf6958387a0cb9d7d43dd4e14f1c6148536ff37b6fd522140d3f30342",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 438272,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3424,
+            "x": -17,
+            "y": -32
+          },
+          {
+            "bank": 50,
+            "component": "piece_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "cf43900ff280f3a37a1891f621fe656056d8c215543298c4b91a384282350006",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 438400,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3425,
+            "x": -1,
+            "y": -16
+          },
+          {
+            "bank": 50,
+            "component": "piece_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "ad180f3ca8aff9e172fdeb38c2615af3ac037037f6c3a1b0a68d3fb43efb7783",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 438528,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3426,
+            "x": -17,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "override_nibble": null,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "program_rom_address": 256592,
+      "publisher": 269814,
+      "source_sequence": "Perch prop",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    },
+    {
+      "animation": 246,
+      "base": 3423,
+      "compositor": 0,
+      "decode_status": "decoded",
+      "entries": [
+        962,
+        963,
+        964,
+        965,
+        966,
+        971
+      ],
+      "evidence": "$03C636 uses +$0B row 0. F5 precedes in forward clock order, F7 with XOR, and the first update may follow C5. C9/CA are conditional at the XOR threshold.",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 60,
+            "component": "sat_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "e19365dd866d830c70d0232059d496323e60e9110840bccbbc2e53806b91c1e2",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 438528,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "5": 2,
+              "6": 10
+            },
+            "tile": 3426,
+            "x": 0,
+            "y": -32
+          },
+          {
+            "bank": 60,
+            "component": "sat_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "0516cd748a9d8950a877698aaea82957d4694ce01e24732e95251b390b586807",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 438272,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3424,
+            "x": 0,
+            "y": -16
+          },
+          {
+            "bank": 60,
+            "component": "sat_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "4c2620c3efcee4ba67c2a8dd9e98e3efa1ab46ae8711483fabef5215c1e0e540",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 438400,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10
+            },
+            "tile": 3425,
+            "x": -16,
+            "y": -32
+          },
+          {
+            "bank": 60,
+            "component": "sat_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "db989e20a4f3e2cbeab3b3274613004e6af245b97de252dacdea1ee231abeb4c",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 438144,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3423,
+            "x": -16,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "position_step": 0,
+      "program_rom_address": 257684,
+      "publisher": 269814,
+      "seed_selector": 197,
+      "source_sequence": "Perch prop \u00b7 retained position update",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 4
+      }
+    },
+    {
+      "animation": 246,
+      "base": 3423,
+      "compositor": 0,
+      "decode_status": "decoded",
+      "entries": [
+        962,
+        963,
+        964,
+        965,
+        966,
+        971,
+        978,
+        979,
+        980,
+        981,
+        982,
+        987
+      ],
+      "evidence": "$03C636 uses +$0B row 0. F5 precedes in forward clock order, F7 with XOR, and the first update may follow C5. C9/CA are conditional at the XOR threshold.",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 61,
+            "component": "sat_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 1,
+            "native_cell_sha256": "f8c58df544891bd8ad7c2ca4c2ba8c68b5dd096f6c0a83bcf78ebc057f8c46c6",
+            "nonzero_pixel_counts": {
+              "2": 18,
+              "3": 18,
+              "4": 18,
+              "5": 24,
+              "6": 15,
+              "11": 10
+            },
+            "rom_byte_offset": 441728,
+            "source_pen_to_index": {
+              "2": 12,
+              "3": 2,
+              "4": 7,
+              "5": 14,
+              "6": 4,
+              "11": 11
+            },
+            "tile": 3451,
+            "x": 0,
+            "y": -32
+          },
+          {
+            "bank": 61,
+            "component": "sat_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 1,
+            "native_cell_sha256": "f8c58df544891bd8ad7c2ca4c2ba8c68b5dd096f6c0a83bcf78ebc057f8c46c6",
+            "nonzero_pixel_counts": {
+              "2": 18,
+              "3": 18,
+              "4": 18,
+              "5": 24,
+              "6": 15,
+              "11": 10
+            },
+            "rom_byte_offset": 441728,
+            "source_pen_to_index": {
+              "2": 12,
+              "3": 2,
+              "4": 7,
+              "5": 14,
+              "6": 4,
+              "11": 11
+            },
+            "tile": 3451,
+            "x": 0,
+            "y": -16
+          },
+          {
+            "bank": 60,
+            "component": "sat_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "8af0eb04c2e6d8e09ba79cad2394af1d1554ff742bb422906f0a89a06fd264d7",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 439296,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3432,
+            "x": -16,
+            "y": -32
+          },
+          {
+            "bank": 60,
+            "component": "sat_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "507e3acaddddb74bec4ecceeee10e5342ae70b9db033719468aa640a81be2f7b",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 439552,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3434,
+            "x": -16,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "position_step": 0,
+      "program_rom_address": 257684,
+      "publisher": 269814,
+      "seed_selector": 245,
+      "source_sequence": "Perch prop \u00b7 retained position update",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 12,
+        "genesis_cram": 10
+      }
+    },
+    {
+      "animation": 246,
+      "base": 3423,
+      "compositor": 0,
+      "decode_status": "decoded",
+      "entries": [
+        962,
+        963,
+        964,
+        965,
+        966,
+        971
+      ],
+      "evidence": "$03C636 uses +$0B row 0. F5 precedes in forward clock order, F7 with XOR, and the first update may follow C5. C9/CA are conditional at the XOR threshold.",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 60,
+            "component": "sat_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "8af0eb04c2e6d8e09ba79cad2394af1d1554ff742bb422906f0a89a06fd264d7",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 439296,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3432,
+            "x": 0,
+            "y": -32
+          },
+          {
+            "bank": 60,
+            "component": "sat_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "507e3acaddddb74bec4ecceeee10e5342ae70b9db033719468aa640a81be2f7b",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 439552,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10,
+              "11": 8
+            },
+            "tile": 3434,
+            "x": 0,
+            "y": -16
+          },
+          {
+            "bank": 60,
+            "component": "sat_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "2d6e7690412c1069fb55a3d3dbe90c52bfdd485609f13d85d0fe838bf7bfba03",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 439168,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "4": 3,
+              "5": 2,
+              "6": 10
+            },
+            "tile": 3431,
+            "x": -16,
+            "y": -32
+          },
+          {
+            "bank": 60,
+            "component": "sat_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "6d3c05a4d42ad376223deaf487e7adf1288a454fb7338d469a7948afcad2f6d7",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 439424,
+            "source_pen_to_index": {
+              "2": 1,
+              "3": 4,
+              "5": 2,
+              "6": 10
+            },
+            "tile": 3433,
+            "x": -16,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "position_step": 0,
+      "program_rom_address": 257684,
+      "publisher": 269814,
+      "seed_selector": 247,
+      "source_sequence": "Perch prop \u00b7 retained position update",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 4
+      }
+    },
+    {
+      "animation": 246,
+      "base": 3423,
+      "compositor": 0,
+      "decode_status": "decoded",
+      "entries": [
+        802,
+        803,
+        804,
+        805,
+        806,
+        811
+      ],
+      "evidence": "$03C636 uses +$0B row 0. F5 precedes in forward clock order, F7 with XOR, and the first update may follow C5. C9/CA are conditional at the XOR threshold.",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 50,
+            "component": "sat_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "9e471dc77d8db0b1b65f3b06a3b9b514255aba43b6a28a022f00c386b51dbde1",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 438144,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3423,
+            "x": 0,
+            "y": -32
+          },
+          {
+            "bank": 50,
+            "component": "sat_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "811d008cf6958387a0cb9d7d43dd4e14f1c6148536ff37b6fd522140d3f30342",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 438272,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3424,
+            "x": 0,
+            "y": -16
+          },
+          {
+            "bank": 50,
+            "component": "sat_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "cf43900ff280f3a37a1891f621fe656056d8c215543298c4b91a384282350006",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 438400,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3425,
+            "x": -16,
+            "y": -32
+          },
+          {
+            "bank": 50,
+            "component": "sat_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "ad180f3ca8aff9e172fdeb38c2615af3ac037037f6c3a1b0a68d3fb43efb7783",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 438528,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3426,
+            "x": -16,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "position_step": 0,
+      "program_rom_address": 257684,
+      "publisher": 269814,
+      "seed_selector": 201,
+      "source_sequence": "Perch prop \u00b7 retained position update",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    },
+    {
+      "animation": 246,
+      "base": 3423,
+      "compositor": 0,
+      "decode_status": "decoded",
+      "entries": [
+        802,
+        803,
+        804,
+        805,
+        806,
+        811
+      ],
+      "evidence": "$03C636 uses +$0B row 0. F5 precedes in forward clock order, F7 with XOR, and the first update may follow C5. C9/CA are conditional at the XOR threshold.",
+      "facings": {
+        "decoded": [
+          {
+            "bank": 50,
+            "component": "sat_0",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "9e471dc77d8db0b1b65f3b06a3b9b514255aba43b6a28a022f00c386b51dbde1",
+            "nonzero_pixel_counts": {
+              "2": 38,
+              "3": 11,
+              "4": 13,
+              "5": 22,
+              "6": 12,
+              "11": 11
+            },
+            "rom_byte_offset": 438144,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3423,
+            "x": 0,
+            "y": -32
+          },
+          {
+            "bank": 50,
+            "component": "sat_1",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "811d008cf6958387a0cb9d7d43dd4e14f1c6148536ff37b6fd522140d3f30342",
+            "nonzero_pixel_counts": {
+              "2": 11,
+              "3": 16,
+              "4": 5,
+              "5": 21,
+              "6": 46,
+              "11": 5
+            },
+            "rom_byte_offset": 438272,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2,
+              "11": 4
+            },
+            "tile": 3424,
+            "x": 0,
+            "y": -16
+          },
+          {
+            "bank": 50,
+            "component": "sat_2",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "cf43900ff280f3a37a1891f621fe656056d8c215543298c4b91a384282350006",
+            "nonzero_pixel_counts": {
+              "2": 42,
+              "3": 13,
+              "4": 28,
+              "5": 12,
+              "6": 14
+            },
+            "rom_byte_offset": 438400,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "4": 11,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3425,
+            "x": -16,
+            "y": -32
+          },
+          {
+            "bank": 50,
+            "component": "sat_3",
+            "flip_x": true,
+            "flip_y": false,
+            "line": 0,
+            "native_cell_sha256": "ad180f3ca8aff9e172fdeb38c2615af3ac037037f6c3a1b0a68d3fb43efb7783",
+            "nonzero_pixel_counts": {
+              "2": 26,
+              "3": 18,
+              "5": 13,
+              "6": 22
+            },
+            "rom_byte_offset": 438528,
+            "source_pen_to_index": {
+              "2": 5,
+              "3": 7,
+              "5": 9,
+              "6": 2
+            },
+            "tile": 3426,
+            "x": -16,
+            "y": -16
+          }
+        ]
+      },
+      "fixed_slot": 1672,
+      "physical_slot_piece_budgets": [
+        4
+      ],
+      "position_step": 0,
+      "program_rom_address": 257684,
+      "publisher": 269814,
+      "seed_selector": 202,
+      "source_sequence": "Perch prop \u00b7 retained position update",
+      "unique_colors_before_overlap_clip": {
+        "arcade_xbgr555": 6,
+        "genesis_cram": 6
+      }
+    }
+  ]
+}

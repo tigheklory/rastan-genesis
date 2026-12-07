@@ -1,0 +1,63 @@
+{
+  "L0_automatic_optimization": false,
+  "L0_manual_user_editability": true,
+  "R3S1_Terrain_L0_matches": true,
+  "context_overlay": {
+    "context:gameplay.r01.p01": {
+      "0": {
+        "4": "0x0EEE"
+      },
+      "1": {
+        "12": "0x0200",
+        "5": "0x04C4",
+        "7": "0x0442"
+      }
+    }
+  },
+  "cram_export": "build/palette_export/cram/PAL-R1-S1-PLANEA-OUTDOOR.bin",
+  "cram_export_sha256": "00d89741cb327e1f3351eda06a7f5ad695cfb7ef13440134c351af0634c0c2f1",
+  "effective_words": {
+    "0": [
+      "0x0000",
+      "0x0000",
+      "0x0666",
+      "0x0888",
+      "0x0EEE",
+      "0x0006",
+      "0x0008",
+      "0x000E",
+      "0x044A",
+      "0x08AE",
+      "0x0246",
+      "0x006E",
+      "0x00EE",
+      "0x0040",
+      "0x0060",
+      "0x0080"
+    ],
+    "1": [
+      "0x0000",
+      "0x08CC",
+      "0x0242",
+      "0x0486",
+      "0x0064",
+      "0x04C4",
+      "0x04A0",
+      "0x0442",
+      "0x0CCA",
+      "0x0CCC",
+      "0x0028",
+      "0x024C",
+      "0x0200",
+      "0x0AA6",
+      "0x0640",
+      "0x0AC4"
+    ]
+  },
+  "parent": "analysis/graphics_optimizer/editor_policy/Test.json",
+  "parent_sha256": "ab13104780289fc1f7455a4f2ab94502ef3d6ba6757fe4d147d71e97ad7ec98e",
+  "profile": "analysis/graphics_optimizer/editor_policy/Test_2_0.json",
+  "profile_sha256": "4339688ebe07bc121d5108d464f57b320a6628f4c36cdd71a95cfe5ea8c964cf",
+  "publish_profiles": false,
+  "transparent_L1_index0_from_export": true
+}

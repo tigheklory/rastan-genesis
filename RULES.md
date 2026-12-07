@@ -332,6 +332,12 @@ palette task must consult and maintain it. Agents must preserve scene/stage cont
 affected Palette Decision IDs, and inspect the decision's listed consumers before changing
 palette behavior. A palette-decision change and its JSON update belong in the same task.
 
+For the production Test 3.0 R3-S1 cave realization, the registered profile is the editable
+source for CRAM words, source-index mappings and binding assignments. The registry remains the
+authority for decision identity, original semantics, provenance, status and consumer obligations.
+Rounds 1 and 2 keep their established realization paths through the inherited Test 2.0
+snapshot in the selected profile.
+
 Do not create or maintain a duplicate palette mapping registry in Markdown, another JSON/spec,
 source comments, or generated output. Evidence reports may cite Palette Decision IDs and explain
 observations, but they must not redefine the canonical mapping independently.

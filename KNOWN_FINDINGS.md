@@ -1908,3 +1908,21 @@ dynamic/bounded. See
 **Finding.** Original arcade retains the player's final facing across the R1-S3 boss-to-R2-S1 transition: LEFT finishes and enters R2-S1 with `$1114=$0002`; RIGHT finishes and enters with `$1114=$0003`. Build 0573 exhibits the same value preservation. The native player compositors read retained `$1114` directly and derive the generated orientation/SAT HFlip from it; no independent Genesis facing cache was identified.
 
 **Use as prior.** Treat facing carry-over at new-round entry as arcade-accurate. Do not introduce a force-right write, SAT/HFlip workaround, READY/scene/round special case, or independent facing cache. The stock `$F7` R1-S3 selector and invincibility used by the arcade captures are test conveniences; input, final blow, facing, boss completion, and transition remained human/original-game controlled.
+
+## KF-098 — Synthetic logical tile IDs can alias immutable frontend ROM sources
+
+Status ACTIVE. Confidence CONFIRMED by compiler records, numbered ROM bytes and matched Genesis NTSC MAME captures. Applies to shared PC080SN pattern source storage.
+
+Build 0586 used R3-S1 synthetic logical codes `$2235..$2488` as physical ROM source IDs, overwriting 596 slots in a shared region. The title preload still names 443 of those original source codes. At throne cell 787 the existing loader read code `$243E` into slot `$22E`. The name, attributes, SAT and CRAM matched 0585 while the payload differed. Build 0587 restores the original source range and resolves the R3 synthetic logical ID to an independent physical upload code. All 84 changed Plane B cells in the matched title frame use the restored payloads. Preserve logical identity for map and slot continuity. Check physical source codes, loader offsets and ROM bytes independently when adding authored variants. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0291_test_3_0_graphics_regression.md).
+
+## KF-099 — R3-S1 checkpoint section requests and loaded backing records are different fields
+
+Status ACTIVE. Confidence CONFIRMED by original 68000 control flow, numbered ROM graphics and matched Genesis NTSC MAME captures.
+
+Arcade `$03A7DA` stores the live cursor in A5+`$1242` during a death path. `$050248` looks the requested section up in `$05073A` before rebuilding the ring. For example, section 51 restores backing seed 50 and section 53 restores seed 52. Build 0587 required the request to equal 46 when gating the R3-S1 authored cave CRAM and sprite palette route. The controlled checkpoint repro selected the correct original seed while native presentation lost the Test 3.0 owner. The following active package must preserve each still-reachable backing identity, even when the live cursor is one ahead after a fill. Builds 0588–0590 repair the bounded path and the matched section-53 sample verifies its native graphics, CRAM and retained identities. Later regions and natural repeated death remain separate acceptance work. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0292_progressive_terrain_sprite_checkpoint_integration.md).
+
+## KF-100 — R3-S1 full checkpoint seeds require final-camera Plane B products
+
+Status ACTIVE. Confidence CONFIRMED by original source descriptor traversal, matched Genesis NTSC MAME section requests, native names and actual VRAM.
+
+Build 0590 lacked final-camera Plane B products for R3-S1 intermediate seeds. A successful tile upload and correct package identity do not establish a complete name-table restore. Fresh seeds 50 and 57 require descriptors 120–123 and 134–137 respectively. Original full fill publishes all 64 columns. Its walker then points at the next descriptor, which does not own column 0. Build 0591 restores all 2,048 actual B names at both seeds, versus 1,968 and 1,787 missing cells in the baseline. Seed 52 remains a distinct package-residency case. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0293_vram_residency_dynamic_graphics_and_palette_corrections.md).

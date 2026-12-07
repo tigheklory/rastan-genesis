@@ -1,0 +1,50 @@
+{
+  "approved_0280_artifacts_all_byte_exact": true,
+  "frontier": {
+    "a_publications": 119,
+    "a_scroll": [
+      1104,
+      224
+    ],
+    "b_publications": 60,
+    "b_scroll": [
+      552,
+      224
+    ],
+    "b_seed_descriptor": 112,
+    "bank9_row": 0,
+    "live_cursor": 48,
+    "seed_cursor": 46
+  },
+  "incoming_entities": {
+    "effect.bat_death": 1,
+    "enemy.large_bat": 3,
+    "enemy.small_bat": 3,
+    "scripted.bat_leader": 3,
+    "scripted.type13": 13
+  },
+  "inherited_L0_L1_equal_0280_and_R1_export": true,
+  "maincpu_sha256": "4f30b9e7aa946aa33d20e125a1726ff094f9615980107d0842efe1721cf32063",
+  "output_sha256": {
+    "additional_sprite_cells_4bpp.bin": "77f02018f75fd4094235e31d95e0372eb0fcda30ce4a10a632584a071fcf9bac",
+    "adopted_entry_baseline.json": "b6b98e8665069a6ee7828f9c715e7dfaa0130e329bc7ffbb27dff3c6aa8a8be8",
+    "incoming_pen_maps.json": "503465566411c82b3869d9a3a09f2e30c7c733f79daa3bd610de93bb2769c769",
+    "incoming_publications.json": "ef998f982e733dcb4f908dc74077313c25085d7fbc157e8458089221d6a90321",
+    "incoming_sprites_1x.png": "201d42d4d97539418c219530931aee9a3ba34af31f21972fa5e7c93afbd27bbf",
+    "incoming_sprites_2x.png": "01f37ac3affa5ee673a4dda095e08a880aa2d7a6ffb2e3ef03c6b5ecaa831f26",
+    "incoming_workload.json": "a5eaa250271b23f5e53b263fdae74b7a961f0849504c68ef9ef9b152f138b739",
+    "indexed_catalog.json": "3a226ddcc50cad2b9a9a4301913be6f35b5597993b440c9731cc03541c74bda7",
+    "midpoint48_composite_1x.png": "f6ef5d4889e59cf84c8fbb29f417450f0add45866a08ec3c523dc47dca03a495",
+    "midpoint48_composite_2x.png": "742150ebf179e71f5a1c2be57b589b41e956df8c7225b00474f8271b6edf0e39",
+    "preview_placement.json": "de10ea8ad10a1c5ad4ada90c464fa731060dc80e03189cc99f7cef4845191f9b"
+  },
+  "pc090oj_sha256": "080e341433333164b00f4c2230cf2810ebf6082910b18018808f922eb7c0e2d9",
+  "selected_source_transparency_and_opaque_black_checked": true,
+  "source_piece_order_geometry_and_flips_retained_in_catalog": true,
+  "sprite_lines_allowed": [
+    0,
+    1
+  ],
+  "status": "offline reference-path and fixed-palette comparisons",
+  "terrain_words_and_graphics_equal_0280_inputs": true
+}

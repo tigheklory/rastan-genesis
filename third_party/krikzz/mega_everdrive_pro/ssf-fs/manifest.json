@@ -1,0 +1,194 @@
+{
+  "upstream_repository": "https://github.com/krikzz/mega-ed-pub",
+  "library_release_commit": "006cca4527abd9219bfd42e8d1b70cba775901e9",
+  "library_release_date_utc": "2026-12-04T19:46:10Z",
+  "upstream_commit": "80708bec1c89813458ec02b6b364363addb8269d",
+  "upstream_commit_date_utc": "2026-12-04T20:05:51Z",
+  "library_version": null,
+  "license": "MIT",
+  "local_root": "originals",
+  "files": [
+    {
+      "path": ".gitignore",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/.gitignore",
+      "size_bytes": 63,
+      "sha256": "72821c3b2daf1df41fd38f994b6b9eccde5b8665d6d6f0c49e4196ed5278b294",
+      "git_blob_sha1": "c52cc5d5b3eaf05035ab6680116b5e3859c5e70a"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/LICENSE",
+      "size_bytes": 1063,
+      "sha256": "0c4f550fef92633757acd2535ffe525e791d230efa4aff96c9901428f2c8230e",
+      "git_blob_sha1": "d869d75df710f8704c0d8b0b0c795f066c626622"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/README.md",
+      "size_bytes": 1117,
+      "sha256": "fdc39d57bc6bd9e8e25132e60cc84771fae3c0843cf75f45ade75dfa49b9b02e",
+      "git_blob_sha1": "222881958d5ce364c9c7295914a27cc2c6cce6fe"
+    },
+    {
+      "path": "edlink.exe",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/edlink.exe",
+      "size_bytes": 92160,
+      "sha256": "3069781889bad1e6d6e4b9516626fd9a362a8bf06fc16d3d33141daf2659da20",
+      "git_blob_sha1": "4f40138a538bf9e25e993137682bdf4b0bab35b4"
+    },
+    {
+      "path": "edlink.py",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/edlink.py",
+      "size_bytes": 742,
+      "sha256": "c367febe6e33d0d328e40e845663902b0dbb381423e59e1a3d88e7c5d54b4eac",
+      "git_blob_sha1": "839a37a775e827f177b068ffaaa0500c65d231f2"
+    },
+    {
+      "path": "extended-ssf.md",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/extended-ssf.md",
+      "size_bytes": 2470,
+      "sha256": "f7e54fac2c59d0e7b01344dadf1b1d5293be56e823a1afb32ffe7089efb325a5",
+      "git_blob_sha1": "df3ee0f5616720c60673d54f8081f734e7ae585e"
+    },
+    {
+      "path": "ssf-fs/Makefile",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/Makefile",
+      "size_bytes": 776,
+      "sha256": "f84dde0596ed01695b79fa00c176d5a092e4afa4288503240b10294311f6d0c2",
+      "git_blob_sha1": "6e0da41a70341965dbeaea7985ea9bbcf73f3cc0"
+    },
+    {
+      "path": "ssf-fs/README.md",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/README.md",
+      "size_bytes": 5027,
+      "sha256": "d69f477947ecf9e50dfe0670dc87877f8da135d6c32cacd84b19cf54031c432b",
+      "git_blob_sha1": "c5fba193609507500b0cdf76c52fdfcddae5673f"
+    },
+    {
+      "path": "ssf-fs/everdrive.c",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/everdrive.c",
+      "size_bytes": 4744,
+      "sha256": "21d68c0c92707fe7da21ce8f4820db183a815dedc8139e42ddf5b9215cae9f86",
+      "git_blob_sha1": "71dc36c8ca3519a10a3027d071c95ace4f99558c"
+    },
+    {
+      "path": "ssf-fs/everdrive.h",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/everdrive.h",
+      "size_bytes": 2275,
+      "sha256": "edd73186f77623fbca4ac122ccd559e0c469509156650c06b541e5626525742a",
+      "git_blob_sha1": "c26be030da2bbbfebccf05891317743e43d4fd1d"
+    },
+    {
+      "path": "ssf-fs/font.bin",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/font.bin",
+      "size_bytes": 3952,
+      "sha256": "3ae71d6f4e5901574497d1fa95c01b5c430af3f9a1e365ca1bb337b1cf0ca20e",
+      "git_blob_sha1": "922c21fd5c8cdf8a67575ed7154cb0a9e7030294"
+    },
+    {
+      "path": "ssf-fs/main.c",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/main.c",
+      "size_bytes": 1366,
+      "sha256": "41c763c80eade8bc1ac9ddab852b9ca67ad4ea91f647c1b42624d526b9824672",
+      "git_blob_sha1": "fb74ab5538c8ea9b669b95946c9815a9511a6336"
+    },
+    {
+      "path": "ssf-fs/rom.ld",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/rom.ld",
+      "size_bytes": 2478,
+      "sha256": "953501d0eaf0a7a3291a1b6d24e37f5733e79541a5bdd2e6bbfd980aa399fd7d",
+      "git_blob_sha1": "2c5464b889aee57fdfac1d52c92fa6b308200442"
+    },
+    {
+      "path": "ssf-fs/sega.s",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/sega.s",
+      "size_bytes": 3705,
+      "sha256": "3295f69893910ab4e50dfaa2cdba6a191cec1c52ed0f1d35238c05f5b3708aae",
+      "git_blob_sha1": "be94c5a4d3b3b293666246f3e2782e7330fc62fd"
+    },
+    {
+      "path": "ssf-fs/ssf-fs.c",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/ssf-fs.c",
+      "size_bytes": 5626,
+      "sha256": "81018de08bc7d1ea08003cb27d2c85d3420a3965030b94e137b903ba0f43ebfc",
+      "git_blob_sha1": "9bc31490943357f87c1de3d95991b9222a7b3446"
+    },
+    {
+      "path": "ssf-fs/ssf-fs.h",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/ssf-fs.h",
+      "size_bytes": 416,
+      "sha256": "72c6de2f04fbaf0985036680a2804f01590675e60415b2226a3a0a874b1c575b",
+      "git_blob_sha1": "25b7cdc420c3785f194cdd14a29990c6c105ec0c"
+    },
+    {
+      "path": "ssf-fs/ssf-fs.md",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/ssf-fs.md",
+      "size_bytes": 32768,
+      "sha256": "cb201fd6442ea3d895ff70174c87c060f410a6b8775a666dd45134eb6e777d22",
+      "git_blob_sha1": "78e8a6ca50e81dcd14bc5d428428f01b499bca14"
+    },
+    {
+      "path": "ssf-fs/str.c",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/str.c",
+      "size_bytes": 1505,
+      "sha256": "f045518ee7d63fcb425ce6d4bb50a87d6c773b62fddafee60ae7aa7e531b8624",
+      "git_blob_sha1": "47918e758b9541957c0ba1d33d82a6793f5fcd28"
+    },
+    {
+      "path": "ssf-fs/str.h",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/str.h",
+      "size_bytes": 348,
+      "sha256": "d0f2b5142c60ac6e112920b8167424769391343557d8030adac0aad6aa682a96",
+      "git_blob_sha1": "ef18b5eba3f940b4f78a0fb44d6ba5ba41d7eadc"
+    },
+    {
+      "path": "ssf-fs/sys.c",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/sys.c",
+      "size_bytes": 5151,
+      "sha256": "006dd09c50e43f02357f792df80f54ea11b3c776484cda092c70f7d2202f82a8",
+      "git_blob_sha1": "9cc971a84b6bc1e46bdfdfaf868120c93c40d813"
+    },
+    {
+      "path": "ssf-fs/sys.h",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/sys.h",
+      "size_bytes": 4157,
+      "sha256": "b78b1a645db81bdcc7cf5db3cda2080b0666f9c3406053cd7cc5c77c511574b3",
+      "git_blob_sha1": "44e49880fbd5ed6018cf09b9de8c7f53458d7816"
+    },
+    {
+      "path": "ssf-fs/test-rom/expand.bat",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/test-rom/expand.bat",
+      "size_bytes": 65,
+      "sha256": "449ff882e6199e8bb9957b1ffd63deafa70d226762fce7a6ea80d2477975095d",
+      "git_blob_sha1": "6d002c7f3605b151a1dbb40e1ab17aeebc85971c"
+    },
+    {
+      "path": "ssf-fs/test-rom/ssf-fs-exp.7z",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/test-rom/ssf-fs-exp.7z",
+      "size_bytes": 44824,
+      "sha256": "12f0ef1db482e167d4ce92c26515e59ba577e8b15abd805c52fd9d1cfa0fe2f7",
+      "git_blob_sha1": "9933896df55915c97d5fea41000a950653325bea"
+    },
+    {
+      "path": "ssf-fs/test-rom/ssf_rom_expand.py",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/test-rom/ssf_rom_expand.py",
+      "size_bytes": 1902,
+      "sha256": "3a2aa19f69865c80e0e3431cccb0c44a9ea4c9bb8e2cbe7c717c9118a41d6f98",
+      "git_blob_sha1": "ec4348585fde2a855617a4ba024fa3f395a597d4"
+    },
+    {
+      "path": "ssf-fs/usbrun.bat",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/usbrun.bat",
+      "size_bytes": 17,
+      "sha256": "c0947aadfce61c3ba4fafde78ec449355f409c599bbd5ccffd413f90b6563374",
+      "git_blob_sha1": "f1343ea14d3f1d148b8785100310bb63f9963bd9"
+    },
+    {
+      "path": "ssf-fs/usbrun.py",
+      "url": "https://raw.githubusercontent.com/krikzz/mega-ed-pub/80708bec1c89813458ec02b6b364363addb8269d/ssf-fs/usbrun.py",
+      "size_bytes": 396,
+      "sha256": "3bfb06d2a231d47c73bf7457512a6b2786683faeb3f1d7af8a9c46c451413d05",
+      "git_blob_sha1": "1447305a225aca5078db81e8036005a54845a66b"
+    }
+  ]
+}

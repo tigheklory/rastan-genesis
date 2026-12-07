@@ -34,6 +34,7 @@ ACTOR_GFX_PATH = os.path.join(ROOT, "docs/design/rastan_actor_graphics_manifest.
 APP_VERSION = "0.5.1"
 PROFILE_SCHEMA = "palette-profile/v1"
 LEGACY_PROFILE_SCHEMA = "v0.4"
+PROGRESSIVE_PROFILE_SCHEMA = "palette-profile/v2"   # PROMT-ID-0287 progressive extension (profile_resolution.py)
 WORKLOAD_SCHEMA = "pc090oj-gameplay-workload/v2"
 HISTORICAL_APPEARANCE_SCHEMA = "pc090oj-subround-appearance/v1"   # 0154, historical
 
@@ -519,7 +520,7 @@ class JoinedModel:
     # ---- version / provenance --------------------------------------------------------------------
     def version_block(self):
         return {"application_version": APP_VERSION, "profile_schema": PROFILE_SCHEMA,
-                "legacy_profile_schema": LEGACY_PROFILE_SCHEMA,
+                "legacy_profile_schema": LEGACY_PROFILE_SCHEMA, "progressive_profile_schema": PROGRESSIVE_PROFILE_SCHEMA,
                 "workload_manifest_schema": WORKLOAD_SCHEMA,
                 "historical_appearance_schema": HISTORICAL_APPEARANCE_SCHEMA}
 

@@ -40,6 +40,7 @@ MANIFEST_PATH = os.path.join(
 APP_VERSION = "0.5.0"                                   # Palette Composer application version
 PROFILE_SCHEMA = "palette-profile/v1"                   # NEW profile-schema identifier
 LEGACY_PROFILE_SCHEMA = "v0.4"                          # old label; still loads (normalized in memory)
+PROGRESSIVE_PROFILE_SCHEMA = "palette-profile/v2"   # PROMT-ID-0287 progressive extension (profile_resolution.py)
 APPEARANCE_MANIFEST_SCHEMA = "pc090oj-subround-appearance/v1"
 EXPECTED_MANIFEST_SHA256 = (
     "6137deaa10f17039e27e072a4d56af40c68dfc8fc384a3a7fb869420d618a45f")  # PROMT-ID-0154 authority
@@ -340,7 +341,7 @@ class AppearanceAuthority:
         return {
             "application_version": APP_VERSION,
             "profile_schema": PROFILE_SCHEMA,
-            "legacy_profile_schema": LEGACY_PROFILE_SCHEMA,
+            "legacy_profile_schema": LEGACY_PROFILE_SCHEMA, "progressive_profile_schema": PROGRESSIVE_PROFILE_SCHEMA,
             "appearance_manifest_schema": APPEARANCE_MANIFEST_SCHEMA,
         }
 

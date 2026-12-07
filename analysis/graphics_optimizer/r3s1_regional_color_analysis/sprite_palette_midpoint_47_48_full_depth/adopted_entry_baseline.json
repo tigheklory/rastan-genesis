@@ -1,0 +1,287 @@
+{
+  "L0_ownership": {
+    "Rastan_and_carried_weapons": "permanent",
+    "automatic_reassignment_or_optimization": false,
+    "manually_editable_in_Palette_Composer": true
+  },
+  "approved_entry_artifact_sha256": {
+    "additional_sprite_cells_4bpp.bin": "20f1338beb91dda9a72ebc6cab2596749445fdc50415fce49008b19349c12cd3",
+    "coherent_pen_maps.json": "f887103faf06b4f86856d11fdb00e2f39a4c2100c824594f6f3642abc22342fd",
+    "entry_depth_comparison_1x.png": "fa41b93a7739f43a9aa61100f0bbb5d2f88dd1d7249213734df489408c022131",
+    "entry_depth_comparison_2x.png": "0040bc230be98a512ba2ea8c5874240107b9daad0943e5bfa74f68423d2aca5b",
+    "indexed_catalog.json": "8e8462e4e2a229dbb972cad880c7f23fbcd1a3ac185f583fe5fb210b7e7a8f87",
+    "inherited_cram.json": "1a98e035a713b2b7c127ba7e6105fd5747b73570bbe5bd06933c2a1f9f7289c9",
+    "sprite_mapping_results.json": "410b007c638355bc94dc7e32b9521cb9e75dbdcb2ad5a5cd1c3ad7d237856dd7",
+    "terrain_depth_audit.json": "1efd69eda656c59af3879fcb41e906056142b9e536a9edf29daac686636f29a7",
+    "workload.json": "b1f4aff19241552f1204547bbc57cedf28340666f3702ebff752761ac4249750"
+  },
+  "approved_entry_primary_by_entity": {
+    "effect.family1.attack_child": {
+      "decision": "preserve_depth",
+      "line": 0,
+      "mapping": {
+        "833": 11,
+        "834": 7,
+        "835": 6,
+        "836": 12,
+        "837": 3,
+        "838": 4,
+        "839": 2,
+        "840": 5,
+        "841": 8,
+        "842": 14,
+        "843": 1,
+        "844": 15,
+        "845": 13,
+        "846": 9
+      },
+      "provenance": "R3-only correction to authored R1-S1 Chimera map"
+    },
+    "effect.field_attack_contact": {
+      "decision": "preserve_depth",
+      "line": 0,
+      "mapping": {
+        "770": 5,
+        "771": 7,
+        "772": 11,
+        "773": 9,
+        "774": 12,
+        "775": 4
+      },
+      "provenance": "One full-depth bank-$30 effect ramp"
+    },
+    "effect.ordinary_death": {
+      "decision": "preserve_depth",
+      "line": 0,
+      "mapping": {
+        "770": 5,
+        "771": 7,
+        "772": 11,
+        "773": 9,
+        "774": 12,
+        "775": 4
+      },
+      "provenance": "One full-depth bank-$30 effect ramp"
+    },
+    "effect.player_fire_shots": {
+      "decision": "preserve_depth",
+      "line": 0,
+      "mapping": {
+        "770": 5,
+        "771": 7,
+        "772": 11,
+        "773": 9,
+        "774": 12,
+        "775": 4
+      },
+      "provenance": "One full-depth bank-$30 effect ramp"
+    },
+    "effect.player_hit_aux": {
+      "decision": "inherited",
+      "index_passthrough_source_keys": [],
+      "line": 0,
+      "mapping": {
+        "817": 1,
+        "818": 4,
+        "819": 9,
+        "820": 8,
+        "821": 10,
+        "822": 6,
+        "823": 5,
+        "824": 12,
+        "825": 11,
+        "826": 15,
+        "827": 14,
+        "828": 3,
+        "829": 2,
+        "830": 13,
+        "831": 7
+      },
+      "provenance": "object:player.rastan"
+    },
+    "enemy.field.family0": {
+      "decision": "inherited",
+      "index_passthrough_source_keys": [],
+      "line": 1,
+      "mapping": {
+        "865": 1,
+        "866": 2,
+        "867": 3,
+        "868": 4,
+        "869": 5,
+        "870": 7,
+        "871": 6,
+        "872": 8,
+        "873": 9,
+        "874": 10,
+        "875": 11,
+        "876": 12
+      },
+      "provenance": "usage:lizardman:bank0x36"
+    },
+    "enemy.field.family1": {
+      "decision": "preserve_depth",
+      "line": 0,
+      "mapping": {
+        "833": 11,
+        "834": 7,
+        "835": 6,
+        "836": 12,
+        "837": 3,
+        "838": 4,
+        "839": 2,
+        "840": 5,
+        "841": 8,
+        "842": 14,
+        "843": 1,
+        "844": 15,
+        "845": 13,
+        "846": 9
+      },
+      "provenance": "R3-only correction to authored R1-S1 Chimera map"
+    },
+    "player.rastan": {
+      "decision": "inherited",
+      "index_passthrough_source_keys": [],
+      "line": 0,
+      "mapping": {
+        "817": 1,
+        "818": 4,
+        "819": 9,
+        "820": 8,
+        "821": 10,
+        "822": 6,
+        "823": 5,
+        "824": 12,
+        "825": 11,
+        "826": 15,
+        "827": 14,
+        "828": 3,
+        "829": 2,
+        "830": 13,
+        "831": 7
+      },
+      "provenance": "object:player.rastan"
+    },
+    "reward.kind11": {
+      "decision": "inherited",
+      "index_passthrough_source_keys": [],
+      "line": 1,
+      "mapping": {
+        "772": 11,
+        "773": 1,
+        "775": 9,
+        "776": 12,
+        "777": 14
+      },
+      "provenance": "object:item.reward.kind11"
+    },
+    "weapon.axe": {
+      "completion_source_keys": [
+        823
+      ],
+      "decision": "shared_bank_completion",
+      "line": 0,
+      "mapping": {
+        "817": 1,
+        "818": 4,
+        "822": 6,
+        "823": 5,
+        "826": 15,
+        "827": 14,
+        "828": 3,
+        "829": 2,
+        "831": 7
+      },
+      "provenance": "authored weapon with missing bank-$33 pens from the authored body map"
+    },
+    "weapon.fire_sword": {
+      "completion_source_keys": [
+        822,
+        831
+      ],
+      "decision": "shared_bank_completion",
+      "line": 0,
+      "mapping": {
+        "818": 4,
+        "822": 6,
+        "824": 12,
+        "825": 11,
+        "828": 3,
+        "829": 2,
+        "831": 7
+      },
+      "provenance": "authored weapon with missing bank-$33 pens from the authored body map"
+    },
+    "weapon.hammer": {
+      "decision": "inherited",
+      "index_passthrough_source_keys": [],
+      "line": 0,
+      "mapping": {
+        "817": 1,
+        "818": 4,
+        "822": 6,
+        "828": 3,
+        "829": 2,
+        "831": 7
+      },
+      "provenance": "object:weapon.hammer"
+    },
+    "weapon.sword": {
+      "decision": "inherited",
+      "index_passthrough_source_keys": [
+        822
+      ],
+      "line": 0,
+      "mapping": {
+        "817": 1,
+        "818": 4,
+        "822": 6,
+        "828": 3,
+        "829": 2
+      },
+      "provenance": "object:weapon.sword"
+    }
+  },
+  "authoritative_entry_directory": "analysis/graphics_optimizer/r3s1_regional_color_analysis/sprite_palette_inherited_entry_preserve_depth",
+  "candidate_status": "Full-depth correction to approved 0280 entry; revised artwork is pending visual review",
+  "effective_words": {
+    "0": [
+      "0x0000",
+      "0x0000",
+      "0x0666",
+      "0x0888",
+      "0x0EEE",
+      "0x0006",
+      "0x0008",
+      "0x000E",
+      "0x044A",
+      "0x08AE",
+      "0x0246",
+      "0x006E",
+      "0x00EE",
+      "0x0040",
+      "0x0060",
+      "0x0080"
+    ],
+    "1": [
+      "0x0000",
+      "0x08CC",
+      "0x0242",
+      "0x0486",
+      "0x0064",
+      "0x04C4",
+      "0x04A0",
+      "0x0442",
+      "0x0CCA",
+      "0x0CCC",
+      "0x0028",
+      "0x024C",
+      "0x0200",
+      "0x0AA6",
+      "0x0640",
+      "0x0AC4"
+    ]
+  },
+  "profile_sha256": "4339688ebe07bc121d5108d464f57b320a6628f4c36cdd71a95cfe5ea8c964cf"
+}

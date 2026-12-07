@@ -1,0 +1,120 @@
+{
+  "L0": "authored Test 2.0 exterior ground",
+  "L1": "reserved for sprites",
+  "L2": "bank-$09 original sunset owner; no release before exit",
+  "L3": "approved fortress and returning bank-$0A; index 13 remains unused",
+  "R3S2": "Select record 62 owner and its palette, seed A and B independently, and commit their native graphics, names, scroll and writer ownership before first presentation. Expire pending R3-S1 writes at reentry.",
+  "atomic_commit": "publish static CRAM and new terrain owner together, exclude stale pending fire lane from new owner commit",
+  "checkpoint_contract": "select geography and arcade sky state at initialization; stage before display",
+  "checkpoint_preservation": {
+    "approved_fire_payloads": {
+      "sprite": "b0c58d2b305de452ae1f16bc0b892481172d19827e7c83a9f30f35ce373f1058",
+      "terrain": "14d3ff40284cef98ed0ba0e1cc29ab9afef3a058784edb386ed57b7520161091"
+    },
+    "earlier_fire_configurations": [
+      "53_54",
+      "54_55",
+      "55_56_opaque_prefix",
+      "56_57_3",
+      "56_57_4",
+      "56_57_5",
+      "57_58_3",
+      "57_58_4",
+      "57_58_5",
+      "exterior_3",
+      "exterior_4",
+      "exterior_5"
+    ],
+    "flame_configuration_sha256": "f6e7afce31d05bcabfa2e41ba64463bee86fccf82cbb077b0234433fc1d97c75",
+    "preceding_checked_frontiers": {
+      "46": 758,
+      "50": 502,
+      "52": 374
+    },
+    "waterfall_configurations": [
+      "waterfall",
+      "51_52",
+      "52_53_qualified"
+    ]
+  },
+  "deferred": "exceptional mixed-background reversal and accumulated independent B publication skew",
+  "fire_destination_guard": {
+    "checkpoint": "install seeded ownership before allowing palette publication",
+    "fire_residency": "preserve existing remapped fire writes",
+    "late_static_residency": "mode-8 writes cannot target L3:14"
+  },
+  "sky_events_in_terminal_span": {
+    "46": {
+      "-1": [],
+      "0": [],
+      "1": []
+    },
+    "50": {
+      "-1": [],
+      "0": [],
+      "1": []
+    },
+    "52": {
+      "-1": [],
+      "0": [],
+      "1": []
+    },
+    "57": {
+      "-1": [
+        {
+          "a_publications": 254,
+          "a_scroll": [
+            2191,
+            112
+          ],
+          "b_publications": 128,
+          "b_scroll": [
+            1095,
+            112
+          ],
+          "b_seed_descriptor": 134,
+          "bank9_row": 7,
+          "live_cursor": 61,
+          "seed_cursor": 57
+        }
+      ],
+      "0": [
+        {
+          "a_publications": 254,
+          "a_scroll": [
+            2190,
+            112
+          ],
+          "b_publications": 128,
+          "b_scroll": [
+            1095,
+            112
+          ],
+          "b_seed_descriptor": 134,
+          "bank9_row": 7,
+          "live_cursor": 61,
+          "seed_cursor": 57
+        }
+      ],
+      "1": [
+        {
+          "a_publications": 254,
+          "a_scroll": [
+            2191,
+            112
+          ],
+          "b_publications": 128,
+          "b_scroll": [
+            1096,
+            112
+          ],
+          "b_seed_descriptor": 134,
+          "bank9_row": 7,
+          "live_cursor": 61,
+          "seed_cursor": 57
+        }
+      ]
+    }
+  },
+  "terminal_geographical_palette_writes": {}
+}

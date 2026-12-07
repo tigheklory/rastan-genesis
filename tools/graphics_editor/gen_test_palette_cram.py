@@ -12,7 +12,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import profile_resolution  # noqa: E402  (PROMT-ID-0287 shared resolver)
 
 
 LINES = (0, 1, 3)
@@ -39,8 +43,18 @@ def main() -> int:
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
 
-    profile_bytes = args.profile.read_bytes()
-    profile = json.loads(profile_bytes)
+    # PROMT-ID-0287: the common profile loader (duplicate keys rejected; missing selection fails; an
+    # unsupported schema fails).  A palette-profile/v2 profile contributes its retained legacy root
+    # here (inherited non-progressive scenes); progressive scenes are exported by
+    # export_progressive_profile.py through the same shared resolver.
+    try:
+        loaded = profile_resolution.load_profile(args.profile)
+    except profile_resolution.ProfileError as exc:
+        raise SystemExit(f"Test CRAM: {exc}")
+    if loaded.kind == "unsupported":
+        raise SystemExit(f"Test CRAM: unsupported profile schema {loaded.schema!r}")
+    profile_bytes = loaded.raw
+    profile = loaded.profile
     target = profile.get("target_palette_lines")
     if not isinstance(target, list) or len(target) != 4:
         raise SystemExit("Test profile must contain four target_palette_lines")

@@ -1,0 +1,53 @@
+{
+  "arcade_terrain_pixels_sha256": "649b379b6af8f9cd7c85abe0ac5224232471d277fab0e65f7355bd3bdcb6fe88",
+  "configuration": "47-48",
+  "native_terrain_pixels_sha256": "179c0f539c1f61faf2cb6ca95719cd1f715147687ee58a67eeca6d2d29ae705a",
+  "placement": "Illustrative screen positions. Actor component transforms and selectors are source-decoded.",
+  "placements": [
+    [
+      "scripted.type13",
+      247,
+      56,
+      156
+    ],
+    [
+      "enemy.large_bat",
+      182,
+      231,
+      87
+    ],
+    [
+      "enemy.small_bat",
+      185,
+      266,
+      114
+    ],
+    [
+      "scripted.bat_leader",
+      191,
+      203,
+      109
+    ]
+  ],
+  "rastan_anchor": [
+    123,
+    212
+  ],
+  "rastan_body_pair": 0,
+  "terrain_pose": {
+    "a_publications": 119,
+    "a_scroll": [
+      1104,
+      224
+    ],
+    "b_publications": 60,
+    "b_scroll": [
+      552,
+      224
+    ],
+    "b_seed_descriptor": 112,
+    "bank9_row": 0,
+    "live_cursor": 48,
+    "seed_cursor": 46
+  }
+}

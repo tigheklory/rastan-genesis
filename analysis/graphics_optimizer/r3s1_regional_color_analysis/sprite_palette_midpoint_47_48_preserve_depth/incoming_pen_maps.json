@@ -1,0 +1,1743 @@
+{
+  "effect.bat_death": {
+    "R1_source_review": {
+      "attribute_only_trials": {
+        "0": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 34.669,
+          "selected_line": 0,
+          "unique_clear_inverted_pairs": [
+            [
+              770,
+              771
+            ],
+            [
+              770,
+              772
+            ],
+            [
+              771,
+              772
+            ]
+          ],
+          "used_nonzero_indices": [
+            3,
+            11,
+            12
+          ]
+        },
+        "1": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 22.38,
+          "selected_line": 1,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            3,
+            11,
+            12
+          ]
+        }
+      },
+      "authored_key": "object:effect.bat_death",
+      "exact_arcade_source_word_match": true,
+      "index_map": {
+        "770": 12,
+        "771": 11,
+        "772": 3
+      },
+      "original_line": 2
+    },
+    "choices": {
+      "fixed_L0": {
+        "line": 0,
+        "mapping": {
+          "770": 5,
+          "771": 7,
+          "772": 11
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 7.985,
+          "selected_line": 0,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            5,
+            7,
+            11
+          ]
+        },
+        "provenance": "new coherent fixed-line comparison"
+      },
+      "fixed_L1": {
+        "line": 1,
+        "mapping": {
+          "770": 10,
+          "771": 11,
+          "772": 1
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 10.281,
+          "selected_line": 1,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            1,
+            10,
+            11
+          ]
+        },
+        "provenance": "new coherent fixed-line comparison"
+      }
+    },
+    "primary": "fixed_L0",
+    "source_palette": {
+      "770": {
+        "arcade_rgb8": [
+          132,
+          0,
+          0
+        ],
+        "arcade_xbgr555": "0x0010",
+        "bank": 48,
+        "clcs_byte_address": 2098692,
+        "genesis_cram": "0x0008",
+        "genesis_rgb8": [
+          146,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          4,
+          0,
+          0
+        ],
+        "index": 2,
+        "pool_index": 11,
+        "pool_selector_address": 244424,
+        "rom_0rgb": "0x0800",
+        "rom_address": "0x04FE66"
+      },
+      "771": {
+        "arcade_rgb8": [
+          247,
+          82,
+          0
+        ],
+        "arcade_xbgr555": "0x015E",
+        "bank": 48,
+        "clcs_byte_address": 2098694,
+        "genesis_cram": "0x004E",
+        "genesis_rgb8": [
+          255,
+          73,
+          0
+        ],
+        "genesis_rgb9": [
+          7,
+          2,
+          0
+        ],
+        "index": 3,
+        "pool_index": 11,
+        "pool_selector_address": 244424,
+        "rom_0rgb": "0x0F50",
+        "rom_address": "0x04FE68"
+      },
+      "772": {
+        "arcade_rgb8": [
+          247,
+          148,
+          0
+        ],
+        "arcade_xbgr555": "0x025E",
+        "bank": 48,
+        "clcs_byte_address": 2098696,
+        "genesis_cram": "0x008E",
+        "genesis_rgb8": [
+          255,
+          146,
+          0
+        ],
+        "genesis_rgb9": [
+          7,
+          4,
+          0
+        ],
+        "index": 4,
+        "pool_index": 11,
+        "pool_selector_address": 244424,
+        "rom_0rgb": "0x0F90",
+        "rom_address": "0x04FE6A"
+      }
+    }
+  },
+  "enemy.large_bat": {
+    "R1_source_review": {
+      "attribute_only_trials": {
+        "0": {
+          "rejected_opaque_black_keys": [
+            999
+          ]
+        },
+        "1": {
+          "rejected_opaque_black_keys": [
+            999
+          ]
+        }
+      },
+      "authored_key": "usage:large_bat:bank0x3E",
+      "exact_arcade_source_word_match": true,
+      "index_map": {
+        "995": 3,
+        "999": 8,
+        "1002": 5,
+        "1003": 6,
+        "1004": 15,
+        "1005": 4,
+        "1006": 11
+      },
+      "original_line": 2
+    },
+    "choices": {
+      "fixed_L0": {
+        "line": 0,
+        "mapping": {
+          "995": 11,
+          "999": 1,
+          "1002": 6,
+          "1003": 5,
+          "1004": 3,
+          "1005": 10,
+          "1006": 7
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 14.402,
+          "selected_line": 0,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        "provenance": "new shared bank-$3E mapping"
+      }
+    },
+    "primary": "fixed_L0",
+    "source_palette": {
+      "995": {
+        "arcade_rgb8": [
+          198,
+          115,
+          0
+        ],
+        "arcade_xbgr555": "0x01D8",
+        "bank": 62,
+        "clcs_byte_address": 2099142,
+        "genesis_cram": "0x006C",
+        "genesis_rgb8": [
+          219,
+          109,
+          0
+        ],
+        "genesis_rgb9": [
+          6,
+          3,
+          0
+        ],
+        "index": 3,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0C70",
+        "rom_address": "0x050188"
+      },
+      "999": {
+        "arcade_rgb8": [
+          0,
+          0,
+          0
+        ],
+        "arcade_xbgr555": "0x0000",
+        "bank": 62,
+        "clcs_byte_address": 2099150,
+        "genesis_cram": "0x0000",
+        "genesis_rgb8": [
+          0,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          0,
+          0,
+          0
+        ],
+        "index": 7,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0000",
+        "rom_address": "0x050190"
+      },
+      "1002": {
+        "arcade_rgb8": [
+          115,
+          49,
+          49
+        ],
+        "arcade_xbgr555": "0x18CE",
+        "bank": 62,
+        "clcs_byte_address": 2099156,
+        "genesis_cram": "0x0226",
+        "genesis_rgb8": [
+          109,
+          36,
+          36
+        ],
+        "genesis_rgb9": [
+          3,
+          1,
+          1
+        ],
+        "index": 10,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0733",
+        "rom_address": "0x050196"
+      },
+      "1003": {
+        "arcade_rgb8": [
+          66,
+          33,
+          33
+        ],
+        "arcade_xbgr555": "0x1088",
+        "bank": 62,
+        "clcs_byte_address": 2099158,
+        "genesis_cram": "0x0224",
+        "genesis_rgb8": [
+          73,
+          36,
+          36
+        ],
+        "genesis_rgb9": [
+          2,
+          1,
+          1
+        ],
+        "index": 11,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0422",
+        "rom_address": "0x050198"
+      },
+      "1004": {
+        "arcade_rgb8": [
+          148,
+          115,
+          0
+        ],
+        "arcade_xbgr555": "0x01D2",
+        "bank": 62,
+        "clcs_byte_address": 2099160,
+        "genesis_cram": "0x0068",
+        "genesis_rgb8": [
+          146,
+          109,
+          0
+        ],
+        "genesis_rgb9": [
+          4,
+          3,
+          0
+        ],
+        "index": 12,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0970",
+        "rom_address": "0x05019A"
+      },
+      "1005": {
+        "arcade_rgb8": [
+          115,
+          82,
+          0
+        ],
+        "arcade_xbgr555": "0x014E",
+        "bank": 62,
+        "clcs_byte_address": 2099162,
+        "genesis_cram": "0x0046",
+        "genesis_rgb8": [
+          109,
+          73,
+          0
+        ],
+        "genesis_rgb9": [
+          3,
+          2,
+          0
+        ],
+        "index": 13,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0750",
+        "rom_address": "0x05019C"
+      },
+      "1006": {
+        "arcade_rgb8": [
+          231,
+          0,
+          0
+        ],
+        "arcade_xbgr555": "0x001C",
+        "bank": 62,
+        "clcs_byte_address": 2099164,
+        "genesis_cram": "0x000E",
+        "genesis_rgb8": [
+          255,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          7,
+          0,
+          0
+        ],
+        "index": 14,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0E00",
+        "rom_address": "0x05019E"
+      }
+    }
+  },
+  "enemy.small_bat": {
+    "R1_source_review": {
+      "attribute_only_trials": {
+        "0": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 28.392,
+          "selected_line": 0,
+          "unique_clear_inverted_pairs": [
+            [
+              995,
+              1002
+            ],
+            [
+              995,
+              1006
+            ],
+            [
+              1002,
+              1004
+            ],
+            [
+              1002,
+              1005
+            ],
+            [
+              1002,
+              1006
+            ],
+            [
+              1003,
+              1005
+            ]
+          ],
+          "used_nonzero_indices": [
+            2,
+            4,
+            5,
+            6,
+            10,
+            11
+          ]
+        },
+        "1": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 51.317,
+          "selected_line": 1,
+          "unique_clear_inverted_pairs": [
+            [
+              995,
+              1002
+            ],
+            [
+              995,
+              1003
+            ],
+            [
+              995,
+              1004
+            ],
+            [
+              995,
+              1005
+            ],
+            [
+              995,
+              1006
+            ],
+            [
+              1002,
+              1003
+            ],
+            [
+              1002,
+              1004
+            ],
+            [
+              1003,
+              1004
+            ],
+            [
+              1003,
+              1006
+            ],
+            [
+              1004,
+              1005
+            ],
+            [
+              1005,
+              1006
+            ]
+          ],
+          "used_nonzero_indices": [
+            2,
+            4,
+            5,
+            6,
+            10,
+            11
+          ]
+        }
+      },
+      "authored_key": "usage:small_bat:bank0x3E",
+      "exact_arcade_source_word_match": true,
+      "index_map": {
+        "995": 2,
+        "1002": 4,
+        "1003": 6,
+        "1004": 10,
+        "1005": 5,
+        "1006": 11
+      },
+      "original_line": 2
+    },
+    "choices": {
+      "fixed_L0": {
+        "line": 0,
+        "mapping": {
+          "995": 11,
+          "1002": 6,
+          "1003": 5,
+          "1004": 3,
+          "1005": 10,
+          "1006": 7
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 15.342,
+          "selected_line": 0,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            3,
+            5,
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        "provenance": "new shared bank-$3E mapping"
+      },
+      "fixed_L1": {
+        "line": 1,
+        "mapping": {
+          "995": 1,
+          "1002": 10,
+          "1003": 12,
+          "1004": 3,
+          "1005": 4,
+          "1006": 11
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 21.187,
+          "selected_line": 1,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            1,
+            3,
+            4,
+            10,
+            11,
+            12
+          ]
+        },
+        "provenance": "new coherent fixed-line comparison"
+      }
+    },
+    "primary": "fixed_L0",
+    "source_palette": {
+      "995": {
+        "arcade_rgb8": [
+          198,
+          115,
+          0
+        ],
+        "arcade_xbgr555": "0x01D8",
+        "bank": 62,
+        "clcs_byte_address": 2099142,
+        "genesis_cram": "0x006C",
+        "genesis_rgb8": [
+          219,
+          109,
+          0
+        ],
+        "genesis_rgb9": [
+          6,
+          3,
+          0
+        ],
+        "index": 3,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0C70",
+        "rom_address": "0x050188"
+      },
+      "1002": {
+        "arcade_rgb8": [
+          115,
+          49,
+          49
+        ],
+        "arcade_xbgr555": "0x18CE",
+        "bank": 62,
+        "clcs_byte_address": 2099156,
+        "genesis_cram": "0x0226",
+        "genesis_rgb8": [
+          109,
+          36,
+          36
+        ],
+        "genesis_rgb9": [
+          3,
+          1,
+          1
+        ],
+        "index": 10,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0733",
+        "rom_address": "0x050196"
+      },
+      "1003": {
+        "arcade_rgb8": [
+          66,
+          33,
+          33
+        ],
+        "arcade_xbgr555": "0x1088",
+        "bank": 62,
+        "clcs_byte_address": 2099158,
+        "genesis_cram": "0x0224",
+        "genesis_rgb8": [
+          73,
+          36,
+          36
+        ],
+        "genesis_rgb9": [
+          2,
+          1,
+          1
+        ],
+        "index": 11,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0422",
+        "rom_address": "0x050198"
+      },
+      "1004": {
+        "arcade_rgb8": [
+          148,
+          115,
+          0
+        ],
+        "arcade_xbgr555": "0x01D2",
+        "bank": 62,
+        "clcs_byte_address": 2099160,
+        "genesis_cram": "0x0068",
+        "genesis_rgb8": [
+          146,
+          109,
+          0
+        ],
+        "genesis_rgb9": [
+          4,
+          3,
+          0
+        ],
+        "index": 12,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0970",
+        "rom_address": "0x05019A"
+      },
+      "1005": {
+        "arcade_rgb8": [
+          115,
+          82,
+          0
+        ],
+        "arcade_xbgr555": "0x014E",
+        "bank": 62,
+        "clcs_byte_address": 2099162,
+        "genesis_cram": "0x0046",
+        "genesis_rgb8": [
+          109,
+          73,
+          0
+        ],
+        "genesis_rgb9": [
+          3,
+          2,
+          0
+        ],
+        "index": 13,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0750",
+        "rom_address": "0x05019C"
+      },
+      "1006": {
+        "arcade_rgb8": [
+          231,
+          0,
+          0
+        ],
+        "arcade_xbgr555": "0x001C",
+        "bank": 62,
+        "clcs_byte_address": 2099164,
+        "genesis_cram": "0x000E",
+        "genesis_rgb8": [
+          255,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          7,
+          0,
+          0
+        ],
+        "index": 14,
+        "pool_index": 36,
+        "pool_selector_address": 244438,
+        "rom_0rgb": "0x0E00",
+        "rom_address": "0x05019E"
+      }
+    }
+  },
+  "scripted.bat_leader": {
+    "R1_source_review": null,
+    "choices": {
+      "approved_Axe_indices": {
+        "line": 0,
+        "mapping": {
+          "817": 1,
+          "818": 4,
+          "822": 6,
+          "823": 5,
+          "826": 15,
+          "827": 14,
+          "828": 3,
+          "829": 2,
+          "831": 7
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 2.472,
+          "selected_line": 0,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            14,
+            15
+          ]
+        },
+        "provenance": "adopted Axe source-bank map, separate pickup cells"
+      },
+      "fixed_L0": {
+        "line": 0,
+        "mapping": {
+          "817": 1,
+          "818": 4,
+          "822": 6,
+          "823": 5,
+          "826": 15,
+          "827": 14,
+          "828": 3,
+          "829": 8,
+          "831": 2
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 7.296,
+          "selected_line": 0,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            14,
+            15
+          ]
+        },
+        "provenance": "new coherent fixed-line comparison"
+      },
+      "fixed_L1": {
+        "line": 1,
+        "mapping": {
+          "817": 12,
+          "818": 9,
+          "822": 11,
+          "823": 10,
+          "826": 5,
+          "827": 3,
+          "828": 8,
+          "829": 6,
+          "831": 13
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "mean_delta_E00_pixel_weighted": 20.555,
+          "selected_line": 1,
+          "unique_clear_inverted_pairs": [],
+          "used_nonzero_indices": [
+            3,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "provenance": "new coherent fixed-line comparison"
+      }
+    },
+    "primary": "approved_Axe_indices",
+    "source_palette": {
+      "817": {
+        "arcade_rgb8": [
+          16,
+          16,
+          16
+        ],
+        "arcade_xbgr555": "0x0842",
+        "bank": 51,
+        "clcs_byte_address": 2098786,
+        "genesis_cram": "0x0000",
+        "genesis_rgb8": [
+          0,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          0,
+          0,
+          0
+        ],
+        "index": 1,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0111",
+        "rom_address": "0x04FE84"
+      },
+      "818": {
+        "arcade_rgb8": [
+          231,
+          231,
+          231
+        ],
+        "arcade_xbgr555": "0x739C",
+        "bank": 51,
+        "clcs_byte_address": 2098788,
+        "genesis_cram": "0x0EEE",
+        "genesis_rgb8": [
+          255,
+          255,
+          255
+        ],
+        "genesis_rgb9": [
+          7,
+          7,
+          7
+        ],
+        "index": 2,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0EEE",
+        "rom_address": "0x04FE86"
+      },
+      "822": {
+        "arcade_rgb8": [
+          148,
+          0,
+          0
+        ],
+        "arcade_xbgr555": "0x0012",
+        "bank": 51,
+        "clcs_byte_address": 2098796,
+        "genesis_cram": "0x0008",
+        "genesis_rgb8": [
+          146,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          4,
+          0,
+          0
+        ],
+        "index": 6,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0900",
+        "rom_address": "0x04FE8E"
+      },
+      "823": {
+        "arcade_rgb8": [
+          99,
+          0,
+          0
+        ],
+        "arcade_xbgr555": "0x000C",
+        "bank": 51,
+        "clcs_byte_address": 2098798,
+        "genesis_cram": "0x0006",
+        "genesis_rgb8": [
+          109,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          3,
+          0,
+          0
+        ],
+        "index": 7,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0600",
+        "rom_address": "0x04FE90"
+      },
+      "826": {
+        "arcade_rgb8": [
+          0,
+          148,
+          0
+        ],
+        "arcade_xbgr555": "0x0240",
+        "bank": 51,
+        "clcs_byte_address": 2098804,
+        "genesis_cram": "0x0080",
+        "genesis_rgb8": [
+          0,
+          146,
+          0
+        ],
+        "genesis_rgb9": [
+          0,
+          4,
+          0
+        ],
+        "index": 10,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0090",
+        "rom_address": "0x04FE96"
+      },
+      "827": {
+        "arcade_rgb8": [
+          0,
+          99,
+          0
+        ],
+        "arcade_xbgr555": "0x0180",
+        "bank": 51,
+        "clcs_byte_address": 2098806,
+        "genesis_cram": "0x0060",
+        "genesis_rgb8": [
+          0,
+          109,
+          0
+        ],
+        "genesis_rgb9": [
+          0,
+          3,
+          0
+        ],
+        "index": 11,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0060",
+        "rom_address": "0x04FE98"
+      },
+      "828": {
+        "arcade_rgb8": [
+          148,
+          148,
+          148
+        ],
+        "arcade_xbgr555": "0x4A52",
+        "bank": 51,
+        "clcs_byte_address": 2098808,
+        "genesis_cram": "0x0888",
+        "genesis_rgb8": [
+          146,
+          146,
+          146
+        ],
+        "genesis_rgb9": [
+          4,
+          4,
+          4
+        ],
+        "index": 12,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0999",
+        "rom_address": "0x04FE9A"
+      },
+      "829": {
+        "arcade_rgb8": [
+          99,
+          99,
+          99
+        ],
+        "arcade_xbgr555": "0x318C",
+        "bank": 51,
+        "clcs_byte_address": 2098810,
+        "genesis_cram": "0x0666",
+        "genesis_rgb8": [
+          109,
+          109,
+          109
+        ],
+        "genesis_rgb9": [
+          3,
+          3,
+          3
+        ],
+        "index": 13,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0666",
+        "rom_address": "0x04FE9C"
+      },
+      "831": {
+        "arcade_rgb8": [
+          247,
+          0,
+          0
+        ],
+        "arcade_xbgr555": "0x001E",
+        "bank": 51,
+        "clcs_byte_address": 2098814,
+        "genesis_cram": "0x000E",
+        "genesis_rgb8": [
+          255,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          7,
+          0,
+          0
+        ],
+        "index": 15,
+        "pool_index": 12,
+        "pool_selector_address": 244427,
+        "rom_0rgb": "0x0F00",
+        "rom_address": "0x04FEA0"
+      }
+    }
+  },
+  "scripted.type13": {
+    "R1_source_review": null,
+    "choices": {
+      "material_lines": {
+        "line_by_source_bank": {
+          "50": 0,
+          "60": 0,
+          "61": 1,
+          "63": 1
+        },
+        "mapping": {
+          "802": 5,
+          "803": 7,
+          "804": 11,
+          "805": 9,
+          "806": 2,
+          "811": 4,
+          "962": 1,
+          "963": 4,
+          "964": 3,
+          "965": 2,
+          "966": 10,
+          "971": 8,
+          "978": 12,
+          "979": 2,
+          "980": 7,
+          "981": 14,
+          "982": 4,
+          "987": 11,
+          "1010": 7,
+          "1011": 14,
+          "1012": 3,
+          "1013": 13,
+          "1014": 8
+        },
+        "metrics": {
+          "frames_with_opaque_color_loss": {},
+          "line_by_source_bank": {
+            "50": 0,
+            "60": 0,
+            "61": 1,
+            "63": 1
+          },
+          "mean_delta_E00_pixel_weighted": 14.261,
+          "unique_clear_inverted_pairs": [
+            [
+              962,
+              978
+            ],
+            [
+              962,
+              979
+            ]
+          ]
+        },
+        "provenance": "new map per existing piece bank"
+      }
+    },
+    "primary": "material_lines",
+    "source_palette": {
+      "802": {
+        "arcade_rgb8": [
+          99,
+          0,
+          0
+        ],
+        "arcade_xbgr555": "0x000C",
+        "bank": 50,
+        "clcs_byte_address": 2098756,
+        "genesis_cram": "0x0006",
+        "genesis_rgb8": [
+          109,
+          0,
+          0
+        ],
+        "genesis_rgb9": [
+          3,
+          0,
+          0
+        ],
+        "index": 2,
+        "pool_index": 15,
+        "pool_selector_address": 244426,
+        "rom_0rgb": "0x0600",
+        "rom_address": "0x04FEE6"
+      },
+      "803": {
+        "arcade_rgb8": [
+          165,
+          66,
+          16
+        ],
+        "arcade_xbgr555": "0x0914",
+        "bank": 50,
+        "clcs_byte_address": 2098758,
+        "genesis_cram": "0x004A",
+        "genesis_rgb8": [
+          182,
+          73,
+          0
+        ],
+        "genesis_rgb9": [
+          5,
+          2,
+          0
+        ],
+        "index": 3,
+        "pool_index": 15,
+        "pool_selector_address": 244426,
+        "rom_0rgb": "0x0A41",
+        "rom_address": "0x04FEE8"
+      },
+      "804": {
+        "arcade_rgb8": [
+          214,
+          115,
+          99
+        ],
+        "arcade_xbgr555": "0x31DA",
+        "bank": 50,
+        "clcs_byte_address": 2098760,
+        "genesis_cram": "0x066C",
+        "genesis_rgb8": [
+          219,
+          109,
+          109
+        ],
+        "genesis_rgb9": [
+          6,
+          3,
+          3
+        ],
+        "index": 4,
+        "pool_index": 15,
+        "pool_selector_address": 244426,
+        "rom_0rgb": "0x0D76",
+        "rom_address": "0x04FEEA"
+      },
+      "805": {
+        "arcade_rgb8": [
+          231,
+          165,
+          148
+        ],
+        "arcade_xbgr555": "0x4A9C",
+        "bank": 50,
+        "clcs_byte_address": 2098762,
+        "genesis_cram": "0x08AE",
+        "genesis_rgb8": [
+          255,
+          182,
+          146
+        ],
+        "genesis_rgb9": [
+          7,
+          5,
+          4
+        ],
+        "index": 5,
+        "pool_index": 15,
+        "pool_selector_address": 244426,
+        "rom_0rgb": "0x0EA9",
+        "rom_address": "0x04FEEC"
+      },
+      "806": {
+        "arcade_rgb8": [
+          66,
+          49,
+          198
+        ],
+        "arcade_xbgr555": "0x60C8",
+        "bank": 50,
+        "clcs_byte_address": 2098764,
+        "genesis_cram": "0x0C24",
+        "genesis_rgb8": [
+          73,
+          36,
+          219
+        ],
+        "genesis_rgb9": [
+          2,
+          1,
+          6
+        ],
+        "index": 6,
+        "pool_index": 15,
+        "pool_selector_address": 244426,
+        "rom_0rgb": "0x043C",
+        "rom_address": "0x04FEEE"
+      },
+      "811": {
+        "arcade_rgb8": [
+          231,
+          231,
+          231
+        ],
+        "arcade_xbgr555": "0x739C",
+        "bank": 50,
+        "clcs_byte_address": 2098774,
+        "genesis_cram": "0x0EEE",
+        "genesis_rgb8": [
+          255,
+          255,
+          255
+        ],
+        "genesis_rgb9": [
+          7,
+          7,
+          7
+        ],
+        "index": 11,
+        "pool_index": 15,
+        "pool_selector_address": 244426,
+        "rom_0rgb": "0x0EEE",
+        "rom_address": "0x04FEF8"
+      },
+      "962": {
+        "arcade_rgb8": [
+          66,
+          66,
+          66
+        ],
+        "arcade_xbgr555": "0x2108",
+        "bank": 60,
+        "clcs_byte_address": 2099076,
+        "genesis_cram": "0x0444",
+        "genesis_rgb8": [
+          73,
+          73,
+          73
+        ],
+        "genesis_rgb9": [
+          2,
+          2,
+          2
+        ],
+        "index": 2,
+        "pool_index": 35,
+        "pool_selector_address": 244436,
+        "rom_0rgb": "0x0444",
+        "rom_address": "0x050166"
+      },
+      "963": {
+        "arcade_rgb8": [
+          198,
+          198,
+          198
+        ],
+        "arcade_xbgr555": "0x6318",
+        "bank": 60,
+        "clcs_byte_address": 2099078,
+        "genesis_cram": "0x0CCC",
+        "genesis_rgb8": [
+          219,
+          219,
+          219
+        ],
+        "genesis_rgb9": [
+          6,
+          6,
+          6
+        ],
+        "index": 3,
+        "pool_index": 35,
+        "pool_selector_address": 244436,
+        "rom_0rgb": "0x0CCC",
+        "rom_address": "0x050168"
+      },
+      "964": {
+        "arcade_rgb8": [
+          148,
+          148,
+          148
+        ],
+        "arcade_xbgr555": "0x4A52",
+        "bank": 60,
+        "clcs_byte_address": 2099080,
+        "genesis_cram": "0x0888",
+        "genesis_rgb8": [
+          146,
+          146,
+          146
+        ],
+        "genesis_rgb9": [
+          4,
+          4,
+          4
+        ],
+        "index": 4,
+        "pool_index": 35,
+        "pool_selector_address": 244436,
+        "rom_0rgb": "0x0999",
+        "rom_address": "0x05016A"
+      },
+      "965": {
+        "arcade_rgb8": [
+          115,
+          115,
+          115
+        ],
+        "arcade_xbgr555": "0x39CE",
+        "bank": 60,
+        "clcs_byte_address": 2099082,
+        "genesis_cram": "0x0666",
+        "genesis_rgb8": [
+          109,
+          109,
+          109
+        ],
+        "genesis_rgb9": [
+          3,
+          3,
+          3
+        ],
+        "index": 5,
+        "pool_index": 35,
+        "pool_selector_address": 244436,
+        "rom_0rgb": "0x0777",
+        "rom_address": "0x05016C"
+      },
+      "966": {
+        "arcade_rgb8": [
+          82,
+          82,
+          82
+        ],
+        "arcade_xbgr555": "0x294A",
+        "bank": 60,
+        "clcs_byte_address": 2099084,
+        "genesis_cram": "0x0444",
+        "genesis_rgb8": [
+          73,
+          73,
+          73
+        ],
+        "genesis_rgb9": [
+          2,
+          2,
+          2
+        ],
+        "index": 6,
+        "pool_index": 35,
+        "pool_selector_address": 244436,
+        "rom_0rgb": "0x0555",
+        "rom_address": "0x05016E"
+      },
+      "971": {
+        "arcade_rgb8": [
+          99,
+          99,
+          99
+        ],
+        "arcade_xbgr555": "0x318C",
+        "bank": 60,
+        "clcs_byte_address": 2099094,
+        "genesis_cram": "0x0666",
+        "genesis_rgb8": [
+          109,
+          109,
+          109
+        ],
+        "genesis_rgb9": [
+          3,
+          3,
+          3
+        ],
+        "index": 11,
+        "pool_index": 35,
+        "pool_selector_address": 244436,
+        "rom_0rgb": "0x0666",
+        "rom_address": "0x050178"
+      },
+      "978": {
+        "arcade_rgb8": [
+          0,
+          33,
+          33
+        ],
+        "arcade_xbgr555": "0x1080",
+        "bank": 61,
+        "clcs_byte_address": 2099108,
+        "genesis_cram": "0x0220",
+        "genesis_rgb8": [
+          0,
+          36,
+          36
+        ],
+        "genesis_rgb9": [
+          0,
+          1,
+          1
+        ],
+        "index": 2,
+        "pool_index": 38,
+        "pool_selector_address": 244437,
+        "rom_0rgb": "0x0022",
+        "rom_address": "0x0501C6"
+      },
+      "979": {
+        "arcade_rgb8": [
+          0,
+          49,
+          82
+        ],
+        "arcade_xbgr555": "0x28C0",
+        "bank": 61,
+        "clcs_byte_address": 2099110,
+        "genesis_cram": "0x0420",
+        "genesis_rgb8": [
+          0,
+          36,
+          73
+        ],
+        "genesis_rgb9": [
+          0,
+          1,
+          2
+        ],
+        "index": 3,
+        "pool_index": 38,
+        "pool_selector_address": 244437,
+        "rom_0rgb": "0x0035",
+        "rom_address": "0x0501C8"
+      },
+      "980": {
+        "arcade_rgb8": [
+          49,
+          66,
+          82
+        ],
+        "arcade_xbgr555": "0x2906",
+        "bank": 61,
+        "clcs_byte_address": 2099112,
+        "genesis_cram": "0x0442",
+        "genesis_rgb8": [
+          36,
+          73,
+          73
+        ],
+        "genesis_rgb9": [
+          1,
+          2,
+          2
+        ],
+        "index": 4,
+        "pool_index": 38,
+        "pool_selector_address": 244437,
+        "rom_0rgb": "0x0345",
+        "rom_address": "0x0501CA"
+      },
+      "981": {
+        "arcade_rgb8": [
+          66,
+          82,
+          99
+        ],
+        "arcade_xbgr555": "0x3148",
+        "bank": 61,
+        "clcs_byte_address": 2099114,
+        "genesis_cram": "0x0644",
+        "genesis_rgb8": [
+          73,
+          73,
+          109
+        ],
+        "genesis_rgb9": [
+          2,
+          2,
+          3
+        ],
+        "index": 5,
+        "pool_index": 38,
+        "pool_selector_address": 244437,
+        "rom_0rgb": "0x0456",
+        "rom_address": "0x0501CC"
+      },
+      "982": {
+        "arcade_rgb8": [
+          66,
+          99,
+          115
+        ],
+        "arcade_xbgr555": "0x3988",
+        "bank": 61,
+        "clcs_byte_address": 2099116,
+        "genesis_cram": "0x0664",
+        "genesis_rgb8": [
+          73,
+          109,
+          109
+        ],
+        "genesis_rgb9": [
+          2,
+          3,
+          3
+        ],
+        "index": 6,
+        "pool_index": 38,
+        "pool_selector_address": 244437,
+        "rom_0rgb": "0x0467",
+        "rom_address": "0x0501CE"
+      },
+      "987": {
+        "arcade_rgb8": [
+          231,
+          115,
+          99
+        ],
+        "arcade_xbgr555": "0x31DC",
+        "bank": 61,
+        "clcs_byte_address": 2099126,
+        "genesis_cram": "0x066E",
+        "genesis_rgb8": [
+          255,
+          109,
+          109
+        ],
+        "genesis_rgb9": [
+          7,
+          3,
+          3
+        ],
+        "index": 11,
+        "pool_index": 38,
+        "pool_selector_address": 244437,
+        "rom_0rgb": "0x0E76",
+        "rom_address": "0x0501D8"
+      },
+      "1010": {
+        "arcade_rgb8": [
+          0,
+          82,
+          82
+        ],
+        "arcade_xbgr555": "0x2940",
+        "bank": 63,
+        "clcs_byte_address": 2099172,
+        "genesis_cram": "0x0440",
+        "genesis_rgb8": [
+          0,
+          73,
+          73
+        ],
+        "genesis_rgb9": [
+          0,
+          2,
+          2
+        ],
+        "index": 2,
+        "pool_index": 2,
+        "pool_selector_address": 244439,
+        "rom_0rgb": "0x0055",
+        "rom_address": "0x04FD46"
+      },
+      "1011": {
+        "arcade_rgb8": [
+          33,
+          115,
+          115
+        ],
+        "arcade_xbgr555": "0x39C4",
+        "bank": 63,
+        "clcs_byte_address": 2099174,
+        "genesis_cram": "0x0662",
+        "genesis_rgb8": [
+          36,
+          109,
+          109
+        ],
+        "genesis_rgb9": [
+          1,
+          3,
+          3
+        ],
+        "index": 3,
+        "pool_index": 2,
+        "pool_selector_address": 244439,
+        "rom_0rgb": "0x0277",
+        "rom_address": "0x04FD48"
+      },
+      "1012": {
+        "arcade_rgb8": [
+          49,
+          132,
+          132
+        ],
+        "arcade_xbgr555": "0x4206",
+        "bank": 63,
+        "clcs_byte_address": 2099176,
+        "genesis_cram": "0x0882",
+        "genesis_rgb8": [
+          36,
+          146,
+          146
+        ],
+        "genesis_rgb9": [
+          1,
+          4,
+          4
+        ],
+        "index": 4,
+        "pool_index": 2,
+        "pool_selector_address": 244439,
+        "rom_0rgb": "0x0388",
+        "rom_address": "0x04FD4A"
+      },
+      "1013": {
+        "arcade_rgb8": [
+          66,
+          148,
+          165
+        ],
+        "arcade_xbgr555": "0x5248",
+        "bank": 63,
+        "clcs_byte_address": 2099178,
+        "genesis_cram": "0x0A84",
+        "genesis_rgb8": [
+          73,
+          146,
+          182
+        ],
+        "genesis_rgb9": [
+          2,
+          4,
+          5
+        ],
+        "index": 5,
+        "pool_index": 2,
+        "pool_selector_address": 244439,
+        "rom_0rgb": "0x049A",
+        "rom_address": "0x04FD4C"
+      },
+      "1014": {
+        "arcade_rgb8": [
+          82,
+          181,
+          198
+        ],
+        "arcade_xbgr555": "0x62CA",
+        "bank": 63,
+        "clcs_byte_address": 2099180,
+        "genesis_cram": "0x0CA4",
+        "genesis_rgb8": [
+          73,
+          182,
+          219
+        ],
+        "genesis_rgb9": [
+          2,
+          5,
+          6
+        ],
+        "index": 6,
+        "pool_index": 2,
+        "pool_selector_address": 244439,
+        "rom_0rgb": "0x05BC",
+        "rom_address": "0x04FD4E"
+      }
+    }
+  }
+}

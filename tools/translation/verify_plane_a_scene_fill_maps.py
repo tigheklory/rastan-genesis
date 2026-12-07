@@ -127,7 +127,11 @@ def main() -> None:
     expected_size = TABLE_BYTES + len(scene_records) * NATIVE_MAP_BYTES
     if len(actual) != expected_size:
         raise SystemExit(f"FAIL scene-fill map size {len(actual)} != {expected_size}")
-    plane_b_expected_size = TABLE_BYTES + len(scene_records) * PLANE_B_NATIVE_MAP_BYTES
+    checkpoint_b_records = set(report.get("plane_b_checkpoint_seed_records", ()))
+    assert checkpoint_b_records == ({50, 57} if (report.get("authoring_profile") or "").endswith("/Test_3_0.json")
+                                    else set())
+    plane_b_records = set(scene_records) | checkpoint_b_records
+    plane_b_expected_size = TABLE_BYTES + len(plane_b_records) * PLANE_B_NATIVE_MAP_BYTES
     if len(plane_b_actual) != plane_b_expected_size:
         raise SystemExit(
             f"FAIL Plane-B scene-fill map size {len(plane_b_actual)} != {plane_b_expected_size}")
@@ -239,10 +243,6 @@ def main() -> None:
         if record not in scene_records:
             if offset != 0xFFFFFFFF:
                 raise SystemExit(f"FAIL non-fill record {record} has map offset {offset:#x}")
-            plane_b_offset = be32(plane_b_actual, record * 4)
-            if plane_b_offset != 0xFFFFFFFF:
-                raise SystemExit(
-                    f"FAIL non-fill record {record} has Plane-B map offset {plane_b_offset:#x}")
             continue
         if offset < TABLE_BYTES or offset + NATIVE_MAP_BYTES > len(actual):
             raise SystemExit(f"FAIL record {record} map offset {offset:#x}")
@@ -318,12 +318,20 @@ def main() -> None:
                     "does not initialize the complete physical ring")
             origin_projections_checked += 1
 
+
+
+    for record in range(RECORDS):
+        if record not in plane_b_records:
+            if be32(plane_b_actual, record * 4) != 0xFFFFFFFF:
+                raise SystemExit(f"FAIL non-fill record {record} has Plane-B map")
+            continue
         plane_b_offset = be32(plane_b_actual, record * 4)
         if (plane_b_offset < TABLE_BYTES or
                 plane_b_offset + PLANE_B_NATIVE_MAP_BYTES > len(plane_b_actual)):
             raise SystemExit(f"FAIL record {record} Plane-B map offset {plane_b_offset:#x}")
         decoded_record = decoded[record]
-        descriptor_base = decoded_record["descriptor_before"]
+        is_checkpoint = record in checkpoint_b_records
+        descriptor_base = decoded_record["planeB_descriptor_index" if is_checkpoint else "descriptor_before"]
         fixed_layout = report["binary_contract"]["fixed_b_layouts"][
             report["record_to_plane_b_package"][record]]
         round_slots = {
@@ -339,12 +347,14 @@ def main() -> None:
             physical_row = logical_row & 31
             for column in range(64):
                 relative = (64 - column) & 63
-                descriptor_index = descriptor_base + ((64 - relative) >> 4)
+                descriptor_index = descriptor_base + ((column if is_checkpoint else (64 - relative)) >> 4)
                 descriptor = compiler.PLANE_B_DESC_TABLE + descriptor_index * 6
                 attr = be16(maincpu, descriptor)
                 source = be32(maincpu, descriptor + 2) & 0xFFFFFF
                 code = be16(maincpu, source + logical_row * 0x20 + (column & 15) * 2) & 0x3FFF
                 slot = round_slots.get(code, 0)
+                if is_checkpoint and code and not slot:
+                    raise SystemExit(f"FAIL checkpoint {record} missing B code {code:04x}")
                 # PROMT-ID-0118: gameplay Plane B is the semantic owner of Genesis Line 2 in every
                 # round; a real Plane-B tile (nonzero slot) always emits Line 2 regardless of the
                 # arcade attr&3 bits. Blank cells keep their bits. Mirrors the generator (semantic

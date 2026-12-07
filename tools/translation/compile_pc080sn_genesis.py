@@ -65,6 +65,15 @@ AUTHORED_DESC_FIRST = 0x1691C
 AUTHORED_DESC_END = 0x3951C
 AUTHORED_DESC_ENTRY_BYTES = 4
 AUTHORED_VISUAL_RECORD_BYTES = 16 * 4
+R3_CAVE_SCENE = "PAL-R3-S1-PLANEA-OUTDOOR"
+R3_CAVE_GEOGRAPHIES = ("entry-46", "46-47", "47-48", "48-49", "49-50",
+                       "waterfall", "51_52", "52_53_qualified")
+
+
+def remap_tile(raw, index_map):
+    pens = {int(k): v for k, v in index_map.items()}
+    return bytes((pens.get(byte >> 4, byte >> 4) << 4) | pens.get(byte & 15, byte & 15)
+                 for byte in raw)
 
 
 class AuthoredLayerA:
@@ -153,10 +162,107 @@ class AuthoredLayerA:
         self.code_for_blob = {blob: AUTHORED_SYNTHETIC_FIRST + index
                               for index, blob in enumerate(unique)}
         self.synthetic_patterns = {code: blob for blob, code in self.code_for_blob.items()}
+        self.cave_a = {}
+        self.cave_b = {}
+        self.masonry_a = {}
+        self.exterior_l0_a = {}
+        self.cave_logical_ids = set()
+        self.cave_cram = None
+        self.cave_water_cram = b""
+        self.masonry_cram = b""
+        if profile.get("profile_id") == "Test_3_0":
+            self.load_progressive_cave(profile, raw_patterns)
+
+    def load_progressive_cave(self, profile, raw_patterns):
+        sys.path.insert(0, str(ROOT / "tools/graphics_editor"))
+        import profile_resolution as resolver
+
+        ext = profile["progressive"]
+        if profile["schema"] != resolver.SCHEMA_V2 or ext["purpose"] != "production":
+            raise SystemExit("Test 3.0 cave requires the production v2 profile")
+        entry = ext["scenes"][R3_CAVE_SCENE]["geographies"]["entry-46"]["activation"]
+        if entry["status"] != "proved" or entry["match"] != {"record": ROUND3_FIRST_RECORD}:
+            raise SystemExit("Test 3.0 cave initializer requires record 46 activation")
+        self.cave_cram = resolver.resolve(profile, R3_CAVE_SCENE, "entry-46").cram_bytes
+        water_states = ("initializer", *(f"active_{phase}" for phase in range(4)))
+        rows = [resolver.resolve(profile, R3_CAVE_SCENE, "waterfall", state=state).cram_bytes
+                for state in water_states]
+        for state, row in zip(water_states, rows, strict=True):
+            if row[:124] != self.cave_cram[:124]:
+                raise SystemExit(f"cave waterfall {state} changes non-waterfall entries")
+        self.cave_water_cram = b"".join(rows)
+        masonry_states = ("initializer", *(f"active_{phase}" for phase in range(3)))
+        self.masonry_cram = b"".join(
+            resolver.resolve(profile, R3_CAVE_SCENE, "53_54", state=state).cram_bytes
+            for state in masonry_states)
+        for geography in (*R3_CAVE_GEOGRAPHIES, "53_54"):
+            resolved = resolver.resolve(profile, R3_CAVE_SCENE, geography)
+            a_bindings = self.masonry_a if geography == "53_54" else self.cave_a
+            for binding_id in resolved.assignments.values():
+                binding = ext["bindings"][binding_id]
+                family = binding["family"]
+                code, bank, line = (binding[key] for key in ("source_code", "source_bank", "line"))
+                raw = raw_patterns[code * TILE_BYTES:(code + 1) * TILE_BYTES]
+                blob = remap_tile(raw, binding["index_map"])
+                if hashlib.sha256(blob).hexdigest() != binding["payload"]:
+                    raise SystemExit(f"stale Test 3.0 cave payload {binding_id}")
+                if family == "A":
+                    if not code:
+                        continue
+                    value = blob, line, binding_id
+                    previous = a_bindings.setdefault((code, bank), value)
+                    if previous[:2] != value[:2]:
+                        raise SystemExit(f"unstable initial cave encoding for {binding_id}")
+                elif family == "B":
+                    if bank != 10 or line != 2:
+                        raise SystemExit(f"unsupported initial cave B ownership {binding_id}")
+                    if self.cave_b.setdefault(raw, blob) != blob:
+                        raise SystemExit(f"ambiguous initial cave B payload for {binding_id}")
+
+        next_code = AUTHORED_SYNTHETIC_FIRST + len(self.synthetic_patterns)
+        for geography, geography_data in ext["scenes"][R3_CAVE_SCENE]["geographies"].items():
+            for sunset in geography_data["sunset"]:
+                resolved = resolver.resolve(profile, R3_CAVE_SCENE, geography, sunset)
+                if resolved.cram_bytes[:32] != self.cave_cram[:32]:
+                    raise SystemExit(f"exterior geography {geography} changes persistent Line 0")
+                for binding_id in resolved.assignments.values():
+                    binding = ext["bindings"][binding_id]
+                    if binding["family"] != "A" or binding["line"] != 0:
+                        continue
+                    code, bank = binding["source_code"], binding["source_bank"]
+                    raw = raw_patterns[code * TILE_BYTES:(code + 1) * TILE_BYTES]
+                    blob = remap_tile(raw, binding["index_map"])
+                    if hashlib.sha256(blob).hexdigest() != binding["payload"]:
+                        raise SystemExit(f"stale Test 3.0 exterior payload {binding_id}")
+                    value = blob, 0, binding_id
+                    old = self.exterior_l0_a.setdefault((code, bank), value)
+                    if old[:2] != value[:2]:
+                        raise SystemExit(f"exterior Line 0 binding varies with geography: {binding_id}")
+
+        shared_uses = self.cave_a.keys() & self.masonry_a.keys()
+        if any(self.cave_a[key][:2] != self.masonry_a[key][:2] for key in shared_uses):
+            raise SystemExit("masonry changes a retained cave binding")
+        blobs = {value[0] for bindings in (self.cave_a, self.masonry_a, self.exterior_l0_a)
+                 for value in bindings.values()}
+        for blob in sorted(blobs - self.code_for_blob.keys()):
+            if next_code >= BOUNDARY_LUT_WORDS:
+                raise SystemExit("initial cave variants exceed native logical-code band")
+            self.code_for_blob[blob] = next_code
+            self.synthetic_patterns[next_code] = blob
+            self.cave_logical_ids.add(next_code)
+            next_code += 1
 
     def resolve(self, record: int, code: int, attr: int, raw_patterns: bytes):
         key = (code, attr & 0x1FF, (attr >> 14) & 3)
         authored = None
+        if record in BOUNDARY_ROUND3_B_RECORD_GROUPS[0]:
+            authored = self.cave_a.get(key[:2])
+        elif 53 <= record <= 55:
+            authored = self.masonry_a.get(key[:2])
+            if authored is None:
+                raise SystemExit(f"missing masonry binding record {record}, tile {code:04X}, bank {key[1]:03X}")
+        elif 56 <= record < 62:
+            authored = self.exterior_l0_a.get(key[:2])
         for context_index, (_context, records, _uses_path) in enumerate(self.SCENES):
             if record in records:
                 authored = self.by_context[context_index].get(key)
@@ -543,8 +649,30 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     native_pattern_region = bytearray(patterns)
     if authored is not None:
         for code, blob in authored.synthetic_patterns.items():
+            if code in authored.cave_logical_ids:
+                continue
             native_pattern_region[code * TILE_BYTES:(code + 1) * TILE_BYTES] = blob
-    (outdir / "native_pattern_region.bin").write_bytes(native_pattern_region)
+    cave = authored is not None and authored.cave_cram is not None
+    cave_upload_codes = {}
+    if cave:
+        payload_codes = {}
+        for code in range(len(native_pattern_region) // TILE_BYTES):
+            offset = code * TILE_BYTES
+            payload_codes.setdefault(bytes(native_pattern_region[offset:offset + TILE_BYTES]), code)
+
+        def cave_upload_code(blob):
+            if blob not in payload_codes:
+                payload_codes[blob] = len(native_pattern_region) // TILE_BYTES
+                native_pattern_region.extend(blob)
+            return payload_codes[blob]
+
+        cave_upload_codes = {
+            code: cave_upload_code(authored.synthetic_patterns[code])
+            for code in sorted(authored.cave_logical_ids)
+        }
+    (outdir / "r3_cave_cram.bin").write_bytes(
+        authored.cave_cram + authored.cave_water_cram + authored.masonry_cram
+        if cave else bytes(128))
     round_records = [decode_plane_b_progression(mc, first) for first in (0, 23, 46)]
     records = round_records[0] + round_records[1] + round_records[2]
     if [record["segment"] for record in records] != list(range(69)):
@@ -622,6 +750,17 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         b_repr = {}
         for code in b_codes:
             b_repr.setdefault(tile_bytes(code), code)
+        upload_codes = b_repr.copy()
+        if cave and context["records"] == BOUNDARY_ROUND3_B_RECORD_GROUPS[0]:
+            if set(b_blobs) != set(authored.cave_b):
+                raise SystemExit("Test 3.0 cave B payloads do not match the native cave context")
+            for blob in sorted(b_blobs):
+                upload_codes[blob] = cave_upload_code(authored.cave_b[blob])
+        elif cave and context["records"] == (53,):
+            # Keep the authored bytes of each cave background identity used by
+            # the independent Plane B seam. Incoming sunset bytes stay native.
+            for blob in authored.cave_b.keys() & b_repr.keys():
+                upload_codes[blob] = cave_upload_code(authored.cave_b[blob])
         if len(b_blobs) > len(b_slot_seq):
             raise SystemExit(f"Round {context['round']} Plane B context "
                              f"{context['records'][0]}..{context['records'][-1]} needs "
@@ -648,13 +787,14 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             "blobs": b_blobs,
             "slot": b_slot,
             "map": [(code, b_slot[tile_bytes(code)]) for code in b_codes],
-            "uploads": [(b_repr[blob], b_slot[blob]) for blob in b_blobs_ordered],
+            "uploads": [(upload_codes[blob], b_slot[blob]) for blob in b_blobs_ordered],
             "last": max(b_slot.values()),
         })
     if ([len(entry["blobs"]) for entry in round_b] !=
             [854, 460, 847, 854, 464, 841]):
         raise SystemExit("Round-1/2 fixed or Round-3 contextual Plane-B vocabulary contract changed")
     record_to_b_package = [None] * len(records)
+    (outdir / "native_pattern_region.bin").write_bytes(native_pattern_region)
     for entry in round_b:
         for record_index in entry["records"]:
             record_to_b_package[record_index] = entry["package"]
@@ -695,6 +835,47 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     if max(_b_range | _a_range | _sprite_range) >= 2048:
         raise SystemExit("tile index >= 2048")
 
+    source_table_bases = tuple(gen.FG_SRC_BASE + index * gen.FG_SRC_STRIDE
+                               for index in range(gen.FG_SEG_COUNT))
+
+    def record_map(record_index, selector, *, apply_authoring=True):
+        cells = [[0] * 64 for _ in range(64)]
+        attrs = [[0] * 64 for _ in range(64)]
+        lines = [[3] * 64 for _ in range(64)]
+        collisions = [[0] * 64 for _ in range(64)]
+        for source_row in range(64):
+            table_index, descriptor_row = divmod(source_row, 4)
+            table_base = source_table_bases[table_index] + record_index * 0x40
+            for source_column in range(64):
+                descriptor_column, descriptor_subcolumn = divmod(source_column, 4)
+                entry = table_base + descriptor_column * 4
+                attr = u16(entry)
+                descriptor = u16(entry + 2)
+                if descriptor:
+                    destination_row = source_row
+                    destination_column = source_column
+                    if selector == 1:
+                        destination_row = ((15 - descriptor_column) * 4 +
+                                           descriptor_row)
+                        destination_column = (table_index * 4 +
+                                              descriptor_subcolumn)
+                    source_code = (u16(descriptor + descriptor_row * 8 + descriptor_subcolumn * 2)
+                                   & 0x3FFF)
+                    collision_marker = u16(descriptor + 0x20)
+                    collision = (u16(descriptor + 0x22) if collision_marker == 0x00FF else
+                                 u16(descriptor + 0x20 +
+                                     (descriptor_row * 4 + descriptor_subcolumn) * 2))
+                    logical_code = source_code
+                    line = 3
+                    if authored is not None and apply_authoring and source_code:
+                        logical_code, _blob, line, _usage = authored.resolve(
+                            record_index, source_code, attr, patterns)
+                    cells[destination_row][destination_column] = logical_code
+                    attrs[destination_row][destination_column] = attr
+                    lines[destination_row][destination_column] = line
+                    collisions[destination_row][destination_column] = collision
+        return cells, attrs, lines, collisions
+
     record_code_blob = []
     record_pattern_sets = []
     for record in records:
@@ -704,6 +885,16 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             codes = sorted(set(codes) | phase3_animation_codes(mc))
         code_blob = {code: tile_bytes(code) for code in codes}
         if authored is not None:
+            if cave and 46 <= record["segment"] < 62:
+                record_index = record["segment"]
+                selector = decode_record_selector(mc, record_index)
+                original, _, _, _ = record_map(record_index, selector, apply_authoring=False)
+                converted, _, _, _ = record_map(record_index, selector)
+                selected = {code for row in converted for code in row} - {0}
+                original_codes = {code for row in original for code in row}
+                selected |= set(codes) - original_codes
+                selected |= set(PLANE_A_SURFACE_MARK_CODES)
+                code_blob = {code: tile_bytes(code) for code in sorted(selected)}
             for (source_code, _bank, _flip), (blob, _line, _usage) in \
                     authored.by_record.get(record["segment"], {}).items():
                 if source_code not in authored.raw_required_by_record.get(record["segment"], set()):
@@ -740,9 +931,11 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
                         minimum_partitions_for(23, 46),
                         minimum_partitions_for(46, 69)]
     minimum_epoch_count, minimum_segmentations = minimum_by_round[0]
-    epoch_record_groups = (BOUNDARY_ROUND1_EPOCH_RECORDS +
-                           BOUNDARY_ROUND2_EPOCH_RECORDS +
-                           BOUNDARY_ROUND3_EPOCH_RECORDS)
+    r3_epochs = BOUNDARY_ROUND3_EPOCH_RECORDS
+    if cave:
+        r3_epochs = (BOUNDARY_ROUND3_B_RECORD_GROUPS[0], (53,), (54, 55),
+                     (56, 57, 58), r3_epochs[1])
+    epoch_record_groups = BOUNDARY_ROUND1_EPOCH_RECORDS + BOUNDARY_ROUND2_EPOCH_RECORDS + r3_epochs
     # Build 0342: the requested segmentation must be a VALID contiguous complete-residency partition at the
     # 676 capacity (every epoch union <= cap, boundaries preserved for the two streamed transitions). It is
     # intentionally NOT the global minimum (4): keeping records 0-2|3 separate preserves both proven streamed
@@ -774,6 +967,17 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
                         f"logical code 0x{code:04X} changes physical identity inside epoch "
                         f"{epoch_index}")
             record_to_epoch[record_index] = epoch_index
+        if cave:
+            # At the 52→53 seam, keep both outgoing cave backing records.
+            # The source-qualified full-ring opacity boundary occurs before
+            # record 54 starts, so the 54/55 package only retains record 53.
+            retained_records = {53: (51, 52), 54: (53,), 56: (54, 55), 59: (57, 58)}
+            for record_index in retained_records.get(epoch_records[0], ()):
+                for code, blob in record_code_blob[record_index].items():
+                    if code_blob.setdefault(code, blob) != blob:
+                        raise SystemExit(f"retained record {record_index} changes tile {code:04X}")
+        if len(set(code_blob.values())) > a_slot_count:
+            raise SystemExit(f"epoch {epoch_records} with its retained vocabulary exceeds Plane-A capacity")
         epoch_code_blob.append(code_blob)
         epoch_pattern_sets.append(set(code_blob.values()))
     if any(epoch is None for epoch in record_to_epoch):
@@ -792,47 +996,6 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
 
     # Reconstruct the original 64x64 record maps directly from the same source tables consumed by
     # the native selector-0 producer. This is an offline lifetime model, not a runtime map scan.
-    source_table_bases = tuple(gen.FG_SRC_BASE + index * gen.FG_SRC_STRIDE
-                               for index in range(gen.FG_SEG_COUNT))
-
-    def record_map(record_index, selector):
-        cells = [[0] * 64 for _ in range(64)]
-        attrs = [[0] * 64 for _ in range(64)]
-        lines = [[3] * 64 for _ in range(64)]
-        collisions = [[0] * 64 for _ in range(64)]
-        for source_row in range(64):
-            table_index, descriptor_row = divmod(source_row, 4)
-            table_base = source_table_bases[table_index] + record_index * 0x40
-            for source_column in range(64):
-                descriptor_column, descriptor_subcolumn = divmod(source_column, 4)
-                entry = table_base + descriptor_column * 4
-                attr = u16(entry)
-                descriptor = u16(entry + 2)
-                if descriptor:
-                    destination_row = source_row
-                    destination_column = source_column
-                    if selector == 1:
-                        destination_row = ((15 - descriptor_column) * 4 +
-                                           descriptor_row)
-                        destination_column = (table_index * 4 +
-                                              descriptor_subcolumn)
-                    source_code = (u16(descriptor + descriptor_row * 8 + descriptor_subcolumn * 2)
-                                   & 0x3FFF)
-                    collision_marker = u16(descriptor + 0x20)
-                    collision = (u16(descriptor + 0x22) if collision_marker == 0x00FF else
-                                 u16(descriptor + 0x20 +
-                                     (descriptor_row * 4 + descriptor_subcolumn) * 2))
-                    logical_code = source_code
-                    line = 3
-                    if authored is not None and source_code:
-                        logical_code, _blob, line, _usage = authored.resolve(
-                            record_index, source_code, attr, patterns)
-                    cells[destination_row][destination_column] = logical_code
-                    attrs[destination_row][destination_column] = attr
-                    lines[destination_row][destination_column] = line
-                    collisions[destination_row][destination_column] = collision
-        return cells, attrs, lines, collisions
-
     decoded_record_maps = [record_map(index, decode_record_selector(mc, index))
                            for index in range(len(records))]
     record_maps = [entry[0] for entry in decoded_record_maps]
@@ -985,7 +1148,8 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         for code, blob in code_blob.items():
             if blob in assigned:
                 repr_code.setdefault(blob, code)
-        uploads = [(repr_code[blob], assigned[blob]) for blob in a_only]
+        uploads = [(cave_upload_codes.get(repr_code[blob], repr_code[blob]), assigned[blob])
+                   for blob in a_only]
         packages[package_index] = spec | {
             "package": package_index,
             "map": mapping, "uploads": uploads, "assigned": assigned,
@@ -1629,7 +1793,11 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     plane_b_scene_fill_table = bytearray(b"\xff\xff\xff\xff" * len(records))
     plane_b_scene_fill_data = bytearray()
     plane_b_scene_fill_offsets = {}
-    for record_index in scene_fill_records:
+    # Section requests 50/51 and 57..61 reconstruct the original four B
+    # descriptors at these seeds. The active B package already covers them.
+    # Seed 52 needs a separate streaming-context handoff and is excluded.
+    checkpoint_b_records = {50, 57} if cave else set()
+    for record_index in sorted(set(scene_fill_records) | checkpoint_b_records):
         record = records[record_index]
         offset = len(plane_b_scene_fill_table) + len(plane_b_scene_fill_data)
         plane_b_scene_fill_offsets[record_index] = offset
@@ -1637,7 +1805,8 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         camera_record = record_index + 1
         scroll_y = u16(0x50850 + camera_record * 12 + 2)
         visible_top = ((-scroll_y + 8) & 0x1FF) >> 3
-        descriptor_base = record["descriptor_before"]
+        is_checkpoint = record_index in checkpoint_b_records
+        descriptor_base = record["planeB_descriptor_index" if is_checkpoint else "descriptor_before"]
         # After the four-descriptor scene fill, the retained walker points one
         # descriptor beyond the filled span and subcolumn is zero: AR=4*16.
         absolute_right = 64
@@ -1649,13 +1818,19 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             for column in range(64):
                 relative = (absolute_right - column) & 63
                 absolute_column = absolute_right - relative
-                descriptor_index = descriptor_base + (absolute_column >> 4)
+                # Fresh checkpoint seed owns columns 0..63. The walker
+                # points at the next descriptor, which has published nothing.
+                descriptor_index = descriptor_base + ((column if is_checkpoint else absolute_column) >> 4)
                 descriptor = PLANE_B_DESC_TABLE + descriptor_index * PLANE_B_DESC_STRIDE
                 attr = u16(descriptor)
                 source = u24(descriptor + 2)
                 source_code = u16(source + logical_row * 0x20 + (column & 15) * 2) & 0x3FFF
                 blob = tile_bytes(source_code)
                 slot = b_slots.get(blob, 0)
+                if is_checkpoint and source_code and not slot:
+                    raise SystemExit(
+                        f"checkpoint {record_index} has no B slot for descriptor {descriptor_index}, "
+                        f"tile {source_code:04X}")
                 # PROMT-ID-0118: gameplay Plane B is the semantic owner of Genesis CRAM Line 2 in
                 # EVERY round. A real Plane-B tile (nonzero slot) therefore always emits Line 2,
                 # regardless of the arcade PC080SN palette-select bits (R1 tiles carry attr&3==2,
@@ -1909,6 +2084,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         f".equ FG_BOUNDARY_FIXED_B_TOTAL_BYTES, {fixed_b_layouts[0]['end'] - fixed_b_layouts[0]['offset']}\n"
         f".equ FG_BOUNDARY_BINARY_LEN, {len(binary)}\n"
         f".equ FG_BOUNDARY_FIXED_B_SLOT_LAST, {max(entry['last'] for entry in round_b)}\n"
+        f".equ FG_PROGRESSIVE_CAVE_CRAM, {int(cave)}\n"
         f".equ FG_BOUNDARY_SPRITE_TILE_BASE, {SPRITE_TILE_BASE}\n"
         f".equ FG_BOUNDARY_SPRITE_CELLS, {sprite_cells}\n"
         f".equ FG_BOUNDARY_RESEED_MASK_LO, 0x{reseed_masks[0]:08X}\n"
@@ -1930,6 +2106,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         "scene_fill_offsets": scene_fill_offsets,
         "scene_fill_map_bytes": len(scene_fill_binary),
         "plane_b_scene_fill_offsets": plane_b_scene_fill_offsets,
+        "plane_b_checkpoint_seed_records": sorted(checkpoint_b_records),
         "plane_b_scene_fill_map_bytes": len(plane_b_scene_fill_binary),
         "pan_row_records": pan_row_records,
         "pan_row_offsets": pan_row_offsets,

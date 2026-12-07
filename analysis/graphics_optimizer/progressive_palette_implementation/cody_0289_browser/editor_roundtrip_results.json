@@ -1,0 +1,175 @@
+{
+ "disposable_policy_dir": "temporary directory (deleted)",
+ "fixture_sha256": "a4106ee1162c8ec8542b863f1957ca5521d651b41b00ebe172deab48729b6fa9",
+ "passed": 25,
+ "platform": "programmatic HTTP against the live Palette Composer server (no browser)",
+ "promt": "PROMT-ID-0287",
+ "results": [
+  {
+   "check": "Test and Test 2.0 load normally (legacy path)",
+   "detail": "",
+   "n": 1,
+   "pass": true
+  },
+  {
+   "check": "Test/Test 2.0 stored bytes unchanged (disposable + canonical)",
+   "detail": {
+    "Test": "ab13104780289fc1f7455a4f2ab94502ef3d6ba6757fe4d147d71e97ad7ec98e",
+    "Test_2_0": "4339688ebe07bc121d5108d464f57b320a6628f4c36cdd71a95cfe5ea8c964cf"
+   },
+   "n": 2,
+   "pass": true
+  },
+  {
+   "check": "explicitly selected missing profile -> 404, no default substitution",
+   "detail": "",
+   "n": 2.1,
+   "pass": true
+  },
+  {
+   "check": "reference v2 profile loads through the v2 path (stored root preserved, no decoration overwrite)",
+   "detail": "",
+   "n": 3,
+   "pass": true
+  },
+  {
+   "check": "geography selection resolves the fixture's effective colours",
+   "detail": "",
+   "n": 4,
+   "pass": true
+  },
+  {
+   "check": "animation-state and sunset-row selection change the preview state (separate selectors)",
+   "detail": "",
+   "n": 5,
+   "pass": true
+  },
+  {
+   "check": "tile previews follow the selected owner state; sprite previews render through bindings",
+   "detail": "binding A/02DE/01B/L3/d5734cedff40, usage entry:effect.family1.attack_child",
+   "n": 6,
+   "pass": true
+  },
+  {
+   "check": "v2 branch = complete deep copy with parent identity/fingerprint",
+   "detail": {
+    "ok": true,
+    "parent": "Test_3_0",
+    "parent_sha256": "a4106ee1162c8ec8542b863f1957ca5521d651b41b00ebe172deab48729b6fa9",
+    "profile_id": "disposable_r3_edit",
+    "sha256": "132460758ee376e185a264bc7b34042a93495d64dd259ec289bb517753d618ea"
+   },
+   "n": 6.1,
+   "pass": true
+  },
+  {
+   "check": "a reference-purpose profile cannot be branched into the production ID",
+   "detail": "",
+   "n": 6.2,
+   "pass": true
+  },
+  {
+   "check": "shared-colour edit propagates to every subscriber",
+   "detail": "200 15 subscribers",
+   "n": 7,
+   "pass": true
+  },
+  {
+   "check": "local geography edit leaves unrelated configurations unchanged",
+   "detail": "200",
+   "n": 8,
+   "pass": true
+  },
+  {
+   "check": "eligible manual L0 donor edit propagates to linked R3 scopes",
+   "detail": "200",
+   "n": 9,
+   "pass": true
+  },
+  {
+   "check": "sprite preview of an L0:4 consumer re-renders through the edited effective L0",
+   "detail": "entry:effect.player_fire_shots",
+   "n": 9.1,
+   "pass": true
+  },
+  {
+   "check": "automatic protected L0 change rejected server-side (edit 422, save 403, auto endpoint 409)",
+   "detail": "422 403 409",
+   "n": 10,
+   "pass": true
+  },
+  {
+   "check": "shared-colour identifier survives save and reload",
+   "detail": "",
+   "n": 11,
+   "pass": true
+  },
+  {
+   "check": "progressive ownership/event metadata survive save and reload; no GET decoration stored",
+   "detail": "",
+   "n": 12,
+   "pass": true
+  },
+  {
+   "check": "stale revision save and stale edit rejected (409); stored profile intact",
+   "detail": "409 409",
+   "n": 13,
+   "pass": true
+  },
+  {
+   "check": "invalid save (dangling binding) rejected without damaging the previous profile",
+   "detail": "",
+   "n": 13.1,
+   "pass": true
+  },
+  {
+   "check": "manual mapping edit regenerates the offline indexed payload (new content identity)",
+   "detail": "A/0112/006/L2/b145630c15e7 -> A/0112/006/L2/4f6589530dcd",
+   "n": 14,
+   "pass": true
+  },
+  {
+   "check": "repeated exports are byte-deterministic (and equal Cody's reference_export.json)",
+   "detail": "",
+   "n": 15,
+   "pass": true
+  },
+  {
+   "check": "production export rejects the fixture (contract path, disposable copy, absent production file)",
+   "detail": [
+    true,
+    true,
+    true
+   ],
+   "n": 16,
+   "pass": true
+  },
+  {
+   "check": "invalid/missing production decisions fail rather than falling back (Production test class)",
+   "detail": ".Production.test_unknown_normative_field_rejected) ... ok\ntest_unknown_version_rejected (__main__.Production.test_unknown_version_rejected) ... ok\ntest_wrong_id_rejected (__main__.Production.test_wrong_id_rejected) ... ok\ntest_wrong_path_rejected (__main__.Production.test_wrong_path_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 2.199s\n\nOK\n",
+   "n": 17,
+   "pass": true
+  },
+  {
+   "check": "legacy profile save path still works (disposable copy)",
+   "detail": "",
+   "n": 18,
+   "pass": true
+  },
+  {
+   "check": "profile file names limited to profile IDs",
+   "detail": "",
+   "n": 19,
+   "pass": true
+  },
+  {
+   "check": "unsupported profile version opens read-only and cannot be saved",
+   "detail": "200 403",
+   "n": 20,
+   "pass": true
+  }
+ ],
+ "status": "PASS",
+ "tool": "verify_progressive_editor_roundtrip.py",
+ "total": 25
+}

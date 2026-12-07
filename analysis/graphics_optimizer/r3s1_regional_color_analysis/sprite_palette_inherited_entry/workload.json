@@ -1,0 +1,1403 @@
+{
+  "audit_entity_file_sha256": {
+    "effect.family1.attack_child": "7d2671ce86c22f84d9a4ad4b30752bbcbc37cc5f7e16e2fbeda4f349f809ac76",
+    "effect.field_attack_contact": "8e0f4888c72802b20d0c8b8b29011db23c72f37077c9bd57ae517bec26556780",
+    "effect.ordinary_death": "444e47652bca60360302f0a62b68bfd39db3f67d6ccc5f06b24372aa794200cd",
+    "effect.player_fire_shots": "1ef564de02b48d9036abe87a5d87f45784f3e21674687dae88567c267d600f71",
+    "effect.player_hit_aux": "d05573cde6b3f2b68a0440e98cf6eb5a44cc53668f6f0a59dcf68d9ee5285daf",
+    "enemy.field.family0": "99da32a777466a10819357100d75935f0e733b56ce660d783d6c4ee7d9317fe3",
+    "enemy.field.family1": "165cf559994358ca2cb38ec532090c351fe49bad84b8b789f82ba39442ff1425",
+    "player.rastan": "929f2d3530b88b1d6325e5c83d08b3719219529235cd06540620c7fb2a2f4cce",
+    "reward.kind11": "c0f33267d215da2676e4fd56f8bd780ec6f75504ef9dc89b48b83e9ef5b1836b",
+    "weapon.axe": "99a362dc7a12aa38a08d907f3e5bb836a4e9bb90ac0e9635fd2682bb5693bff4",
+    "weapon.fire_sword": "034eb44443e53ac5d4ac6e4feb9a801e91d67f520c5252dfac73ac4a277f630b",
+    "weapon.hammer": "fee753a144ddf78a6bd8c3ae00ecde779af067e95decb3b545c741ed08a7cde0",
+    "weapon.sword": "d45a38e86198a958530209addcfc6295b3c137ed115d4bee0db4c48bd2fa9121"
+  },
+  "conditional": {
+    "Splat": "The eligible family files already carry their own live bank-qualified Splat. The global bank-$30 generic burst is not placed by the scheduled parents in this scope.",
+    "equipment": "Default sword on fresh initialization. Natural round reentry type 2 takes $050234->$0504F2 and keeps prior selector/timer. Carry alternatives are mutually exclusive; no pickup grant in this aperture.",
+    "field_attack_effects": {
+      "effect.family1.attack_child": {
+        "carryover_parent_candidates": [],
+        "choose_one_state_per_auxiliary_slot": {
+          "destroyed": [
+            [
+              833,
+              836,
+              838,
+              841,
+              846
+            ],
+            [
+              833,
+              841,
+              846
+            ]
+          ],
+          "live": [
+            [
+              833,
+              836,
+              838,
+              841,
+              846
+            ],
+            [
+              833,
+              841,
+              846
+            ]
+          ]
+        },
+        "current_parent_candidates": [
+          "enemy.field.family1"
+        ]
+      },
+      "effect.field_attack_contact": {
+        "carryover_parent_candidates": [],
+        "choose_one_state_per_auxiliary_slot": {
+          "impact": [
+            [
+              770,
+              771,
+              772
+            ]
+          ]
+        },
+        "current_parent_candidates": [
+          "enemy.field.family0"
+        ]
+      }
+    },
+    "ordinary_death_and_hit": "Only on the corresponding live field/player state. No parked constructor alternative.",
+    "reward": "Kind 11 is a scheduled Chimera slot replacement on death; no extra surviving enemy in the same slot."
+  },
+  "eligible": {
+    "effect.family1.attack_child": {
+      "evidence": "field attack auxiliary pool",
+      "frames": 9,
+      "name": "Chimera projectile / retirement",
+      "piece_count_by_frame": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_palette_entries": [
+        833,
+        836,
+        838,
+        841,
+        846
+      ]
+    },
+    "effect.field_attack_contact": {
+      "evidence": "field attack auxiliary pool",
+      "frames": 3,
+      "name": "Lizardman attack contact",
+      "piece_count_by_frame": [
+        1,
+        1,
+        1
+      ],
+      "source_palette_entries": [
+        770,
+        771,
+        772
+      ]
+    },
+    "effect.ordinary_death": {
+      "evidence": "$040CE4/$040D20 clears override",
+      "frames": 8,
+      "name": "Ordinary enemy death",
+      "piece_count_by_frame": [
+        4,
+        4,
+        9,
+        9,
+        8,
+        9,
+        4,
+        1
+      ],
+      "source_palette_entries": [
+        770,
+        771,
+        772,
+        773,
+        774,
+        775
+      ]
+    },
+    "effect.player_fire_shots": {
+      "evidence": "$051DAE/$05164A/$05474E",
+      "frames": 3,
+      "name": "Carried Fire Sword projectile",
+      "piece_count_by_frame": [
+        1,
+        1,
+        1
+      ],
+      "source_palette_entries": [
+        771,
+        772,
+        773,
+        774,
+        775
+      ]
+    },
+    "effect.player_hit_aux": {
+      "evidence": "$05506C/$051A74/$0547C0",
+      "frames": 8,
+      "name": "Player hit effect",
+      "piece_count_by_frame": [
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "source_palette_entries": [
+        818,
+        819,
+        820
+      ]
+    },
+    "enemy.field.family0": {
+      "evidence": "$04A104 \u2192 $04A086 \u2192 $04544E/$045684",
+      "frames": 13,
+      "name": "Lizardman",
+      "piece_count_by_frame": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        10,
+        8,
+        8,
+        10,
+        6,
+        8,
+        9,
+        10
+      ],
+      "source_palette_entries": [
+        865,
+        866,
+        867,
+        868,
+        869,
+        870,
+        871,
+        872,
+        873,
+        874,
+        875,
+        876
+      ]
+    },
+    "enemy.field.family1": {
+      "evidence": "$04A104 \u2192 $04A086 \u2192 $04544E/$045684",
+      "frames": 18,
+      "name": "Chimera",
+      "piece_count_by_frame": [
+        9,
+        10,
+        10,
+        9,
+        9,
+        9,
+        10,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        6,
+        8,
+        9,
+        10
+      ],
+      "source_palette_entries": [
+        833,
+        834,
+        835,
+        836,
+        837,
+        838,
+        839,
+        840,
+        841,
+        842,
+        843,
+        844,
+        845,
+        846
+      ]
+    },
+    "player.rastan": {
+      "evidence": "H24 body-pairing tables",
+      "frames": 60,
+      "name": "Rastan",
+      "piece_count_by_frame": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        8,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        4,
+        8,
+        8,
+        6,
+        6,
+        4,
+        4,
+        2,
+        8,
+        6,
+        6,
+        6,
+        4,
+        4,
+        2,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        4
+      ],
+      "source_palette_entries": [
+        817,
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830,
+        831
+      ]
+    },
+    "reward.kind11": {
+      "evidence": "scheduled death-to-reward transformation",
+      "frames": 1,
+      "name": "Kind-11 Chimera reward",
+      "piece_count_by_frame": [
+        1
+      ],
+      "source_palette_entries": [
+        772,
+        773,
+        775,
+        776,
+        777
+      ]
+    },
+    "weapon.axe": {
+      "evidence": "H24 weapon source tables",
+      "frames": 42,
+      "name": "Axe \u00b7 carried equipment",
+      "piece_count_by_frame": [
+        2,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "source_palette_entries": [
+        817,
+        818,
+        822,
+        823,
+        826,
+        827,
+        828,
+        829,
+        831
+      ]
+    },
+    "weapon.fire_sword": {
+      "evidence": "H24 weapon source tables",
+      "frames": 105,
+      "name": "Fire Sword \u00b7 carried equipment",
+      "piece_count_by_frame": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "source_palette_entries": [
+        818,
+        822,
+        824,
+        825,
+        828,
+        829,
+        831
+      ]
+    },
+    "weapon.hammer": {
+      "evidence": "H24 weapon source tables",
+      "frames": 42,
+      "name": "Hammer \u00b7 carried equipment",
+      "piece_count_by_frame": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "source_palette_entries": [
+        817,
+        818,
+        822,
+        828,
+        829,
+        831
+      ]
+    },
+    "weapon.sword": {
+      "evidence": "H24 weapon source tables",
+      "frames": 42,
+      "name": "Sword",
+      "piece_count_by_frame": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "source_palette_entries": [
+        817,
+        818,
+        822,
+        828,
+        829
+      ]
+    }
+  },
+  "excluded": {
+    "bat_group_and_pickup": "first source gate at live cursor 48",
+    "parked_and_retired": "use the saved live-selector domain and owner lifetime; no parked templates or stale entries",
+    "scripted_hazards": "no scoped source marker, actor lifetime or eligible arm route",
+    "type13": "$04AE28 requires group 15 at live 47, A publication 60, beyond first midpoint 47"
+  },
+  "field_lifecycle_alternatives": [
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "attack": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "environmental_burst": [
+          [
+            866,
+            867,
+            873
+          ]
+        ],
+        "ground": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ]
+      },
+      "entity": "enemy.field.family0",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 0
+    },
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "attack": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "environmental_burst": [
+          [
+            866,
+            867,
+            873
+          ]
+        ],
+        "ground": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ]
+      },
+      "entity": "enemy.field.family0",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 1
+    },
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "attack": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "environmental_burst": [
+          [
+            834,
+            835,
+            841
+          ]
+        ],
+        "ground": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "initial": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ],
+        "reward": [
+          [
+            772,
+            773,
+            775,
+            776,
+            777
+          ]
+        ]
+      },
+      "entity": "enemy.field.family1",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 2
+    },
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "attack": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "environmental_burst": [
+          [
+            866,
+            867,
+            873
+          ]
+        ],
+        "ground": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ]
+      },
+      "entity": "enemy.field.family0",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 3
+    },
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "attack": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "environmental_burst": [
+          [
+            834,
+            835,
+            841
+          ]
+        ],
+        "ground": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "initial": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ]
+      },
+      "entity": "enemy.field.family1",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 4
+    }
+  ],
+  "field_schedule": [
+    {
+      "animation": 23,
+      "base": 75,
+      "class": 1,
+      "compositor": 0,
+      "family": 0,
+      "marker_word": 224,
+      "nibble": 6,
+      "reward": 0,
+      "schedule_address": 304244,
+      "slot": 0,
+      "template": 283906,
+      "timer": 48,
+      "timer_option_bit": 0,
+      "variant": 0
+    },
+    {
+      "animation": 23,
+      "base": 75,
+      "class": 1,
+      "compositor": 0,
+      "family": 0,
+      "marker_word": 192,
+      "nibble": 6,
+      "reward": 0,
+      "schedule_address": 304252,
+      "slot": 1,
+      "template": 283906,
+      "timer": 80,
+      "timer_option_bit": 0,
+      "variant": 0
+    },
+    {
+      "animation": 35,
+      "base": 208,
+      "class": 1,
+      "compositor": 0,
+      "family": 1,
+      "marker_word": 224,
+      "nibble": 4,
+      "reward": 11,
+      "schedule_address": 304260,
+      "slot": 2,
+      "template": 283914,
+      "timer": 128,
+      "timer_option_bit": 1,
+      "variant": 0
+    },
+    {
+      "animation": 23,
+      "base": 75,
+      "class": 1,
+      "compositor": 0,
+      "family": 0,
+      "marker_word": 256,
+      "nibble": 6,
+      "reward": 0,
+      "schedule_address": 304268,
+      "slot": 3,
+      "template": 283906,
+      "timer": 192,
+      "timer_option_bit": 0,
+      "variant": 0
+    },
+    {
+      "animation": 35,
+      "base": 208,
+      "class": 0,
+      "compositor": 0,
+      "family": 1,
+      "marker_word": 224,
+      "nibble": 4,
+      "reward": 0,
+      "schedule_address": 304276,
+      "slot": 4,
+      "template": 283914,
+      "timer": 256,
+      "timer_option_bit": 1,
+      "variant": 0
+    }
+  ],
+  "midpoint_47_source_center_x": 768,
+  "natural_seed": 46,
+  "range": "entry through first midpoint-47 arrival; returning from later progression is outside scope",
+  "unit_step_first_arrival": {
+    "A_publication": 55,
+    "A_x": 592,
+    "B_publication": 28,
+    "live_cursor": 47
+  }
+}

@@ -25,6 +25,7 @@
  * ============================================================================ */
 
     .include "pc090oj_config.inc"
+    .include "../../build/pc080sn_boundary/boundary_constants.inc"
 
     .equ VDP_CTRL_PORT,        0x00C00004
     .equ VDP_CTRL,             0x00C00004
@@ -45,8 +46,12 @@
 
     .extern staged_palette_words
     .extern palette_pending
+    .extern r3_cave_water_valuation
+    .extern r3_masonry_fire_valuation
     .extern native_hud_mode
     .extern genesistan_frontend_base_palette
+    .extern fg_boundary_active_record
+    .extern genesistan_current_scene_id
 
     .global dma_publish_frame
     .extern genesistan_presentation_publish_complete
@@ -254,6 +259,53 @@ vdp_commit_palette:
     move.w  #0x9340, (%a1)              /* reg 0x13: DMA length low  = 64 words */
     move.w  #0x9400, (%a1)              /* reg 0x14: DMA length high = 0 */
     move.l  #staged_palette_words, %d3
+.if FG_PROGRESSIVE_CAVE_CRAM
+    /* The installed cave package and this resolved row acquire presentation
+     * together. Retained arcade writes still update their usual staging. */
+    cmpi.b  #1, genesistan_current_scene_id
+    bne.w   .Lpal_source_ready
+    cmpi.b  #1, native_hud_mode
+    beq.w   .Lpal_source_ready
+    cmpi.w  #46, 0x00ff1242
+    blo.w   .Lpal_source_ready
+    cmpi.w  #62, 0x00ff1242
+    bhs.w   .Lpal_source_ready
+    cmpi.w  #46, fg_boundary_active_record
+    blo.w   .Lpal_source_ready
+    cmpi.w  #56, fg_boundary_active_record
+    bhs.s   .Lpal_keep_sprite_lines
+    cmpi.w  #54, fg_boundary_active_record
+    bhs.s   .Lpal_masonry
+    move.l  #r3_cave_palette_row, %d3
+    cmpi.w  #51, fg_boundary_active_record
+    blo.w   .Lpal_source_ready
+    /* Row 0 is cave, row 1 is waterfall initializer, rows 2–5 are its phases. */
+    moveq   #0, %d1
+    move.b  r3_cave_water_valuation, %d1
+    addq.w  #1, %d1
+    bra.s   .Lpal_progressive_row
+.Lpal_masonry:
+    move.l  #r3_cave_palette_row, %d3
+    moveq   #0, %d1
+    move.b  r3_masonry_fire_valuation, %d1
+    addq.w  #6, %d1
+.Lpal_progressive_row:
+    lsl.w   #7, %d1
+    add.l   %d1, %d3
+    bra.w   .Lpal_source_ready
+.Lpal_keep_sprite_lines:
+    /* Later terrain still uses its legacy L2/L3 staging. The same profile
+     * supplies L0/L1 for the whole subround's gameplay sprite ownership. */
+    move.l  %a0, -(%sp)
+    lea     r3_cave_palette_row, %a0
+    lea     staged_palette_words, %a1
+    .rept 16
+    move.l  (%a0)+, (%a1)+
+    .endr
+    movea.l (%sp)+, %a0
+    movea.l #VDP_CTRL, %a1
+.Lpal_source_ready:
+.endif
     lsr.l   #1, %d3                     /* DMA source = word address */
     move.w  %d3, %d1
     andi.w  #0x00FF, %d1
@@ -303,3 +355,9 @@ vdp_commit_palette:
     clr.b   palette_pending
 .Lpal_none:
     rts
+
+.if FG_PROGRESSIVE_CAVE_CRAM
+    .balign 128
+r3_cave_palette_row:
+    .incbin "../../build/pc080sn_boundary/r3_cave_cram.bin"
+.endif

@@ -10,6 +10,7 @@ local stage = tonumber(os.getenv("EXPECT_STAGE") or "46")
 local limit = tonumber(os.getenv("MAX_FRAMES") or "1250")
 local route = os.getenv("ROUTE") or "jump"
 local scroll_lock = route == "scroll_lock"
+local reversal_frontier = tonumber(os.getenv("REVERSAL_FRONTIER") or "")
 local natural = os.getenv("VIA_R2_BOSS") == "1"
 local jump_period = tonumber(os.getenv("JUMP_PERIOD") or "76")
 local jump_delay = tonumber(os.getenv("JUMP_DELAY") or "0")
@@ -117,14 +118,14 @@ emu.register_frame_done(function()
         local frontier = (rec - stage - 1)*64 + word(0x10cc)*4 + word(0x10ca)
         local threshold = word(0x10b8)
         if threshold >= 0x8000 then threshold = threshold - 0x10000 end
-        if frontier >= 398 then
+        if frontier >= (reversal_frontier or 398) then
             left, right = threshold >= 160, threshold < 160
-            jumping = right and frame % 35 < 7
+            jumping = not reversal_frontier and right and frame % 35 < 7
         else
             jumping = moving and (t-35-jump_delay) % jump_period < 7
         end
         scroll:write(table.concat({
-            frame, rec, player_x, word(0x10c0), mode, word(0x10ae), word(0x10b0), word(0x10ec),
+            frame, rec, word(0x10be), word(0x10c0), mode, word(0x10ae), word(0x10b0), word(0x10ec),
             threshold, word(0x020c), word(0x10d0), word(0x10d8), word(0x10b2), word(0x10f2),
             mem:read_u32(base + 0x10fc), word(0x10f6), word(0x013a),
             left and "left" or right and "right" or "neutral",

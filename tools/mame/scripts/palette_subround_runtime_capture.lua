@@ -30,6 +30,29 @@ if capture_frame then
     m.debugger:command("go")
   end
 end
+-- A controlled section request exercises the original checkpoint lookup/fill.
+-- The diagnostic changes the requested section only. The game selects the seed.
+local section=tonumber(os.getenv("CHECKPOINT_SECTION") or "")
+if section then
+  local init=tonumber(assert(os.getenv("CHECKPOINT_INIT_ADDR")))
+  local debug=m.devices[":maincpu"].debug
+  debug:bpset(init,string.format("w@ff1242==%X",expect),
+    string.format('printf "CHECKPOINT requested=%04X\\n"; do w@ff1242=%X; g',section,section))
+  m.debugger:command("go")
+end
+-- Optional controlled stimulus for the retained mode-9 writer, sampled in
+-- isolation from input reachability. The writer advances the clock itself.
+local phase_target=tonumber(os.getenv("CAPTURE_WATER_VALUATION") or "")
+local phase_address=phase_target and tonumber(assert(os.getenv("WATER_VALUATION_ADDR")))
+local phase_frame, phase_armed
+local restore_limit=tonumber(os.getenv("CAPTURE_RESTORES") or "")
+local jump_period=tonumber(os.getenv("CAPTURE_JUMP_PERIOD") or "")
+local capture_record=tonumber(os.getenv("CAPTURE_ACTIVE_RECORD") or "")
+local restores, death_frame, lifecycle = 0, nil, nil
+if restore_limit then
+  lifecycle=assert(io.open(out.."/lifecycle.tsv","w"))
+  lifecycle:write("frame\tevent\tstage\tcursor\tlives\tpackage\n")
+end
 local fields={}; for _,port in pairs(m.ioport.ports) do for n,f in pairs(port.fields) do fields[n]=f end end
 local function key(n,on) if fields[n] then fields[n]:set_value(on and 1 or 0) end end
 local function r16(a) return p:read_u16(a)&0xffff end
@@ -86,8 +109,51 @@ emu.register_frame_done(function()
   key("Coin 1",frame>=120 and frame<=132); key("P1 A",frame>=120 and frame<=132)
   key("1 Player Start",frame>=175 and frame<=187); key("P1 Start",frame>=175 and frame<=187)
   if not appeared and r16(0xff0000)==2 and r16(0xff0002)==3 then appeared=frame end
-  if appeared then key("P1 Right",true) end
-  if capture_frame and frame>=capture_frame then capture(frame,appeared or -1)
+  if appeared then
+    key("P1 Right",true)
+    if jump_period then key("P1 C", (frame-appeared)%jump_period<7) end
+  end
+  if restore_limit then
+    local active=r16(0xff0000)==2 and r16(0xff0002)==3
+    local mode=r16(0xff10e8)
+    local control=active and mode>=1 and mode<=3
+    local function log(event)
+      lifecycle:write(string.format("%d\t%s\t%d\t%d\t%d\t%d\n",frame,event,
+        r16(0xff1242),r16(0xff013e),r16(0xff0100),r16(active_package)))
+      lifecycle:flush()
+    end
+    if appeared and mode==8 and not death_frame then
+      death_frame=frame
+      log("death")
+    elseif death_frame and control then
+      death_frame=nil
+      restores=restores+1
+      log("control_restored")
+      if restores>=restore_limit then capture(frame,appeared) end
+    end
+    if control and os.getenv("RESTORE_TEST_LOW_HP")=="1" and r16(0xff013a)>1 then
+      -- Leave collision and the death/respawn transitions in arcade code.
+      p:write_u16(0xff013a,1)
+    end
+    if frame>=3200 then capture(frame,appeared or -1) end
+  elseif phase_target then
+    if appeared and not phase_armed and r16(active_record)>=51 and r16(active_record)<53 then
+      phase_armed=true
+      p:write_u16(0xff12ea,0)
+      p:write_u16(0xff12ee,9)
+    end
+    if phase_armed and p:read_u8(phase_address)==phase_target then
+      phase_frame=phase_frame or frame
+      if frame>=phase_frame+2 then capture(frame,appeared) end
+    end
+    if frame>=1600 then capture(frame,appeared or -1) end
+  elseif capture_record then
+    if appeared and r16(active_record)==capture_record then
+      phase_frame=phase_frame or frame
+      if frame==phase_frame+2 then capture(frame,appeared) end
+    end
+    if frame>=2800 then capture(frame,appeared or -1) end
+  elseif capture_frame and frame>=capture_frame then capture(frame,appeared or -1)
   elseif not capture_frame and appeared and frame>=appeared+120 then capture(frame,appeared)
   elseif frame>=1600 then capture(frame,appeared or -1) end
 end)

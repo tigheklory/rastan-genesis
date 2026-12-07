@@ -15,6 +15,8 @@ conflicts with canonical/production line ownership, --check FAILS and --apply is
 import argparse, json, hashlib, os, sys, datetime
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import profile_resolution  # noqa: E402  (PROMT-ID-0287 common profile loader)
 SUPPORTED_CONTEXT = "context:gameplay.r01.p01"
 
 # Build-0313 production CRAM-line ownership, from apps/rastan-direct/src/palette_hooks.s palette_route_table.
@@ -130,9 +132,20 @@ def main():
         print("ERROR: production promotion currently supports only %s (got %s)" % (SUPPORTED_CONTEXT, a.context))
         return 2
 
-    pbytes = load(a.profile)
+    # PROMT-ID-0287: common loader (duplicate keys rejected, unsupported schema rejected).  This R1/P1
+    # coexistence gate and its Line-2 (H2) rule read the LEGACY root only; palette-profile/v2
+    # progressive scenes legitimately own Line 2 and are validated by profile_resolution instead.
+    try:
+        loaded = profile_resolution.load_profile(a.profile)
+    except profile_resolution.ProfileError as exc:
+        print("ERROR: %s" % exc)
+        return 2
+    if loaded.kind == "unsupported":
+        print("ERROR: unsupported profile schema %r" % loaded.schema)
+        return 2
+    pbytes = loaded.raw
     psha = sha256(pbytes)
-    profile = json.loads(pbytes)
+    profile = loaded.profile
     registry = json.loads(load(a.registry))
 
     # deterministic project-owned freeze snapshot (never touch the live profile)

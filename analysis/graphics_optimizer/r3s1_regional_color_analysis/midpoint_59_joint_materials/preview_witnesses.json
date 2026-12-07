@@ -1,0 +1,59 @@
+{
+  "first_exposure": {
+    "pose": {
+      "a_publications": 811,
+      "a_scroll": [
+        6641,
+        24
+      ],
+      "b_publications": 406,
+      "b_scroll": [
+        3320,
+        24
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 6,
+      "live_cursor": 59,
+      "seed_cursor": 46
+    },
+    "visible_changed_edge_pixels": 0
+  },
+  "material_overlap": {
+    "pose": {
+      "a_publications": 815,
+      "a_scroll": [
+        6673,
+        248
+      ],
+      "b_publications": 408,
+      "b_scroll": [
+        3336,
+        248
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 6,
+      "live_cursor": 59,
+      "seed_cursor": 46
+    },
+    "visible_changed_edge_pixels": 118
+  },
+  "midpoint59": {
+    "pose": {
+      "a_publications": 822,
+      "a_scroll": [
+        6735,
+        168
+      ],
+      "b_publications": 412,
+      "b_scroll": [
+        3367,
+        168
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 6,
+      "live_cursor": 59,
+      "seed_cursor": 46
+    },
+    "visible_changed_edge_pixels": 0
+  }
+}

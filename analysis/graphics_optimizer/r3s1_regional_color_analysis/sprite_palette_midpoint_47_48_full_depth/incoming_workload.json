@@ -1,0 +1,2180 @@
+{
+  "center_x_inclusive": [
+    768,
+    1280
+  ],
+  "field_actor_limit": 9,
+  "field_lifecycle": [
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "attack": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "environmental_burst": [
+          [
+            866,
+            867,
+            873
+          ]
+        ],
+        "ground": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ]
+      },
+      "entity": "enemy.field.family0",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 0
+    },
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "attack": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "environmental_burst": [
+          [
+            866,
+            867,
+            873
+          ]
+        ],
+        "ground": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ]
+      },
+      "entity": "enemy.field.family0",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 1
+    },
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "attack": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "environmental_burst": [
+          [
+            834,
+            835,
+            841
+          ]
+        ],
+        "ground": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "initial": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ],
+        "reward": [
+          [
+            772,
+            773,
+            775,
+            776,
+            777
+          ]
+        ]
+      },
+      "entity": "enemy.field.family1",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 2
+    },
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "attack": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "environmental_burst": [
+          [
+            866,
+            867,
+            873
+          ]
+        ],
+        "ground": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            865,
+            866,
+            867,
+            868,
+            869,
+            870,
+            871,
+            872,
+            873,
+            874,
+            875,
+            876
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ]
+      },
+      "entity": "enemy.field.family0",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 3
+    },
+    {
+      "choose_one_state": {
+        "absent": [
+          []
+        ],
+        "airborne": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "attack": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "environmental_burst": [
+          [
+            834,
+            835,
+            841
+          ]
+        ],
+        "ground": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "hit_pending_previous_pose": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "initial": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "nonlethal_recovery": [
+          [
+            833,
+            834,
+            835,
+            836,
+            837,
+            838,
+            839,
+            840,
+            841,
+            842,
+            843,
+            844,
+            845,
+            846
+          ]
+        ],
+        "ordinary_death": [
+          [
+            770,
+            771,
+            772
+          ],
+          [
+            770,
+            771,
+            772,
+            773
+          ],
+          [
+            771,
+            772
+          ],
+          [
+            773,
+            774,
+            775
+          ]
+        ]
+      },
+      "entity": "enemy.field.family1",
+      "retained_pose": "Pause and hit entry can retain the preceding live pose",
+      "schedule_slot": 4
+    }
+  ],
+  "first_arrival": {
+    "a_publications": 119,
+    "a_scroll": [
+      1104,
+      224
+    ],
+    "b_publications": 60,
+    "b_scroll": [
+      552,
+      224
+    ],
+    "b_seed_descriptor": 112,
+    "bank9_row": 0,
+    "live_cursor": 48,
+    "seed_cursor": 46
+  },
+  "natural_seed": 46,
+  "new_field_schedule": [],
+  "preceding_midpoint": {
+    "a_publications": 55,
+    "a_scroll": [
+      592,
+      224
+    ],
+    "b_publications": 28,
+    "b_scroll": [
+      296,
+      224
+    ],
+    "b_seed_descriptor": 112,
+    "bank9_row": 0,
+    "live_cursor": 47,
+    "seed_cursor": 46
+  },
+  "priority_and_lifetime": {
+    "excluded": "The schedule changes at live 49 (A128), beyond A119. No Hammer/Fire Sword pickup here. Those equipped states may still carry in from earlier gameplay. Later hazards, including the rock, are outside this gate.",
+    "qualification": "First forward arrival of the unit-step reference path. Actor cursor gates are source conditions, not assertions that a player takes the pickup or sees every pose. Post-midpoint returns, actor survival by input path and per-frame concurrent occupancy remain unqualified.",
+    "retention": "Same field schedule at live 47 and 48. Field spawn/retirement and reward replacement remain slot-based, not cleared merely by moving into live 48. Pickup does not logically require bat kills.",
+    "update_order": "$041F30 publishes before $041F0E. Camera then actor dispatch, contacts, scripted wrapper and field allocator."
+  },
+  "retained_auxiliary_lifecycle": {
+    "effect.family1.attack_child": {
+      "carryover_parent_candidates": [
+        "enemy.field.family1"
+      ],
+      "choose_one_state_per_auxiliary_slot": {
+        "destroyed": [
+          [
+            833,
+            836,
+            838,
+            841,
+            846
+          ],
+          [
+            833,
+            841,
+            846
+          ]
+        ],
+        "live": [
+          [
+            833,
+            836,
+            838,
+            841,
+            846
+          ],
+          [
+            833,
+            841,
+            846
+          ]
+        ]
+      },
+      "current_parent_candidates": [
+        "enemy.field.family1"
+      ]
+    },
+    "effect.field_attack_contact": {
+      "carryover_parent_candidates": [
+        "enemy.field.family0"
+      ],
+      "choose_one_state_per_auxiliary_slot": {
+        "impact": [
+          [
+            770,
+            771,
+            772
+          ]
+        ]
+      },
+      "current_parent_candidates": [
+        "enemy.field.family0"
+      ]
+    }
+  },
+  "retained_field_schedule": [
+    {
+      "animation": 23,
+      "base": 75,
+      "class": 1,
+      "compositor": 0,
+      "family": 0,
+      "marker_word": 224,
+      "nibble": 6,
+      "reward": 0,
+      "schedule_address": 304244,
+      "slot": 0,
+      "template": 283906,
+      "timer": 48,
+      "timer_option_bit": 0,
+      "variant": 0
+    },
+    {
+      "animation": 23,
+      "base": 75,
+      "class": 1,
+      "compositor": 0,
+      "family": 0,
+      "marker_word": 192,
+      "nibble": 6,
+      "reward": 0,
+      "schedule_address": 304252,
+      "slot": 1,
+      "template": 283906,
+      "timer": 80,
+      "timer_option_bit": 0,
+      "variant": 0
+    },
+    {
+      "animation": 35,
+      "base": 208,
+      "class": 1,
+      "compositor": 0,
+      "family": 1,
+      "marker_word": 224,
+      "nibble": 4,
+      "reward": 11,
+      "schedule_address": 304260,
+      "slot": 2,
+      "template": 283914,
+      "timer": 128,
+      "timer_option_bit": 1,
+      "variant": 0
+    },
+    {
+      "animation": 23,
+      "base": 75,
+      "class": 1,
+      "compositor": 0,
+      "family": 0,
+      "marker_word": 256,
+      "nibble": 6,
+      "reward": 0,
+      "schedule_address": 304268,
+      "slot": 3,
+      "template": 283906,
+      "timer": 192,
+      "timer_option_bit": 0,
+      "variant": 0
+    },
+    {
+      "animation": 35,
+      "base": 208,
+      "class": 0,
+      "compositor": 0,
+      "family": 1,
+      "marker_word": 224,
+      "nibble": 4,
+      "reward": 0,
+      "schedule_address": 304276,
+      "slot": 4,
+      "template": 283914,
+      "timer": 256,
+      "timer_option_bit": 1,
+      "variant": 0
+    }
+  ],
+  "type_10_11_12": {
+    "first_group_eligible_A_publication": 72,
+    "followup": "Active prop and one-shot bat group can overlap the prior field schedule, recovery, rewards and auxiliaries. Slot-local retirement replaces the living poses.",
+    "gate": "$04ADDC \u2192 $045D10 \u2192 $053A2E",
+    "large_bat_slot": 1736,
+    "latch": 594,
+    "marker": 52,
+    "pickup_event": "$044AFA/$04495A encodes kind 2 at A5+$12C8. $054B1E/$054B62 calls $054EDC, sets $12FA=2 and clears $1326.",
+    "pickup_offset": 3,
+    "pickup_selectors": [
+      191,
+      192,
+      193
+    ],
+    "pickup_slot": 1800,
+    "probe_X": 324,
+    "reference_path_marker_witnesses": [
+      {
+        "A_publication": 76,
+        "A_scroll_x": 764,
+        "B_publication": 38,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              10,
+              51
+            ]
+          }
+        ],
+        "logical_column": 138,
+        "physical_collision_column": 10,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            10,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 76,
+        "A_scroll_x": 765,
+        "B_publication": 38,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              10,
+              51
+            ]
+          }
+        ],
+        "logical_column": 138,
+        "physical_collision_column": 10,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            10,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 76,
+        "A_scroll_x": 766,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              10,
+              51
+            ]
+          }
+        ],
+        "logical_column": 138,
+        "physical_collision_column": 10,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            10,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 76,
+        "A_scroll_x": 767,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              10,
+              51
+            ]
+          }
+        ],
+        "logical_column": 138,
+        "physical_collision_column": 10,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            10,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 77,
+        "A_scroll_x": 768,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              10,
+              51
+            ]
+          }
+        ],
+        "logical_column": 138,
+        "physical_collision_column": 10,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            10,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 77,
+        "A_scroll_x": 769,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              10,
+              51
+            ]
+          }
+        ],
+        "logical_column": 138,
+        "physical_collision_column": 10,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            10,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 77,
+        "A_scroll_x": 770,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              10,
+              51
+            ]
+          }
+        ],
+        "logical_column": 138,
+        "physical_collision_column": 10,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            10,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 77,
+        "A_scroll_x": 771,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              10,
+              51
+            ]
+          }
+        ],
+        "logical_column": 138,
+        "physical_collision_column": 10,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            10,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 77,
+        "A_scroll_x": 772,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              11,
+              51
+            ]
+          }
+        ],
+        "logical_column": 139,
+        "physical_collision_column": 11,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            11,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 77,
+        "A_scroll_x": 773,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              11,
+              51
+            ]
+          }
+        ],
+        "logical_column": 139,
+        "physical_collision_column": 11,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            11,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 77,
+        "A_scroll_x": 774,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              11,
+              51
+            ]
+          }
+        ],
+        "logical_column": 139,
+        "physical_collision_column": 11,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            11,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 77,
+        "A_scroll_x": 775,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              11,
+              51
+            ]
+          }
+        ],
+        "logical_column": 139,
+        "physical_collision_column": 11,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            11,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 78,
+        "A_scroll_x": 776,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              11,
+              51
+            ]
+          }
+        ],
+        "logical_column": 139,
+        "physical_collision_column": 11,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            11,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 78,
+        "A_scroll_x": 777,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              11,
+              51
+            ]
+          }
+        ],
+        "logical_column": 139,
+        "physical_collision_column": 11,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            11,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 78,
+        "A_scroll_x": 778,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              11,
+              51
+            ]
+          }
+        ],
+        "logical_column": 139,
+        "physical_collision_column": 11,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            11,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 78,
+        "A_scroll_x": 779,
+        "B_publication": 39,
+        "all_matches": [
+          {
+            "descriptor_rom": 202276,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              11,
+              51
+            ]
+          }
+        ],
+        "logical_column": 139,
+        "physical_collision_column": 11,
+        "selected_marker": {
+          "descriptor_rom": 202276,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            11,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 88,
+        "A_scroll_x": 860,
+        "B_publication": 44,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              22,
+              51
+            ]
+          }
+        ],
+        "logical_column": 150,
+        "physical_collision_column": 22,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            22,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 88,
+        "A_scroll_x": 861,
+        "B_publication": 44,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              22,
+              51
+            ]
+          }
+        ],
+        "logical_column": 150,
+        "physical_collision_column": 22,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            22,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 88,
+        "A_scroll_x": 862,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              22,
+              51
+            ]
+          }
+        ],
+        "logical_column": 150,
+        "physical_collision_column": 22,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            22,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 88,
+        "A_scroll_x": 863,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              22,
+              51
+            ]
+          }
+        ],
+        "logical_column": 150,
+        "physical_collision_column": 22,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            22,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 89,
+        "A_scroll_x": 864,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              22,
+              51
+            ]
+          }
+        ],
+        "logical_column": 150,
+        "physical_collision_column": 22,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            22,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 89,
+        "A_scroll_x": 865,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              22,
+              51
+            ]
+          }
+        ],
+        "logical_column": 150,
+        "physical_collision_column": 22,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            22,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 89,
+        "A_scroll_x": 866,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              22,
+              51
+            ]
+          }
+        ],
+        "logical_column": 150,
+        "physical_collision_column": 22,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            22,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 89,
+        "A_scroll_x": 867,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10488,
+            "record": 48,
+            "source_tile_xy": [
+              22,
+              51
+            ]
+          }
+        ],
+        "logical_column": 150,
+        "physical_collision_column": 22,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10488,
+          "record": 48,
+          "source_tile_xy": [
+            22,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 89,
+        "A_scroll_x": 868,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              23,
+              51
+            ]
+          }
+        ],
+        "logical_column": 151,
+        "physical_collision_column": 23,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            23,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 89,
+        "A_scroll_x": 869,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              23,
+              51
+            ]
+          }
+        ],
+        "logical_column": 151,
+        "physical_collision_column": 23,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            23,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 89,
+        "A_scroll_x": 870,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              23,
+              51
+            ]
+          }
+        ],
+        "logical_column": 151,
+        "physical_collision_column": 23,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            23,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 89,
+        "A_scroll_x": 871,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              23,
+              51
+            ]
+          }
+        ],
+        "logical_column": 151,
+        "physical_collision_column": 23,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            23,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 90,
+        "A_scroll_x": 872,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              23,
+              51
+            ]
+          }
+        ],
+        "logical_column": 151,
+        "physical_collision_column": 23,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            23,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 90,
+        "A_scroll_x": 873,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              23,
+              51
+            ]
+          }
+        ],
+        "logical_column": 151,
+        "physical_collision_column": 23,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            23,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 90,
+        "A_scroll_x": 874,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              23,
+              51
+            ]
+          }
+        ],
+        "logical_column": 151,
+        "physical_collision_column": 23,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            23,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 90,
+        "A_scroll_x": 875,
+        "B_publication": 45,
+        "all_matches": [
+          {
+            "descriptor_rom": 202288,
+            "marker_rom": 10490,
+            "record": 48,
+            "source_tile_xy": [
+              23,
+              51
+            ]
+          }
+        ],
+        "logical_column": 151,
+        "physical_collision_column": 23,
+        "selected_marker": {
+          "descriptor_rom": 202288,
+          "marker_rom": 10490,
+          "record": 48,
+          "source_tile_xy": [
+            23,
+            51
+          ]
+        }
+      },
+      {
+        "A_publication": 92,
+        "A_scroll_x": 892,
+        "B_publication": 46,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44008,
+            "record": 48,
+            "source_tile_xy": [
+              26,
+              55
+            ]
+          }
+        ],
+        "logical_column": 154,
+        "physical_collision_column": 26,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44008,
+          "record": 48,
+          "source_tile_xy": [
+            26,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 92,
+        "A_scroll_x": 893,
+        "B_publication": 46,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44008,
+            "record": 48,
+            "source_tile_xy": [
+              26,
+              55
+            ]
+          }
+        ],
+        "logical_column": 154,
+        "physical_collision_column": 26,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44008,
+          "record": 48,
+          "source_tile_xy": [
+            26,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 92,
+        "A_scroll_x": 894,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44008,
+            "record": 48,
+            "source_tile_xy": [
+              26,
+              55
+            ]
+          }
+        ],
+        "logical_column": 154,
+        "physical_collision_column": 26,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44008,
+          "record": 48,
+          "source_tile_xy": [
+            26,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 92,
+        "A_scroll_x": 895,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44008,
+            "record": 48,
+            "source_tile_xy": [
+              26,
+              55
+            ]
+          }
+        ],
+        "logical_column": 154,
+        "physical_collision_column": 26,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44008,
+          "record": 48,
+          "source_tile_xy": [
+            26,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 93,
+        "A_scroll_x": 896,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44008,
+            "record": 48,
+            "source_tile_xy": [
+              26,
+              55
+            ]
+          }
+        ],
+        "logical_column": 154,
+        "physical_collision_column": 26,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44008,
+          "record": 48,
+          "source_tile_xy": [
+            26,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 93,
+        "A_scroll_x": 897,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44008,
+            "record": 48,
+            "source_tile_xy": [
+              26,
+              55
+            ]
+          }
+        ],
+        "logical_column": 154,
+        "physical_collision_column": 26,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44008,
+          "record": 48,
+          "source_tile_xy": [
+            26,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 93,
+        "A_scroll_x": 898,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44008,
+            "record": 48,
+            "source_tile_xy": [
+              26,
+              55
+            ]
+          }
+        ],
+        "logical_column": 154,
+        "physical_collision_column": 26,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44008,
+          "record": 48,
+          "source_tile_xy": [
+            26,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 93,
+        "A_scroll_x": 899,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44008,
+            "record": 48,
+            "source_tile_xy": [
+              26,
+              55
+            ]
+          }
+        ],
+        "logical_column": 154,
+        "physical_collision_column": 26,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44008,
+          "record": 48,
+          "source_tile_xy": [
+            26,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 93,
+        "A_scroll_x": 900,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44010,
+            "record": 48,
+            "source_tile_xy": [
+              27,
+              55
+            ]
+          }
+        ],
+        "logical_column": 155,
+        "physical_collision_column": 27,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44010,
+          "record": 48,
+          "source_tile_xy": [
+            27,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 93,
+        "A_scroll_x": 901,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44010,
+            "record": 48,
+            "source_tile_xy": [
+              27,
+              55
+            ]
+          }
+        ],
+        "logical_column": 155,
+        "physical_collision_column": 27,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44010,
+          "record": 48,
+          "source_tile_xy": [
+            27,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 93,
+        "A_scroll_x": 902,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44010,
+            "record": 48,
+            "source_tile_xy": [
+              27,
+              55
+            ]
+          }
+        ],
+        "logical_column": 155,
+        "physical_collision_column": 27,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44010,
+          "record": 48,
+          "source_tile_xy": [
+            27,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 93,
+        "A_scroll_x": 903,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44010,
+            "record": 48,
+            "source_tile_xy": [
+              27,
+              55
+            ]
+          }
+        ],
+        "logical_column": 155,
+        "physical_collision_column": 27,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44010,
+          "record": 48,
+          "source_tile_xy": [
+            27,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 94,
+        "A_scroll_x": 904,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44010,
+            "record": 48,
+            "source_tile_xy": [
+              27,
+              55
+            ]
+          }
+        ],
+        "logical_column": 155,
+        "physical_collision_column": 27,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44010,
+          "record": 48,
+          "source_tile_xy": [
+            27,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 94,
+        "A_scroll_x": 905,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44010,
+            "record": 48,
+            "source_tile_xy": [
+              27,
+              55
+            ]
+          }
+        ],
+        "logical_column": 155,
+        "physical_collision_column": 27,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44010,
+          "record": 48,
+          "source_tile_xy": [
+            27,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 94,
+        "A_scroll_x": 906,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44010,
+            "record": 48,
+            "source_tile_xy": [
+              27,
+              55
+            ]
+          }
+        ],
+        "logical_column": 155,
+        "physical_collision_column": 27,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44010,
+          "record": 48,
+          "source_tile_xy": [
+            27,
+            55
+          ]
+        }
+      },
+      {
+        "A_publication": 94,
+        "A_scroll_x": 907,
+        "B_publication": 47,
+        "all_matches": [
+          {
+            "descriptor_rom": 211188,
+            "marker_rom": 44010,
+            "record": 48,
+            "source_tile_xy": [
+              27,
+              55
+            ]
+          }
+        ],
+        "logical_column": 155,
+        "physical_collision_column": 27,
+        "selected_marker": {
+          "descriptor_rom": 211188,
+          "marker_rom": 44010,
+          "record": 48,
+          "source_tile_xy": [
+            27,
+            55
+          ]
+        }
+      }
+    ],
+    "slots_conditions": "$045B18 installs type 10 at $06C8 for round 3, type 11 at $09C8 and $0988. Round >=6 would install another follower.",
+    "small_bat_slots": [
+      2504,
+      2440
+    ]
+  },
+  "type_13": {
+    "creator": "$04AE28 \u2192 $045AA0/$045CFC",
+    "first_eligible_A_publication": 60,
+    "initial_anchor_registers": [
+      96,
+      496
+    ],
+    "latch": 592,
+    "lifecycle": "State 3 seed, state 10 movement and conditional state 13; clear on retirement window or lethal state 15.",
+    "publisher": "$041DF6 \u2192 $03D054, four entries",
+    "slot": 1672
+  }
+}

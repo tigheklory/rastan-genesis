@@ -1,0 +1,47 @@
+test_ambiguous_lifecycle_rejected_statically (__main__.Cases.test_ambiguous_lifecycle_rejected_statically) ... ok
+test_flame_exception_scope (__main__.Cases.test_flame_exception_scope) ... ok
+test_lifecycle_cases (__main__.Cases.test_lifecycle_cases) ... ok
+test_mapping_cases (__main__.Cases.test_mapping_cases) ... ok
+test_automatic_protected_l0_rejected (__main__.Edits.test_automatic_protected_l0_rejected) ... ok
+test_branch_is_complete_deep_copy (__main__.Edits.test_branch_is_complete_deep_copy) ... ok
+test_colors_only_edit_leaves_graphics (__main__.Edits.test_colors_only_edit_leaves_graphics) ... ok
+test_fixed_black_and_leased_static_rejected (__main__.Edits.test_fixed_black_and_leased_static_rejected) ... ok
+test_local_edit_isolated (__main__.Edits.test_local_edit_isolated) ... ok
+test_manual_l0_donor_edit_propagates (__main__.Edits.test_manual_l0_donor_edit_propagates) ... ok
+test_manual_mapping_edit_regenerates_payload_locally (__main__.Edits.test_manual_mapping_edit_regenerates_payload_locally) ... ok
+test_mapping_merge_and_player_line_rejected (__main__.Edits.test_mapping_merge_and_player_line_rejected) ... ok
+test_opaque_black_preserved (__main__.Edits.test_opaque_black_preserved) ... ok
+test_reset_local_override (__main__.Edits.test_reset_local_override) ... ok
+test_shared_edit_propagates_to_subscribers (__main__.Edits.test_shared_edit_propagates_to_subscribers) ... ok
+test_sunset_event_edit_is_row_scoped (__main__.Edits.test_sunset_event_edit_is_row_scoped) ... ok
+test_waterfall_convergence_is_not_a_merge_waiver (__main__.Edits.test_waterfall_convergence_is_not_a_merge_waiver) ... ok
+test_fixture_hashes_unchanged (__main__.Integrity.test_fixture_hashes_unchanged) ... ok
+test_legacy_profiles_load_without_migration (__main__.Integrity.test_legacy_profiles_load_without_migration) ... ok
+test_duplicate_key_rejected (__main__.Production.test_duplicate_key_rejected) ... ok
+test_invalid_scope_and_malformed_reference_rejected (__main__.Production.test_invalid_scope_and_malformed_reference_rejected) ... ok
+test_missing_decision_rejected (__main__.Production.test_missing_decision_rejected) ... ok
+test_production_export_deterministic (__main__.Production.test_production_export_deterministic) ... ok
+test_reference_compare_refuses_production_path (__main__.Production.test_reference_compare_refuses_production_path) ... ok
+test_reference_fixture_rejected (__main__.Production.test_reference_fixture_rejected) ... ok
+test_stale_payload_and_provenance_rejected (__main__.Production.test_stale_payload_and_provenance_rejected) ... ok
+test_unknown_normative_field_rejected (__main__.Production.test_unknown_normative_field_rejected) ... ok
+test_unknown_version_rejected (__main__.Production.test_unknown_version_rejected) ... ok
+test_wrong_id_rejected (__main__.Production.test_wrong_id_rejected) ... ok
+test_wrong_path_rejected (__main__.Production.test_wrong_path_rejected) ... ok
+test_all_effective_configurations (__main__.Resolution.test_all_effective_configurations) ... ok
+test_all_payloads_recompile (__main__.Resolution.test_all_payloads_recompile) ... ok
+test_deterministic_resolution (__main__.Resolution.test_deterministic_resolution) ... ok
+test_inherited_l0_l1_equal_r1s1_snapshot (__main__.Resolution.test_inherited_l0_l1_equal_r1s1_snapshot) ... ok
+test_leases_and_writers (__main__.Resolution.test_leases_and_writers) ... ok
+test_player_and_weapons_on_l0 (__main__.Resolution.test_player_and_weapons_on_l0) ... ok
+test_reference_projection_byte_identical (__main__.Resolution.test_reference_projection_byte_identical) ... ok
+test_sunset_rows_distinct (__main__.Resolution.test_sunset_rows_distinct) ... ok
+test_validates_as_reference (__main__.Resolution.test_validates_as_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 3.845s
+
+OK
+PROGRESSIVE_EXPORT_OK profile_sha256=5ab94dae84f32814f721395db4063989def0e8a038b0591301ee62f82637c91f effective_manifest_sha256=0a5c5570f71b1b8ecda5c5e4b04af05c6a11fa1ec4ef0b7661265a8b5c6f567f outputs=11 -> /tmp/claude-1000/-home-tighe-projects-rastan-genesis/569ff39d-2dc7-4bcc-a421-63fe96dde6bb/scratchpad/p0287/p0287_prod_gdtaizog/a
+PROGRESSIVE_EXPORT_OK profile_sha256=5ab94dae84f32814f721395db4063989def0e8a038b0591301ee62f82637c91f effective_manifest_sha256=0a5c5570f71b1b8ecda5c5e4b04af05c6a11fa1ec4ef0b7661265a8b5c6f567f outputs=11 -> /tmp/claude-1000/-home-tighe-projects-rastan-genesis/569ff39d-2dc7-4bcc-a421-63fe96dde6bb/scratchpad/p0287/p0287_prod_gdtaizog/b
+PROGRESSIVE_EXPORT_CURRENT effective_manifest_sha256=0a5c5570f71b1b8ecda5c5e4b04af05c6a11fa1ec4ef0b7661265a8b5c6f567f

@@ -1,0 +1,7738 @@
+{
+  "additional_B_events": {
+    "46": {
+      "-1": [],
+      "0": [],
+      "1": []
+    },
+    "50": {
+      "-1": [],
+      "0": [],
+      "1": []
+    },
+    "52": {
+      "-1": [],
+      "0": [],
+      "1": []
+    }
+  },
+  "frontiers": {
+    "46": [
+      809,
+      822
+    ],
+    "50": [
+      553,
+      566
+    ],
+    "52": [
+      425,
+      438
+    ]
+  },
+  "material_uses": {
+    "8": {
+      "A/0104/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "a0f72142b668145e63f20b4b2b74355cb0170609055f7ec0cd92bb560e835947",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "5": 27,
+          "6": 45,
+          "7": 21,
+          "8": 99
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0107/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "912a67335c58477180ee1675ccb70ed28f19c793284ed81b5cebca3de591ef0b",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "5": 64,
+          "6": 68,
+          "7": 24,
+          "8": 100
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0110/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "557acb4b06d515f9ef97bfc7b71facc31ba8ad019818d4aebd05f5385a9a96c8",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "5": 60,
+          "6": 56,
+          "7": 48,
+          "8": 92
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0113/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "2": "0x51D2",
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "2": "0x0A68",
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "1d5f00852bfdbb0532c09f72256e42e14a7d651c807ac93e14ec7c875bff0188",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "2": 3,
+          "3": 3,
+          "4": 27,
+          "5": 54,
+          "6": 54,
+          "7": 9,
+          "8": 42
+        },
+        "required_opaque_color_count": 7,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0114/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "2fc680af5b59435078a3a91e6336ada1867a6cead9a958f1f583c899e709e036",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "3": 3,
+          "4": 6,
+          "5": 15,
+          "6": 96,
+          "7": 21,
+          "8": 51
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0117/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "87de5f48973d611de5fae662f633e55ea327bdcbf37719d577b5d19ca55d2ea3",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 16,
+          "5": 80,
+          "6": 36,
+          "7": 60,
+          "8": 64
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0118/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "15a7055d12b3486e768d1782d3b411a28b256aaa9c8f936376fb930b7a03b10e",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 18,
+          "5": 33,
+          "6": 33,
+          "7": 36,
+          "8": 72
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/011B/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "7ebdbe4ca9f14054f8d8e1717935f2cbe6b2311bc24c6b080bf7bb15550d794e",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 12,
+          "5": 80,
+          "6": 44,
+          "7": 48,
+          "8": 72
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/011C/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "9aa68b3c71b1ee2e45f8176023da8702aca037cf91a3b39fcc15e05bc31bf4ea",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "3": 8,
+          "4": 24,
+          "5": 36,
+          "6": 96,
+          "7": 52,
+          "8": 40
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0132/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "2ec639cf2440f6e9a475e01dc8c4ab2819e3f4fe4738f9ddc6dcac2cbc962ead",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "5": 15,
+          "6": 33,
+          "7": 81,
+          "8": 63
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/014C/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "fd22d26ae05b06757cb17763c64a259e212d23133b0f20324801cbdaa1008ab5",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 48,
+          "5": 12,
+          "6": 51,
+          "7": 24,
+          "8": 57
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0150/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "42f696536775e737bbd7f01aa19655f42d61450a9d87613b59b942d43ffc0f3f",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "3": 3,
+          "4": 3,
+          "5": 69,
+          "6": 18,
+          "7": 24,
+          "8": 75
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0164/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "22390793f6eaf8ed0290ec8af042f908faed983764bd6152f13e16db1f9f9c72",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 8,
+          "5": 264,
+          "6": 96,
+          "7": 48,
+          "8": 96
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0165/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "93e76128549beefbdef29e99350b044cb7f4398fe2617c76651bb1572b3dacb3",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 16,
+          "5": 7,
+          "6": 14,
+          "7": 22,
+          "8": 5
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0167/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "56f7dd0915901523971c86907767abc68292b9a79265138ad74402f866a87e3d",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 11,
+          "5": 22,
+          "6": 15,
+          "7": 6,
+          "8": 10
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0168/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "6be550a3c0e37730800d20855b6de8eaa4b375b75a123d568d1da222718c742b",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 19,
+          "5": 25,
+          "6": 8,
+          "8": 12
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/016B/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "d252975c1b0eb40dd0d165e14b8442c6ab42debe6676444a672a3b458eeed7dc",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 13,
+          "5": 2,
+          "6": 23,
+          "7": 18,
+          "8": 8
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/016C/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "cd56739f73d248f2601744f3f98f0d3eab5d3090f66196322e74fea15a722213",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "3": 3,
+          "4": 7,
+          "5": 10,
+          "6": 40,
+          "7": 1,
+          "8": 3
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/016D/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "2": "0x51D2",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "2": "0x0A68",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "79039917f97d2cd897b6ae27b7e7382548a5a29261c6f78534005e4e699bb586",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "2": 1,
+          "4": 5,
+          "5": 6,
+          "6": 14,
+          "7": 29,
+          "8": 9
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/016F/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "e993de04be514ec4c835d145cab95ee0bf75fcb7020bfb19ea47f727644b01c7",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "6": 9,
+          "7": 37,
+          "8": 18
+        },
+        "required_opaque_color_count": 3,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0170/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "9803bce5b255c7af9e7e3d827afb1a0a8c6e82e4e5b1da869f4b3e335dc0d697",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "5": 144,
+          "6": 224,
+          "7": 88,
+          "8": 56
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0171/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "2cf5e0e6babb32413eba3e3466942af3f37131ecf3ad77c5605b3e99d40db6a2",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "3": 8,
+          "4": 8,
+          "5": 80,
+          "6": 8,
+          "7": 368,
+          "8": 40
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0173/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "d566433b39f0e26a57e594ae631715ea783976bfac631654577361bbe21a194d",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "6": 6,
+          "7": 44,
+          "8": 14
+        },
+        "required_opaque_color_count": 3,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/019B/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "e23ade06f8d7defbecac6509abf469f0cd9c8e12e21bdf1517e282fc1fa59afb",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 14,
+          "5": 70,
+          "6": 91,
+          "7": 238,
+          "8": 35
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/019C/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "6": "0x2848",
+          "7": "0x1804"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            6,
+            7
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "6": "0x0404",
+          "7": "0x0202"
+        },
+        "indexed_pattern": "ecbc6dd3b9663aa4256644a4b7bb3b581a84f75174d1ed887f52e59cba5bd2f5",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "6": 6,
+          "7": 122
+        },
+        "required_opaque_color_count": 2,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/019D/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "7": "0x1804"
+        },
+        "distinct_source_pen_pairs": [],
+        "exact_cram_by_pen": {
+          "7": "0x0202"
+        },
+        "indexed_pattern": "e29442e61ad354e5cb0831e2e8359e8fb50cf024ad5a8f407c8f9de63bdf7371",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "7": 448
+        },
+        "required_opaque_color_count": 1,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/019E/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202"
+        },
+        "indexed_pattern": "481c82b6dc33de2663748978e9e7617fd1babb16db9db051810e55f84ffa4bf2",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 133,
+          "5": 175,
+          "6": 56,
+          "7": 84
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/019F/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202"
+        },
+        "indexed_pattern": "4bfe018cef66cdbd3a446ddb82165a8176292705a063f5391bf77908895ea1ad",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 28,
+          "5": 63,
+          "6": 126,
+          "7": 231
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/01A0/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "6": "0x2848",
+          "7": "0x1804"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            6,
+            7
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "6": "0x0404",
+          "7": "0x0202"
+        },
+        "indexed_pattern": "ca7d04d93276bd06e829a76f9722adbf4951974ceb99bb9fb9b353fcd1c61489",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "6": 2,
+          "7": 126
+        },
+        "required_opaque_color_count": 2,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/01A1/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "70fde622f81f57931cb2c9a7e5fc0c99bf2637de3348f2e85250b5ff3445a577",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "6": 7,
+          "7": 413,
+          "8": 28
+        },
+        "required_opaque_color_count": 3,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/01A2/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "14f80a96fa057cdc39df12324b1dc1e24789f6ce25c12b5f2b8409c1ba8bdc02",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "3": 21,
+          "4": 49,
+          "5": 70,
+          "6": 280,
+          "7": 21,
+          "8": 7
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/01A3/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "2": "0x51D2",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "2": "0x0A68",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "d1df911ce96f7ef6066f406b02fdb59ea872603afe86d9c3b19db22fcd167ee1",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "2": 7,
+          "4": 35,
+          "5": 42,
+          "6": 98,
+          "7": 238,
+          "8": 28
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/01A4/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202"
+        },
+        "indexed_pattern": "b0e87291b892cea7acfa0cd275d434906cf25ebc298b263562b2df9b6dad482f",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "5": 2,
+          "6": 4,
+          "7": 122
+        },
+        "required_opaque_color_count": 3,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/01A5/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "66a153eb1af96e64e3b7f4daf392bc6e07f38a15ffc474c0f52dc3db9b755430",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "6": 21,
+          "7": 413,
+          "8": 14
+        },
+        "required_opaque_color_count": 3,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/01A6/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "ccd087dac66187c45694f94bce284b55a3c4c784cf129576a11cad79d140258f",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "7": 118,
+          "8": 10
+        },
+        "required_opaque_color_count": 2,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/01A7/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "a3629ff6445967ad3ebff7da5bc159ef2cf7721979a1e3a7fddefb0b38038925",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "6": 42,
+          "7": 378,
+          "8": 28
+        },
+        "required_opaque_color_count": 3,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0256/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "1": "0x5A14",
+          "2": "0x51D2",
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "1": "0x0A8A",
+          "2": "0x0A68",
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "556715c4ae5692085164a0c23c54e84866d03bc6102c824e52447464e2a09f78",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "1": 3,
+          "2": 6,
+          "3": 1,
+          "4": 1,
+          "5": 12,
+          "6": 2,
+          "7": 19,
+          "8": 20
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0257/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "1": "0x5A14",
+          "2": "0x51D2",
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "1": "0x0A8A",
+          "2": "0x0A68",
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "fbe8b59de4c517c25ab2cc04e960dd0c59d90f135c1c570516690204e0702335",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "1": 16,
+          "2": 12,
+          "3": 5,
+          "4": 7,
+          "5": 5,
+          "6": 8,
+          "7": 4,
+          "8": 7
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0258/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "1": "0x5A14",
+          "2": "0x51D2",
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "1": "0x0A8A",
+          "2": "0x0A68",
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "9c44c37ba5de219f9c21984433c0a94eaabe894e38eb4361659f270e7cc5e9ee",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "1": 3,
+          "2": 2,
+          "3": 1,
+          "4": 1,
+          "5": 23,
+          "6": 6,
+          "7": 8,
+          "8": 20
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0259/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "2": "0x51D2",
+          "3": "0x4990",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "2": "0x0A68",
+          "3": "0x0868",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "712a2b54853b73c438a099d70dc229fb7e04dd8f0b8e0282eb039f78ffd596c3",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "2": 1,
+          "3": 1,
+          "5": 20,
+          "6": 25,
+          "7": 3,
+          "8": 14
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/025A/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "15": "0x0100",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "15": "0x0040",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "1f39a27191fb6467700b890873c2c5256a189b166ae611f472aff0f98d0d4af2",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 5,
+          "15": 6,
+          "4": 3,
+          "5": 17,
+          "6": 17,
+          "7": 9,
+          "8": 6,
+          "9": 1
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/025B/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "15": "0x0100",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "15": "0x0040",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "a585ef853c83821366eb34288f6035f3724f831cc161c764c84665c473a637d8",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "15": 3,
+          "4": 2,
+          "5": 6,
+          "6": 9,
+          "7": 26,
+          "8": 18
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/025C/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "3": "0x4990",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "3": "0x0868",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "7b7ca680af2481ae5cf588f38055d5d4de8f6d11e4d2077e91900310db538fbe",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "3": 7,
+          "4": 9,
+          "5": 7,
+          "6": 15,
+          "7": 8,
+          "8": 18
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/025D/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "15": "0x0100",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "15": "0x0040",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "d4602ebadf0e3da2ef53b0381ad97b68f4f4949e5fba4e0b9244c9be202e9595",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 1,
+          "15": 4,
+          "4": 6,
+          "5": 11,
+          "6": 9,
+          "7": 12,
+          "8": 19,
+          "9": 2
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/025E/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "14": "0x3A88",
+          "15": "0x0100",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "14": "0x06A4",
+          "15": "0x0040",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "eda4887144e63e513b121ea42f06ad7d4d41d0b007327e67be5c86d91d99e4ab",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 6,
+          "11": 4,
+          "12": 3,
+          "14": 1,
+          "15": 17,
+          "5": 2,
+          "6": 7,
+          "7": 4,
+          "8": 16,
+          "9": 4
+        },
+        "required_opaque_color_count": 10,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/025F/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "64fa365a4754e1a404050f6dc275c4115d9acd185aadfa57d318077e2952429e",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "5": 9,
+          "6": 14,
+          "7": 10,
+          "8": 31
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0260/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "5": "0x390C",
+          "6": "0x2848",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "5": "0x0646",
+          "6": "0x0404",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "024c1844116abf8e7c764c12bc5350eac16e83c4d1c3d895a611888e371d1e91",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 12,
+          "11": 24,
+          "12": 8,
+          "13": 8,
+          "15": 56,
+          "5": 44,
+          "6": 36,
+          "8": 48,
+          "9": 20
+        },
+        "required_opaque_color_count": 9,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0261/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "4": "0x414E",
+          "5": "0x390C",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "4": "0x0846",
+          "5": "0x0646",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "1f0b99a5cc9b98e02501f841dd645003a34e25ac5433f9df91aa8b5e2e42c369",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 12,
+          "11": 6,
+          "12": 3,
+          "13": 15,
+          "15": 54,
+          "4": 9,
+          "5": 45,
+          "8": 42,
+          "9": 6
+        },
+        "required_opaque_color_count": 9,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0262/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "4": "0x414E",
+          "5": "0x390C",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "4": "0x0846",
+          "5": "0x0646",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "ea34766d00c87e3eb02c71ad2bd74d5e0f046db575db2d773a3d72125d5688ec",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 21,
+          "12": 15,
+          "13": 12,
+          "15": 36,
+          "4": 12,
+          "5": 21,
+          "8": 63,
+          "9": 12
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0263/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "14": "0x3A88",
+          "15": "0x0100",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "14": "0x06A4",
+          "15": "0x0040",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "f90841d0770ceb9cb8c67988b4b9b034fc551726a7aefca0497c1da564062ae2",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 18,
+          "11": 12,
+          "12": 9,
+          "14": 3,
+          "15": 39,
+          "5": 9,
+          "6": 18,
+          "7": 3,
+          "8": 66,
+          "9": 15
+        },
+        "required_opaque_color_count": 10,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0264/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "e05a6c94946069a7020845eb70f78053b8049bd34766b2659e3d22da67b04493",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 4,
+          "11": 2,
+          "12": 1,
+          "13": 5,
+          "15": 18,
+          "4": 8,
+          "5": 13,
+          "6": 6,
+          "7": 3,
+          "8": 2,
+          "9": 2
+        },
+        "required_opaque_color_count": 11,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0265/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "e9bab4667558250f9b80daadfd00a13d3770cf0991498da4b4bd9e7b6b7dfe75",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "4": 13,
+          "5": 7,
+          "6": 16,
+          "7": 2,
+          "8": 26
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0266/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "4": "0x414E",
+          "5": "0x390C",
+          "6": "0x2848",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "4": "0x0846",
+          "5": "0x0646",
+          "6": "0x0404",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "e627cc1643734373ac2cab38d2a4385e62380958094c800b6697380fecc3e8d6",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 7,
+          "12": 5,
+          "13": 4,
+          "15": 12,
+          "4": 3,
+          "5": 6,
+          "6": 14,
+          "8": 9,
+          "9": 4
+        },
+        "required_opaque_color_count": 9,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0267/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "14": "0x3A88",
+          "15": "0x0100",
+          "5": "0x390C",
+          "6": "0x2848",
+          "7": "0x1804",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "14": "0x06A4",
+          "15": "0x0040",
+          "5": "0x0646",
+          "6": "0x0404",
+          "7": "0x0202",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "f5777410e269914db9009000fb61f2d728ab913bd0f17b0bee508c64ee0a226f",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 6,
+          "11": 4,
+          "12": 3,
+          "14": 1,
+          "15": 13,
+          "5": 1,
+          "6": 10,
+          "7": 2,
+          "8": 19,
+          "9": 5
+        },
+        "required_opaque_color_count": 10,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0268/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "7": "0x1804",
+          "8": "0x2088",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "7": "0x0202",
+          "8": "0x0424",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "093ec57b5161f5a3ea57ff1c6bd1bffb5045cf54715625aa0e065154cabd6bb6",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 3,
+          "11": 6,
+          "12": 2,
+          "13": 2,
+          "15": 14,
+          "7": 22,
+          "8": 10,
+          "9": 5
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0269/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "6": "0x2848",
+          "7": "0x1804",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "6": "0x0404",
+          "7": "0x0202",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "83bde523add66f81b8699501f50305a068db0a863ee01c1da1c472d9bf29a076",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 20,
+          "11": 10,
+          "12": 5,
+          "13": 25,
+          "15": 90,
+          "6": 10,
+          "7": 150,
+          "9": 10
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/026A/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "7": "0x1804",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "7": "0x0202",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "cf7f36de0bf6ce0a5cf4af216e11c395649bb2bfb98329fbf4c46448fe6d94e2",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 35,
+          "12": 25,
+          "13": 20,
+          "15": 60,
+          "7": 160,
+          "9": 20
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/026B/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "14": "0x3A88",
+          "15": "0x0100",
+          "5": "0x390C",
+          "7": "0x1804",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "14": "0x06A4",
+          "15": "0x0040",
+          "5": "0x0646",
+          "7": "0x0202",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "b105439cd00adefc09d2c0e8d8c801bf2b3eabf451f815e79fd2264fcf99483f",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 30,
+          "11": 20,
+          "12": 15,
+          "14": 5,
+          "15": 65,
+          "5": 5,
+          "7": 155,
+          "9": 25
+        },
+        "required_opaque_color_count": 8,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/026C/008": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x1980",
+          "11": "0x21C2",
+          "12": "0x2A04",
+          "13": "0x3246",
+          "15": "0x0100",
+          "7": "0x1804",
+          "9": "0x1140"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            13,
+            15
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x0260",
+          "11": "0x0460",
+          "12": "0x0482",
+          "13": "0x0682",
+          "15": "0x0040",
+          "7": "0x0202",
+          "9": "0x0240"
+        },
+        "indexed_pattern": "ed0bbb75d53fbb7839cad0c0bde319eeabf45e478b200114c86d1678faa2d362",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 15,
+          "11": 30,
+          "12": 10,
+          "13": 10,
+          "15": 70,
+          "7": 160,
+          "9": 25
+        },
+        "required_opaque_color_count": 7,
+        "source_palette_bank": 8,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      }
+    },
+    "26": {
+      "A/00CD/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888",
+          "8": "0x2088",
+          "9": "0x2ADE"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224",
+          "8": "0x0424",
+          "9": "0x04AE"
+        },
+        "indexed_pattern": "f96c886b5523979c25de54bd58b805e7323d0d39a9e60462e2776b42579ee83e",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 28,
+          "11": 231,
+          "12": 133,
+          "13": 21,
+          "8": 28,
+          "9": 7
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/00D2/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "e8f51a57f5d4b8a8c76c34c5e880382012b254dab62c579963c1af33fe4d678d",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "11": 49,
+          "12": 259,
+          "13": 119,
+          "8": 21
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/00D5/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224"
+        },
+        "indexed_pattern": "687eb406b4ff68f7731fec84dc7818b14fe8a2d8fb714a99d6062297944e1f90",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 7,
+          "11": 98,
+          "12": 294,
+          "13": 49
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/00D6/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888",
+          "9": "0x2ADE"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224",
+          "9": "0x04AE"
+        },
+        "indexed_pattern": "fe332d7abe0a31ffc0cf56066f610f696e4e177e451f422f9ca09d911e5bfb90",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 42,
+          "11": 133,
+          "12": 126,
+          "13": 140,
+          "9": 7
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/00D9/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224"
+        },
+        "indexed_pattern": "3bed8031e6003b47e1ced9f79e19dd25c763420572537192a4a60bd44454773d",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 21,
+          "11": 63,
+          "12": 98,
+          "13": 266
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/00DA/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224"
+        },
+        "indexed_pattern": "45a327a136a17eb75fb3f176e1b14a08f7255d38f1c9ca70e72508ac1813d58c",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "11": 98,
+          "12": 140,
+          "13": 210
+        },
+        "required_opaque_color_count": 3,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/00DD/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224"
+        },
+        "indexed_pattern": "e906e879c6da76b3b0e7fd941fd709310ac6de063f31316897a492a2907a9633",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 21,
+          "11": 126,
+          "12": 182,
+          "13": 119
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/00DE/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224"
+        },
+        "indexed_pattern": "efd7681725ef0e4775f1175fa36d6df627661112fb7d0492d16196fb050a16a1",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 7,
+          "11": 70,
+          "12": 196,
+          "13": 175
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0112/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888",
+          "9": "0x2ADE"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224",
+          "9": "0x04AE"
+        },
+        "indexed_pattern": "9a0faef65d6f8cbcc4ef69ebc420d0d10d0957ee003a190ad15dd3761788b5b6",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "11": 119,
+          "12": 49,
+          "13": 273,
+          "9": 7
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0116/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888",
+          "9": "0x2ADE"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224",
+          "9": "0x04AE"
+        },
+        "indexed_pattern": "a8ff9c1b5da5fc3272186a32231e0fb56b4141dd4ae6e14342b008634f8ea0c3",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 35,
+          "11": 196,
+          "12": 119,
+          "13": 84,
+          "9": 14
+        },
+        "required_opaque_color_count": 5,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0123/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224"
+        },
+        "indexed_pattern": "88ea6548f795c64c67b91bf3fb02268a78f68aefcc946dc81cb7f7083db594d6",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 7,
+          "11": 70,
+          "12": 294,
+          "13": 77
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0125/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "9": "0x2ADE"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "9": "0x04AE"
+        },
+        "indexed_pattern": "864be22e3ccb7bce3602f89bb35f2650843ec1f88501fa1639da05513016e1d2",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 35,
+          "11": 231,
+          "12": 161,
+          "9": 21
+        },
+        "required_opaque_color_count": 4,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0487/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888",
+          "5": "0x1008",
+          "6": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224",
+          "5": "0x0204",
+          "6": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "0271c0bc6b9ef22095be5485ee23afbfc135e8033407206a2f9fb5b579060de5",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "11": 42,
+          "12": 203,
+          "13": 35,
+          "5": 28,
+          "6": 77,
+          "8": 63
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0488/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888",
+          "5": "0x1008",
+          "6": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224",
+          "5": "0x0204",
+          "6": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "49f316f2266528447a9b467fd1bef893b10c67b1d81504e11e618f6485b07d57",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "11": 14,
+          "12": 133,
+          "13": 56,
+          "5": 21,
+          "6": 154,
+          "8": 70
+        },
+        "required_opaque_color_count": 6,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/0489/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "5": "0x1008",
+          "6": "0x1804",
+          "8": "0x2088",
+          "9": "0x2ADE"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "5": "0x0204",
+          "6": "0x0202",
+          "8": "0x0424",
+          "9": "0x04AE"
+        },
+        "indexed_pattern": "213a640bfb3c0d79f268749e36c53e2646a3602b939409e897207e8ec157a2be",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 56,
+          "11": 98,
+          "12": 147,
+          "5": 42,
+          "6": 77,
+          "8": 21,
+          "9": 7
+        },
+        "required_opaque_color_count": 7,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      },
+      "A/048A/01A": {
+        "allowed_lines": [
+          2,
+          3
+        ],
+        "arcade_by_pen": {
+          "10": "0x31DC",
+          "11": "0x2152",
+          "12": "0x18CC",
+          "13": "0x1888",
+          "5": "0x1008",
+          "6": "0x1804",
+          "8": "0x2088"
+        },
+        "distinct_source_pen_pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "exact_cram_by_pen": {
+          "10": "0x066E",
+          "11": "0x0448",
+          "12": "0x0226",
+          "13": "0x0224",
+          "5": "0x0204",
+          "6": "0x0202",
+          "8": "0x0424"
+        },
+        "indexed_pattern": "2d8b419d3ca9e0e6e97ea4fc09494236e3ae22d56344f1020f17b7e93941e979",
+        "layer": "A",
+        "placement_pixel_weights": {
+          "10": 21,
+          "11": 63,
+          "12": 112,
+          "13": 98,
+          "5": 21,
+          "6": 98,
+          "8": 35
+        },
+        "required_opaque_color_count": 7,
+        "source_palette_bank": 26,
+        "source_placements": [
+          59
+        ],
+        "source_to_fixed_destination_index": {},
+        "transparent_pen": null
+      }
+    }
+  },
+  "retained_owner_evidence": {
+    "L3_14_release_prerequisite": "mode-8 writer no longer targets fire for this residency, even if source mode/hold state is retained",
+    "L3_15_release_prerequisite": "no fire consumers in permitted retreat aperture",
+    "clock_and_mode_reset_arcade_pc": "0x05057A\u20130x050582",
+    "disable": {
+      "arcade_mode_word": "A5+0x12EE",
+      "arcade_pc": "0x04ACC6",
+      "latch": "A5+0x025A",
+      "live_cursor": 58,
+      "minimum_A_group": 12,
+      "minimum_reversible_camera_accumulator": 160
+    },
+    "last_arcade_palette_word_held_on_disable": true,
+    "selected_release_writes": {}
+  },
+  "source_inventory_sha256": "0a1a8dca83dcedcaa46c988d197c3c99cef4d441cfe828c500555a69e458f8a1",
+  "two_mixed_bank07_edge_uses": {
+    "A/0438/007": {
+      "allowed_lines": [
+        2,
+        3
+      ],
+      "arcade_by_pen": {
+        "10": "0x299A",
+        "11": "0x1910",
+        "12": "0x108A",
+        "13": "0x1888",
+        "5": "0x390C",
+        "6": "0x30CA",
+        "7": "0x2888",
+        "8": "0x1846",
+        "9": "0x1A5A"
+      },
+      "distinct_source_pen_pairs": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "exact_cram_by_pen": {
+        "10": "0x046C",
+        "11": "0x0248",
+        "12": "0x0224",
+        "13": "0x0224",
+        "5": "0x0646",
+        "6": "0x0624",
+        "7": "0x0424",
+        "8": "0x0202",
+        "9": "0x028C"
+      },
+      "indexed_pattern": "4fc946daa8c2d6a83bade8968928e5b1e1a0bc0928a1342f9b78f7d305985831",
+      "layer": "A",
+      "placement_pixel_weights": {
+        "10": 10,
+        "11": 34,
+        "12": 12,
+        "13": 14,
+        "5": 32,
+        "6": 8,
+        "7": 6,
+        "8": 10,
+        "9": 2
+      },
+      "required_opaque_color_count": 9,
+      "source_palette_bank": 7,
+      "source_placements": [
+        59
+      ],
+      "source_to_fixed_destination_index": {},
+      "transparent_pen": null
+    },
+    "A/0439/007": {
+      "allowed_lines": [
+        2,
+        3
+      ],
+      "arcade_by_pen": {
+        "10": "0x299A",
+        "11": "0x1910",
+        "12": "0x108A",
+        "13": "0x1888",
+        "7": "0x2888",
+        "9": "0x1A5A"
+      },
+      "distinct_source_pen_pairs": [
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "exact_cram_by_pen": {
+        "10": "0x046C",
+        "11": "0x0248",
+        "12": "0x0224",
+        "13": "0x0224",
+        "7": "0x0424",
+        "9": "0x028C"
+      },
+      "indexed_pattern": "00033087f434c1304feff42dda5607e6f6f8301898eea0856618b61d2a29c952",
+      "layer": "A",
+      "placement_pixel_weights": {
+        "10": 10,
+        "11": 66,
+        "12": 26,
+        "13": 6,
+        "7": 12,
+        "9": 8
+      },
+      "required_opaque_color_count": 6,
+      "source_palette_bank": 7,
+      "source_placements": [
+        59
+      ],
+      "source_to_fixed_destination_index": {},
+      "transparent_pen": null
+    }
+  }
+}

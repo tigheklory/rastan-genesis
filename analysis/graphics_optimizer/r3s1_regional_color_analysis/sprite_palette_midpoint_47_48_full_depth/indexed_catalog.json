@@ -1,0 +1,197 @@
+{
+  "R1_editor_sha256": "42a3b2927a2d516e9349fae543c626cea676a2da7810f5d50b9395d90497db0b",
+  "additional_blob_sha256": "36695f778f983db5e773f0f41ae2b4ed136567952b6e1b5d4e26986277cbae63",
+  "cell_bytes": 128,
+  "cell_order": "TL, BL, TR, BR",
+  "cells": {
+    "0516cd748a9d8950a877698aaea82957d4694ce01e24732e95251b390b586807": {
+      "index_or_offset": 0,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "163d678f44d15d57b08134bfcf3b5a3bb6edc9b412ad0254468f619319b08f65": {
+      "index_or_offset": 1792,
+      "reuse_class": "entry_candidate",
+      "source": "entry candidate additional byte offset"
+    },
+    "2676c592931a056de26bad5b787a13c49a7957e0a44ef447c6fd8d919caf20bb": {
+      "index_or_offset": 128,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "2aeba9b664bf22494c264386e1df47a0eea1aedc316e7d7a5814579410fb4bec": {
+      "index_or_offset": 256,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "2d6e7690412c1069fb55a3d3dbe90c52bfdd485609f13d85d0fe838bf7bfba03": {
+      "index_or_offset": 384,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "359e919b656873bbaac5e59b9d9d4ece17b9ca9c9804fd68873be41760f4588f": {
+      "index_or_offset": 512,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "38e02d3327e05c1e7f40ee7c2474b5154d195255c2eebacb173df1059ec14bd4": {
+      "index_or_offset": 640,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "49b108c6eda6942f0ad5afc970ca118f8a43b2de3563f9f76e6e56410dea3f85": {
+      "index_or_offset": 768,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "4b123425b06b937ce9b04b70d749769069854268403c7fca232089981c3fcb90": {
+      "index_or_offset": 896,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "4c2620c3efcee4ba67c2a8dd9e98e3efa1ab46ae8711483fabef5215c1e0e540": {
+      "index_or_offset": 1024,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "4d3e6fbe6d4b06aab7f93b61d33276084a69fe2ba9261b0231482401e35a7145": {
+      "index_or_offset": 1152,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "507e3acaddddb74bec4ecceeee10e5342ae70b9db033719468aa640a81be2f7b": {
+      "index_or_offset": 1280,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "5bfabc1677ed82a3804af87ebf66275e03668d93fe8f6db791db43a0c5820187": {
+      "index_or_offset": 1408,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "5df8ff192697e19b19df5ec4ce593ade4827f72b3368e929d69312306cae52f3": {
+      "index_or_offset": 1536,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "60c51f021337563f24b3a5e14bf286eeae71c8df53b6a921958bb2e4fe943994": {
+      "index_or_offset": 1664,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "6ab1b91a6af9bb24284cc81d67354b0077791b53d2259ce9a25c9fbc35f41cda": {
+      "index_or_offset": 1792,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "6d3c05a4d42ad376223deaf487e7adf1288a454fb7338d469a7948afcad2f6d7": {
+      "index_or_offset": 1920,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "811d008cf6958387a0cb9d7d43dd4e14f1c6148536ff37b6fd522140d3f30342": {
+      "index_or_offset": 2048,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "8af0eb04c2e6d8e09ba79cad2394af1d1554ff742bb422906f0a89a06fd264d7": {
+      "index_or_offset": 2176,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "904381b9052827cdebc34396790480ac7e7d27455aa797f5c787765a087889be": {
+      "index_or_offset": 2304,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "953f207921080920e79d1983d9dd07e989a6ae6d91f62c07f2abf2f32f6f57ed": {
+      "index_or_offset": 2432,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "9e471dc77d8db0b1b65f3b06a3b9b514255aba43b6a28a022f00c386b51dbde1": {
+      "index_or_offset": 2560,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "9f6f71b170cf31a438c30ec01484ee6cac6ac151d900c3894a834ae9c9e93525": {
+      "index_or_offset": 2688,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "a4aa5baafb15eb7afb3216bce294e80c4284a8b47e04045844412f83b4878390": {
+      "index_or_offset": 2816,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "a5e95f1d4b878ed1fc8d3ba8ddf000421261a769d8aad7b3df53c2b059f2f58e": {
+      "index_or_offset": 2944,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "ad180f3ca8aff9e172fdeb38c2615af3ac037037f6c3a1b0a68d3fb43efb7783": {
+      "index_or_offset": 3072,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "bfe500aaa339700a989c96476f8299429a88e09eba893a6b29d831f1c7b2f0f1": {
+      "index_or_offset": 3200,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "cf43900ff280f3a37a1891f621fe656056d8c215543298c4b91a384282350006": {
+      "index_or_offset": 3328,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "d4ed9cf1cd2e84e7be5a4a62bf59d4e1db66abd40facf921d28329cec36374fc": {
+      "index_or_offset": 3456,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "db989e20a4f3e2cbeab3b3274613004e6af245b97de252dacdea1ee231abeb4c": {
+      "index_or_offset": 3584,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "dc894a83780e3731921e70b6fa48a5bd024d4f124718aed5f22f7ee060ab939d": {
+      "index_or_offset": 3712,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "e19365dd866d830c70d0232059d496323e60e9110840bccbbc2e53806b91c1e2": {
+      "index_or_offset": 3840,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "e316dd24bd4e9e840487d56e7afffa202a9ffbf5a32d9fedd4ec3530a0972d75": {
+      "index_or_offset": 3968,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "f0fe24efedf6507e3ecbf5f02e4029ca2aac630166838a6f7620d21d751649c8": {
+      "index_or_offset": 4096,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    },
+    "f8c58df544891bd8ad7c2ca4c2ba8c68b5dd096f6c0a83bcf78ebc057f8c46c6": {
+      "index_or_offset": 4224,
+      "reuse_class": "new",
+      "source": "0281 additional byte offset"
+    }
+  },
+  "cumulative_unique_cells": 643,
+  "existing_source_conversion_sha256": "916c0dcfeac887f5532ac1f525580c8db15ccc5acd950974a0be3234ce7b239b",
+  "native_patterns_per_cell": 4,
+  "net_additional_uncompressed_bytes": 4352,
+  "new_cell_native_pattern_positions": 136,
+  "new_cells_distinct_constituent_8x8_patterns": 114,
+  "new_to_entry_catalog": 34,
+  "unique_incoming_by_reuse_class": {
+    "R1_editor": 0,
+    "entry_candidate": 1,
+    "new": 34,
+    "source_conversion": 0
+  },
+  "unique_incoming_cells": 35
+}

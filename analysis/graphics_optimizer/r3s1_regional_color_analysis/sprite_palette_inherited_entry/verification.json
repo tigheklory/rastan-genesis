@@ -1,0 +1,63 @@
+{
+  "all_primary_and_alternative_composites_use_existing_piece_layout": true,
+  "frame_colors_use_one_map_per_authored_usage_or_fixed_effect_group": true,
+  "no_CRAM_optimization": true,
+  "nonzero_indices_used_by_primary_alternatives": {
+    "0": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14
+    ]
+  },
+  "outputs_sha256": {
+    "additional_sprite_cells_4bpp.bin": "4e092aa5b9f6840a34d5fa412abd43ce5cdac9d0ca4fee21958e1fdc2e6c8700",
+    "cave_composite_1x.png": "2478c4ebd5264d06f11fa4e6c70b8490734e72dc077da36a30e0352aa72ec540",
+    "cave_composite_2x.png": "31f397aea9dd5281e701fb824bfee2ab84ef91467a9e1330737e8b3eae4631e5",
+    "coherent_pen_maps.json": "f55849a36d26b6837cc16d28b6fab6213018f824fe12870ad784d28afdd6a014",
+    "effects_reward_1x.png": "ecac8b068ab91e38c7e1b6ae44a4f59a30bbc9b0f083bfa78a3e73ba742d49f8",
+    "effects_reward_2x.png": "765a4d69ea3bff69ce748277d8b91c80cd9125f4667f206374d95700f26fe02d",
+    "field_enemies_1x.png": "a2b86d0e00a7408194f05603fd41f17774f00a122d4576119f22bb37ac11e014",
+    "field_enemies_2x.png": "58e163da66eacdad2ef9ccb209971e5d26ad4c07f8ce4936651dcd7571ee8eaa",
+    "indexed_catalog.json": "c6f5a0dbbcfefd71e988c0defad19a57c466cfe4788662386f6a3c80c9f0291e",
+    "inherited_cram.json": "1a98e035a713b2b7c127ba7e6105fd5747b73570bbe5bd06933c2a1f9f7289c9",
+    "inherited_swatches.png": "e444373b2538ee921edddf49da32f26547da8336f1c17628135fdd205962aa88",
+    "rastan_equipment_1x.png": "4f5cb1fc31d932f52b1d5af338e23a0b8537972365881f3c7b4653973fd05597",
+    "rastan_equipment_2x.png": "2905da0485f087956be867d40f5e3f431b5f25bd1278304bb9952205479da7d2",
+    "sprite_mapping_results.json": "545ddd368b746d4a9167a5a72a8ee785f66ea6c45a4b45b80fbaeb6baabc1985",
+    "terrain_overview_check.json": "113606aa21992edbaeefde8a748bafc615802b2bd91e5cd052a358bddbef67d7",
+    "workload.json": "b1f4aff19241552f1204547bbc57cedf28340666f3702ebff752761ac4249750"
+  },
+  "source_maincpu_sha256": "4f30b9e7aa946aa33d20e125a1726ff094f9615980107d0842efe1721cf32063",
+  "source_pc090oj_sha256": "080e341433333164b00f4c2230cf2810ebf6082910b18018808f922eb7c0e2d9",
+  "status": "offline_fixed_palette_mockups",
+  "terrain_manifest_sha256": "67d428b628aa39f78e0dc1b65c209d20bf964cda1f87c6e00ba81ea3942d97fd",
+  "terrain_payload_sha256": "09b824affdedf64d8a5ab412083d3e6d53f6b7dbd762a32678129d52e4698b8d",
+  "transparency_and_opaque_black_checked_per_piece": true
+}

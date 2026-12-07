@@ -98,12 +98,20 @@ RASTAN_DIAG_055F2A_CAPTURE ?= 0
 # authority.  Keep an explicit command-line override for controlled comparisons,
 # but never silently omit the authored scene palettes from a normal build.
 RASTAN_PALETTE_TEST_PROFILE ?= 1
+EDITOR_PALETTE_PROFILE_ID ?= Test_3_0
 ifeq ($(RASTAN_PALETTE_TEST_PROFILE),1)
 # PROMT-ID-0175 retired duplicated descriptor/metatile/pan runtime assets.
 # PROMT-ID-0183 adds the complete Round-3 native record products to the same
 # compact pipeline; canonical helper coverage is exactly 0x374EB8.
+ifeq ($(EDITOR_PALETTE_PROFILE_ID),Test_3_0)
+# Separate cave upload storage extends the ROM across two 0x8000 link
+# boundaries relative to the inherited Test 2.0 asset layout.
+GENESIS_COVERAGE_DELTA := 0xB000
+FULL_HUD_GENESIS_COVERAGE_DELTA := 0xB000
+else
 GENESIS_COVERAGE_DELTA := -0x5000
 FULL_HUD_GENESIS_COVERAGE_DELTA := -0x5000
+endif
 else
 GENESIS_COVERAGE_DELTA := 0x43000
 FULL_HUD_GENESIS_COVERAGE_DELTA := 0x3B000
@@ -121,13 +129,9 @@ PALETTE_FAMILY_VERIFY := $(ROOT)/tools/graphics_editor/verify_palette_families.p
 MAINCPU_REGION := $(ROOT)/build/regions/maincpu.bin
 PC080SN_REGION := $(ROOT)/build/regions/pc080sn.bin
 PC080SN_EDITOR_LAYERA := $(ROOT)/build/regions/pc080sn_editor_layera.bin
-# Palette Composer profile selected for this build family. The default remains
-# Test; command-line builds may select another saved profile without copying it
-# over Test.json or mixing profile inputs across generated consumers.
-# PROMT-ID-0112: production consumes Test 2.0 (Tighe's current authored profile; its Line 0
-# player palette is authored consistent across stages).  The legacy "Test" profile is stale and
-# must not be used for the numbered ROM.  Override only for deliberate profile experiments.
-EDITOR_PALETTE_PROFILE_ID ?= Test_2_0
+# The selected profile supplies the inherited R1/R2 decisions and, for Test
+# 3.0, the R3-S1 cave realization. Every legacy consumer receives the same
+# path without copying data over a historical editor profile.
 EDITOR_PALETTE_PROFILE := $(ROOT)/analysis/graphics_optimizer/editor_policy/$(EDITOR_PALETTE_PROFILE_ID).json
 TEST_PALETTE_LINE0 := $(ROOT)/build/rastan-direct/test_palette_line0.bin
 TEST_PALETTE_LINE1 := $(ROOT)/build/rastan-direct/test_palette_line1.bin
@@ -198,6 +202,7 @@ PC080SN_SCENE_PRELOAD_STAGECLEAR := $(ROOT)/build/pc080sn_scene_preload_stagecle
 PC080SN_SOURCE_SCENE_MAP := $(ROOT)/build/pc080sn_source_scene_map.bin
 PC080SN_BOUNDARY_DIR := $(ROOT)/build/pc080sn_boundary
 PC080SN_BOUNDARY_PACKAGES := $(PC080SN_BOUNDARY_DIR)/boundary_packages.bin
+PC080SN_R3_CAVE_CRAM := $(PC080SN_BOUNDARY_DIR)/r3_cave_cram.bin
 PC080SN_BOUNDARY_CONSTANTS := $(PC080SN_BOUNDARY_DIR)/boundary_constants.inc
 PC080SN_BOUNDARY_REPORT := $(PC080SN_BOUNDARY_DIR)/boundary_report.json
 PC080SN_SCENE_FILL_MAPS := $(PC080SN_BOUNDARY_DIR)/scene_fill_maps.bin
@@ -419,7 +424,7 @@ $(OUT_DIR)/boot.o: $(SRC_DIR)/boot/boot.s FORCE_ASM_REBUILD | $(OUT_DIR)
 $(OUT_DIR)/vdp_comm.o: $(SRC_DIR)/vdp_comm.s $(SRC_DIR)/crash_handler.s $(PC090OJ_CONFIG_INC) $(CRASH_BUILD_INC) $(PC080SN_BOUNDARY_CONSTANTS) FORCE_ASM_REBUILD | $(OUT_DIR)
 	$(AS) $(ASFLAGS) -o $@ $<
 
-$(OUT_DIR)/dma.o: $(SRC_DIR)/dma.s $(PC090OJ_CONFIG_INC) FORCE_ASM_REBUILD | $(OUT_DIR)
+$(OUT_DIR)/dma.o: $(SRC_DIR)/dma.s $(PC090OJ_CONFIG_INC) $(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_R3_CAVE_CRAM) FORCE_ASM_REBUILD | $(OUT_DIR)
 	$(AS) $(ASFLAGS) -o $@ $<
 
 # Generate the crash-screen build number from the SAME counter the numbering
@@ -435,7 +440,7 @@ $(CRASH_BUILD_INC): FORCE_ASM_REBUILD | $(OUT_DIR)
 $(OUT_DIR)/tilemap_hooks.o: $(SRC_DIR)/tilemap_hooks.s $(PC090OJ_CONFIG_INC) $(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_PLANE_B_SCENE_FILL_MAPS) $(PC080SN_RECORD_NATIVE_ROW_MAPS) $(PC080SN_SEL0_STRIP_VERIFY_STAMP) $(PC080SN_SEL0_STRIP_METADATA) $(PC080SN_SEL0_VISUAL_COLUMN_IDS) $(PC080SN_SEL0_VISUAL_COLUMN_POOL) $(PC080SN_SEL0_COLLISION_COLUMN_IDS) $(PC080SN_SEL0_COLLISION_COLUMN_POOL) $(PC080SN_SEL12_ROW_VERIFY_STAMP) $(PC080SN_SEL12_ROW_METADATA) $(PC080SN_SEL12_VISUAL_ROW_IDS) $(PC080SN_SEL12_VISUAL_ROW_POOL) $(PC080SN_SEL12_COLLISION_ROW_IDS) $(PC080SN_SEL12_COLLISION_ROW_POOL) $(BEST5_NUMBER_TABLE) $(BEST5_NAME_TABLE) FORCE_ASM_REBUILD | $(OUT_DIR)
 	$(AS) $(ASFLAGS) -o $@ $<
 
-$(OUT_DIR)/palette_hooks.o: $(SRC_DIR)/palette_hooks.s $(PC090OJ_CONFIG_INC) $(TEST_PALETTE_LINE0) $(TEST_PALETTE_LINE1) $(TEST_PALETTE_LINE3) $(PALETTE_R1S1_CRAM) $(PALETTE_R1S2_CRAM) $(PALETTE_R1S3_CRAM) $(PALETTE_R2S1_CRAM) $(PALETTE_R2S2_CRAM) $(PALETTE_R2S3_CRAM) $(R1_BOSS_FADE_CRAM) $(PC080SN_PALETTE_SCENE_SELECT) FORCE_ASM_REBUILD | $(OUT_DIR)
+$(OUT_DIR)/palette_hooks.o: $(SRC_DIR)/palette_hooks.s $(PC080SN_BOUNDARY_CONSTANTS) $(PC090OJ_CONFIG_INC) $(TEST_PALETTE_LINE0) $(TEST_PALETTE_LINE1) $(TEST_PALETTE_LINE3) $(PALETTE_R1S1_CRAM) $(PALETTE_R1S2_CRAM) $(PALETTE_R1S3_CRAM) $(PALETTE_R2S1_CRAM) $(PALETTE_R2S2_CRAM) $(PALETTE_R2S3_CRAM) $(R1_BOSS_FADE_CRAM) $(PC080SN_PALETTE_SCENE_SELECT) FORCE_ASM_REBUILD | $(OUT_DIR)
 	$(AS) $(ASFLAGS) -o $@ $<
 
 # Validated pattern-reuse resolution: canonical policy -> resolved (code,bank) substitutions. Hard gate:
@@ -1121,7 +1126,7 @@ $(PC080SN_AUTHORING_MODE_RECEIPT): FORCE_ASM_REBUILD | $(OUT_DIR)
 	@tmp="$@.tmp"; printf '%s\n' 'RASTAN_PALETTE_TEST_PROFILE=$(RASTAN_PALETTE_TEST_PROFILE)' > "$$tmp"; \
 	if [ -f "$@" ] && cmp -s "$$tmp" "$@"; then rm -f "$$tmp"; else mv "$$tmp" "$@"; fi
 
-$(PC080SN_BOUNDARY_PACKAGES) $(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_BOUNDARY_REPORT) $(PC080SN_SCENE_FILL_MAPS) $(PC080SN_PLANE_B_SCENE_FILL_MAPS) $(PC080SN_RECORD_NATIVE_MAPS) $(PC080SN_RECORD_NATIVE_ROW_MAPS) $(PC080SN_NATIVE_PATTERN_REGION) $(PC080SN_PALETTE_SCENE_SELECT) $(PC080SN_SEL0_STRIP_METADATA) $(PC080SN_SEL0_VISUAL_COLUMN_IDS) $(PC080SN_SEL0_VISUAL_COLUMN_POOL) $(PC080SN_SEL0_COLLISION_COLUMN_IDS) $(PC080SN_SEL0_COLLISION_COLUMN_POOL) $(PC080SN_SEL0_STRIP_REPORT) $(PC080SN_SEL12_ROW_METADATA) $(PC080SN_SEL12_VISUAL_ROW_IDS) $(PC080SN_SEL12_VISUAL_ROW_POOL) $(PC080SN_SEL12_COLLISION_ROW_IDS) $(PC080SN_SEL12_COLLISION_ROW_POOL) $(PC080SN_SEL12_ROW_REPORT): \
+$(PC080SN_R3_CAVE_CRAM) $(PC080SN_BOUNDARY_PACKAGES) $(PC080SN_BOUNDARY_CONSTANTS) $(PC080SN_BOUNDARY_REPORT) $(PC080SN_SCENE_FILL_MAPS) $(PC080SN_PLANE_B_SCENE_FILL_MAPS) $(PC080SN_RECORD_NATIVE_MAPS) $(PC080SN_RECORD_NATIVE_ROW_MAPS) $(PC080SN_NATIVE_PATTERN_REGION) $(PC080SN_PALETTE_SCENE_SELECT) $(PC080SN_SEL0_STRIP_METADATA) $(PC080SN_SEL0_VISUAL_COLUMN_IDS) $(PC080SN_SEL0_VISUAL_COLUMN_POOL) $(PC080SN_SEL0_COLLISION_COLUMN_IDS) $(PC080SN_SEL0_COLLISION_COLUMN_POOL) $(PC080SN_SEL0_STRIP_REPORT) $(PC080SN_SEL12_ROW_METADATA) $(PC080SN_SEL12_VISUAL_ROW_IDS) $(PC080SN_SEL12_VISUAL_ROW_POOL) $(PC080SN_SEL12_COLLISION_ROW_IDS) $(PC080SN_SEL12_COLLISION_ROW_POOL) $(PC080SN_SEL12_ROW_REPORT): \
         $(MAINCPU_REGION) $(PC080SN_REGION) $(PATTERN_REUSE_RESOLVED) $(EDITOR_PALETTE_PROFILE) $(PC080SN_AUTHORING_MODE_RECEIPT) $(ROOT)/tools/translation/compile_pc080sn_genesis.py
 	$(PYTHON) "$(ROOT)/tools/translation/compile_pc080sn_genesis.py" \
 		--maincpu "$(MAINCPU_REGION)" --pc080sn "$(PC080SN_REGION)" \

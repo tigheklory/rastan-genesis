@@ -53,7 +53,13 @@ function setPlaneMapping(uid,mapping){ // manual edits write at the active scope
  if(SCOPE&&ctxById(SCOPE)){ctxPlaneMaps(SCOPE)[uid]=mapping;}else{(POL.plane_usage_palette_mappings=POL.plane_usage_palette_mappings||{})[uid]=mapping;}}
 function delPlaneMapping(uid){if(SCOPE&&ctxById(SCOPE)){const t=(ctxPolicies()[SCOPE]||{}).plane_usage_palette_mappings;if(t)delete t[uid];}delete (POL.plane_usage_palette_mappings||{})[uid];}
 const planeMap=uid=>{const e=effPlaneMapping(uid);return e?e.m:null;};
-function renderScopeBar(){const b=$('#scopebar');if(!b)return;const seg=scopeSegment();
+function renderScopeBar(){const b=$('#scopebar');if(!b)return;
+ const progressive=TAB==='progressive'&&isV2();
+ const leavingProgressive=!progressive&&document.body.classList.contains('progressive-scope');
+ document.body.classList.toggle('progressive-scope',progressive);
+ if(progressive&&window.PROG){window.PROG.renderScope(b);return;}
+ if(leavingProgressive)$('#props').replaceChildren();
+ const seg=scopeSegment();
  const nlocal=(()=>{const c=(POL&&POL.context_policies||{})[SCOPE];let n=0;if(c&&c.tpl)Object.values(c.tpl).forEach(l=>n+=Object.keys(l).length);return n;})();
  b.innerHTML='EDITING SCOPE: <b>'+ctxName(SCOPE).toUpperCase()+'</b> <span class="cid">'+SCOPE+'</span>'+(seg!=null?' · segment '+seg:'')+' · local overrides: '+nlocal;
  b.title='All palette color edits apply to this context. Child contexts inherit unless overridden.';}
@@ -101,9 +107,11 @@ async function boot(){
 }
 function ensureCenter(){if(window._layerActive){$('#center').innerHTML=window._CENTERHTML;window._layerActive=false;}}
 function pushUndo(){UNDO.push(JSON.stringify(POL));if(UNDO.length>50)UNDO.shift();REDO=[];}
-function undo(){if(!UNDO.length)return;REDO.push(JSON.stringify(POL));POL=JSON.parse(UNDO.pop());afterChange(true);}
-function redo(){if(!REDO.length)return;UNDO.push(JSON.stringify(POL));POL=JSON.parse(REDO.pop());afterChange(true);}
-function afterChange(noUndo){DIRTY=true;$('#dirty').textContent='● unsaved';renderScopeBar();renderTarget();renderSource();validate();refreshDetail();}
+// Undo/redo restore the complete authoring document (legacy root AND the v2 `progressive` extension);
+// the v2 server revision (_v2.base_sha256) is NOT authoring data and always stays current.
+function undo(){if(!UNDO.length)return;const v=POL&&POL._v2;REDO.push(JSON.stringify(POL));POL=JSON.parse(UNDO.pop());if(v)POL._v2=v;afterChange(true);if(window.PROG&&isV2())window.PROG.onProfile(POL,true);}
+function redo(){if(!REDO.length)return;const v=POL&&POL._v2;UNDO.push(JSON.stringify(POL));POL=JSON.parse(REDO.pop());if(v)POL._v2=v;afterChange(true);if(window.PROG&&isV2())window.PROG.onProfile(POL,true);}
+function afterChange(noUndo){DIRTY=true;$('#dirty').textContent='● unsaved';renderScopeBar();renderTarget();if($('#srccolors'))renderSource();validate();if($('#srccolors'))refreshDetail();} // PROMT-ID-0287: the progressive panel owns #center while its tab is active
 // A palette/mapping edit changes the EFFECTIVE Genesis colors, so every view that paints with them must
 // repaint — not just the Genesis Target swatches. Without this, editing a Genesis color updated the target
 // swatches only, while the mapped tile preview and the source→target mapping chips stayed stale (the R2-S3
@@ -119,12 +127,20 @@ function refreshDetail(){
   }catch(e){/* a detail may not be fully initialized yet; the target/source views already repainted */}
 }
 async function maybeSwitch(pid){if(DIRTY&&!confirm('Discard unsaved changes?')){$('#profile').value=POL.profile_id;return;}loadProfile(pid);}
-async function loadProfile(pid){POL=await j('/api/policy?p='+encodeURIComponent(pid));if(!POL.target_palette_lines)POL.target_palette_lines=[...Array(4)].map(()=>Array(16).fill(null));if(!POL.usage_palette_mappings)POL.usage_palette_mappings={};if(!POL.plane_usage_palette_mappings)POL.plane_usage_palette_mappings={};if(!POL.context_policies)POL.context_policies={};if(!POL.reserved_lines)POL.reserved_lines=[2];DIRTY=false;renderScopeBar();$('#dirty').textContent='';$('#profile').value=pid;$('#pstatus').textContent=POL.immutable?'immutable baseline — Create editable profile to edit':('editable · parent '+(POL.parent||'—'));$('#save').disabled=!!POL.immutable;renderTarget();renderSource();validate();}
-function branch(){const base=($('#newprofile').value||'').trim().replace(/[^a-z0-9_\-]/gi,'_');if(!base)return alert('type a profile name first');POL={profile_id:base,display_name:base,parent:POL.profile_id,immutable:false,schema:'palette-profile/v1',target_palette_lines:JSON.parse(JSON.stringify(POL.target_palette_lines)),usage_palette_mappings:JSON.parse(JSON.stringify(POL.usage_palette_mappings)),plane_usage_palette_mappings:JSON.parse(JSON.stringify(POL.plane_usage_palette_mappings||{})),context_policies:JSON.parse(JSON.stringify(POL.context_policies||{})),reserved_lines:[2],line_owners:POL.line_owners,object_labels:{}};const o=el('option',null,base);o.value=base;$('#profile').appendChild(o);$('#profile').value=base;$('#save').disabled=false;DIRTY=true;$('#dirty').textContent='● unsaved';$('#pstatus').textContent='editable (unsaved) · parent '+POL.parent;validate();}
-async function save(){if(POL.immutable)return alert('Baseline is immutable. Click "Create editable profile" first.');const r=await j('/api/policy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(POL)});if(r.ok){DIRTY=false;$('#dirty').textContent='saved';}else alert(r.error);}
+// PROMT-ID-0287: palette-profile/v2 (progressive) support. Automatic operations are disabled for v2
+// (server-enforced too); manual edits remain. Legacy v0.2/v0.4/v1 behavior is unchanged.
+const isV2=()=>!!(POL&&POL.schema==='palette-profile/v2');
+function v2AutoBlocked(){if(!isV2())return false;$('#status').textContent='automatic operations are disabled for palette-profile/v2 — use manual edits';alert('Automatic palette operations are disabled for palette-profile/v2 profiles (minimum release). Manual palette and mapping edits remain available.');return true;}
+async function loadProfile(pid){const r0=await fetch('/api/policy?p='+encodeURIComponent(pid));const d0=await r0.json();if(!r0.ok){alert(d0.error||('cannot load profile '+pid));return;}POL=d0;if(isV2()){loadProfileV2Tail(pid);return;}if(POL._v2&&POL._v2.read_only){DIRTY=false;$('#profile').value=pid;$('#pstatus').textContent='READ-ONLY: '+((POL._v2.notes||[]).join('; ')||'unsupported profile');$('#save').disabled=true;renderTarget();renderSource();validate();return;}if(!POL.target_palette_lines)POL.target_palette_lines=[...Array(4)].map(()=>Array(16).fill(null));if(!POL.usage_palette_mappings)POL.usage_palette_mappings={};if(!POL.plane_usage_palette_mappings)POL.plane_usage_palette_mappings={};if(!POL.context_policies)POL.context_policies={};if(!POL.reserved_lines)POL.reserved_lines=[2];DIRTY=false;renderScopeBar();$('#dirty').textContent='';$('#profile').value=pid;$('#pstatus').textContent=POL.immutable?'immutable baseline — Create editable profile to edit':('editable · parent '+(POL.parent||'—'));$('#save').disabled=!!POL.immutable;renderTarget();renderSource();validate();if(TAB==='progressive')renderList();}
+function loadProfileV2Tail(pid){DIRTY=false;UNDO=[];REDO=[];renderScopeBar();$('#dirty').textContent='';$('#profile').value=pid;const v=POL._v2||{};$('#pstatus').textContent='palette-profile/v2 ('+(v.purpose||'?')+') · parent '+(POL.parent||'—')+' · snapshot · rev '+(v.base_sha256||'').slice(0,12)+(v.read_only?' · READ-ONLY':'')+' · automatic operations disabled';$('#save').disabled=!!v.read_only;renderTarget();renderSource();validate();if(window.PROG)window.PROG.onProfile(POL);}
+async function branchV2(base){const r=await fetch('/api/profile/branch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:POL.profile_id,profile_id:base,display_name:base})});const d=await r.json();if(!r.ok)return alert(d.error);const o=el('option',null,base);o.value=base;$('#profile').appendChild(o);await loadProfile(base);$('#status').textContent='branched '+base+' (deep copy; parent '+d.parent+' '+d.parent_sha256.slice(0,12)+')';}
+async function saveV2(){const body=Object.assign({},POL,{_save:{base_sha256:(POL._v2||{}).base_sha256,operation:'manual'}});const r=await fetch('/api/policy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(r.ok){POL._v2.base_sha256=d.sha256;DIRTY=false;$('#dirty').textContent='saved';$('#pstatus').textContent=$('#pstatus').textContent.replace(/rev [0-9a-f]*/,'rev '+d.sha256.slice(0,12));if(window.PROG)window.PROG.onSaved(POL);}else{alert((d.stale?'STALE SAVE REJECTED — reload the profile. ':'')+d.error);}}
+function branch(){const base=($('#newprofile').value||'').trim().replace(/[^a-z0-9_\-]/gi,'_');if(!base)return alert('type a profile name first');if(isV2()){if(DIRTY&&!confirm('Unsaved v2 changes are not part of the branch (it deep-copies the saved snapshot). Continue?'))return;return branchV2(base);}POL={profile_id:base,display_name:base,parent:POL.profile_id,immutable:false,schema:'palette-profile/v1',target_palette_lines:JSON.parse(JSON.stringify(POL.target_palette_lines)),usage_palette_mappings:JSON.parse(JSON.stringify(POL.usage_palette_mappings)),plane_usage_palette_mappings:JSON.parse(JSON.stringify(POL.plane_usage_palette_mappings||{})),context_policies:JSON.parse(JSON.stringify(POL.context_policies||{})),reserved_lines:[2],line_owners:POL.line_owners,object_labels:{}};const o=el('option',null,base);o.value=base;$('#profile').appendChild(o);$('#profile').value=base;$('#save').disabled=false;DIRTY=true;$('#dirty').textContent='● unsaved';$('#pstatus').textContent='editable (unsaved) · parent '+POL.parent;validate();}
+async function save(){if(POL.immutable)return alert('Baseline is immutable. Click "Create editable profile" first.');if(isV2())return saveV2();const r=await j('/api/policy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(POL)});if(r.ok){DIRTY=false;$('#dirty').textContent='saved';}else alert(r.error);}
 
 function statusOf(o){const s=(o.status||o.category||'UNKNOWN')+'';if(/PROVEN/i.test(s))return'PROVEN';if(/PARTIAL|CAPTURED|pending/i.test(s))return'PARTIAL';if(/NOT REACHABLE|OTHER/i.test(s))return'OTHER';return'UNKNOWN';}
-function renderList(){const L=$('#list');L.innerHTML='';
+function renderList(){const L=$('#list');L.innerHTML='';renderScopeBar();
+ if(TAB==='progressive'){if(window.PROG)return window.PROG.renderList(L);L.textContent='progressive.js not loaded';return;}
  if(TAB==='layera'){window._layerActive=true;return renderLayerA(L);}
  ensureCenter();
  if(TAB==='objects'){
@@ -308,7 +324,7 @@ function lineFit(line){/* for U on `line`: exact/natural shares, new entries, MR
 function recommendLine(){const ranks=editableLines().map(lineFit).sort((a,b)=>(b.shares-a.shares)||(a.neu-b.neu));const P=$('#props');P.innerHTML='';
  P.appendChild(txt('RECOMMEND LINE for '+U.display_name));ranks.forEach((r,i)=>{const v=el('div','vitem '+(r.fits?(i===0?'PASS':'WARN'):'ERROR'),`Line ${r.line}: ${r.shares} share + ${r.neu} new ${r.fits?'':'— does not fit'}`);P.appendChild(v);});
  const b=el('button',null,'Auto-fill on Line '+ranks[0].line);b.onclick=()=>autoFill(ranks[0].line);P.appendChild(b);}
-function autoFill(line){if(POL.immutable)return alert('Create an editable profile first.');
+function autoFill(line){if(v2AutoBlocked())return;if(POL.immutable)return alert('Create an editable profile first.');
  if(line==null){line=editableLines().map(lineFit).sort((a,b)=>(b.shares-a.shares)||(a.neu-b.neu))[0].line;}
  if(guardProtected(line))return;
  pushUndo();const m=POL.usage_palette_mappings[MK(U)]={line,index_map:{}};const L=POL.target_palette_lines[line];
@@ -325,7 +341,7 @@ function autoFill(line){if(POL.immutable)return alert('Create an editable profil
 // Derive this sprite object's proven arcade palette onto a chosen editable line (Sprites analog of the
 // Layer-A "Derive Scene Palette"). Owns the whole line for this object: clears entries 1..15, fills them
 // with the object's used arcade colors (nearest legal CRAM, MRD-distinct), maps every source index, 1 Undo.
-function deriveSpritePalette(line){
+function deriveSpritePalette(line){if(v2AutoBlocked())return;
  if(POL.immutable)return alert('Create an editable profile first.');
  if(!U||!U.used_colors||!U.used_colors.length)return alert('Select a sprite object with source colors first.');
  if(line==null)line=ACTIVE;
@@ -377,7 +393,7 @@ function showColorProps(c){const P=$('#props');const lab=rgb2lab(c.arcade_rgb8),
  const info=el('div','vitem WARN','Drag this color to a Genesis entry, or click a target entry to map. Find Matches = global corpus search.');P.appendChild(info);
  mkbtn(P,'Find Matches (global corpus)',()=>findSimilar(c));
  mkbtn(P,'Compare (pick another color next)',()=>{window._cmpMode=true;$('#status').textContent='compare mode: click another source color';});}
-function mapWithAuto(line,index){/* map SRC to target line/index; auto best legal color if empty; MRD-checked */
+function mapWithAuto(line,index){if(v2AutoBlocked())return;/* map SRC to target line/index; auto best legal color if empty; MRD-checked */
  if(!U||!SRC)return;if(POL.immutable)return alert('Create an editable profile first.');
  // Line 2 (protected): colors are arcade-controlled and NOT editable, but an EXISTING Line-2 color
  // may be REUSED. Allow mapping onto an occupied index; refuse creating a new color here.
@@ -573,8 +589,8 @@ function closestInLine(c,line){/* nearest populated entry by ΔE00; nearest LEGA
   let ok=true;if(U){const m=POL.usage_palette_mappings[MK(U)];if(m&&m.line===line){for(const[si,ti]of Object.entries(m.index_map)){if(+ti===i&&+si!==c.src_index&&U.mrd_pairs.some(([a,b])=>(a===+si&&b===c.src_index)||(b===+si&&a===c.src_index))){ok=false;break;}}}}
   if(ok&&(legal===null||de<legal.de))legal={index:i,de};}
  return {absolute:abs,legal};}
-async function solveGroup(fitActive,mode){if(!GROUP.size)return alert('check 1+ objects');$('#status').textContent='solving…';
- const sol=await j('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usage_ids:[...GROUP],mode:mode||'delta_e'})});
+async function solveGroup(fitActive,mode){if(v2AutoBlocked())return;if(!GROUP.size)return alert('check 1+ objects');$('#status').textContent='solving…';
+ const sol=await j('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usage_ids:[...GROUP],mode:mode||'delta_e',profile:POL.profile_id})});
  SOLUTION=sol;const P=$('#props');P.innerHTML='';
  const nm=sol.solver==='luminance_hue'?'LUMINANCE/HUE':'ΔE PERCEPTUAL';
  const maxdL=Math.max(...sol.entries.flatMap(e=>e.members.map(m=>m.dL)),0);
@@ -596,15 +612,15 @@ async function solveGroup(fitActive,mode){if(!GROUP.size)return alert('check 1+ 
   const g=new Image();g.className='pimg';g.style.height='90px';g.src='/api/render?usage='+encodeURIComponent(uid)+'&target='+encodeURIComponent(JSON.stringify(pal));wrap.appendChild(g);PV.appendChild(wrap);});}
 function proposedPal(sol,u){const pal=[[0,0,0]];for(let i=1;i<16;i++)pal[i]=[50,50,60];
  sol.entries.forEach(e=>{e.members.forEach(m=>{if(m.usage_id===u.usage_id)pal[m.src_index]=cramToRGB(e.cram);});});return pal;}
-function applySolution(sol,line){if(POL.immutable)return alert('Create an editable profile first.');if(guardProtected(line))return;pushUndo();
+function applySolution(sol,line){if(v2AutoBlocked())return;if(POL.immutable)return alert('Create an editable profile first.');if(guardProtected(line))return;pushUndo();
  // one Undo transaction: set target line entries + remap each group usage
  sol.entries.forEach(e=>{POL.target_palette_lines[line][e.target_index]=e.cram;});
  GROUP.forEach(uid=>{const u=O.usages.find(x=>x.usage_id===uid);const k=MK(u)||uid;const m=POL.usage_palette_mappings[k]={line,index_map:{}};sol.entries.forEach(e=>e.members.forEach(mm=>{if(mm.usage_id===uid)m.index_map[mm.src_index]=e.target_index;}));POL.usage_palette_mappings[k].solver=sol.solver;});
  ACTIVE=line;$('#status').textContent='applied '+(sol.solver||'')+' shared palette → Line '+line+' ('+GROUP.size+' objects, 1 undo)';afterChange();}
-async function compareSolvers(){if(!GROUP.size)return alert('check 1+ objects');$('#status').textContent='comparing solvers…';
+async function compareSolvers(){if(v2AutoBlocked())return;if(!GROUP.size)return alert('check 1+ objects');$('#status').textContent='comparing solvers…';
  const ids=[...GROUP];
- const de=await j('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usage_ids:ids,mode:'delta_e'})});
- const lh=await j('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usage_ids:ids,mode:'luminance_hue'})});
+ const de=await j('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usage_ids:ids,mode:'delta_e',profile:POL.profile_id})});
+ const lh=await j('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usage_ids:ids,mode:'luminance_hue',profile:POL.profile_id})});
  const mx=(s,k)=>Math.max(...s.entries.flatMap(e=>e.members.map(m=>m[k])),0);
  const mean=(s,k)=>{const a=s.entries.flatMap(e=>e.members.map(m=>m[k]));return a.reduce((x,y)=>x+y,0)/a.length;};
  const P=$('#props');P.innerHTML='';
@@ -789,7 +805,7 @@ async function renderSegMap(){const seg=(LAMAPSEG!=null?LAMAPSEG:scopeSegment()|
  // occurrence count for the selected physical pattern
  if(LAMAPSEL){const occ=LAMAP.cells.filter(k=>k.pid===LAMAPSEL.pid).length;const info=el('div','vitem PASS',`Selected ${LAMAPSEL.pid} · this physical pattern occurs ${occ} time(s) in segment ${seg}.`);C.appendChild(info);}
  C.appendChild(el('div','dim','Click a tile: opens its exact logical usage + palette variant. In Genesis mode, clicking a pixel also selects its target CRAM entry. Line 2 stays protected.'));}
-async function phaseAutoMap(ph,line){
+async function phaseAutoMap(ph,line){if(v2AutoBlocked())return;
  if(!ph)return alert('No safe auto-map scope is active for this selection. Open a subround scene or a phase context first.');
  if(POL.immutable)return alert('Create an editable profile first.');if(guardProtected(line))return;
  const destId=ph.id, reqScene=ph.scene||null, isScene=ph.kind==='scene', label=ctxName(destId)+(isScene?' ['+destId+']':'');
@@ -802,7 +818,7 @@ async function phaseAutoMap(ph,line){
  $('#status').textContent='auto-mapping '+label+'…';
  let res;
  try{res=await j('/api/phase_automap',{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({line,target_colors:cols,scene:reqScene})});}
+   body:JSON.stringify({line,target_colors:cols,scene:reqScene,profile:POL.profile_id})});}
  catch(e){$('#status').textContent='';return alert('auto-map request failed: '+e);}
  if(res.error){$('#status').textContent='';return alert(res.error);}
  // STALE guard: the selected scene/scope changed while we waited — discard, change nothing.
@@ -833,7 +849,7 @@ async function phaseAutoMap(ph,line){
 // PROMPT-ID-0010: write a CRAM into a SPECIFIC context's per-scene override (tpl), so each subround's
 // derived palette is isolated and never clobbers another scene's base colors.
 function tplSetAt(cid,line,i,cram){const cp=ctxPolicies();cp[cid]=cp[cid]||{};cp[cid].tpl=cp[cid].tpl||{};cp[cid].tpl[line]=cp[cid].tpl[line]||{};cp[cid].tpl[line][i]=cram;}
-async function deriveScenePalette(line,onlyBank){
+async function deriveScenePalette(line,onlyBank){if(v2AutoBlocked())return;
  const ctx=automapContext();
  if(!ctx)return alert('Open a subround scene (or a phase context) first.');
  if(POL.immutable)return alert('Create an editable profile first.');
@@ -849,7 +865,7 @@ async function deriveScenePalette(line,onlyBank){
  // remaps JUST that bank (ignores skip) so you can MOVE it from its current line to the chosen one.
  const skip=onlyBank?[]:Object.keys((ctxPolicies()[destId]||{}).plane_usage_palette_mappings||{});
  let res;
- try{res=await j('/api/scene_palette',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene:reqScene,lines:[line],skip_usages:skip,only_bank:onlyBank||null})});}
+ try{res=await j('/api/scene_palette',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene:reqScene,lines:[line],skip_usages:skip,only_bank:onlyBank||null,profile:POL.profile_id})});}
  catch(e){$('#status').textContent='';return alert('derive failed: '+e);}
  if(res.error){$('#status').textContent='';return alert(res.error);}
  // stale + identity guards (never apply a result to a different scene than we asked for)
@@ -1020,7 +1036,7 @@ function laMapColor(line,index){const u=LAUSAGE,c=LASRC;if(!u||!c)return;if(POL.
  pushUndo();m.index_map[c.src_index]=index;setPlaneMapping(u.usage_id,m);
  if(!prot&&tcram(line,index)==null)setTgt(line,index,bestCramFor(c.arcade_rgb8).cram);   // never author Line 2
  window._laMode=false;LASRC=null;$('#status').textContent=`${u.usage_id} i${c.src_index} → L${line}:${index}`+(prot?' [reused Layer-B color]':'')+` (scope ${ctxName(SCOPE)})`;afterChange();renderLADetail();}
-function autoFillTile(line){const u=LAUSAGE;if(!u)return;if(POL.immutable)return alert('Create an editable profile first.');
+function autoFillTile(line){if(v2AutoBlocked())return;const u=LAUSAGE;if(!u)return;if(POL.immutable)return alert('Create an editable profile first.');
  if(line==null)line=editableLines()[0];if(guardProtected(line))return;
  pushUndo();const m={line,index_map:{}};setPlaneMapping(u.usage_id,m);const L=effLine(line);
  const taken={};L.forEach((c,i)=>{if(c!=null)taken[c]=i;});let next=1;const nextFree=()=>{while(next<16&&L[next]!=null)next++;return next<16?next:-1;};
@@ -1029,15 +1045,15 @@ function autoFillTile(line){const u=LAUSAGE;if(!u)return;if(POL.immutable)return
   let ti=taken[cram];if(ti==null){ti=nextFree();if(ti<0){$('#status').textContent='Line '+line+' full';return;}L[ti]=cram;taken[cram]=ti;setTgt(line,ti,cram);}m.index_map[c.src_index]=ti;});
  $('#status').textContent=`Auto-filled ${u.usage_id} → Line ${line} (${Object.keys(m.index_map).length} colors, detail preserved)`;afterChange();renderLADetail();}
 function copyUsedColors(line){const u=LAUSAGE;if(!u)return;if(guardProtected(line))return;autoFillTile(line);}
-async function solveLA(mode){if(!LAP.size)return alert('check 1+ Layer-A usages');$('#status').textContent='solving…';
+async function solveLA(mode){if(v2AutoBlocked())return;if(!LAP.size)return alert('check 1+ Layer-A usages');$('#status').textContent='solving…';
  // PROMPT-ID-0009: LA source corpus follows the active scene (null unless a PAL-* scene is open).
  const scn=/^PAL-/.test(ACTIVE_SCENE||'')?ACTIVE_SCENE:null;
- const sol=await j('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usage_ids:[...LAP],mode,scene:scn})});
+ const sol=await j('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usage_ids:[...LAP],mode,scene:scn,profile:POL.profile_id})});
  SOLUTION=sol;const P=$('#props');P.innerHTML='';const nm=sol.solver==='luminance_hue'?'LUMINANCE/HUE':'ΔE PERCEPTUAL';
  P.appendChild(txt(`${nm} SHARED PALETTE (Layer A)\ndomains: ${(sol.palette_domains||[]).length}\nfeasible in one line: ${sol.feasible?'YES':'NO'}\nsafe entries required: ${sol.safe_entries_required||sol.entries_used} / capacity ${sol.one_line_capacity||15}\nMRD violations: 0 (guaranteed)`));
  if(!sol.feasible)P.appendChild(el('div','vitem ERROR',`NO ACCEPTABLE ONE-LINE SOLUTION — needs ${sol.safe_entries_required} hue-safe entries. No colors destroyed to force a fit.`));
  editableLines().forEach(line=>{const b=el('button',null,'Apply to Line '+line);b.onclick=()=>applyLASolution(sol,line);P.appendChild(b);});}
-function applyLASolution(sol,line){if(guardProtected(line))return;if(POL.immutable)return alert('Create an editable profile first.');pushUndo();
+function applyLASolution(sol,line){if(v2AutoBlocked())return;if(guardProtected(line))return;if(POL.immutable)return alert('Create an editable profile first.');pushUndo();
  sol.entries.forEach(e=>{setTgt(line,e.target_index,e.cram);});
  LAP.forEach(uid=>{const m={line,index_map:{}};setPlaneMapping(uid,m);sol.entries.forEach(e=>e.members.forEach(mm=>{if(mm.usage_id===uid)m.index_map[mm.src_index]=e.target_index;}));});
  ACTIVE=line;$('#status').textContent='applied Layer-A '+(sol.solver||'')+' shared palette → Line '+line;afterChange();if(LADET)renderLADetail();}

@@ -63,6 +63,15 @@
    "parent": "Test",
    "modified": "2026-11-08T19:23:05Z",
    "revision": 10
+  },
+  {
+   "profile_id": "Test_3_0",
+   "display_name": "Test 3.0",
+   "parent": "Test_2_0",
+   "schema": "palette-profile/v2",
+   "purpose": "production",
+   "sha256": "44a1fe074249586349a240463740c0de5ac02dcb5f77d37793be7673d2fbe7ed",
+   "revision": 1
   }
  ]
 }

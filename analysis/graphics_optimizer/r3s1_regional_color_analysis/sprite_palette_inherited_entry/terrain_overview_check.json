@@ -1,0 +1,28 @@
+{
+  "approved_consolidated_payload_sha256": "09b824affdedf64d8a5ab412083d3e6d53f6b7dbd762a32678129d52e4698b8d",
+  "changed_terrain_A_pixels": 0,
+  "changed_visible_pixels": 5719,
+  "conditional_0277_diagnostic_A_preserved": true,
+  "conditional_0277_sheet_sha256": "596455520f5533acb49d8c05e27b11aa813697757ee1f76cc33387ff9b4abc50",
+  "consolidated_configuration": "57_58_5",
+  "corrected_overview_sha256": "5510822ba581888ff1aec124e7a855e7dfca3bea9020bc6a9c2086f70f87adaa",
+  "old_overview_sha256": "57c58134055f762d7516dd7829dd99c73a40227949805cc2d66082c7b3b5f1e7",
+  "old_preview": "analysis/graphics_optimizer/r3s1_regional_color_analysis/preferred_exterior_l0/midpoint58.png",
+  "old_preview_sha256": "a081baccab9150b77a1927b5263822454554684daefb67153001e463ce2e75d3",
+  "pose": {
+    "a_publications": 758,
+    "a_scroll": [
+      6223,
+      248
+    ],
+    "b_publications": 380,
+    "b_scroll": [
+      3111,
+      248
+    ],
+    "b_seed_descriptor": 112,
+    "bank9_row": 5,
+    "live_cursor": 58,
+    "seed_cursor": 46
+  }
+}

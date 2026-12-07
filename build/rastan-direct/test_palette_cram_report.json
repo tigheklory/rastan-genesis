@@ -77,8 +77,8 @@
       "sha256": "637a34db76429fc7c88917b1b7b0ef07da575f2d728238907aa0923d73f3714f"
     }
   },
-  "profile": "/home/tighe/projects/rastan-genesis/analysis/graphics_optimizer/editor_policy/Test_2_0.json",
-  "profile_sha256": "4339688ebe07bc121d5108d464f57b320a6628f4c36cdd71a95cfe5ea8c964cf",
+  "profile": "/home/tighe/projects/rastan-genesis/analysis/graphics_optimizer/editor_policy/Test_3_0.json",
+  "profile_sha256": "44a1fe074249586349a240463740c0de5ac02dcb5f77d37793be7673d2fbe7ed",
   "schema": "rastan-test-palette-cram/v1",
   "transparent_entry_zero": "normalized to 0x0000; source index 0 is transparent",
   "words_per_line": 16

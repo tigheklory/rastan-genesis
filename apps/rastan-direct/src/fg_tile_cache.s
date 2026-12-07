@@ -34,6 +34,8 @@
     .global fg_boundary_active_variant
     .global fg_boundary_active_lut
     .global fg_scene_scroll_reseed_pending
+    .global r3_cave_water_valuation
+    .global r3_masonry_fire_valuation
 
     .extern genesistan_current_scene_id
     .extern genesistan_pc080sn_tile_vram_lut
@@ -52,6 +54,7 @@
     .extern vdp_set_reg
     .extern vdp_dma_words_to_vram
     .extern vdp_install_test_lines
+    .extern palette_pending
     .extern vdp_prepare_test_visual_context
     .extern vdp_refresh_test_lines_if_scene_changed
 
@@ -140,6 +143,21 @@ fg_boundary_advance_segment:
  * calls here only after that authoritative state and its 64 publications are complete. */
 fg_boundary_install_post_reseed:
     movem.l %d0-%d7/%a0-%a4, -(%sp)
+.if FG_PROGRESSIVE_CAVE_CRAM
+    /* Original full scene fill completed. Restore the initializer before the
+     * native presentation resumes, including full checkpoint reconstruction. */
+    clr.b   r3_cave_water_valuation
+    clr.b   r3_masonry_fire_valuation
+    cmpi.w  #46, 0x1242(%a5)
+    blo.s   .Lpost_reseed_water_done
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .Lpost_reseed_water_done
+    move.b  #1, palette_pending
+    /* An original R3-S1 full fill also owns Plane B at the final camera.
+     * Reuse the existing post-camera B publication where a seed map exists. */
+    move.b  #1, fg_scene_scroll_reseed_pending
+.Lpost_reseed_water_done:
+.endif
     /* The retained gameplay fill, not the legacy strip-source address range,
      * authorizes native scene ownership. READY can leave the frontend owner in
      * place when the selected strip lies outside that old preload vocabulary. */
@@ -361,6 +379,16 @@ fg_boundary_install:
      * package 5 but use distinct authored palette/descriptor visual assets.
      * Refresh only if the generated stage asset differs. */
     bsr     vdp_refresh_test_lines_if_scene_changed
+.if FG_PROGRESSIVE_CAVE_CRAM
+    /* The first waterfall backing columns use the same pattern package.
+     * Publish its initializer at the record boundary even before phase 0. */
+    cmpi.w  #51, fg_boundary_pending_record
+    bne.s   .Linstall_keep_palette
+    cmpi.w  #51, fg_boundary_active_record
+    beq.s   .Linstall_keep_palette
+    move.b  #1, palette_pending
+.Linstall_keep_palette:
+.endif
     move.w  fg_boundary_pending_record, fg_boundary_active_record
     move.w  fg_boundary_pending_variant, fg_boundary_active_variant
     bra     .Linstall_done
@@ -691,6 +719,22 @@ fg_boundary_install:
     clr.l   bg_col_dirty + 4
 .Linstall_names_done:
 
+.if FG_PROGRESSIVE_CAVE_CRAM
+    /* Publish the new CRAM source at the same presentation boundary.
+     * The arcade staging remains available when this cave context retires. */
+    cmpi.w  #46, fg_boundary_active_record
+    blo.s   .Linstall_check_cave_incoming
+    cmpi.w  #56, fg_boundary_active_record
+    blo.s   .Linstall_publish_cave_palette
+.Linstall_check_cave_incoming:
+    cmpi.w  #46, fg_boundary_pending_record
+    blo.s   .Linstall_cave_palette_ready
+    cmpi.w  #56, fg_boundary_pending_record
+    bhs.s   .Linstall_cave_palette_ready
+.Linstall_publish_cave_palette:
+    move.b  #1, palette_pending
+.Linstall_cave_palette_ready:
+.endif
     move.w  fg_boundary_pending_record, fg_boundary_active_record
     move.w  fg_boundary_pending_variant, fg_boundary_active_variant
     move.w  fg_boundary_pending_package, fg_boundary_active_package
@@ -1011,4 +1055,6 @@ fg_boundary_active_round:               .space 2
 fg_boundary_pending_round:              .space 2
 fg_boundary_reseed_pending:             .space 1
 fg_scene_scroll_reseed_pending:         .space 1
+r3_cave_water_valuation:                .space 1
+r3_masonry_fire_valuation:              .space 1
     .align 2

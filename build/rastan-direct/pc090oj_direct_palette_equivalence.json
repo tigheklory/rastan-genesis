@@ -1,11 +1,11 @@
 {
-  "authoritative_palette_tool_profile": "/home/tighe/projects/rastan-genesis/analysis/graphics_optimizer/editor_policy/Test_2_0.json",
+  "authoritative_palette_tool_profile": "/home/tighe/projects/rastan-genesis/analysis/graphics_optimizer/editor_policy/Test_3_0.json",
   "mapping_equivalence": {
     "anchor_failures": 0,
     "cases": 512,
     "mismatches": 0
   },
-  "palette_tool_profile_sha256": "4339688ebe07bc121d5108d464f57b320a6628f4c36cdd71a95cfe5ea8c964cf",
+  "palette_tool_profile_sha256": "44a1fe074249586349a240463740c0de5ac02dcb5f77d37793be7673d2fbe7ed",
   "result": "PASS",
   "route_compatibility_source": "/home/tighe/projects/rastan-genesis/apps/rastan-direct/src/palette_hooks.s",
   "route_rows_sha1": "e085affceafe0ca1",

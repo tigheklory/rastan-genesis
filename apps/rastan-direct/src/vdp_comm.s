@@ -424,7 +424,19 @@ vdp_install_test_lines:
     bhs.w   .Liti_done
     lea     diagnostic_palette_scene_select, %a0
     move.b  0(%a0,%d2.w), %d2
-    beq.w   .Liti_done
+    bne.s   .Liti_authored_asset
+.if FG_PROGRESSIVE_CAVE_CRAM
+    /* The progressive R3-S1 asset uses the VBlank palette source. Its
+     * inherited sprite mappings still acquire the gameplay LUT at this
+     * original handoff, even without a legacy scene-asset ID. */
+    cmpi.w  #46, 0x1242(%a5)
+    blo.s   .Liti_done
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .Liti_done
+    bsr     pc090oj_select_palette_map
+.endif
+    bra.s   .Liti_done
+.Liti_authored_asset:
     move.w  %d2, diagnostic_palette_active_asset
     /* Build 0561 (PROMT-ID-0115): visual-index block = base + (asset-1)*INDEX_BYTES.
      * Round-1 assets 1-3 keep their exact prior offsets; Round-2 assets 4,5,6 extend the

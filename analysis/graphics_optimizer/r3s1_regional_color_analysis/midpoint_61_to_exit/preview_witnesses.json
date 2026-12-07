@@ -1,0 +1,88 @@
+{
+  "checkpoint_background_overlap": {
+    "fortress_pixels": 0,
+    "pose": {
+      "a_publications": 679,
+      "a_scroll": [
+        5584,
+        96
+      ],
+      "b_publications": 340,
+      "b_scroll": [
+        2872,
+        96
+      ],
+      "b_seed_descriptor": 120,
+      "bank9_row": 7,
+      "live_cursor": 61,
+      "seed_cursor": 50
+    },
+    "visible_B_bank09_pixels": 69542,
+    "visible_B_bank0A_pixels": 1216
+  },
+  "final_fortress": {
+    "fortress_pixels": 48000,
+    "pose": {
+      "B_last_resident_source_column": 2335,
+      "a_publications": 960,
+      "a_scroll": [
+        7832,
+        0
+      ],
+      "b_publications": 480,
+      "b_scroll": [
+        3915,
+        0
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 7,
+      "live_cursor": 62,
+      "seed_cursor": 46
+    },
+    "visible_B_bank09_pixels": 28800,
+    "visible_B_bank0A_pixels": 0
+  },
+  "last_terrain": {
+    "fortress_pixels": 27200,
+    "pose": {
+      "B_last_resident_source_column": 2335,
+      "a_publications": 960,
+      "a_scroll": [
+        7832,
+        112
+      ],
+      "b_publications": 480,
+      "b_scroll": [
+        3915,
+        112
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 7,
+      "live_cursor": 62,
+      "seed_cursor": 46
+    },
+    "visible_B_bank09_pixels": 21002,
+    "visible_B_bank0A_pixels": 0
+  },
+  "midpoint61_continuity": {
+    "fortress_pixels": 17272,
+    "pose": {
+      "a_publications": 950,
+      "a_scroll": [
+        7759,
+        112
+      ],
+      "b_publications": 476,
+      "b_scroll": [
+        3879,
+        112
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 7,
+      "live_cursor": 61,
+      "seed_cursor": 46
+    },
+    "visible_B_bank09_pixels": 37752,
+    "visible_B_bank0A_pixels": 0
+  }
+}

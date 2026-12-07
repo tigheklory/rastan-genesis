@@ -1,0 +1,107 @@
+{
+  "after_row7": {
+    "pose": {
+      "a_publications": 894,
+      "a_scroll": [
+        7310,
+        256
+      ],
+      "b_publications": 448,
+      "b_scroll": [
+        3655,
+        256
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 7,
+      "live_cursor": 60,
+      "seed_cursor": 46
+    },
+    "visible_bank10_pixels": 0,
+    "visible_bank9_pixels": 62148,
+    "visible_fortress_pixels": 0
+  },
+  "before_row7": {
+    "pose": {
+      "a_publications": 894,
+      "a_scroll": [
+        7309,
+        256
+      ],
+      "b_publications": 447,
+      "b_scroll": [
+        3654,
+        256
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 6,
+      "live_cursor": 60,
+      "seed_cursor": 46
+    },
+    "visible_bank10_pixels": 0,
+    "visible_bank9_pixels": 62212,
+    "visible_fortress_pixels": 0
+  },
+  "checkpoint_background_overlap": {
+    "pose": {
+      "a_publications": 679,
+      "a_scroll": [
+        5584,
+        96
+      ],
+      "b_publications": 340,
+      "b_scroll": [
+        2872,
+        96
+      ],
+      "b_seed_descriptor": 120,
+      "bank9_row": 7,
+      "live_cursor": 61,
+      "seed_cursor": 50
+    },
+    "visible_bank10_pixels": 1216,
+    "visible_bank9_pixels": 69542,
+    "visible_fortress_pixels": 0
+  },
+  "fortress": {
+    "pose": {
+      "a_publications": 950,
+      "a_scroll": [
+        7752,
+        112
+      ],
+      "b_publications": 475,
+      "b_scroll": [
+        3876,
+        112
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 7,
+      "live_cursor": 61,
+      "seed_cursor": 46
+    },
+    "visible_bank10_pixels": 0,
+    "visible_bank9_pixels": 39432,
+    "visible_fortress_pixels": 16320
+  },
+  "midpoint61": {
+    "pose": {
+      "a_publications": 950,
+      "a_scroll": [
+        7759,
+        112
+      ],
+      "b_publications": 476,
+      "b_scroll": [
+        3879,
+        112
+      ],
+      "b_seed_descriptor": 112,
+      "bank9_row": 7,
+      "live_cursor": 61,
+      "seed_cursor": 46
+    },
+    "visible_bank10_pixels": 0,
+    "visible_bank9_pixels": 37752,
+    "visible_fortress_pixels": 17272
+  }
+}

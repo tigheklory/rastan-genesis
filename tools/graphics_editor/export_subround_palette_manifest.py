@@ -29,8 +29,11 @@ Rules the build must honor:
 Deterministic: stable key order; no timestamps; identical inputs -> identical bytes.
 """
 from __future__ import annotations
-import argparse, json, struct
+import argparse, json, struct, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import profile_resolution  # noqa: E402  (PROMT-ID-0287 shared resolver / common loader)
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP = ROOT / "specs/palette_subround_map.json"
@@ -108,11 +111,23 @@ def main() -> int:
 
     pol = None
     contexts = []
+    progressive_scenes = set()
     if args.profile:
+        # PROMT-ID-0287: an explicitly selected profile must exist and parse through the common
+        # loader (no silent "no authored asset" fallback, no default profile substitution).
         pfile = POLICY_DIR / f"{args.profile}.json"
-        if pfile.is_file():
-            pol = json.loads(pfile.read_text())
-            contexts = full_contexts(smap)
+        try:
+            loaded = profile_resolution.load_profile(pfile)
+        except profile_resolution.ProfileError as exc:
+            raise SystemExit(f"PALETTE_SCENE_MANIFEST_FAIL: {exc}")
+        if loaded.kind == "unsupported":
+            raise SystemExit(f"PALETTE_SCENE_MANIFEST_FAIL: unsupported profile schema {loaded.schema!r}")
+        pol = loaded.profile
+        contexts = full_contexts(smap)
+        if loaded.kind == "v2":
+            # Progressive scenes are owned by the v2 export (export_progressive_profile.py); the legacy
+            # per-scene CRAM rule and its Line-2 assumptions apply to inherited legacy scenes only.
+            progressive_scenes = set(pol["progressive"]["scenes"])
 
     # index decisions by the scene_keys they declare applicability for
     by_scene: dict[str, list] = {}
@@ -148,9 +163,13 @@ def main() -> int:
                                "genesis_lines": fam_meta.get("genesis_lines", []),
                                "scene_applicability": d.get("scene_applicability", {})} for d in decs],
                 "cram_lines": fam_meta.get("genesis_lines", []),
-                "cram_asset": (_emit_cram(sk, pol, contexts) if (pol is not None and fam_meta.get("authorable")) else None),
+                "cram_asset": (_emit_cram(sk, pol, contexts) if (pol is not None and fam_meta.get("authorable")
+                                                                 and sk not in progressive_scenes) else None),
                 "shared_from": None,
             })
+            if sk in progressive_scenes:
+                rows[-1]["progressive_owner"] = {"format": "progressive-native-export/v1",
+                                                 "manifest": "build/palette_export/progressive/progressive_manifest.json"}
 
     rows.sort(key=lambda r: r["scene_key"])
     manifest = {

@@ -43,16 +43,20 @@ def main() -> int:
     # unchanged. PROMT-ID-0183 appends two Round-3 epochs, shifting the four
     # Round-1 overlap package ids to 11..14. Round-1 record native maps remain
     # byte-identical to the Build-0560 baseline.
-    assert const["FG_BOUNDARY_EPOCHS"] == 11
-    assert const["FG_BOUNDARY_PACKAGES"] == 15
+    cave = bool(const.get("FG_PROGRESSIVE_CAVE_CRAM"))
+    transition_start = 14 if cave else 11
+    r3_records = [9] * 7 + [10] + [11] * 2 + [12] * 3 + [13] * 10 if cave else [9] * 13 + [10] * 10
+    assert const["FG_BOUNDARY_EPOCHS"] == transition_start
+    assert const["FG_BOUNDARY_PACKAGES"] == transition_start + 4
     assert const["FG_BOUNDARY_TRANSITION_HANDOFF_COLUMN"] == 45
     assert len(binary) == const["FG_BOUNDARY_BINARY_LEN"]
     assert report["record_to_epoch"] == ([0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4] +
                                           [5] * 7 + [6] * 10 + [7] * 6 + [8] * 7 +
-                                          [9] * 13 + [10] * 10)
-    assert report["record_to_package"] == ([0, 0, 0, 11, 12, 2, 2, 2, 2, 2, 2, 13, 3, 14, 4, 4] +
+                                          r3_records)
+    p = transition_start
+    assert report["record_to_package"] == ([0, 0, 0, p, p+1, 2, 2, 2, 2, 2, 2, p+2, 3, p+3, 4, 4] +
                                             [5] * 7 + [6] * 10 + [7] * 6 + [8] * 7 +
-                                            [9] * 13 + [10] * 10)
+                                            r3_records)
 
     layout = {item["package"]: item for item in report["binary_contract"]["package_layout"]}
 
@@ -164,7 +168,7 @@ def main() -> int:
             assert gate["margin"] == margin
             assert gate["incoming_only_required_patterns"] == incoming_only
 
-    print("BUILD0311_TRANSITION_GATE PASS: eleven stable epochs (6 R1 + 3 R2 + 2 R3); rope/waterfall "
+    print(f"BUILD0311_TRANSITION_GATE PASS: {transition_start} stable epochs; rope/waterfall "
           "retention held; R1 transition peaks <= 676; R1 record->epoch unchanged; "
           "missing=0; collisions=0")
     return 0
