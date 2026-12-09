@@ -6,7 +6,7 @@
  * dims: NUM_SCENES=4 (scene index masked 0x03), BANK_WIDTH=128 (bank masked 0x7f), element=1 byte, line range 0..3
  * index = (scene & 0x03) << 7 | (effective_bank & 0x7f)
  * route_table_sha1=e085affceafe0ca1
- * palette_tool_profile_sha256=44a1fe074249586349a240463740c0de5ac02dcb5f77d37793be7673d2fbe7ed
+ * palette_tool_profile_sha256=72a32b0609062b18a17ff10932f0ba795df7cac5d423e8fab823d2fadbfe887e
  * Palette Tool mappings: 0x30->0, 0x32->0, 0x33->0, 0x34->0, 0x35->1, 0x36->1, 0x3A->1, 0x3C->0, 0x3E->2
  * baked PC090OJ route rows:
  *   scene=0 bank=0x33 line=3

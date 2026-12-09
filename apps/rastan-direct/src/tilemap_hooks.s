@@ -60,8 +60,10 @@
     .extern genesistan_current_scene_id
     .extern fg_cache_resolve
     .extern fg_boundary_install
+    .extern fg_boundary_sync_plane_b
     .extern fg_boundary_active_record
     .extern fg_boundary_active_package
+    .extern fg_boundary_packages
     .extern fg_boundary_resolve_b
     .extern fg_boundary_active_lut
     .extern fg_scene_scroll_reseed_pending
@@ -1438,7 +1440,7 @@ genesistan_plane_a_pan_publish_entering_rows_up:
     move.w  %d0, %d3
     bsr     .Lplane_a_publish_logical_row_native
     move.w  %d3, %d0
-    bsr     .Lplane_b_publish_logical_row_native
+    bsr     .Lplane_b_publish_legacy_pan_row
     bra.s   .Lplane_a_pan_up_loop
 
 .Lplane_a_pan_up_done:
@@ -1472,7 +1474,7 @@ genesistan_plane_a_pan_publish_entering_rows_down:
     move.w  %d0, %d3
     bsr     .Lplane_a_publish_logical_row_native
     move.w  %d3, %d0
-    bsr     .Lplane_b_publish_logical_row_native
+    bsr     .Lplane_b_publish_legacy_pan_row
     bra.s   .Lplane_a_pan_down_loop
 
 .Lplane_a_pan_down_done:
@@ -1964,9 +1966,20 @@ resolve_plane_a_collision_cell:
     move.w  ARCADE_PC080SN_STRIP_INDEX_OFFSET(%a5), %d2
     andi.w  #0x0003, %d2
     add.w   %d2, %d7
+    /* The 56–61 exterior uses the selector-0 NEXT publication cursor.
+     * Unwritten columns, including the frontier itself, retain the old map. */
+.if FG_PROGRESSIVE_CAVE_CRAM
+    cmpi.w  #56, 0x013E(%a5)
+    blo.s   .Lplane_a_row_legacy_front
+    cmpi.w  #61, 0x013E(%a5)
+    bls.s   .Lplane_a_row_predecessor
+.Lplane_a_row_legacy_front:
+.endif
     cmpi.w  #63, %d7
     bhs.w   .Lplane_a_row_mark_dirty
 
+    addq.w  #1, %d7
+.Lplane_a_row_predecessor:
     moveq   #0, %d1
     move.w  0x013E(%a5), %d1
     beq.w   .Lplane_a_row_native_asset_invalid
@@ -1975,7 +1988,6 @@ resolve_plane_a_collision_cell:
     bsr     .Lplane_a_native_row_pointer
     cmpa.l  #0, %a0
     beq.w   .Lplane_a_row_native_asset_invalid
-    addq.w  #1, %d7                         /* first predecessor column */
     move.w  %d7, %d2
     add.w   %d2, %d2
     adda.w  %d2, %a0
@@ -2321,6 +2333,19 @@ resolve_plane_a_collision_cell:
     .long 0x00030A1C, 0x00032CDC, 0x00034F9C, 0x0003725C
 .endif
 
+/* R3-S1 owns its B rows at the independent B camera gate. Keep the
+ * existing foreground-driven publication elsewhere. */
+.Lplane_b_publish_legacy_pan_row:
+.if FG_PROGRESSIVE_CAVE_CRAM
+    cmpi.w  #46, fg_boundary_active_record
+    blo.s   .Lplane_b_publish_logical_row_native
+    cmpi.w  #63, fg_boundary_active_record
+    bhs.s   .Lplane_b_publish_logical_row_native
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .Lplane_b_publish_logical_row_native
+    rts
+.endif
+
 /* in: D0.W = logical row 0..63
  * Publishes one full native gameplay Plane B row directly from the original
  * Rastan semantic BG descriptor table rooted at arcade ROM/data 0x03951C.
@@ -2357,7 +2382,19 @@ resolve_plane_a_collision_cell:
     andi.l  #0x0000FFFF, %d0
     lsl.w   #4, %d0
     add.w   ARCADE_PC080SN_BG_SUBCOL_OFFSET(%a5), %d0
-    move.w  %d0, 6(%sp)                      /* AR = G_r*16 + F6 */
+.if FG_PROGRESSIVE_CAVE_CRAM
+    cmpi.w  #46, fg_boundary_active_record
+    blo.s   .Lplane_b_row_frontier_ready
+    cmpi.w  #63, fg_boundary_active_record
+    bhs.s   .Lplane_b_row_frontier_ready
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .Lplane_b_row_frontier_ready
+    /* The walker points to the next column, while the ring ends at its
+     * most recent publication. At a seam they belong to different strips. */
+    subq.w  #1, %d0
+.Lplane_b_row_frontier_ready:
+.endif
+    move.w  %d0, 6(%sp)                      /* last resident column */
 
     lea     fg_boundary_active_lut, %a2
     lea     staged_bg_buffer, %a6
@@ -2397,6 +2434,17 @@ resolve_plane_a_collision_cell:
     adda.l  #genesistan_pc080sn_plane_b_visual_records, %a0
 
     move.w  (%a0), 12(%sp)                   /* generated final attribute bits */
+.if FG_PROGRESSIVE_CAVE_CRAM
+    cmpa.l  #(genesistan_pc080sn_plane_b_visual_records + FG_BOUNDARY_B_RETURN_DESC - PLANE_B_DESC_TABLE_ARCADE_BASE), %a0
+    bne.s   .Lplane_b_row_palette_ready
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .Lplane_b_row_palette_ready
+    ori.w   #0x2000, 12(%sp)                 /* returning cave: L2 -> L3 */
+    lea     fg_boundary_packages + FG_BOUNDARY_B_FORTRESS_NAMES_OFFSET, %a0
+    move.w  #2, 16(%sp)                     /* source contains native slots */
+    bra.s   .Lplane_b_row_cached_group
+.Lplane_b_row_palette_ready:
+.endif
     movea.l 2(%a0), %a0                      /* generated copied-maincpu tile block */
     cmpa.l  #0, %a0
     beq.s   .Lplane_b_row_blank_cell
@@ -2412,6 +2460,10 @@ resolve_plane_a_collision_cell:
     add.w   4(%sp), %d0
     move.w  0(%a0,%d0.w), %d3
     andi.w  #0x3FFF, %d3
+.if FG_PROGRESSIVE_CAVE_CRAM
+    cmpi.w  #2, 16(%sp)
+    beq.s   .Lplane_b_row_name_ready
+.endif
     bra.s   .Lplane_b_row_tile_ready
 
 .Lplane_b_row_blank_cell:
@@ -2420,6 +2472,7 @@ resolve_plane_a_collision_cell:
 
 .Lplane_b_row_tile_ready:
     MAP_GET_NAME_B_GAMEPLAY_ROW
+.Lplane_b_row_name_ready:
     or.w    12(%sp), %d3
 
     move.w  %d4, %d1
@@ -2541,14 +2594,14 @@ genesistan_pc080sn_directional_dispatch_native:
     beq.s   .Ldirectional_check_bit1
     btst    #5, %d0
     bne.s   .Ldirectional_check_bit1
-    move.w  0x10B0(%a5), 0x10EE(%a5)
+    bsr     .Ldirectional_vertical_native
 .Ldirectional_check_bit1:
     move.w  0x10D0(%a5), %d0
     btst    #1, %d0
     beq.s   .Ldirectional_check_bit3
     btst    #4, %d0
     bne.s   .Ldirectional_check_bit3
-    move.w  0x10B0(%a5), 0x10EE(%a5)
+    bsr     .Ldirectional_vertical_native
 .Ldirectional_check_bit3:
     move.w  0x10D0(%a5), %d0
     btst    #3, %d0
@@ -2565,6 +2618,53 @@ genesistan_pc080sn_directional_dispatch_native:
     bsr     .Ldirectional_reverse_native
 .Ldirectional_done:
     movem.l (%sp)+, %d0-%d2
+    rts
+
+/* Recreate the S1 B vertical edge only when the arcade B Y gate accepts
+ * the movement. A camera delta is at most four pixels, so one row can enter. */
+.Ldirectional_vertical_native:
+    move.w  0x10EE(%a5), %d0
+    move.w  0x10B0(%a5), 0x10EE(%a5)
+.if FG_PROGRESSIVE_CAVE_CRAM
+    cmpi.w  #46, fg_boundary_active_record
+    blo.s   .Ldirectional_vertical_done
+    cmpi.w  #63, fg_boundary_active_record
+    bhs.s   .Ldirectional_vertical_done
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .Ldirectional_vertical_done
+    bsr     .Lplane_a_visible_top_from_scroll_d0
+    move.w  %d0, %d1
+    move.w  0x10EE(%a5), %d0
+    bsr     .Lplane_a_visible_top_from_scroll_d0
+    cmp.w   %d0, %d1
+    beq.s   .Ldirectional_vertical_done
+    bsr     fg_boundary_sync_plane_b
+    addq.w  #1, %d1
+    andi.w  #63, %d1
+    cmp.w   %d0, %d1
+    beq.s   .Ldirectional_vertical_bottom
+    subq.w  #2, %d1
+    andi.w  #63, %d1
+    cmp.w   %d0, %d1
+    beq.s   .Ldirectional_vertical_row
+    /* A deferred B Y update can catch up by more than one logical row.
+     * Replace the physical window directly in this uncommon case. */
+    movem.l %d2-%d3, -(%sp)
+    move.w  %d0, %d3
+    moveq   #31, %d2
+.Ldirectional_vertical_reseed:
+    move.w  %d3, %d0
+    bsr     .Lplane_b_publish_logical_row_native
+    addq.w  #1, %d3
+    dbra    %d2, .Ldirectional_vertical_reseed
+    movem.l (%sp)+, %d2-%d3
+    bra.s   .Ldirectional_vertical_done
+.Ldirectional_vertical_bottom:
+    addi.w  #31, %d0
+.Ldirectional_vertical_row:
+    bsr     .Lplane_b_publish_logical_row_native
+.endif
+.Ldirectional_vertical_done:
     rts
 
 .Ldirectional_forward_native:
@@ -2626,10 +2726,23 @@ genesistan_pc080sn_directional_dispatch_native:
     bhs.w   .Ldirectional_bad_pointer
     suba.l  #PLANE_B_DESC_TABLE_ARCADE_BASE, %a0
     adda.l  #genesistan_pc080sn_plane_b_visual_records, %a0
+    moveq   #0, %d7                         /* bit 16 marks native slots below */
     move.w  (%a0), %d7                       /* generated final attribute bits */
+.if FG_PROGRESSIVE_CAVE_CRAM
+    cmpi.l  #FG_BOUNDARY_B_RETURN_DESC, 0x10FC(%a5)
+    bne.s   .Ldirectional_palette_ready
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .Ldirectional_palette_ready
+    ori.w   #0x2000, %d7                     /* returning cave: L2 -> L3 */
+    bset    #16, %d7                         /* source contains native slots */
+    lea     fg_boundary_packages + FG_BOUNDARY_B_FORTRESS_NAMES_OFFSET, %a2
+    bra.s   .Ldirectional_source_ready
+.Ldirectional_palette_ready:
+.endif
     movea.l 2(%a0), %a2
     cmpa.l  #0, %a2
     beq.w   .Ldirectional_bad_pointer
+.Ldirectional_source_ready:
 
     /* Build 0423: the selected descriptor owns one 64x16 invariant tile block,
      * but only 32 logical rows are resident in the Genesis plane.  Build 0422
@@ -2640,6 +2753,9 @@ genesistan_pc080sn_directional_dispatch_native:
     move.w  ARCADE_PC080SN_SCROLL_Y_BG_OFFSET(%a5), %d0
     bsr     .Lplane_a_visible_top_from_scroll_d0
     move.w  %d0, %d2                         /* first resident logical row */
+.if FG_PROGRESSIVE_CAVE_CRAM
+    bsr     fg_boundary_sync_plane_b
+.endif
 
     move.w  0x10F6(%a5), %d4
     andi.w  #0x000F, %d4
@@ -2661,7 +2777,12 @@ genesistan_pc080sn_directional_dispatch_native:
     add.w   %d4, %d0
     move.w  0(%a2,%d0.w), %d3
     andi.w  #0x3FFF, %d3
+.if FG_PROGRESSIVE_CAVE_CRAM
+    btst    #16, %d7
+    bne.s   .Ldirectional_name_ready
+.endif
     MAP_GET_NAME_B
+.Ldirectional_name_ready:
     or.w    %d7, %d3
 
     move.w  %d2, %d0

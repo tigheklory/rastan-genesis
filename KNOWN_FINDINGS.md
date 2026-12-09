@@ -1926,3 +1926,41 @@ Arcade `$03A7DA` stores the live cursor in A5+`$1242` during a death path. `$050
 Status ACTIVE. Confidence CONFIRMED by original source descriptor traversal, matched Genesis NTSC MAME section requests, native names and actual VRAM.
 
 Build 0590 lacked final-camera Plane B products for R3-S1 intermediate seeds. A successful tile upload and correct package identity do not establish a complete name-table restore. Fresh seeds 50 and 57 require descriptors 120–123 and 134–137 respectively. Original full fill publishes all 64 columns. Its walker then points at the next descriptor, which does not own column 0. Build 0591 restores all 2,048 actual B names at both seeds, versus 1,968 and 1,787 missing cells in the baseline. Seed 52 remains a distinct package-residency case. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0293_vram_residency_dynamic_graphics_and_palette_corrections.md).
+
+## KF-101 — R3-S1 Plane B residency follows the background publication frontier
+
+Status ACTIVE. Confidence CONFIRMED for the cave-to-masonry seam by original arcade code, exact-pattern capacity checks and matched original arcade and Genesis NTSC MAME captures.
+
+On Build 0591 the Plane A backing record selected Plane B's residency early. The outgoing cave identities remained reachable in the independent B ring and disappeared when native names lost their slot mapping. Original arcade `$055AD6/$055B3C/$055C4A` advances A5+`$10FC/$10F6` independently of Plane A. An accepted horizontal reversal changes B scroll while retaining the frontier. Build 0593 keeps the cave package through the incoming background frontier, uses mixed packages for descriptors 128–131 keyed by B's logical top, then hands off to the existing exterior package. Seventeen packages cover all 24 seam windows within 854 slots. The separate final-camera product for original seed 52 restores descriptors 124–127. Six controlled MAME captures match all 2,048 names and referenced pattern bytes at each sample. This evidence covers graphics residency through the seam. Natural gameplay and hardware acceptance remain OPEN-017. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0296_r3s1_plane_b_residency.md).
+
+## KF-102 — R3-S1 exterior CRAM handoff is inside the both-hidden camera aperture
+
+Status ACTIVE. Confidence CONFIRMED for the authored 55–56 transition by the original frontier audit, Test 3.0 profile and paired MAME samples. Build 0593 dropped authored masonry CRAM at cursor 56, before the outgoing bank-2 ownership interval ended. Build 0594 uses the staged A camera at X=176 relative to that record, with the next publication column disambiguating the wrap. Reverse scroll restores masonry L2 while the frontier remains advanced. L3 stays with masonry/fire and the retained arcade `$059DE8` still supplies the original held sunset row. The bank-9 pen permutation can be applied to the immutable CRAM words offline, preserving exact displayed colors and 0296 B pattern residency. The existing A overlap package retains the outgoing identities, and its vertical split treats the frontier column as still unwritten. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0297_build0594_masonry_exterior.md).
+
+## KF-103 — R3-S1 CRAM source transitions can publish stale WRAM sprite lines without an arcade dirty event
+
+Status ACTIVE. Confidence CONFIRMED by source, Build 0594 VDP command and data traces, and paired arcade and Genesis NTSC MAME comparisons with Build 0596. Related issue OPEN-017.
+
+At the late R3-S1 boundary Build 0594 switched to WRAM at `$FF60A6`. The source change itself armed a full CRAM DMA to `$C0000080`. Its sprite-line restore had already skipped the WRAM copy because the old dirty flag was clear. The output contained stale L0 white `$0EEE` and L1 red `$000E` entries. The next original bank-`$09` sunset update at row 7 armed the ordinary dirty path and restored both lines. Build 0596 selects the approved late ROM rows at the known fire-retirement frontier and also restores L0/L1 before a ROM-to-WRAM source-change DMA. The VDP destination encoding remains the correct full CRAM transfer. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0298_build0596_late_exterior.md).
+
+## KF-104 — R3-S1 fortress background requires independent, palette-qualified native names
+
+Status ACTIVE. Confidence CONFIRMED by original arcade source, approved Test 3.0 bindings, and paired arcade and Genesis NTSC MAME captures. Related issue OPEN-017.
+
+Build 0596 used legacy A record-61 payloads and colors and treated returning B bank-$0A cave as legacy L2. Build 0598 stages the approved fortress L3 at cursor 60 next column 55, retains sunset L2, and changes B residency using independent descriptor 145. The bounded package retains 116 sunset patterns and adds 725 cave patterns in the existing 854 slots. The active A map also owns raw code $09A7, so the compiler gives B's returning descriptor final native slots rather than looking up these palette-qualified patterns through the shared code map. The terminal live cursor 62 retains R3-S1 ownership until actual scene initialization. Paired MAME checks cover forward, reverse, vertical and seed-52 cases. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0299_build0598_fortress_terrain.md).
+
+### KF-104 follow-up — Build 0598 Plane B raw-code leak
+
+A word-sized attribute load left D7's native-slot tag inherited on 12 ordinary columns in a traced section-53 traversal. Those columns bypassed slot translation and read raw arcade codes as Genesis indices. At descriptor 134 the resulting name $55A0 selected sprite VRAM at $B400 despite the terrain DMA remaining within its own allocation. Build 0599 initializes D7 before the descriptor load and still sets the native-slot tag for descriptor 145. At five exterior checkpoints all 2,048 names match 0596, and the nine prior fortress requirements remain governed by KF-104. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0300_build0599_exterior_plane_b.md).
+
+## KF-105 — R3-S1 swinging rope requires two encounter-owned marker references
+
+Status ACTIVE. Confidence CONFIRMED by mapped source operands and paired original arcade and Genesis NTSC MAME. Related issue OPEN-017.
+
+Backing segment 55 uses the retained encounter to create base-$00F4 state $20 in A5+$0348. The pointer produced at $04B148 and marker write at $04B152 must address the same collision-map cell A5+$3302. In 0599 they address arcade $10F302 and the existing marker test retires the rope before it can swing. The preceding $0266/$46 actor in A5+$0448 supplies its anchor; its paired $04B100/$04B10A references must reach A5+$3B70. Rebase these operands together. A rope-only fix can sustain the actor with the wrong anchor. Build 0601 uses the existing lane and SAT publication after restoring both pairs. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0301_build0601_r3s1_swinging_rope.md).
+
+## KF-106 — R3-S1 firepit rock position frames retain the $F7 PC090OJ pieces
+
+Status ACTIVE. Confidence CONFIRMED by original arcade disassembly, source SAT captures and Genesis NTSC hardware SAT readback. Related issue OPEN-017.
+
+Round-3 mode-0 base-$09EA state-$15 rocks at markers $6E–$70 publish $F7 then $F6. The $F6 position-only program at $03C636 retains the four slots from $F7 in bank $3C. Using $F5 as their graphics predecessor loses the intended rocks even with correct activation and moving collision. Build 0602 selects an offline $F7-seeded subframe bank for this semantic family and leaves other $F6 consumers on their existing path. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0302_build0602_firepit_rock_platforms.md).

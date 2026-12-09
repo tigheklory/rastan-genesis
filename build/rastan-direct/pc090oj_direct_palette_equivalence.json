@@ -5,7 +5,7 @@
     "cases": 512,
     "mismatches": 0
   },
-  "palette_tool_profile_sha256": "44a1fe074249586349a240463740c0de5ac02dcb5f77d37793be7673d2fbe7ed",
+  "palette_tool_profile_sha256": "72a32b0609062b18a17ff10932f0ba795df7cac5d423e8fab823d2fadbfe887e",
   "result": "PASS",
   "route_compatibility_source": "/home/tighe/projects/rastan-genesis/apps/rastan-direct/src/palette_hooks.s",
   "route_rows_sha1": "e085affceafe0ca1",

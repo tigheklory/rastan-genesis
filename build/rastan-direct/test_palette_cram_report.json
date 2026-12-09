@@ -78,7 +78,7 @@
     }
   },
   "profile": "/home/tighe/projects/rastan-genesis/analysis/graphics_optimizer/editor_policy/Test_3_0.json",
-  "profile_sha256": "44a1fe074249586349a240463740c0de5ac02dcb5f77d37793be7673d2fbe7ed",
+  "profile_sha256": "72a32b0609062b18a17ff10932f0ba795df7cac5d423e8fab823d2fadbfe887e",
   "schema": "rastan-test-palette-cram/v1",
   "transparent_entry_zero": "normalized to 0x0000; source index 0 is transparent",
   "words_per_line": 16

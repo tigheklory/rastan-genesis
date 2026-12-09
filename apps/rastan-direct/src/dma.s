@@ -44,6 +44,7 @@
     .extern vdp_commit_sprites_vram
     .extern vdp_commit_scroll
 
+    .extern staged_scroll_x_fg
     .extern staged_palette_words
     .extern palette_pending
     .extern r3_cave_water_valuation
@@ -252,60 +253,23 @@ vdp_dma_words_to_vram:
  * destination = CRAM word 0, autoinc 2.  Called unconditionally, early, each VBlank -- no
  * palette_dirty.  Clobbers d1-d3/a1. */
 vdp_commit_palette:
+    move.l  #staged_palette_words, %d3
+.if FG_PROGRESSIVE_CAVE_CRAM
+    bsr     .Lpal_r3_source
+    /* Reversal can change the owner without an arcade palette event. Cache
+     * the selected immutable row so this VBlank also commits the new CRAM. */
+    cmp.l   r3_committed_cram_source, %d3
+    beq.s   .Lpal_check_pending
+    move.l  %d3, r3_committed_cram_source
+    move.b  #1, palette_pending
+.Lpal_check_pending:
+.endif
     tst.b   palette_pending
     beq.w   .Lpal_none
     movea.l #VDP_CTRL, %a1
-    move.w  #0x8F02, (%a1)              /* reg 0x0F: autoincrement 2 */
-    move.w  #0x9340, (%a1)              /* reg 0x13: DMA length low  = 64 words */
-    move.w  #0x9400, (%a1)              /* reg 0x14: DMA length high = 0 */
-    move.l  #staged_palette_words, %d3
-.if FG_PROGRESSIVE_CAVE_CRAM
-    /* The installed cave package and this resolved row acquire presentation
-     * together. Retained arcade writes still update their usual staging. */
-    cmpi.b  #1, genesistan_current_scene_id
-    bne.w   .Lpal_source_ready
-    cmpi.b  #1, native_hud_mode
-    beq.w   .Lpal_source_ready
-    cmpi.w  #46, 0x00ff1242
-    blo.w   .Lpal_source_ready
-    cmpi.w  #62, 0x00ff1242
-    bhs.w   .Lpal_source_ready
-    cmpi.w  #46, fg_boundary_active_record
-    blo.w   .Lpal_source_ready
-    cmpi.w  #56, fg_boundary_active_record
-    bhs.s   .Lpal_keep_sprite_lines
-    cmpi.w  #54, fg_boundary_active_record
-    bhs.s   .Lpal_masonry
-    move.l  #r3_cave_palette_row, %d3
-    cmpi.w  #51, fg_boundary_active_record
-    blo.w   .Lpal_source_ready
-    /* Row 0 is cave, row 1 is waterfall initializer, rows 2–5 are its phases. */
-    moveq   #0, %d1
-    move.b  r3_cave_water_valuation, %d1
-    addq.w  #1, %d1
-    bra.s   .Lpal_progressive_row
-.Lpal_masonry:
-    move.l  #r3_cave_palette_row, %d3
-    moveq   #0, %d1
-    move.b  r3_masonry_fire_valuation, %d1
-    addq.w  #6, %d1
-.Lpal_progressive_row:
-    lsl.w   #7, %d1
-    add.l   %d1, %d3
-    bra.w   .Lpal_source_ready
-.Lpal_keep_sprite_lines:
-    /* Later terrain still uses its legacy L2/L3 staging. The same profile
-     * supplies L0/L1 for the whole subround's gameplay sprite ownership. */
-    move.l  %a0, -(%sp)
-    lea     r3_cave_palette_row, %a0
-    lea     staged_palette_words, %a1
-    .rept 16
-    move.l  (%a0)+, (%a1)+
-    .endr
-    movea.l (%sp)+, %a0
-    movea.l #VDP_CTRL, %a1
-.Lpal_source_ready:
-.endif
+    move.w  #0x8F02, (%a1)
+    move.w  #0x9340, (%a1)
+    move.w  #0x9400, (%a1)
     lsr.l   #1, %d3                     /* DMA source = word address */
     move.w  %d3, %d1
     andi.w  #0x00FF, %d1
@@ -357,7 +321,141 @@ vdp_commit_palette:
     rts
 
 .if FG_PROGRESSIVE_CAVE_CRAM
+/* D3 is the existing staged source unless this Test 3.0 gameplay owner
+ * supplies an immutable row. A5 is not required by VBlank. */
+.Lpal_r3_source:
+    cmpi.b  #1, genesistan_current_scene_id
+    bne.w   .Lpal_r3_done
+    cmpi.b  #1, native_hud_mode
+    beq.w   .Lpal_r3_done
+    cmpi.w  #46, 0x00ff1242
+    blo.w   .Lpal_r3_done
+    cmpi.w  #62, 0x00ff1242
+    bhs.w   .Lpal_r3_done
+    move.w  fg_boundary_active_record, %d1
+    cmpi.w  #46, %d1
+    blo.w   .Lpal_r3_done
+    cmpi.w  #63, %d1
+    bhs.w   .Lpal_keep_sprite_lines
+    cmpi.w  #61, %d1
+    bhs.w   .Lpal_fortress
+    cmpi.w  #60, %d1
+    bne.s   .Lpal_check_late_exterior
+    /* At A887/631/503 the previous cliff leases are retired.
+     * Stage the static fortress L3 at record 60, next column 55. */
+    move.w  0x00ff10cc, %d2
+    lsl.w   #2, %d2
+    add.w   0x00ff10ca, %d2
+    cmpi.w  #55, %d2
+    bhs.w   .Lpal_fortress
+.Lpal_check_late_exterior:
+    cmpi.w  #59, %d1
+    bhs.w   .Lpal_late_exterior
+    cmpi.w  #58, %d1
+    bne.s   .Lpal_check_masonry_sunset
+    /* Approved L3:14 release at A759/503/375. Each qualified seed
+     * reaches it at record 58's next column 55. The retained scroll
+     * lock protects the outgoing fire through the release frontier. */
+    move.w  0x00ff10cc, %d2
+    lsl.w   #2, %d2
+    add.w   0x00ff10ca, %d2
+    cmpi.w  #55, %d2
+    bhs.w   .Lpal_late_exterior
+.Lpal_check_masonry_sunset:
+    cmpi.w  #56, %d1
+    bhs.s   .Lpal_masonry_sunset
+    cmpi.w  #54, %d1
+    bhs.w   .Lpal_masonry
+    move.l  #r3_cave_palette_row, %d3
+    cmpi.w  #51, %d1
+    blo.w   .Lpal_r3_done
+    moveq   #0, %d1
+    move.b  r3_cave_water_valuation, %d1
+    addq.w  #1, %d1
+    bra.w   .Lpal_progressive_row
+
+.Lpal_masonry_sunset:
+    cmpi.w  #56, %d1
+    bne.s   .Lpal_sunset
+    /* Unwrap the staged camera against the next A column. The proven
+     * aperture is X=176 relative to the record-56 origin (all three seeds).
+     * The frontier-relative camera envelope lies within [-16,167]. */
+    move.w  0x00ff10cc, %d2
+    lsl.w   #2, %d2
+    add.w   0x00ff10ca, %d2
+    lsl.w   #3, %d2
+    move.w  staged_scroll_x_fg, %d1
+    neg.w   %d1
+    addi.w  #16, %d1
+    sub.w   %d2, %d1
+    andi.w  #511, %d1
+    add.w   %d2, %d1
+    cmpi.w  #(176+16), %d1
+    blo.s   .Lpal_masonry
+.Lpal_sunset:
+    /* Original $059DE8 selects and holds the sunset row independently of A.
+     * The compiler emits a row for each supported sky/fire combination. */
+    move.w  0x00ff13ae, %d1
+    subi.w  #3, %d1
+    cmpi.w  #3, %d1
+    bhi.s   .Lpal_masonry
+    lsl.w   #2, %d1
+    addi.w  #10, %d1
+    bra.s   .Lpal_fire_row
+.Lpal_late_exterior:
+    /* The arcade still selects the held sunset row at $059DE8. The
+     * approved late L3 row also ends the native fire destination lease. */
+    move.w  0x00ff13ae, %d1
+    subi.w  #5, %d1
+    cmpi.w  #1, %d1
+    bhi.s   .Lpal_keep_sprite_lines
+    addi.w  #26, %d1
+    bra.s   .Lpal_progressive_row
+/* Active cursor 62 can still own R3-S1 (selector event 4). Entry into
+ * the new stage at $1242=62 bypasses this row with the existing gate. */
+.Lpal_fortress:
+    move.w  0x00ff13ae, %d1
+    subi.w  #6, %d1
+    cmpi.w  #1, %d1
+    bhi.s   .Lpal_keep_sprite_lines
+    addi.w  #28, %d1
+    bra.s   .Lpal_progressive_row
+.Lpal_masonry:
+    moveq   #6, %d1
+.Lpal_fire_row:
+    moveq   #0, %d2
+    move.b  r3_masonry_fire_valuation, %d2
+    add.w   %d2, %d1
+.Lpal_progressive_row:
+    move.l  #r3_cave_palette_row, %d3
+    lsl.w   #7, %d1
+    add.l   %d1, %d3
+.Lpal_r3_done:
+    rts
+
+.Lpal_keep_sprite_lines:
+    tst.b   palette_pending
+    bne.s   .Lpal_restore_sprite_lines
+    /* A ROM-to-WRAM ownership change below can itself trigger a DMA even
+     * with no arcade dirty flag. Protect the authored sprite/ground data
+     * before that first transfer too. */
+    cmp.l   r3_committed_cram_source, %d3
+    beq.s   .Lpal_r3_done
+.Lpal_restore_sprite_lines:
+    move.l  %a0, -(%sp)
+    lea     r3_cave_palette_row, %a0
+    lea     staged_palette_words, %a1
+    .rept 16
+    move.l  (%a0)+, (%a1)+
+    .endr
+    movea.l (%sp)+, %a0
+    rts
+
     .balign 128
 r3_cave_palette_row:
     .incbin "../../build/pc080sn_boundary/r3_cave_cram.bin"
+
+    .section .bss
+    .balign 4
+r3_committed_cram_source: .space 4
 .endif

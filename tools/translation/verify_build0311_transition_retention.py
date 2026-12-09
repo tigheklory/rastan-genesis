@@ -44,8 +44,8 @@ def main() -> int:
     # Round-1 overlap package ids to 11..14. Round-1 record native maps remain
     # byte-identical to the Build-0560 baseline.
     cave = bool(const.get("FG_PROGRESSIVE_CAVE_CRAM"))
-    transition_start = 14 if cave else 11
-    r3_records = [9] * 7 + [10] + [11] * 2 + [12] * 3 + [13] * 10 if cave else [9] * 13 + [10] * 10
+    transition_start = 15 if cave else 11
+    r3_records = [9] * 7 + [10] + [11] * 2 + [12] * 3 + [13] * 2 + [14] * 8 if cave else [9] * 13 + [10] * 10
     assert const["FG_BOUNDARY_EPOCHS"] == transition_start
     assert const["FG_BOUNDARY_PACKAGES"] == transition_start + 4
     assert const["FG_BOUNDARY_TRANSITION_HANDOFF_COLUMN"] == 45

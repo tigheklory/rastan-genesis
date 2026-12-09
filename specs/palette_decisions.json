@@ -1358,6 +1358,183 @@
     ],
     "cross_scene_candidate": false
    }
+  },
+  {
+   "id": "PAL-R3-S1-CAVE-CEILING-001",
+   "status": "decided",
+   "consumers_to_inspect": [
+    "analysis/graphics_optimizer/editor_policy/Test_3_0.json",
+    "tools/graphics_editor/profile_resolution.py",
+    "tools/graphics_editor/export_progressive_profile.py",
+    "tools/translation/compile_pc080sn_genesis.py AuthoredLayerA"
+   ],
+   "decision_basis": "Tighe authorized matched material colors for these source-qualified uses in PROMT-ID-0303. Effective CRAM words remain unchanged.",
+   "known_defects": [],
+   "evidence": [
+    "TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0303",
+    "docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0303_build0603_r3s1_material_colors.md"
+   ],
+   "scene_applicability": {
+    "scene_keys": [
+     "PAL-R3-S1-PLANEA-OUTDOOR"
+    ],
+    "cross_scene_candidate": false
+   },
+   "context": {
+    "scene": "R3-S1 outdoor cave",
+    "stage": "Test 3.0 cave ceiling edge in the entry-to-waterfall geographies",
+    "subsystem": "PC080SN Layer A"
+   },
+   "arcade_semantics": {
+    "physical_palette_banks": [
+     "0x0B"
+    ],
+    "source_tile_patterns": [
+     "0x16BE",
+     "0x16BF"
+    ]
+   },
+   "genesis_realization": {
+    "palette_lines": [
+     2
+    ],
+    "route_kind": "Source-qualified authored Test 3.0 binding reuses the neighboring cave material shades."
+   }
+  },
+  {
+   "id": "PAL-R3-S1-ROPE-WALL-001",
+   "status": "decided",
+   "consumers_to_inspect": [
+    "analysis/graphics_optimizer/editor_policy/Test_3_0.json",
+    "tools/graphics_editor/profile_resolution.py",
+    "tools/graphics_editor/export_progressive_profile.py",
+    "tools/translation/compile_pc080sn_genesis.py AuthoredLayerA"
+   ],
+   "decision_basis": "Tighe authorized matched material colors for these source-qualified uses in PROMT-ID-0303. Effective CRAM words remain unchanged.",
+   "known_defects": [],
+   "evidence": [
+    "TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0303",
+    "docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0303_build0603_r3s1_material_colors.md"
+   ],
+   "scene_applicability": {
+    "scene_keys": [
+     "PAL-R3-S1-PLANEA-OUTDOOR"
+    ],
+    "cross_scene_candidate": false
+   },
+   "context": {
+    "scene": "R3-S1 outdoor violet cliff",
+    "stage": "Test 3.0 58_59-joint and 59_60",
+    "subsystem": "PC080SN Layer A"
+   },
+   "arcade_semantics": {
+    "physical_palette_banks": [
+     "0x1A"
+    ],
+    "material_reference_bank": "0x07"
+   },
+   "genesis_realization": {
+    "palette_lines": [
+     0
+    ],
+    "route_kind": "Source-qualified authored Test 3.0 bindings use the approved red ground material. Existing sky palette ownership stays on Line 2."
+   }
+  },
+  {
+   "id": "PAL-R3-S1-WATERFALL-PLATFORMS-001",
+   "status": "decided",
+   "consumers_to_inspect": [
+    "analysis/graphics_optimizer/editor_policy/Test_3_0.json",
+    "tools/graphics_editor/profile_resolution.py",
+    "tools/graphics_editor/export_progressive_profile.py",
+    "tools/translation/compile_pc080sn_genesis.py AuthoredLayerA"
+   ],
+   "decision_basis": "Tighe authorized local waterfall platform material matching to the adjacent cave floor in PROMT-ID-0304. Existing CRAM words and mode-9 ownership are retained.",
+   "known_defects": [
+    "Mixed rock and animated water tiles must use Line 3, which lacks three of the exact Line 2 cave rock shades."
+   ],
+   "evidence": [
+    "TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0304",
+    "docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0304_r3s1_waterfall_platform_material_colors.md"
+   ],
+   "scene_applicability": {
+    "scene_keys": [
+     "PAL-R3-S1-PLANEA-OUTDOOR"
+    ],
+    "cross_scene_candidate": false
+   },
+   "context": {
+    "scene": "R3-S1 cave waterfall platforms",
+    "stage": "Test 3.0 waterfall, 51_52 and 52_53_qualified",
+    "subsystem": "PC080SN Layer A"
+   },
+   "arcade_semantics": {
+    "physical_palette_banks": [
+     "0x05",
+     "0x1B",
+     "0x1C",
+     "0x1D"
+    ],
+    "material_reference_banks": [
+     "0x06",
+     "0x0B"
+    ]
+   },
+   "genesis_realization": {
+    "palette_lines": [
+     2,
+     3
+    ],
+    "route_kind": "Source-qualified platform material remapping with existing mode-9 Line 3 destinations preserved."
+   }
+  },
+  {
+   "id": "PAL-R3-S1-STANDING-WATER-001",
+   "status": "decided",
+   "consumers_to_inspect": [
+    "analysis/graphics_optimizer/editor_policy/Test_3_0.json",
+    "tools/graphics_editor/profile_resolution.py",
+    "tools/graphics_editor/export_progressive_profile.py",
+    "tools/translation/compile_pc080sn_genesis.py AuthoredLayerA"
+   ],
+   "decision_basis": "Tighe authorized local bank-$06 pool color corrections in PROMT-ID-0305 and resumed them in PROMT-ID-0306.",
+   "known_defects": [
+    "Several surface shades approximate the original arcade colors within the existing cave palette."
+   ],
+   "evidence": [
+    "TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0306",
+    "docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0306_build0606_r3s1_standing_water_pools.md"
+   ],
+   "scene_applicability": {
+    "scene_keys": [
+     "PAL-R3-S1-PLANEA-OUTDOOR"
+    ],
+    "cross_scene_candidate": false
+   },
+   "context": {
+    "scene": "R3-S1 standing cave water",
+    "stage": "Test 3.0 cave water surface, fill and mixed rock boundaries",
+    "subsystem": "PC080SN Layer A"
+   },
+   "arcade_semantics": {
+    "physical_palette_banks": [
+     "0x06"
+    ],
+    "water_source_pens": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "genesis_realization": {
+    "palette_lines": [
+     2
+    ],
+    "route_kind": "Stable palette-qualified pool payloads using the existing cave ramp with no CRAM changes."
+   }
   }
  ],
  "subround_key_scheme": {

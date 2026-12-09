@@ -1377,6 +1377,24 @@ profile_native_universal_entry:
     move.b  0x0B(%a4), %d0             /* sole geometry selector retained at runtime */
     cmp.b   4(%a2), %d0
     bcc     .Lnugt_unresolved
+    /* Mode-0 $F6 retains the $F7 seed for the Round-3 $6E..$70 rocks.
+     * The compiler places those subframes after the ordinary span. */
+    cmpi.b  #0xF6, 1(%a4)
+    bne.s   .Lnugt_special_offset
+    tst.b   0x38(%a4)
+    bne.s   .Lnugt_special_offset
+    cmpi.w  #0x09EA, 0x1E(%a4)
+    bne.s   .Lnugt_special_offset
+    cmpi.b  #3, 0x0118(%a5)
+    bne.s   .Lnugt_special_offset
+    cmpi.b  #0x15, 5(%a4)
+    bne.s   .Lnugt_special_offset
+    cmpi.b  #0x6E, 0x0D(%a4)
+    blo.s   .Lnugt_special_offset
+    cmpi.b  #0x70, 0x0D(%a4)
+    bhi.s   .Lnugt_special_offset
+    add.b   4(%a2), %d0
+.Lnugt_special_offset:
     mulu.w  #6, %d0
     lea     pc090oj_special_frame_index, %a1
     adda.l  (%a2), %a1

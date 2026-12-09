@@ -165,12 +165,12 @@ def sp(seed, dx, dy, flags=0):
 
 
 def expected_special(blob: bytes, compositor: int, anim: int,
-                     orientation: int, subframe: int):
+                     orientation: int, subframe: int, *, r3_rock=False):
     spec = special_descriptor(blob, compositor, anim)
     if spec is None or anim == 0 or subframe not in SPECIAL_DATA[spec][1]:
         return None
     mode, pointer = spec
-    seed = expected_universal(blob, compositor, anim - 1, orientation)
+    seed = expected_universal(blob, compositor, anim + (1 if r3_rock else -1), orientation)
     if seed is None:
         return None
     if mode in (0x50, 0x60) and subframe == 0x20:
@@ -197,8 +197,11 @@ def expected_special(blob: bytes, compositor: int, anim: int,
         out = [sp(seed[i], x, y) for i, (x, y, src) in enumerate(geo)
                if src < 0 or vals[src] != -1]
     elif mode == 0xB0:
-        if len(seed) != 6: return None
         vals = [b(pointer + subframe * 4 + i) for i in range(4)]
+        if r3_rock:
+            assert len(seed) == 4
+            return [sp(seed[i], -16 * (i // 2), y) for i, y in enumerate(vals) if y != -1]
+        if len(seed) != 6: return None
         out = [sp(seed[0], 0, 0, F_COND_TRUE), sp(seed[1], -16, 0, F_COND_TRUE)]
         for i, (x, y) in enumerate(((0, vals[0]), (0, vals[1]), (-16, vals[2]), (-16, vals[3]))):
             if y != -1:
@@ -493,6 +496,17 @@ def main() -> None:
                                    for i in range(count)]
                             if got != want_special:
                                 raise SystemExit(f"specialized frame mismatch {compositor}/{anim:02x}/{orientation}/{subframe}")
+                        if (compositor, anim) == (0, 0xF6):
+                            for subframe in range(span):
+                                at = first + (span + subframe) * 6
+                                off, count, status = struct.unpack_from(">IBB", special_index, at)
+                                want_rock = expected_special(
+                                    rom, compositor, anim, orientation, subframe, r3_rock=True)
+                                if status != STATUS_NATIVE or count != len(want_rock) or off + count * 10 > len(table):
+                                    raise SystemExit(f"bad R3 rock frame index {orientation}/{subframe}")
+                                got = [struct.unpack_from(">hhHHBB", table, off + i * 10) for i in range(count)]
+                                if got != want_rock:
+                                    raise SystemExit(f"R3 rock seed or pose mismatch {orientation}/{subframe}")
                         universal_special += 1
                         continue
                     if got_index != (0xFFFFFFFF, 0xFF, 0):

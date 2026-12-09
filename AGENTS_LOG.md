@@ -57432,3 +57432,149 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181
 - Reproduced R3-S1 Plane B checkpoint holes in 0590 and fixed final-camera products for original seeds 50 and 57. Genesis NTSC MAME verified all 2,048 actual B name words at each controlled checkpoint against the original descriptor source and existing native package. Preserved outgoing record 54/55 and 57/58 A slots through the 56 and 59 residency boundaries.
 - Recorded the full VRAM map, sampled demand and conservative B bounds. The package misses occur without measured visible capacity exhaustion. The whole-height mixed-descriptor union exceeds the existing B band and remains open alongside seed 52. All physical pattern bytes match 0590. The Old King and natural cave-entry captures match 0590 byte-for-byte.
 - 0591, 3,690,168 bytes, canonical SHA-256 `4ad0033d4bcf7c80dce27e253d7f02012cd279db4d672ea9f598b69a2eaaef03`, counter 590 → 591. Canonical, entry, R1 epochs, 30-second Genesis NTSC MAME and standard family gates passed. Ordinary and invincible R3-S1 derivatives preserved. OPEN-006 and OPEN-017 remain open. Added KF-100. No commit or push. [Report and evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0293_vram_residency_dynamic_graphics_and_palette_corrections.md).
+
+### MAME Exit Summary (2026-12-07 00:20:35)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-12-07 00:24:09)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0296 — Build 0593
+
+- Resumed 0295 from Build 0591 at `aa6cafe8`. Plane B now preserves the cave package through its own publication frontier, uses 17 mixed packages across 24 descriptor/vertical windows and installs the existing exterior package when the ring has cleared the cave. The 854-slot band is unchanged. The independent verifier checked 6,144 placements and a peak live ring of 763.
+- Intermediate Build 0592 is preserved. MAME showed seed 52 still had bad initial names despite the right pattern bytes. Build 0593 adds the original seed-52 final-camera product. Six matched original arcade and Genesis NTSC MAME captures verify all 2,048 B names and referenced pattern bytes at each sample. Seed-50 and seed-57 B capture names match 0591.
+- Test 3.0 Build 0593, 3,886,776 bytes, canonical SHA-256 `1757b2a677f063135ccf6c49c6c10fbf9a8d884594589ad5245f936df87da599`. Canonical, entry, R1 epoch, 30-second Genesis NTSC MAME and standard family gates passed. Separate normal and invincible R3-S1 direct starts delivered. Updated OPEN-017 and added KF-101. Human gameplay and hardware acceptance are pending. No commit or push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0296_r3s1_plane_b_residency.md).
+
+### MAME Exit Summary (2026-12-08 15:53:26)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0297 — Build 0594
+
+- R3-S1 masonry-to-exterior now keeps outgoing A patterns resident and uses the approved Test 3.0 overlap bindings. The staged camera selects L2 inside the documented hidden aperture and restores it on reversal. Original sunset and fire writers remain authoritative. All 23 0296 B packages retain their mappings, slots and indexed bytes.
+- Five paired arcade and Genesis NTSC MAME captures matched both 2,048-cell plane rings and actual CRAM, including reversal and vertical movement. Canonical, entry, R1 epoch, mandatory 30-second MAME and full numbered family gates passed. Both R3-S1 direct starts delivered. Counter 593→594, ROM size 3,886,776 bytes. Updated OPEN-017 and added KF-102. BlastEm gameplay acceptance pending. No commit or push. [Report and hashes](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0297_build0594_masonry_exterior.md).
+
+### MAME Exit Summary (2026-12-08 16:35:55)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-12-08 16:39:23)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0298 — Build 0596
+
+- Captured Build 0594's cursor-59 first full DMA from stale WRAM and the recovery on the original row-7 event. Both authored sprite lines now survive the late exterior and the first WRAM-source DMA after the approved ROM rows. Integrated the existing Test 3.0 cliff and rope-wall bindings while preserving prior A maps and B residency. No authored palette edits.
+- Eight matched arcade and Genesis NTSC late samples verify both 2,048-cell rings and CRAM, including the row-5→6 event. The exit and invincible derivative checks passed. The accepted 0297 seam also passed the reused fixtures. Updated OPEN-017 and KF-103.
+- Build 0595 and its two starts are preserved. The 0596 full family fixes a diagnostic-only false branch decode in the already-resolved `$054810` replacement suffix. Canonical gameplay bytes match 0595. Counter 594→595→596. Build 0596 canonical, entry, epoch, 30-second MAME and full family gates passed. Both R3-S1 derivatives delivered. No commit or push. [Report and SHA-256 hashes](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0298_build0596_late_exterior.md).
+
+### MAME Exit Summary (2026-12-08 17:10:27)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-12-08 17:13:55)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0299 — Build 0598
+
+- Integrated the approved Test 3.0 fortress foreground, static L3 and independent returning-cave Plane B. Descriptor 145 uses final native slots to avoid the shared A/B raw-code $09A7 collision. The terminal package uses 841 of 854 slots and retains the original L2 sunset.
+- Nine paired normal and one paired invincible Genesis NTSC and original arcade MAME captures matched both 2,048-cell rings and all 64 CRAM words. Canonical, entry, representative epoch, palette, 30-second MAME and family gates passed.
+- Counter 596→597→598. Build 0597 is retained as intermediate. Build 0598 includes both direct starts and the full standard family. Updated KF-104 and OPEN-017. Natural BlastEm and hardware acceptance remain pending. No commit or push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0299_build0598_fortress_terrain.md).
+
+### MAME Exit Summary (2026-12-08 17:36:28)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0300 — Build 0599
+
+- Initialized the full D7 before the ordinary Plane B column attribute load. Build 0598 could incorrectly bypass slot translation and stage arcade codes as Genesis pattern indices. The reproduced sprite reference at VRAM $B400 came from a name entry. The VDP probe found no terrain DMA into sprite VRAM or early fortress package activation.
+- Five matched exterior samples restore Build 0596 B names byte for byte. Seven normal fortress fixtures preserve the Build 0598 output, and the invincible derivative passes one exterior and one fortress fixture. Canonical, entry, epoch, palette, 30-second Genesis NTSC MAME and standard family checks passed.
+- Counter 598→599. Both R3-S1 direct starts and the full family were produced with Test 3.0. Updated KF-104 and OPEN-017. Natural BlastEm and hardware acceptance remain pending. No commit or push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0300_build0599_exterior_plane_b.md).
+
+### MAME Exit Summary (2026-12-08 20:30:16)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-12-08 21:06:44)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0301 — Build 0601
+
+- Restored the four A5-relative marker operands for the backing segment-55 swinging rope and its position-source actor. Their base, state, original animation and contact logic remain arcade-owned. Build 0600 is preserved as the rope-only intermediate.
+- Paired original arcade and Genesis NTSC MAME verified the matching anchor, native queue and nine hardware SAT pieces on both direct starts. The sampled 0599 exterior and fortress terrain contracts still pass. The full Test 3.0 family passed all Makefile gates.
+- Counter 599→600→601. Updated KF-105 and OPEN-017. The natural grab, swing and release check remains for Tighe in BlastEm. No commit or push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0301_build0601_r3s1_swinging_rope.md).
+
+### MAME Exit Summary (2026-12-08 21:23:30)
+- Final PC: 0x3B4254
+- Stack Pointer (SP): 0x00FFF000
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0302 — Build 0602
+
+- Restored the arcade $F7 graphics seed for the $F6 position steps of Round-3 base-$09EA firepit rocks at markers $6E–$70. Their existing marker pointers, movement and collision already worked. The change uses the existing native special-frame table, graphics residency and SAT publication.
+- Genesis NTSC MAME validated rising, falling and parked hardware SAT samples on both R3-S1 derivatives. The invincible fixture included ten full four-piece samples. Exterior Plane B, fortress and swinging-rope regression checks passed. The complete Test 3.0 family passed its gates, counter 601→602.
+- Updated KF-106 and OPEN-017. Natural platform riding in BlastEm and hardware acceptance remain pending. No commit or push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0302_build0602_firepit_rock_platforms.md).
+
+### MAME Exit Summary (2026-12-08 21:46:33)
+- Final PC: 0x3B4254
+- Stack Pointer (SP): 0x00FFF000
+- Unique Unmapped Memory Addresses: none
+
+## TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0303 — Build 0603
+
+- Corrected $16BE/$16BF bank-$0B ceiling edge and 16 bank-$1A rope-wall tiles in Test 3.0. Twelve wall patterns reuse existing red ground bytes. The other six encodings preserve transparency and distinct opaque pens. All CRAM words remain unchanged. Registered PAL-R3-S1-CAVE-CEILING-001 and PAL-R3-S1-ROPE-WALL-001.
+- Paired MAME compared the two regions on both direct starts. Plane B, violet cliff and all other checked A cell payloads matched 0602. Fortress, swinging rope and firepit rock checks passed. Screen comparisons and exact mappings are in the report.
+- Counter 602→603. Canonical, entry, epoch, profile, 30-second Genesis NTSC and complete same-number family gates passed. Updated OPEN-017. No commit or push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0303_build0603_r3s1_material_colors.md).
+
+### MAME Exit Summary (2026-12-08 22:07:27)
+- Final PC: 0x3B4254
+- Stack Pointer (SP): 0x00FFF000
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-12-08 22:11:08)
+- Final PC: 0x3B4254
+- Stack Pointer (SP): 0x00FFF000
+- Unique Unmapped Memory Addresses: none
+
+## [Cody — Authored material correction, R3-S1 waterfall platforms] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0304 — Build 0605
+
+- Production inputs updated in Test_3_0.json and specs/palette_decisions.json (PAL-R3-S1-WATERFALL-PLATFORMS-001). All 161 changed source-qualified bindings use the existing cave ramp or compatible Line 3 shades. Source banks $05/$1B/$1C/$1D. The 0604 intermediate is preserved.
+- Original mode-9 dispatch $0599B2 and table $059B7A still control L3:14/15. Normal and invincible Genesis NTSC MAME checks matched 0603 hardware CRAM over all four valuations and preserved Plane B and the 0603 ceiling/rope-wall fixes. Source and before/after evidence are in the report.
+- Build produced YES. Final normal ROM `dist/rastan-direct/rastan_direct_video_test_build_0605.bin`, 3,886,776 bytes, SHA-256 `46e2ca944c6a5d31bc89541d90cdf543cc517e71e7060104057e31f8aa876080`. Normal and invincible R3-S1 starts delivered. Root cause confirmed YES. Fix implemented YES. No unrelated changes. Counter 605. OPEN-017 remains open pending Tighe's visual test. No commits or push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0304_r3s1_waterfall_platform_material_colors.md)
+
+## [Andy — Palette Composer Test 3.0 evaluation] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0307
+
+- Evaluation only, at Build 0605. A real headless Chrome drove the unmodified Palette Composer against a disposable copy of production Test 3.0 (`3638114f…`, unchanged afterwards). Screenshots are in `analysis/graphics_optimizer/palette_composer_test30_evaluation_0307/`.
+- Sprites: the PC090OJ generators read only the legacy `usage_palette_mappings`, so the 666 progressive sprite bindings are not consumed. The editor has no v2 sprite edit path: Progressive sprites are display-only, and the legacy Sprites-tab mapping gestures are blocked by `mapWithAuto`.
+- Terrain: a shared mapping edit reaches the compiler. A "this geography only" edit saved from the browser makes `compile_pc080sn_genesis.py` stop with "unstable initial cave encoding". The legacy right-hand palette and the Sprites and Layer A panels show legacy or R1 data under an R3-S1 scope label.
+- Recommended first: build-consumer validation before Save. Then the paired sprite assignment: Cody makes the producer consume the progressive sprite bindings, Andy adds the Progressive sprite workspace. OPEN-006 is affected and stays open. A new issue is proposed but not filed. KNOWN_FINDINGS A. No build, no MAME, counter 605, no commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0307_palette_composer_test_3_0_evaluation.md)
+
+### MAME Exit Summary (2026-12-09 09:34:59)
+- Final PC: 0x3B4254
+- Stack Pointer (SP): 0x00FFF000
+- Unique Unmapped Memory Addresses: none
+
+## [Cody — Standing cave pool material correction] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0306 — Build 0606
+
+- Continued 0305 with verified 0605 baseline. Original arcade PC080SN Layer A bank $06 pool pens were translated through inconsistent authored palette assignments in 0605. Existing native patterns and transparent masks were present. PAL-R3-S1-STANDING-WATER-001 updates 34 qualified Test 3.0 bindings while preserving $0F4A, the known-good L2:3 fill, and all CRAM words.
+- Normal and invincible Genesis NTSC MAME cases verify the corrected pool and match original arcade camera/descriptor states. The matched waterfall case preserves the platform material and mode-9 CRAM, with only its one authorized $1736 standing-water edge changed. All standard and variant gates passed. Build produced YES. Root cause confirmed YES. Fix implemented YES. No unrelated production changes. No push.
+- Counter 606. Canonical `dist/rastan-direct/rastan_direct_video_test_build_0606.bin`, 3,886,776 bytes, SHA-256 `0dffa2794e1f013493a419c8887d6722da542967772676cd967ccebdd646e9e9`. OPEN-017 remains open pending Tighe gameplay review. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0306_build0606_r3s1_standing_water_pools.md)
+
+## 2026-12-09 — Cody invincible rope-race gap 0579–0605
+
+- Existing Genesis NTSC MAME route ran three trials on all 27 missing invincible ROMs. Retested 0578 as reference and reused the prior 0606 run. 0578–0580 and 0582–0596 took 785 frames. 0597–0606 took 786 frames (+16.688 ms, +0.127%). Every measured build gave the same result across its three trials. 0581 never armed the benchmark and reached the 12,000-frame budget on all three attempts.
+- No production edits, builds, or issue closures. [Report and per-build evidence](docs/design/Cody_0578_0606_invincible_rope_race.md).

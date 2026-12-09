@@ -312,14 +312,13 @@ def _special_piece(seed: tuple[int, ...], dx: int, dy: int,
 
 
 def decode_universal_special(data: bytes, compositor: int, anim: int,
-                             mirrored: bool, subframe: int) -> list[tuple[int, ...]] | None:
+                             mirrored: bool, subframe: int, *,
+                             r3_rock: bool = False) -> list[tuple[int, ...]] | None:
     """Compile one of the nine position-only handlers into native pieces.
 
-    Arcade record code/attribute identity is intentionally seeded by the
-    immediately preceding general selector.  FU1 write history proves the
-    seed stores are 0x03C986 (attr) and 0x03CA24 (code), one frame before the
-    specialized position stores.  Python therefore expands selector-1 and
-    carries only its semantic code delta/attribute into this final record.
+    Coordinate writes retain the graphics of the preceding full publication.
+    The Round-3 state-$15 rock seeds $F6 with $F7. Other established routes
+    retain the general selector-1 seed.
     """
     spec = specialized_descriptor(data, compositor, anim)
     if spec is None or anim == 0:
@@ -328,7 +327,7 @@ def decode_universal_special(data: bytes, compositor: int, anim: int,
     _span, legal = SPECIAL_DATA[spec]
     if subframe not in legal:
         return None
-    seed = decode_universal_general(data, compositor, anim - 1, mirrored)
+    seed = decode_universal_general(data, compositor, anim + (1 if r3_rock else -1), mirrored)
     if seed is None:
         return None
 
@@ -371,9 +370,14 @@ def decode_universal_special(data: bytes, compositor: int, anim: int,
                 continue
             out.append(_special_piece(seed[slot], dx, dy))
     elif mode == 0xB0:
+        values = [byte(pointer + subframe * 4 + i) for i in range(4)]
+        if r3_rock:
+            if len(seed) != 4:
+                raise SystemExit("R3 rock $F7 seed does not publish four tiles")
+            return [_special_piece(seed[i], dx, dy)
+                    for i, (dx, dy) in enumerate(zip((0, 0, -16, -16), values)) if dy != -1]
         if len(seed) != 6:
             return None
-        values = [byte(pointer + subframe * 4 + i) for i in range(4)]
         # The original selects one of two already-finalized record layouts from
         # A5+0x0118/A5+0x013E.  Both are emitted here with mutually exclusive
         # native condition flags; runtime only evaluates that one semantic bit.
@@ -791,20 +795,24 @@ def main() -> None:
                     if special is not None:
                         span, _legal = SPECIAL_DATA[special]
                         first = len(special_indexes) * INDEX_ENTRY_SIZE
-                        for subframe in range(span):
-                            special_pieces = decode_universal_special(
-                                rom, compositor, anim, bool(orientation), subframe)
-                            if special_pieces is None:
-                                special_indexes.append((0xFFFFFFFF, 0xFF, 0))
-                                continue
-                            packed = b"".join(struct.pack(">hhHHBB", *piece)
-                                              for piece in special_pieces)
-                            offset = dedup.get(packed)
-                            if offset is None:
-                                offset = len(table_blob)
-                                dedup[packed] = offset
-                                table_blob += packed
-                            special_indexes.append((offset, len(special_pieces), STATUS_NATIVE))
+                        # The runtime qualifier selects the second bank for
+                        # the live Round-3 base-$09EA / marker-$6E..$70 rocks.
+                        banks = (False, True) if (compositor, anim) == (0, 0xF6) else (False,)
+                        for r3_rock in banks:
+                            for subframe in range(span):
+                                special_pieces = decode_universal_special(
+                                    rom, compositor, anim, bool(orientation), subframe, r3_rock=r3_rock)
+                                if special_pieces is None:
+                                    special_indexes.append((0xFFFFFFFF, 0xFF, 0))
+                                    continue
+                                packed = b"".join(struct.pack(">hhHHBB", *piece)
+                                                  for piece in special_pieces)
+                                offset = dedup.get(packed)
+                                if offset is None:
+                                    offset = len(table_blob)
+                                    dedup[packed] = offset
+                                    table_blob += packed
+                                special_indexes.append((offset, len(special_pieces), STATUS_NATIVE))
                         universal_indexes.append((first, span, STATUS_SPECIAL))
                         universal_special += 1
                         continue

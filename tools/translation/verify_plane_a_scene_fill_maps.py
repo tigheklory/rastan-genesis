@@ -128,7 +128,7 @@ def main() -> None:
     if len(actual) != expected_size:
         raise SystemExit(f"FAIL scene-fill map size {len(actual)} != {expected_size}")
     checkpoint_b_records = set(report.get("plane_b_checkpoint_seed_records", ()))
-    assert checkpoint_b_records == ({50, 57} if (report.get("authoring_profile") or "").endswith("/Test_3_0.json")
+    assert checkpoint_b_records == ({50, 52, 57} if (report.get("authoring_profile") or "").endswith("/Test_3_0.json")
                                     else set())
     plane_b_records = set(scene_records) | checkpoint_b_records
     plane_b_expected_size = TABLE_BYTES + len(plane_b_records) * PLANE_B_NATIVE_MAP_BYTES

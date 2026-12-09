@@ -316,6 +316,30 @@
    "note": "PROMT-ID-0181 R2 record-40 crusher marker producer for marker 0x65 at A5+0x3578. Proper source-level WRAM rebase; no screenshot-derived placement or static-tile conversion."
   },
   {
+   "arcade_pc": "0x04B100",
+   "original_bytes": "283C0010FB70",
+   "replacement_bytes": "280D068400003B70",
+   "note": "PROMT-ID-0301: derive the marker pointer for the preceding $0266/$46 actor from A5+$3B70. The retained rope constructor takes this actor's coordinates from A5+$045E/$0462; premature marker loss changes that anchor."
+  },
+  {
+   "arcade_pc": "0x04B10A",
+   "original_bytes": "13FC00460010FB70",
+   "replacement_bytes": "1B7C00463B70",
+   "note": "PROMT-ID-0301: publish the preceding anchor actor's original $46 marker in the same A5-relative collision cell passed to $0461B4. Its original updates own the coordinates read by the rope constructor."
+  },
+  {
+   "arcade_pc": "0x04B148",
+   "original_bytes": "283C0010F302",
+   "replacement_bytes": "280D068400003302",
+   "note": "PROMT-ID-0301: derive the retained swinging-rope actor's marker pointer in D4 from A5+$3302. Preserve the original $0461B4 constructor and its $040E74 marker reader. The 6-to-8-byte replacement avoids a scratch address register."
+  },
+  {
+   "arcade_pc": "0x04B152",
+   "original_bytes": "13FC004F0010F302",
+   "replacement_bytes": "1B7C004F3302",
+   "note": "PROMT-ID-0301: write the matching $4F swinging-rope marker at the original A5-relative collision-map cell. The original encounter state, pose, movement, contact registration and native sprite publication remain authoritative."
+  },
+  {
    "arcade_pc": "0x04CC2C",
    "original_bytes": "10390010C118",
    "replacement_bytes": "102D0118",
@@ -748,13 +772,14 @@
   {
    "arcade_pc": "0x054810",
    "original_bytes": "227C00D00000207C0005DA5EC0FC001841F00000343C00043028000432C0102800034880D06D129C5240024001FF32C0301032E80000102800024880D06D129A024001FF3E00300732C0D0FC0006534266C64E75",
+   "opaque_to_shift_reflow": true,
    "relocate_after_shift": true,
    "replacement_template": "207C",
    "replacement_suffix": "C0FC0018D0C04EB9{symbol:genesistan_pc090oj_hook_player_aux_native_54810}4E75",
    "operand_kind": "abs_l_32bit",
    "operand_width": 4,
    "operand_arcade_target": "0x05DA5E",
-   "note": "Retain the original shift-relocated animation table and selected four-piece frame, then cut before PC090OJ destination/record packing and emit directly to the native FRONT_EFFECT lane. Historical virtual records 44..47 are retired."
+   "note": "Retain the original shift-relocated animation table and selected four-piece frame, then cut before PC090OJ destination/record packing and emit directly to the native FRONT_EFFECT lane. Historical virtual records 44..47 are retired. The replacement suffix already contains a resolved native JSR. Keep the declared replacement opaque to the original-instruction scan, which otherwise decodes the low half of diagnostic helper address $07608A as BRA.s at the old $054820 boundary."
   },
   {
    "arcade_pc": "0x0558FE",

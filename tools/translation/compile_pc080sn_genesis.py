@@ -170,6 +170,13 @@ class AuthoredLayerA:
         self.cave_cram = None
         self.cave_water_cram = b""
         self.masonry_cram = b""
+        self.sunset_cram = b""
+        self.late_exterior_cram = b""
+        self.late_exterior_a = {}
+        self.fortress_a = {}
+        self.fortress_b = {}
+        self.fortress_cram = b""
+        self.masonry_exterior_a = {}
         if profile.get("profile_id") == "Test_3_0":
             self.load_progressive_cave(profile, raw_patterns)
 
@@ -219,6 +226,125 @@ class AuthoredLayerA:
                     if self.cave_b.setdefault(raw, blob) != blob:
                         raise SystemExit(f"ambiguous initial cave B payload for {binding_id}")
 
+        # Import the approved overlap bindings for the whole streamed A ring.
+        # Sunset's L2 is exclusive to B here. Its authored index map is a
+        # permutation, so compile the colors in the resident B pen order.
+        # This gives the same output without changing the 0296 B payloads.
+        sunset_pens = {0: 0}
+        for geography in ("55_56-handoff", "exterior", "56_57", "57_58", "58_59-prefix"):
+            resolved = resolver.resolve(profile, R3_CAVE_SCENE, geography, {
+                "exterior": "3", "56_57": "3", "57_58": "3", "58_59-prefix": "6",
+            }.get(geography))
+            for binding_id in resolved.assignments.values():
+                binding = ext["bindings"][binding_id]
+                code, bank, line = (binding[key] for key in ("source_code", "source_bank", "line"))
+                if binding["family"] == "B":
+                    if bank != 9 or line != 2:
+                        raise SystemExit(f"unexpected overlap B binding {binding_id}")
+                    for pen, target in binding["index_map"].items():
+                        if sunset_pens.setdefault(int(pen), target) != target:
+                            raise SystemExit(f"nonuniform sunset pen {pen} at {binding_id}")
+                    continue
+                if geography == "58_59-prefix" or not code:
+                    continue
+                raw = raw_patterns[code * TILE_BYTES:(code + 1) * TILE_BYTES]
+                blob = remap_tile(raw, binding["index_map"])
+                if hashlib.sha256(blob).hexdigest() != binding["payload"]:
+                    raise SystemExit(f"stale overlap payload {binding_id}")
+                old = self.masonry_exterior_a.setdefault((code, bank), (blob, line, binding_id))
+                if old[:2] != (blob, line):
+                    raise SystemExit(f"unstable overlap binding {binding_id}")
+        if set(sunset_pens) != set(range(16)) or set(sunset_pens.values()) != set(range(16)):
+            raise SystemExit("sunset must be an exact 16-pen permutation")
+        for key in self.masonry_a.keys() & self.masonry_exterior_a.keys():
+            if self.masonry_a[key][:2] != self.masonry_exterior_a[key][:2]:
+                raise SystemExit(f"overlap changes retained masonry use {key}")
+        for row in range(3, 7):
+            geography = "exterior" if row <= 5 else "58_59-prefix"
+            for fire, state in enumerate(masonry_states):
+                words = resolver.resolve(profile, R3_CAVE_SCENE, geography, str(row), state if row <= 5 else "initializer").cram_bytes
+                # The bounded seam owns the 53–58 L3 throughout. Row 6
+                # can arrive at the independent sky event before the cliff.
+                masonry = self.masonry_cram[fire * 128:(fire + 1) * 128]
+                if row <= 5 and words[96:] != masonry[96:]:
+                    raise SystemExit(f"visible masonry changes at sunset row {row}, {state}")
+                self.sunset_cram += (masonry[:64] + b"".join(
+                    words[64 + 2*sunset_pens[pen]:66 + 2*sunset_pens[pen]] for pen in range(16)
+                ) + masonry[96:])
+
+        late_rows = [resolver.resolve(profile, R3_CAVE_SCENE, "58_59-prefix", str(row))
+                     for row in (5, 6)]
+        late_geographies = (late_rows[1],
+                            resolver.resolve(profile, R3_CAVE_SCENE, "58_59-joint", "6"),
+                            resolver.resolve(profile, R3_CAVE_SCENE, "59_60", "6"))
+        if any(entry.cram_bytes != late_rows[1].cram_bytes for entry in late_geographies):
+            raise SystemExit("late exterior joint and prefix CRAM do not agree at sunset row 6")
+        original_b_pen = {target: pen for pen, target in sunset_pens.items()}
+        for entry in late_rows:
+            words = entry.cram_bytes
+            if words[:64] != self.cave_cram[:64]:
+                raise SystemExit("late exterior changes persistent sprite words")
+            self.late_exterior_cram += (words[:64] + b"".join(
+                words[64 + 2*sunset_pens[pen]:66 + 2*sunset_pens[pen]] for pen in range(16)
+            ) + words[96:])
+        for entry in late_geographies:
+            for binding_id in entry.assignments.values():
+                binding = ext["bindings"][binding_id]
+                code, bank, line = (binding[key] for key in ("source_code", "source_bank", "line"))
+                if binding["family"] != "A" or not code:
+                    continue
+                raw = raw_patterns[code * TILE_BYTES:(code + 1) * TILE_BYTES]
+                blob = remap_tile(raw, binding["index_map"])
+                if hashlib.sha256(blob).hexdigest() != binding["payload"]:
+                    raise SystemExit(f"stale approved late exterior payload {binding_id}")
+                if line == 2:
+                    # A bank $1A shares the approved L2 sunset colors. Its
+                    # authored pens must address the resident raw-B order too.
+                    if bank != 0x1A:
+                        raise SystemExit(f"unexpected late exterior L2 use {binding_id}")
+                    blob = remap_tile(blob, original_b_pen)
+                old = self.late_exterior_a.setdefault((code, bank), (blob, line, binding_id))
+                if old[:2] != (blob, line):
+                    raise SystemExit(f"unstable late exterior binding {binding_id}")
+
+        for geography in ("60_61", "61_exit"):
+            for row in ("6", "7"):
+                resolved = resolver.resolve(profile, R3_CAVE_SCENE, geography, row)
+                words = resolved.cram_bytes
+                if words[:64] != self.cave_cram[:64]:
+                    raise SystemExit("fortress changes persistent sprite words")
+                cram = words[:64] + b"".join(
+                    words[64 + 2*sunset_pens[pen]:66 + 2*sunset_pens[pen]]
+                    for pen in range(16)
+                ) + words[96:]
+                if geography == "60_61":
+                    self.fortress_cram += cram
+                elif cram != self.fortress_cram[(int(row)-6)*128:(int(row)-5)*128]:
+                    raise SystemExit("fortress exit changes approved CRAM ownership")
+                for binding_id in resolved.assignments.values():
+                    binding = ext["bindings"][binding_id]
+                    code, bank, line = (binding[key] for key in ("source_code", "source_bank", "line"))
+                    if not code:
+                        continue
+                    raw = raw_patterns[code * TILE_BYTES:(code + 1) * TILE_BYTES]
+                    blob = remap_tile(raw, binding["index_map"])
+                    if hashlib.sha256(blob).hexdigest() != binding["payload"]:
+                        raise SystemExit(f"stale fortress payload {binding_id}")
+                    if binding["family"] == "A":
+                        old = self.fortress_a.setdefault((code, bank), (blob, line, binding_id))
+                        if old[:2] != (blob, line):
+                            raise SystemExit(f"unstable fortress binding {binding_id}")
+                    elif bank == 10:
+                        if line != 3 or self.fortress_b.setdefault(raw, blob) != blob:
+                            raise SystemExit(f"unstable returning cave binding {binding_id}")
+                    elif bank != 9 or line != 2 or any(
+                        sunset_pens[int(pen)] != index for pen, index in binding["index_map"].items()
+                    ):
+                        raise SystemExit(f"unstable fortress sunset binding {binding_id}")
+        for key in self.late_exterior_a.keys() & self.fortress_a.keys():
+            if self.late_exterior_a[key][:2] != self.fortress_a[key][:2]:
+                raise SystemExit(f"fortress changes a retained exterior binding {key}")
+
         next_code = AUTHORED_SYNTHETIC_FIRST + len(self.synthetic_patterns)
         for geography, geography_data in ext["scenes"][R3_CAVE_SCENE]["geographies"].items():
             for sunset in geography_data["sunset"]:
@@ -242,7 +368,8 @@ class AuthoredLayerA:
         shared_uses = self.cave_a.keys() & self.masonry_a.keys()
         if any(self.cave_a[key][:2] != self.masonry_a[key][:2] for key in shared_uses):
             raise SystemExit("masonry changes a retained cave binding")
-        blobs = {value[0] for bindings in (self.cave_a, self.masonry_a, self.exterior_l0_a)
+        blobs = {value[0] for bindings in (self.cave_a, self.masonry_a, self.exterior_l0_a, self.masonry_exterior_a,
+                                                   self.late_exterior_a, self.fortress_a)
                  for value in bindings.values()}
         for blob in sorted(blobs - self.code_for_blob.keys()):
             if next_code >= BOUNDARY_LUT_WORDS:
@@ -261,6 +388,18 @@ class AuthoredLayerA:
             authored = self.masonry_a.get(key[:2])
             if authored is None:
                 raise SystemExit(f"missing masonry binding record {record}, tile {code:04X}, bank {key[1]:03X}")
+        elif 56 <= record <= 58 and self.masonry_exterior_a:
+            authored = self.masonry_exterior_a.get(key[:2])
+            if authored is None:
+                raise SystemExit(f"missing overlap binding record {record}, tile {code:04X}, bank {key[1]:03X}")
+        elif 59 <= record <= 60 and self.late_exterior_a:
+            authored = self.late_exterior_a.get(key[:2])
+            if authored is None:
+                raise SystemExit(f"missing late binding record {record}, tile {code:04X}, bank {key[1]:03X}")
+        elif record == 61 and self.fortress_a:
+            authored = self.fortress_a.get(key[:2])
+            if authored is None:
+                raise SystemExit(f"missing fortress binding tile {code:04X}, bank {key[1]:03X}")
         elif 56 <= record < 62:
             authored = self.exterior_l0_a.get(key[:2])
         for context_index, (_context, records, _uses_path) in enumerate(self.SCENES):
@@ -671,7 +810,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             for code in sorted(authored.cave_logical_ids)
         }
     (outdir / "r3_cave_cram.bin").write_bytes(
-        authored.cave_cram + authored.cave_water_cram + authored.masonry_cram
+        authored.cave_cram + authored.cave_water_cram + authored.masonry_cram + authored.sunset_cram + authored.late_exterior_cram + authored.fortress_cram
         if cave else bytes(128))
     round_records = [decode_plane_b_progression(mc, first) for first in (0, 23, 46)]
     records = round_records[0] + round_records[1] + round_records[2]
@@ -793,13 +932,138 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     if ([len(entry["blobs"]) for entry in round_b] !=
             [854, 460, 847, 854, 464, 841]):
         raise SystemExit("Round-1/2 fixed or Round-3 contextual Plane-B vocabulary contract changed")
+    # The independent B walker enters the mixed cave/sunset ring at descriptor
+    # 128. For each next descriptor, cover every resident horizontal column
+    # (including reversals) and the next incoming column at every subcolumn.
+    # Partition B's vertical top into maximal fitting bands. The one-row guards
+    # retain both old and incoming rows at a vertical boundary.
+    b_seam_first, b_seam_end = 128, 132
+    b_seam_selection = bytearray()
+    b_seam_windows = []
+    b_seam_packages = {}
+    cave_slots, exterior_slots = (round_b[index]["slot"] for index in (2, 4))
+    for descriptor in range(b_seam_first, b_seam_end if cave else b_seam_first):
+        columns = []
+        for group in range(descriptor - 4, descriptor + 1):
+            src = u24(PLANE_B_DESC_TABLE + group * PLANE_B_DESC_STRIDE + 2)
+            columns.extend([
+                [u16(src + row * 0x20 + col * 2) & 0x3FFF for row in range(64)]
+                for col in range(16)])
+        row_codes = [{col[row] for col in columns} - {0} for row in range(64)]
+        top = 0
+        while top < 64:
+            codes = set().union(*(row_codes[row % 64] for row in range(top - 1, top + 32)))
+            end = top
+            while end < 64:
+                extended = codes | row_codes[(end + 32) % 64]
+                if len({tile_bytes(code) for code in extended}) > len(b_slot_seq):
+                    break
+                codes = extended
+                end += 1
+            if end == top:
+                raise SystemExit(f"Plane B descriptor {descriptor}, top {top}: no fitting band")
+            key = frozenset(codes)
+            if key in b_seam_packages:
+                package = b_seam_packages[key]
+                b_seam_selection.extend([package] * (end - top))
+                b_seam_windows.append(dict(package=package, next_descriptor=descriptor,
+                                           top_first=top, top_end=end,
+                                           patterns=len(round_b[package]["slot"])))
+                top = end
+                continue
+            represent = {}
+            for code in sorted(codes):
+                represent.setdefault(tile_bytes(code), code)
+            # Keep the original cave slots where possible. Use exterior slots
+            # for the incoming graphics when they do not conflict.
+            slots = {}
+            occupied = set()
+            for reference in (cave_slots, exterior_slots, previous_b_slots):
+                for blob in represent:
+                    slot = reference.get(blob)
+                    if blob not in slots and slot is not None and slot not in occupied:
+                        slots[blob] = slot
+                        occupied.add(slot)
+            free = iter(slot for slot in b_slot_seq if slot not in occupied)
+            for blob in represent:
+                if blob not in slots:
+                    slots[blob] = next(free)
+            previous_b_slots = slots
+            package = len(round_b)
+            b_seam_packages[key] = package
+            b_seam_selection.extend([package] * (end - top))
+            b_seam_windows.append(dict(package=package, next_descriptor=descriptor,
+                                       top_first=top, top_end=end, patterns=len(slots)))
+            def upload_code(blob, code):
+                if cave and blob in authored.cave_b:
+                    return cave_upload_code(authored.cave_b[blob])
+                return code
+            round_b.append({
+                "package": package, "round": 3, "records": [53, 54],
+                "seam": True, "descriptors": list(range(descriptor - 4, descriptor + 1)),
+                "codes": sorted(codes), "blobs": list(represent), "slot": slots,
+                "map": [(code, slots[tile_bytes(code)]) for code in sorted(codes)],
+                "uploads": [(upload_code(blob, code), slots[blob])
+                            for blob, code in represent.items()],
+                "last": max(slots.values()),
+            })
+            top = end
+
+    # Descriptor 145 first streams the returning cave into a ring that
+    # still contains bank-$09 sunset. Retain the sunset slots and use the
+    # approved preindexed cave bytes for the incoming L3 names. The next
+    # arcade event stops this stream; R3-S2 initializes the existing package.
+    fortress_b_descriptor = 145
+    fortress_b_package = 0
+    fortress_b_names = b""
+    if cave:
+        codes_by_bank = {}
+        for descriptor in range(fortress_b_descriptor - 4, fortress_b_descriptor + 1):
+            entry = PLANE_B_DESC_TABLE + descriptor * PLANE_B_DESC_STRIDE
+            bank = u16(entry) & 0x1ff
+            src = u24(entry + 2)
+            codes_by_bank.setdefault(bank, set()).update(
+                u16(src + offset) & 0x3fff for offset in range(0, 2048, 2))
+        sky_codes = sorted(codes_by_bank[9] - {0})
+        cave_codes = sorted(codes_by_bank[10] - {0})
+        sky = {tile_bytes(code): code for code in sky_codes}
+        returning = {tile_bytes(code): code for code in cave_codes}
+        if (sky.keys() & returning.keys() or returning.keys() != authored.fortress_b.keys()
+                or not sky.keys() <= exterior_slots.keys()
+                or len(sky) + len(returning) > len(b_slot_seq)):
+            raise SystemExit("invalid terminal B palette-qualified residency")
+        slots = {blob: exterior_slots[blob] for blob in sky}
+        free = iter(slot for slot in b_slot_seq if slot not in slots.values())
+        for blob in returning:
+            slots[blob] = next(free)
+        # Descriptor 145 has raw codes shared with the active A epoch. Its
+        # fixed package slots allow final native names without the shared LUT.
+        source = u24(PLANE_B_DESC_TABLE + fortress_b_descriptor * PLANE_B_DESC_STRIDE + 2)
+        for offset in range(0, 2048, 2):
+            code = u16(source + offset) & 0x3fff
+            fortress_b_names += be16(slots[tile_bytes(code)] if code else 0)
+        fortress_b_package = len(round_b)
+        round_b.append({
+            "package": fortress_b_package, "round": 3, "records": [61, 62], "seam": True,
+            "descriptors": list(range(fortress_b_descriptor - 4, fortress_b_descriptor + 1)),
+            "codes": sky_codes + cave_codes, "blobs": list(slots), "slot": slots,
+            "map": [(code, slots[tile_bytes(code)]) for code in sky_codes],
+            "uploads": [(code, slots[blob]) for blob, code in sky.items()] + [
+                (cave_upload_code(authored.fortress_b[blob]), slots[blob]) for blob in returning],
+            "last": max(slots.values()),
+        })
+
     record_to_b_package = [None] * len(records)
     (outdir / "native_pattern_region.bin").write_bytes(native_pattern_region)
     for entry in round_b:
+        if entry.get("seam"):
+            continue
         for record_index in entry["records"]:
             record_to_b_package[record_index] = entry["package"]
     if any(package is None for package in record_to_b_package):
         raise SystemExit("incomplete record-to-Plane-B-package table")
+    if cave:
+        record_to_b_package[53] = 2  # full-fill seed still owns cave descriptors
     b_pattern_order = sorted({blob for entry in round_b for blob in entry["blobs"]})
     b_pattern_id = {blob: index for index, blob in enumerate(b_pattern_order)}
     for entry in round_b:
@@ -934,7 +1198,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     r3_epochs = BOUNDARY_ROUND3_EPOCH_RECORDS
     if cave:
         r3_epochs = (BOUNDARY_ROUND3_B_RECORD_GROUPS[0], (53,), (54, 55),
-                     (56, 57, 58), r3_epochs[1])
+                     (56, 57, 58), (59, 60), tuple(range(61, 69)))
     epoch_record_groups = BOUNDARY_ROUND1_EPOCH_RECORDS + BOUNDARY_ROUND2_EPOCH_RECORDS + r3_epochs
     # Build 0342: the requested segmentation must be a VALID contiguous complete-residency partition at the
     # 676 capacity (every epoch union <= cap, boundaries preserved for the two streamed transitions). It is
@@ -971,7 +1235,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             # At the 52→53 seam, keep both outgoing cave backing records.
             # The source-qualified full-ring opacity boundary occurs before
             # record 54 starts, so the 54/55 package only retains record 53.
-            retained_records = {53: (51, 52), 54: (53,), 56: (54, 55), 59: (57, 58)}
+            retained_records = {53: (51, 52), 54: (53,), 56: (54, 55), 59: (57, 58), 61: (60,)}
             for record_index in retained_records.get(epoch_records[0], ()):
                 for code, blob in record_code_blob[record_index].items():
                     if code_blob.setdefault(code, blob) != blob:
@@ -1796,7 +2060,7 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
     # Section requests 50/51 and 57..61 reconstruct the original four B
     # descriptors at these seeds. The active B package already covers them.
     # Seed 52 needs a separate streaming-context handoff and is excluded.
-    checkpoint_b_records = {50, 57} if cave else set()
+    checkpoint_b_records = {50, 52, 57} if cave else set()
     for record_index in sorted(set(scene_fill_records) | checkpoint_b_records):
         record = records[record_index]
         offset = len(plane_b_scene_fill_table) + len(plane_b_scene_fill_data)
@@ -1999,6 +2263,10 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
             raise SystemExit(f"package {layout['package']} descriptor exceeds descriptor table")
         if not (data_base <= layout["data_offset"] <= layout["end"] <= fixed_b_layouts[0]["offset"]):
             raise SystemExit(f"package {layout['package']} data span exceeds A-package section")
+    b_seam_offset = len(binary)
+    binary += b_seam_selection
+    fortress_b_names_offset = len(binary)
+    binary += fortress_b_names
     (outdir / "boundary_packages.bin").write_bytes(binary)
 
     reseed_masks = []
@@ -2022,6 +2290,12 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         f".equ FG_BOUNDARY_DESC_OFFSET, {table_bytes}\n"
         f".equ FG_BOUNDARY_DESC_BYTES, {BOUNDARY_PACKAGE_DESC_BYTES}\n"
         f".equ FG_BOUNDARY_B_DESC_OFFSET, {b_desc_offset}\n"
+        f".equ FG_BOUNDARY_B_SEAM_OFFSET, {b_seam_offset}\n"
+        f".equ FG_BOUNDARY_B_SEAM_FIRST, {0x3951c + 6*b_seam_first}\n"
+        f".equ FG_BOUNDARY_B_SEAM_END, {0x3951c + 6*b_seam_end}\n"
+        f".equ FG_BOUNDARY_B_RETURN_DESC, {PLANE_B_DESC_TABLE + 6*fortress_b_descriptor}\n"
+        f".equ FG_BOUNDARY_B_FORTRESS_PACKAGE, {fortress_b_package}\n"
+        f".equ FG_BOUNDARY_B_FORTRESS_NAMES_OFFSET, {fortress_b_names_offset}\n"
         f".equ FG_BOUNDARY_B_PACKAGES, {len(round_b)}\n"
         f".equ FG_BOUNDARY_B_PATTERN_IDENTITIES, {len(b_pattern_id)}\n"
         f".equ FG_BOUNDARY_PAIR_BYTES, {BOUNDARY_PAIR_BYTES}\n"
@@ -2102,6 +2376,9 @@ def build_boundary_experiment(mc: bytes, patterns: bytes, outdir: Path, stage_in
         "record_to_epoch": record_to_epoch,
         "record_to_package": record_to_package,
         "record_to_plane_b_package": record_to_b_package,
+        "plane_b_seam_windows": b_seam_windows,
+        "plane_b_fortress_package": fortress_b_package,
+        "plane_b_seam_package_count": len(b_seam_packages),
         "scene_fill_records": scene_fill_records,
         "scene_fill_offsets": scene_fill_offsets,
         "scene_fill_map_bytes": len(scene_fill_binary),

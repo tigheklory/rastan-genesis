@@ -17,6 +17,7 @@
     .global fg_boundary_advance_segment
     .global fg_boundary_install_post_reseed
     .global fg_boundary_install
+    .global fg_boundary_sync_plane_b
     .global fg_boundary_transition_step
     .global fg_boundary_epoch_transitions
     .global fg_boundary_variant_selections
@@ -361,6 +362,30 @@ fg_boundary_install:
     moveq   #0, %d2
     move.w  (%a0)+, %d2                 /* Plane-A package */
     move.w  (%a0), %d3                  /* Plane-B residency package */
+.if FG_PROGRESSIVE_CAVE_CRAM
+    /* R3-S1 active playback selects B at its own producer. The record
+     * table remains the initialization fallback before the new walker exists. */
+    cmpi.w  #46, fg_boundary_pending_record
+    blo.s   .Linstall_b_selected
+    cmpi.w  #63, fg_boundary_pending_record
+    bhs.s   .Linstall_b_selected
+    cmpi.w  #62, 0x1242(%a5)
+    bhs.s   .Linstall_b_selected
+    tst.b   genesistan_scene_present_pending
+    bne.s   .Linstall_b_selected
+    move.w  fg_boundary_active_round, %d1
+    cmpi.w  #2, %d1
+    beq.s   .Linstall_keep_live_b
+    cmpi.w  #4, %d1
+    beq.s   .Linstall_keep_live_b
+    cmpi.w  #6, %d1
+    blo.s   .Linstall_b_selected
+    cmpi.w  #FG_BOUNDARY_B_PACKAGES, %d1
+    bhs.s   .Linstall_b_selected
+.Linstall_keep_live_b:
+    move.w  %d1, %d3
+.Linstall_b_selected:
+.endif
     move.w  %d3, fg_boundary_pending_round
     clr.w   fg_boundary_pending_variant
     move.w  %d2, fg_boundary_pending_package
@@ -435,10 +460,6 @@ fg_boundary_install:
     bsr     vdp_set_reg
 .Linstall_skip_display_off:
 
-    /* A compiler-selected Plane-B residency context is installed at the same
-     * semantic record boundary as Plane A. R1/R2 each retain one fixed context;
-     * R3 uses the minimum four bounded contexts required by its 1,311-pattern
-     * round union. */
     move.w  fg_boundary_pending_round, %d0
     cmp.w   fg_boundary_active_round, %d0
     bne.s   .Linstall_plane_b_change
@@ -451,16 +472,22 @@ fg_boundary_install:
     bsr     .Linstall_build_b_translation
 .Linstall_plane_b_translation_done:
 
+    bsr     .Linstall_clear_active_lut
+    movem.l %d4-%d6, -(%sp)
+    moveq   #0, %d4
+    bsr     .Linstall_load_b_package
+    movem.l (%sp)+, %d4-%d6
+    bra     .Linstall_maps
+
+.Linstall_clear_active_lut:
     lea     fg_boundary_active_lut, %a0
     move.w  #(FG_BOUNDARY_LUT_WORDS - 1), %d7
 .Linstall_initial_clear_lut:
     clr.w   (%a0)+
     dbra    %d7, .Linstall_initial_clear_lut
-    /* D5/D6 still own the selected Plane-A package's map/upload counts.  The
-     * Plane-B walk needs both registers temporarily; preserve the generated A
-     * contract so .Linstall_maps consumes the complete package rather than a
-     * coincidental Plane-B-sized prefix. */
-    movem.l %d5-%d6, -(%sp)
+    rts
+
+.Linstall_load_b_package:
     moveq   #0, %d0
     move.w  fg_boundary_pending_round, %d0
     cmpi.w  #FG_BOUNDARY_B_PACKAGES, %d0
@@ -502,15 +529,25 @@ fg_boundary_install:
     move.w  (%a2)+, %d2                 /* representative arcade code */
     moveq   #0, %d0
     move.w  (%a2)+, %d0                 /* destination slot */
+    tst.w   %d4
+    beq.s   .Linstall_b_upload_required
+    move.w  %d0, %d3
+    bsr     .Linstall_b_slot_compact_index
+    add.w   %d0, %d0
+    lea     fg_boundary_transition_scratch + FG_BOUNDARY_B_SLOT_TRANSLATION_SCRATCH, %a0
+    cmp.w   0(%a0,%d0.w), %d3
+    beq.s   .Linstall_b_upload_next
+    move.w  %d3, %d0
+.Linstall_b_upload_required:
     lsl.l   #5, %d0
     lsl.l   #5, %d2
     lea     genesistan_pc080sn_tile_rom, %a0
     adda.l  %d2, %a0
     moveq   #16, %d1
     bsr     vdp_dma_words_to_vram
+.Linstall_b_upload_next:
     dbra    %d7, .Linstall_fixed_b_upload_loop
-    movem.l (%sp)+, %d5-%d6
-    bra     .Linstall_maps
+    rts
 
 .Linstall_build_translation:
     /* Build exact old-A-slot -> identity -> new-A-slot translation. Plane-B slots are outside
@@ -642,8 +679,12 @@ fg_boundary_install:
 
 .Linstall_maps:
     lea     0(%a4,%d4.l), %a2
+    bsr     .Linstall_load_a_map
+    bra.s   .Linstall_maps_done
+
+.Linstall_load_a_map:
     move.w  %d5, %d7
-    beq.s   .Linstall_maps_done
+    beq.s   .Linstall_load_a_map_done
     subq.w  #1, %d7
 .Linstall_map_loop:
     move.w  (%a2)+, %d0                 /* arcade code */
@@ -654,6 +695,9 @@ fg_boundary_install:
     move.w  %d1, 0(%a0,%d0.w)
 .Linstall_map_next:
     dbra    %d7, .Linstall_map_loop
+.Linstall_load_a_map_done:
+    rts
+
 .Linstall_maps_done:
 
     move.w  %d6, %d7
@@ -790,7 +834,79 @@ fg_boundary_install:
     clr.w   fg_boundary_pending_variant
     move.w  %d2, fg_boundary_pending_package
     lea     fg_boundary_packages, %a4
+    move.w  fg_boundary_active_round, %d3
+    move.w  %d3, fg_boundary_pending_round
     bra     .Linstall_selected_package_ready
+
+/* In: D0.W = next logical top row of Plane B. Called at B's native row
+ * and column producers before the new cells are staged. A B package covers
+ * the complete ring plus entering cells, independent of horizontal pan. */
+fg_boundary_sync_plane_b:
+.if FG_PROGRESSIVE_CAVE_CRAM
+    movem.l %d0-%d7/%a0-%a4, -(%sp)
+    cmpi.w  #46, fg_boundary_active_record
+    blo     .Linstall_done
+    cmpi.w  #63, fg_boundary_active_record
+    bhs     .Linstall_done
+    cmpi.w  #62, 0x1242(%a5)
+    bhs     .Linstall_done
+    tst.b   genesistan_scene_present_pending
+    bne     .Linstall_done
+    lea     fg_boundary_packages, %a4
+    move.l  0x10FC(%a5), %d1
+    moveq   #FG_BOUNDARY_B_FORTRESS_PACKAGE, %d3
+    cmpi.l  #FG_BOUNDARY_B_RETURN_DESC, %d1
+    bhs.s   .Lsync_b_selected
+    moveq   #2, %d3                    /* full cave residence */
+    subi.l  #FG_BOUNDARY_B_SEAM_FIRST, %d1
+    bcs.s   .Lsync_b_selected
+    moveq   #4, %d3                    /* full sunset residence */
+    cmpi.l  #(FG_BOUNDARY_B_SEAM_END-FG_BOUNDARY_B_SEAM_FIRST), %d1
+    bhs.s   .Lsync_b_selected
+    divu.w  #6, %d1
+    lsl.w   #6, %d1
+    andi.w  #63, %d0
+    add.w   %d0, %d1
+    movea.l %a4, %a0
+    adda.l  #FG_BOUNDARY_B_SEAM_OFFSET, %a0
+    moveq   #0, %d3
+    move.b  0(%a0,%d1.w), %d3
+.Lsync_b_selected:
+    cmp.w   fg_boundary_active_round, %d3
+    beq     .Linstall_done
+
+    move.w  %sr, -(%sp)
+    ori.w   #0x0700, %sr
+    move.w  %d3, fg_boundary_pending_round
+    bsr     .Linstall_build_b_translation
+    bsr     .Linstall_clear_active_lut
+    moveq   #1, %d4
+    bsr     .Linstall_load_b_package
+
+    /* A and B share a code LUT. Restore the current A mapping without
+     * making any A epoch, name-table or palette transition. */
+    moveq   #0, %d0
+    move.w  fg_boundary_active_package, %d0
+    lsl.l   #4, %d0
+    addi.l  #FG_BOUNDARY_DESC_OFFSET, %d0
+    lea     0(%a4,%d0.l), %a0
+    move.l  (%a0)+, %d0
+    move.w  (%a0), %d5
+    lea     0(%a4,%d0.l), %a2
+    bsr     .Linstall_load_a_map
+    lea     staged_bg_buffer, %a0
+    move.l  #VRAM_PLANE_B_BASE, %d0
+    move.w  #PLANE_NAME_WORDS, %d1
+    bsr     vdp_dma_words_to_vram
+    clr.l   bg_row_dirty
+    clr.l   bg_col_dirty
+    clr.l   bg_col_dirty + 4
+    move.w  fg_boundary_pending_round, fg_boundary_active_round
+    move.w  (%sp)+, %sr
+    bra     .Linstall_done
+.else
+    rts
+.endif
 
 /* Generated-package invariant gate.
  * in: A0=start, D0=required bytes, A4=fg_boundary_packages.
@@ -1021,6 +1137,7 @@ fg_boundary_install:
 
     .section .rodata,"a"
     .align 2
+    .global fg_boundary_packages
 fg_boundary_packages:
     .incbin "../../build/pc080sn_boundary/boundary_packages.bin"
 
