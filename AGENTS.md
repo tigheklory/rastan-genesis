@@ -706,3 +706,12 @@ All agents MUST:
   * distinguish ORIGINAL ARCADE ground truth from GENESIS NTSC validation
   * reuse prior agent tooling, provenance, mappings, controls, and trace methods
   * treat paid usage efficiency as a project requirement
+
+## Cody's independent arcade PC090OJ census (0320)
+
+Derive identities, selectors, palettes and stage appearances from the original arcade ROMs,
+disassembly and arcade MAME. Cody may reuse his own source-proven investigations and generic
+decoders. Andy's Bestiary, actor classifications, generated data and the shared workload manifest
+are outside this census's evidence chain. Leave Andy's files and Palette Composer alone,
+including any regeneration or restoration. Keep Cody's extraction data and HTML independently
+reproducible. Compare the two inventories only when Tighe authorizes it.

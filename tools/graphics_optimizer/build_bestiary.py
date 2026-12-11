@@ -962,9 +962,9 @@ def death_families_section():
       f'Ordinary field-enemy death is base <span class="mono">0x0A73</span> (comp 2, colored via the owning enemy '
       f'palette family). The <b>visible gameplay collectible / weapon power-up</b> is the in-place <b>family-12 reward '
       f'presentation</b> the dying enemy becomes (<span class="mono">0x40CCC→0x40D32</span>, base '
-      f'<span class="mono">0x0A5A</span>, gated +0x36): <b>17 reward kinds</b> modeled as ONE parent '
-      f'(<span class="mono">object:item.gameplay_rewards</span>) with 17 individual children '
-      f'(<span class="mono">object:item.reward.kind01</span>…<span class="mono">kind17</span>). '
+      f'<span class="mono">0x0A5A</span>, gated +0x36): <b>17 reward kinds</b> modeled as 17 individual reward objects '
+      f'(<span class="mono">object:item.reward.kind01</span>…<span class="mono">kind17</span>; PROMT-ID-0321 removed the former '
+      f'shared parent, which made different items look like animation frames of one object). '
       f'CORRECTED under PROMPT-ID-0091 (Cody PROMPT-ID-0090): the false three-bank model '
       f'(<span class="mono">1-4→0x30, 5-13→0x31, 14-17→0x37</span>) is <b>removed</b>. All 17 are '
       f'<b>compositor 2</b>, anim selector (kind-1)+0x13 = <span class="mono">0x13..0x23</span>, codes '
@@ -992,6 +992,9 @@ def _reward_children_cards():
     for kind,anim,code,ident,value,line in _REWARD_CHILDREN:
         sid='reward.kind%02d'%kind
         ha=JOINED.human_alias(sid)                      # PALTOOL-013: show the alias consistently (Kind 01)
+        if not ha:                                       # PROMT-ID-0321: Composer-side Tighe aliases (e.g. Kind 03)
+            import appearance_authority as _aa
+            ha=_aa.HUMAN_ALIASES.get(sid)
         # canonical identity leads; human alias is secondary with provenance (PALTOOL-025)
         namehtml=(f'Reward Kind {kind} <span class="mono">[human: {ha["alias"]} · {ha["provenance"]}]</span>'
                   if ha else f'Reward Kind {kind}')

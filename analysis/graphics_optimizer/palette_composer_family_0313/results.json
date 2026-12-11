@@ -1,0 +1,561 @@
+{
+ "checks": [
+  {
+   "check": "Rastan family panel: Entire game (default, inherited), R3-S1 and piece scopes offered; Round 3 and Area shown unavailable with a reason",
+   "pass": true,
+   "detail": {
+    "scopes": {
+     "game": true,
+     "round": false,
+     "subround": true,
+     "area": false,
+     "component": true
+    },
+    "scope": "game"
+   }
+  },
+  {
+   "check": "panel separates browsing (Viewing: stage \u00b7 area) from authoring scope (Edit applies to \u2026) and names the inheritance source",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "colour-authoring metrics kept: \u0394E00, \u0394L, closest perceptual, closest lightness, RGB/hex, source and destination indices",
+   "pass": true,
+   "detail": [
+    "Pen",
+    "Arcade",
+    "Genesis",
+    "\u0394E00",
+    "\u0394L",
+    "Closest perceptual",
+    "Closest lightness",
+    "Mapping from"
+   ]
+  },
+  {
+   "check": "Entire-game edit: the game mapping swaps pens 2/10 and every Rastan piece using them follows across frames (still fully inherited)",
+   "pass": true,
+   "detail": {
+    "pieces_changed": 212,
+    "of": 276,
+    "status": "Mapped pen 2 \u2192 Line 0 entry 15 (swapped with pen 10) \u2014 235 piece(s) in 67 frame(s) (also Player hit effect) \u2014 Save to keep it"
+   }
+  },
+  {
+   "check": "Entire-game edit reaches the Player-hit effect, which inherits the same game mapping",
+   "pass": true,
+   "detail": {
+    "hit_aux_changed": 23
+   }
+  },
+  {
+   "check": "Rastan preview after the game edit == server render of the working copy (pixel-exact)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 701,
+    "key": "entry:player.rastan:0:decoded"
+   }
+  },
+  {
+   "check": "a different Rastan frame also shows the family edit (pixel-exact vs server)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 615,
+    "key": "entry:player.rastan:5:decoded"
+   }
+  },
+  {
+   "check": "Chimera shows its existing R3-S1 override (pen-level) over the Entire-game mapping and defaults to R3-S1 scope",
+   "pass": true,
+   "detail": {
+    "override_pens": [
+     5
+    ]
+   }
+  },
+  {
+   "check": "Chimera pen 5 override is marked required (game mapping merges pens 5/14) \u2014 no misleading Revert offered",
+   "pass": true,
+   "detail": {
+    "req": true,
+    "revert": false,
+    "why": "Cannot revert: the game mapping puts pen 5 on entry 9, which pen 14 uses here; Test 3.0 keeps arcade colours distinct, so this override is required"
+   }
+  },
+  {
+   "check": "Lizardman starts fully inherited from the Entire-game mapping",
+   "pass": true,
+   "detail": {
+    "line": 1
+   }
+  },
+  {
+   "check": "R3-S1 override: every Lizardman R3-S1 piece using the pens changes, the Entire-game mapping does not, the panel marks the override",
+   "pass": true,
+   "detail": {
+    "pieces_changed": 73,
+    "of": 76
+   }
+  },
+  {
+   "check": "Lizardman preview after the R3-S1 override == server render (pixel-exact)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 677,
+    "key": "entry:enemy.field.family0:0:decoded"
+   }
+  },
+  {
+   "check": "Revert R3-S1 override \u2192 Lizardman pieces are byte-identical to the inherited state again (map, line, payload)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Piece exception: only the selected frame's Lizardman pieces change and are reported as exceptions",
+   "pass": true,
+   "detail": {
+    "pieces_changed": 8,
+    "exception_codes": [
+     75,
+     76,
+     77,
+     78,
+     99,
+     100,
+     101,
+     102
+    ],
+    "affects": [
+     "8 piece(s) of the selected frame (0x004B, 0x004C, 0x004D, 0x004E, 0x0063, 0x0064, 0x0065, 0x0066); every other frame that draws these same pieces changes with them"
+    ]
+   }
+  },
+  {
+   "check": "Reverting the piece exception restores the family mapping exactly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "unrelated families and the existing Chimera R3-S1 override are unchanged by all edits",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "in-panel build producer check accepts the working copy; Rastan stays entirely on the game cells (0 overlay pieces)",
+   "pass": true,
+   "detail": "Build producer accepts it. Rastan: 276 piece(s) use the game cell, 0 come from the R3-S1 overlay. Overlay total: 252 entries, 413 inherited exact matches, 224 distinct pen maps, 249 new ROM payloads (31872 bytes). region e977d6c24c5afe0c \u00b7 pc090oj_editor.bin: base 904 codes, 123 variant cells, 75 di"
+  },
+  {
+   "check": "Save \u2192 Reload: the Entire-game Rastan mapping and every inheriting R3-S1 Rastan piece persist; Lizardman is back to inherited",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "1280\u00d7720: palette lines stay one row of 16 and the family table scrolls inside its own box",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production generator gen_reindexed_pc090oj.py compiles the saved disposable copy",
+   "pass": true,
+   "detail": "pc090oj_editor.bin: base 904 codes, 123 variant cells, 75 divergent codes in 2 block(s); region 4468 cells; profile_sha=e336bdebf96f05b6 asset_sha=e977d6c24c5afe0c"
+  },
+  {
+   "check": "generator's game-level decision for Rastan is the edited Entire-game mapping",
+   "pass": true,
+   "detail": {
+    "pen2": 15,
+    "pen10": 4
+   }
+  },
+  {
+   "check": "R3-S1 overlay: no Rastan piece needs an overlay entry \u2014 all 276 resolve to the edited game cells (offline inheritance, no duplicate payloads)",
+   "pass": true,
+   "detail": {
+    "rastan_overlay_entries": 0
+   }
+  },
+  {
+   "check": "overlay size and payload count unchanged vs production (no per-area or redundant payloads introduced)",
+   "pass": true,
+   "detail": {
+    "copy": {
+     "lookup_entries": 252,
+     "new_rom_payloads": 249,
+     "unique_pen_maps": 224
+    },
+    "production": {
+     "lookup_entries": 252,
+     "new_rom_payloads": 249,
+     "unique_pen_maps": 222
+    }
+   }
+  },
+  {
+   "check": "every Rastan R3-S1 piece's indexed bytes == the generator's game cell for that code (byte-exact)",
+   "pass": true,
+   "detail": {
+    "mismatch": []
+   }
+  },
+  {
+   "check": "legacy-panel Entire-game edit (Lizardman) on save carries every inheriting R3-S1 Lizardman piece (server save guard)",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "propagated": [
+     {
+      "key": "usage:lizardman:bank0x36",
+      "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+      "pieces": 73
+     }
+    ],
+    "error": null
+   }
+  },
+  {
+   "check": "production Test_3_0.json is byte-identical before and after the run",
+   "pass": true,
+   "detail": "72a32b0609062b18"
+  }
+ ],
+ "log": [
+  "PASS Rastan family panel: Entire game (default, inherited), R3-S1 and piece scopes offered; Round 3 and Area shown unavailable with a reason \u2014 {\"scopes\": {\"game\": true, \"round\": false, \"subround\": true, \"area\": false, \"component\": true}, \"scope\": \"game\"}",
+  "PASS panel separates browsing (Viewing: stage \u00b7 area) from authoring scope (Edit applies to \u2026) and names the inheritance source",
+  "PASS colour-authoring metrics kept: \u0394E00, \u0394L, closest perceptual, closest lightness, RGB/hex, source and destination indices \u2014 [\"Pen\", \"Arcade\", \"Genesis\", \"\\u0394E00\", \"\\u0394L\", \"Closest perceptual\", \"Closest lightness\", \"Mapping from\"]",
+  "PASS Entire-game edit: the game mapping swaps pens 2/10 and every Rastan piece using them follows across frames (still fully inherited) \u2014 {\"pieces_changed\": 212, \"of\": 276, \"status\": \"Mapped pen 2 \\u2192 Line 0 entry 15 (swapped with pen 10) \\u2014 235 piece(s) in 67 frame(s) (also Player hit effect) \\u2014 Save to keep it\"}",
+  "PASS Entire-game edit reaches the Player-hit effect, which inherits the same game mapping \u2014 {\"hit_aux_changed\": 23}",
+  "PASS Rastan preview after the game edit == server render of the working copy (pixel-exact) \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 701, \"key\": \"entry:player.rastan:0:decoded\"}",
+  "PASS a different Rastan frame also shows the family edit (pixel-exact vs server) \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 615, \"key\": \"entry:player.rastan:5:decoded\"}",
+  "PASS Chimera shows its existing R3-S1 override (pen-level) over the Entire-game mapping and defaults to R3-S1 scope \u2014 {\"override_pens\": [5]}",
+  "PASS Chimera pen 5 override is marked required (game mapping merges pens 5/14) \u2014 no misleading Revert offered \u2014 {\"req\": true, \"revert\": false, \"why\": \"Cannot revert: the game mapping puts pen 5 on entry 9, which pen 14 uses here; Test 3.0 keeps arcade colours distinct, so this override is required\"}",
+  "PASS Lizardman starts fully inherited from the Entire-game mapping \u2014 {\"line\": 1}",
+  "PASS R3-S1 override: every Lizardman R3-S1 piece using the pens changes, the Entire-game mapping does not, the panel marks the override \u2014 {\"pieces_changed\": 73, \"of\": 76}",
+  "PASS Lizardman preview after the R3-S1 override == server render (pixel-exact) \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 677, \"key\": \"entry:enemy.field.family0:0:decoded\"}",
+  "PASS Revert R3-S1 override \u2192 Lizardman pieces are byte-identical to the inherited state again (map, line, payload)",
+  "PASS Piece exception: only the selected frame's Lizardman pieces change and are reported as exceptions \u2014 {\"pieces_changed\": 8, \"exception_codes\": [75, 76, 77, 78, 99, 100, 101, 102], \"affects\": [\"8 piece(s) of the selected frame (0x004B, 0x004C, 0x004D, 0x004E, 0x0063, 0x0064, 0x0065, 0x0066); every other frame that draws these same pieces changes with them\"]}",
+  "PASS Reverting the piece exception restores the family mapping exactly",
+  "PASS unrelated families and the existing Chimera R3-S1 override are unchanged by all edits",
+  "PASS in-panel build producer check accepts the working copy; Rastan stays entirely on the game cells (0 overlay pieces) \u2014 \"Build producer accepts it. Rastan: 276 piece(s) use the game cell, 0 come from the R3-S1 overlay. Overlay total: 252 entries, 413 inherited exact matches, 224 distinct pen maps, 249 new ROM payloads (31872 bytes). region e977d6c24c5afe0c \\u00b7 pc090oj_editor.bin: base 904 codes, 123 variant cells, 75 di\"",
+  "PASS Save \u2192 Reload: the Entire-game Rastan mapping and every inheriting R3-S1 Rastan piece persist; Lizardman is back to inherited",
+  "PASS 1280\u00d7720: palette lines stay one row of 16 and the family table scrolls inside its own box"
+ ],
+ "facts": {
+  "rastan_before": {
+   "pen2": 4,
+   "pen10": 15
+  },
+  "rastan_game_after": {
+   "index_map": {
+    "1": 1,
+    "2": 15,
+    "3": 9,
+    "4": 8,
+    "5": 10,
+    "6": 6,
+    "7": 5,
+    "8": 12,
+    "9": 11,
+    "10": 4,
+    "11": 14,
+    "12": 3,
+    "13": 2,
+    "14": 13,
+    "15": 7
+   },
+   "line": 0
+  },
+  "rastan_r3_after": {
+   "player.rastan/33/0076/L0/82ca8e12b80c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"c86b6df7d7932835095f0a2e45b6d4cbe8afe2769a7a742a27f68360c1415bdb\"]",
+   "player.rastan/33/0077/L0/a5de76b12d34": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"34e5f4376ec598d69b70a3982824423b9012601534162734e3cbea815876f2b2\"]",
+   "player.rastan/33/0078/L0/7dc31cb6918f": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"7dc31cb6918fa6bb490c0db2511c5e9ddd34d5293610a3801b7bdfd3c2e607ef\"]",
+   "player.rastan/33/0079/L0/960e11e0fd42": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"960e11e0fd423ab6e5fe1cff1e9720e6ff41350b85c75f5ddd82a10bbc7baae6\"]",
+   "player.rastan/33/007A/L0/908bd475b65c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"0081774f5ad2dea7e6ac30e322387d0b5e6d299bc29ae24f274d7dfa99f390db\"]",
+   "player.rastan/33/007B/L0/1f3c8bc4b34a": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"f3a32ac1e498c94571c2a3073689ba60a02f35d69d8dc2fec950295777171c55\"]",
+   "player.rastan/33/007C/L0/6c24073ea716": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"6c24073ea716a5bdd45d613074eb0a21db14b835b05699bedab714a46b69d963\"]",
+   "player.rastan/33/007D/L0/c9fb7c0bc81c": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"c9fb7c0bc81ce694fc8005be753ecb13d94b11ce587f61d3f00397dfe5441060\"]",
+   "player.rastan/33/007E/L0/9aeac6eed79e": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"59c96dc2db8e5156dfba9e3034267c4d1fab788313f73365ad61a7028808e38e\"]",
+   "player.rastan/33/007F/L0/288d34017d86": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"288d34017d8603da443cf98d05a2cc35faea932bbe53ed92ab8525fd3185f83a\"]",
+   "player.rastan/33/0080/L0/351947cf95ca": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"351947cf95ca954b84e60e94913cf7f3e6ccdccaaebe015e88523cb8d9ac3b2d\"]",
+   "player.rastan/33/0081/L0/477d61b11b85": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"477d61b11b85f9b64c0f9f3df067e6f2af3abb5c98e7b7a5f921133a63a6e0b6\"]",
+   "player.rastan/33/0082/L0/08c19da43d91": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"cb0bdb5a2be79649552cb22d6e4537c9a3a2f6a59bcebbec9192f5369fac441c\"]",
+   "player.rastan/33/0083/L0/599adc8c3ecb": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"3f21541c747da4fd5ffb7928a905ae5da4f29d3c901ff2be315242a10d95fcb8\"]",
+   "player.rastan/33/0084/L0/43696e4de26b": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"43696e4de26be6f2ed88e7f81f9a6e7052271ec1b1b8a2d67e9618a142e7a490\"]",
+   "player.rastan/33/0085/L0/e6bdee4e8a1d": "[{\"0\":0,\"1\":1,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"e6bdee4e8a1de9928c89a04dcd3504dbe8ca7b0603b506b54d227f2ea85db09c\"]",
+   "player.rastan/33/0086/L0/9dac7abffd16": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"341788fe613f440468dc4cc707652c4a151c7d5ec3391c4c0eae94973351d411\"]",
+   "player.rastan/33/0087/L0/2d4995b05ba1": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"8a774031b7cd597ece071688668bc5a91e14ff1c75d6b0e6650b87fafe329bad\"]",
+   "player.rastan/33/0088/L0/2e49b3e4d8e6": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"2e49b3e4d8e6958a9ec1537ec46a06531790b9ccd52eb2ba3560dd0adf601f78\"]",
+   "player.rastan/33/0089/L0/c9fb7c0bc81c": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"c9fb7c0bc81ce694fc8005be753ecb13d94b11ce587f61d3f00397dfe5441060\"]",
+   "player.rastan/33/008A/L0/2f5c04891516": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"b454489784284e8a31eee8b1cf2b7c102e877743f598f04d155dd128a24a0f67\"]",
+   "player.rastan/33/008B/L0/4f3728388e6a": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"4f3728388e6a6ef2d574b8b180cfb537e212df0c8453a0ba2fafc4fa8e678995\"]",
+   "player.rastan/33/008C/L0/54cd819f3fdd": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"54cd819f3fdd0845672d8b4c93d8308de273a36419f38da64190ca148cae48d1\"]",
+   "player.rastan/33/008D/L0/ed1cde818771": "[{\"0\":0,\"1\":1,\"7\":5},0,\"ed1cde81877182c5c65f49992878c0474bc3a649e9d795fa576684c9fa01a57d\"]",
+   "player.rastan/33/008E/L0/c48575bef208": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"6fa065a69e756b0da206aaa160e05a4908a7cc87cbe3dc354dd3d25d623ddc79\"]",
+   "player.rastan/33/008F/L0/ec34833c1f2c": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"10\":4,\"15\":7},0,\"29bf54fcca80084e22d41831a5caed8a207281211747060a618cd58e183832c8\"]",
+   "player.rastan/33/0090/L0/807421e92dfb": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"12\":3,\"14\":13},0,\"299a243c0ae69413056bc99a90aac6f15942890a4f9b540749d066390e47f4a2\"]",
+   "player.rastan/33/00AC/L0/5d831f5e56c3": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"c15c6c446b01a9c87545e2b566164be71abc0e34aa38d58d7c8ff6e7b239d598\"]",
+   "player.rastan/33/00AD/L0/9bc66223e5e0": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14},0,\"799c27d8b6b832684affff83e18580fb3c405c2ce86593267e2405dff57b5899\"]",
+   "player.rastan/33/00AE/L0/963ac5c71550": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2,\"15\":7},0,\"11d62732bcc74f0459c3c741d70a3f1f03a343f6e8a2e5a70afb8b39e4e4f142\"]",
+   "player.rastan/33/00AF/L0/5cd9aa1a4861": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"12\":3,\"13\":2},0,\"95e827975a3b2ee8a4d7722c841d9c1ae3a07bfe674e72a15a161eba7259a977\"]",
+   "player.rastan/33/00B2/L0/7df0674d014c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2,\"15\":7},0,\"7173494bcb32f4acd6b6e1591bd909ced107814058682265710073cc304959a4\"]",
+   "player.rastan/33/00B3/L0/25881b3cae4e": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"11\":14,\"13\":2,\"14\":13},0,\"c588c01e7bd52cbec94aaf67f07ae846ae55a9e33ce5c2f7c6233425a7107002\"]",
+   "player.rastan/33/00B6/L0/0fa202d82c45": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"11\":14,\"12\":3,\"13\":2,\"15\":7},0,\"9161ddd5db8ae8a9567a18eb419b12660b2be30a44fdffc07c54d87f1cc7c96c\"]",
+   "player.rastan/33/00B7/L0/c85c32da4993": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"11\":14,\"13\":2,\"14\":13},0,\"c85c32da49937fc6f16207bdf55e52f0cad730fa0b0641b65a44eb837e392e6a\"]",
+   "player.rastan/33/00BA/L0/5e5b1daa0e01": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"12\":3,\"13\":2,\"14\":13,\"15\":7},0,\"f89426e71ba9ed58de2fe7b897b7b35918c568459ee369aec05b8a9d38c30d32\"]",
+   "player.rastan/33/00BB/L0/b7caf9238d55": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"10\":4,\"11\":14,\"13\":2,\"14\":13},0,\"feb8b6dfb7653b1197b09ba9cbff68ad2984a69643811b3775245a6f711c05e9\"]",
+   "player.rastan/33/00BE/L0/95659fe3e0d8": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"12\":3,\"13\":2,\"14\":13,\"15\":7},0,\"f7560eb9a559e39a17891319e85ae0b80c9cd165b594b66d2cb9dc3b6a03f61e\"]",
+   "player.rastan/33/00BF/L0/b8938cb20d96": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"13\":2},0,\"b8938cb20d96d12e51e59034306d9847fc97ec7c8f2b9b7b2dd4cd211dbf1b4d\"]",
+   "player.rastan/33/00C2/L0/e6a9abc94085": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2,\"15\":7},0,\"d0df7e43fbaad7b4b58bafc624042c4246621935a57818fe28318e8bf3fe45b7\"]",
+   "player.rastan/33/00C3/L0/e7f3d1cd2af2": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"13\":2},0,\"e7f3d1cd2af22332c1c0be02323bcf05bf6fae825325fda99b7a299efa93e0f6\"]",
+   "player.rastan/33/010B/L0/23e8b7ed793a": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"9123ec882c790c34e358768cd87c2495186ad14fb0cc01e23c02cf1aa3e5de49\"]",
+   "player.rastan/33/010C/L0/248c502c512e": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"1f7be5ce6c37a91fb76af07e47ea2f5644bc8e6e595222d4db1eee21d1299359\"]",
+   "player.rastan/33/010D/L0/c12b039fa0d6": "[{\"0\":0,\"6\":6,\"7\":5},0,\"c12b039fa0d6789e0e82bc6febd65c3e5cbc18805c2a85c834f9e2552ab49113\"]",
+   "player.rastan/33/010E/L0/66fa3bc7bf92": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"66fa3bc7bf92ce61c2d0bb1b74bb42ff24b508e92f2201952553126e8eb2d24b\"]",
+   "player.rastan/33/010F/L0/cc4da14a5aba": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"14\":13},0,\"312278c5f96a28fc2e63083852a488ed8f4fafdd97b55f3a52d53fb8833d9c4e\"]",
+   "player.rastan/33/0110/L0/19094aed59a5": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"e50596417e6181f9a4524dc0d66f536110e631daa49974cf31fe4a46fd6660f3\"]",
+   "player.rastan/33/0111/L0/60a551d9d5b0": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6},0,\"60a551d9d5b0552bb21773f9bfa61d8c708b6e71ebd3499bd6de1d2f545baa31\"]",
+   "player.rastan/33/0112/L0/8057599f37b1": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11},0,\"e346c2d0245a3409870b06a2a8135fea81c2d5ec8da2f7dde87a82575100268e\"]",
+   "player.rastan/33/0113/L0/325c8cd7c2b7": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"9448b13f53e984da8c1b88d8a07f43c820796caef1011d36771603ffc95dfd8f\"]",
+   "player.rastan/33/0114/L0/465dc9b4ef28": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12},0,\"4008f7ed48709d8d672eee77ad76a3c47e35aec2bef78ff74aee6ef6b5972132\"]",
+   "player.rastan/33/0115/L0/ce9c7c83f477": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"ce9c7c83f4777001ac977ff8dc25aeefec9fdb7c64d77a5059aa23368e14e71d\"]",
+   "player.rastan/33/0116/L0/2ee785420ee6": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"14\":13},0,\"4e695437acbe46aa5606e77cd9ee437a732ecc847828a01cf4c88813cd91c283\"]",
+   "player.rastan/33/0117/L0/3177a5b24635": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"6115711e09ada671da1c2c0d1d9d6a1ed247ffc6c027e6b67ebb688b3bceb17f\"]",
+   "player.rastan/33/0118/L0/55e406c01be9": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"10\":4,\"11\":14,\"14\":13},0,\"ef3ec63b5b134df889e9288ca12ad59371ca920593ee4e0fb5654d39f63e456e\"]",
+   "player.rastan/33/0119/L0/eef2c74196b1": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11},0,\"e5a70ccbf7ebe94cc4eb9c3e4c343ea3c228ad9a94ede9a81df26dac83b3359f\"]",
+   "player.rastan/33/011A/L0/c60631888b5f": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"e8763cb5e9dfd8c4d4d8d26353d172583553035fac51e93117a98bc159a17631\"]",
+   "player.rastan/33/011B/L0/d001c738d68c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12},0,\"d626221cb85787a986c25e5cc9eab018c78193ee0f3e947045b053ef9354e6c7\"]",
+   "player.rastan/33/011C/L0/5b0b72a9af80": "[{\"0\":0,\"6\":6,\"7\":5},0,\"5b0b72a9af80adf83b2203a384d76060bd7cdd7cdea9aa37fec4c140ed3a686d\"]",
+   "player.rastan/33/011D/L0/799ecf676461": "[{\"0\":0,\"1\":1},0,\"799ecf67646170150c292cbe9825380d0c04a1f9cb12e618f8450046a8dd33ac\"]",
+   "player.rastan/33/011E/L0/59ca553a61c8": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8},0,\"1831ad829695f77c89226d480c0ef3ab2cf2b5951f4549afbda828acfc5ae072\"]",
+   "player.rastan/33/011F/L0/aca881c8ff03": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"01efa0ec9050351b38343c1961535eb665be8bfad0f4cc57528a74226b112da4\"]",
+   "player.rastan/33/0120/L0/481fa13e6185": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"14\":13},0,\"ff7d04fa77cc5c12339e9314a7ea29672f5db90e5bdf0e5d33f9750dd1640000\"]",
+   "player.rastan/33/0121/L0/91c044d7182c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11},0,\"9d54ea7e37bce63baa9a1f95a883aebc437e9dd6d8d3f2002156faf853c09b39\"]",
+   "player.rastan/33/0122/L0/340dc7a1f14a": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"f2c07523070dc9a514a31665d7115d77a1b293946129348c6b2e25df2616fafa\"]",
+   "player.rastan/33/0123/L0/47be8a45b7fb": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"47be8a45b7fb504bd2e911464100e988026e035d5e10135305f430932be36cb4\"]",
+   "player.rastan/33/0124/L0/bb150393fee9": "[{\"0\":0,\"6\":6,\"7\":5},0,\"bb150393fee946b59bb15602b89fc2ffb4e4a51f17ff8c945f0c914d5aeb719c\"]",
+   "player.rastan/33/0125/L0/e726f2be3796": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"14\":13},0,\"7e9f0adb9bb2ea980b7df3dbffe9a0c7e54e5f1a1bf532c50835e12b09f8070d\"]",
+   "player.rastan/33/0126/L0/001831462792": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"19aeb4d001e64db48f43e95b465029aa235ed0eaa8bc8a290be3de2945982572\"]",
+   "player.rastan/33/0127/L0/ff61e8ea8ae1": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"11\":14,\"14\":13},0,\"ff61e8ea8ae1aa7fcc2cf2aff76bfe8e3a67665ac3103dd706117670efd5119b\"]",
+   "player.rastan/33/0128/L0/8057599f37b1": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11},0,\"e346c2d0245a3409870b06a2a8135fea81c2d5ec8da2f7dde87a82575100268e\"]",
+   "player.rastan/33/04A2/L0/1e2e173691f6": "[{\"0\":0,\"1\":1,\"3\":9,\"7\":5,\"10\":4},0,\"6c66932371a1a5dda89f4fa420033183c4272a0078fee02d3f811883ddb66ae0\"]",
+   "player.rastan/33/04A3/L0/1dbf2e4a3fd1": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"10\":4},0,\"d2a7d1f4b149c642e2bf1a82899226f80ff88c37abe38e6b5b8c99ea323422cb\"]",
+   "player.rastan/33/04A4/L0/b4676de11f86": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"12\":3,\"14\":13},0,\"a84b93357751addba01e4b7cc5bfabeadf070eb379115566a995339ce705b184\"]",
+   "player.rastan/33/04A5/L0/04faf30ecd8a": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2,\"15\":7},0,\"ae6b76568df1e678b83ab774169deaae0e6fed7bb7473f0388b63451061fedd4\"]",
+   "player.rastan/33/04A6/L0/533d6a5e232b": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"13\":2},0,\"90b501f57be7da6300d41b602f23b182c98145c27a40de7cedd46ca01cbb742c\"]",
+   "player.rastan/33/04A7/L0/13153485a24a": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"13153485a24a9d9dcdce581a46272c862136c5518e3a2d64ca11d485b259763f\"]",
+   "player.rastan/33/04A8/L0/fd780a0f169e": "[{\"0\":0,\"1\":1,\"7\":5},0,\"fd780a0f169ef521124a4057d434ef6a5837cb7371c49b00b087f3d397b8c3b6\"]",
+   "player.rastan/33/04A9/L0/e059d3ae653a": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"8e205e8151c3d7d99174b5b68683adf16a36cc1ec814a77594ed1432c3d94451\"]",
+   "player.rastan/33/04AA/L0/22d16fbb1191": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"10\":4,\"11\":14,\"12\":3,\"14\":13},0,\"a2e1123c5fc959cf68d53945e5a2c68f1f4ca81e42c67bdf2777c7ed51e982a7\"]",
+   "player.rastan/33/04AB/L0/ec8172527e9c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"13\":2},0,\"7afdd98df42f1a9100c77e4c88179c148a86febbda36ae422b6cefba5cd4513a\"]",
+   "player.rastan/33/04AC/L0/9cdb2ed7af9a": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"13\":2,\"14\":13,\"15\":7},0,\"b55caf8ff27804dc4c36f2f6022db56623acb712c56c4a1b8aa9c255e2a0a04e\"]",
+   "player.rastan/33/04AD/L0/351947cf95ca": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"351947cf95ca954b84e60e94913cf7f3e6ccdccaaebe015e88523cb8d9ac3b2d\"]",
+   "player.rastan/33/04AE/L0/477d61b11b85": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"477d61b11b85f9b64c0f9f3df067e6f2af3abb5c98e7b7a5f921133a63a6e0b6\"]",
+   "player.rastan/33/04AF/L0/4bfb69388307": "[{\"0\":0,\"1\":1,\"3\":9,\"7\":5},0,\"4bfb69388307caaebafefd52f5c3c21145d6d1960bdbb315e98f0b09542bc6fe\"]",
+   "player.rastan/33/04B0/L0/b13e77089aa8": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"7e62d71129fcc3e17ecd46339b315e8f5592a03abf3776606947517d3f47fdb9\"]",
+   "player.rastan/33/04B1/L0/46f85d67924f": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"10\":4,\"11\":14,\"12\":3,\"14\":13},0,\"f60c52c14b3dc17b4bad9c09267b0305b939bf27fe8d3c184630aea3d54f0683\"]",
+   "player.rastan/33/04B2/L0/8b41de0abe4e": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"12\":3},0,\"d8e028bbfbf583ec88331d60925f17cd297db619e360dd3f3d26559cb98fc022\"]",
+   "player.rastan/33/04B3/L0/c21127183936": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2,\"14\":13,\"15\":7},0,\"9e5d330bb904cc35fb565b72dcc060e40c1dfb3ea6f3ed342f3c272dc9b860a4\"]",
+   "player.rastan/33/04B4/L0/d07b7378e9de": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"d07b7378e9de71229db9345d6e1ebf194704cd568743f24a1aca8299946d9e5a\"]",
+   "player.rastan/33/04B5/L0/a9be8e0ecdb7": "[{\"0\":0,\"1\":1,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"a9be8e0ecdb78a88ee26e79433d1e2c7eb6683d924e22c361e27b12aedc508f8\"]",
+   "player.rastan/33/04B6/L0/2b27a07b33c7": "[{\"0\":0,\"1\":1,\"7\":5},0,\"2b27a07b33c74075a13ce3836823e0dc13dfcef75acb172c7301cdf168032cce\"]",
+   "player.rastan/33/04B7/L0/0f83228b70d8": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"f5bba770627099f1b072bbf36ec03c0290901392b106f6266be1e2dd8761d808\"]",
+   "player.rastan/33/04B8/L0/c53e35824a6d": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"10\":4,\"11\":14,\"14\":13},0,\"329b46a4687499890c64863fd435fba732b70a38a50acff28711ced59890d16a\"]",
+   "player.rastan/33/04B9/L0/a94dc0573ebf": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"9529724738f3d1d156de032682c796d8248d7a0f313b094c63a1a28f87c94bf8\"]",
+   "player.rastan/33/04BA/L0/4b68ad6a12cf": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"11\":14,\"12\":3,\"13\":2,\"14\":13},0,\"e60896971c9780c2e8882d50c6dee2082aa21fd1446c5ae15be29ce6f9298ed6\"]",
+   "player.rastan/33/04BB/L0/47e76f01f55b": "[{\"0\":0,\"1\":1,\"3\":9,\"7\":5},0,\"47e76f01f55b9d2ad491eccfc5752149a7a9bc51ce4a9cdf3b2aac11e86ba0c9\"]",
+   "player.rastan/33/04BC/L0/03160e31967e": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"b9f090c4c240b2d597138ccd59bba0ddb6d267386c76b6815c846fb0bd941c90\"]",
+   "player.rastan/33/04BD/L0/c2ff6fce06c3": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"12\":3,\"14\":13},0,\"d59185c9977fa13ac623d02737d5a478ee1546a998414298088eca9083f78739\"]",
+   "player.rastan/33/04BE/L0/939850fb0e1a": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"12\":3},0,\"5d49e30dc47eeff8ce0151fbdc75c041fe08bb22a942579a45b0e665576688ce\"]",
+   "player.rastan/33/04BF/L0/93b26cb74aaf": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"8a5698bd4d3962afbfd31f342d65906ce67f3123133e361069c5e32052aabdcc\"]",
+   "player.rastan/33/04C0/L0/53592ae6b7fb": "[{\"0\":0,\"1\":1,\"7\":5},0,\"53592ae6b7fb144b444391bb24057b24fab3c749492ba9a917e927eed87bf2c4\"]",
+   "player.rastan/33/04C1/L0/cc269cae3ce1": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4},0,\"1c5f71eeca738ef3d2a2f919b97ea68abf26e92b24032f7884f6f15e994e68f8\"]",
+   "player.rastan/33/04C2/L0/6087abce8e53": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"367530b406e00209dccb3f52306790bc3408bf344dd802581dcaf57010d80b76\"]",
+   "player.rastan/33/04C3/L0/951d7d67dcc5": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"12\":3,\"14\":13},0,\"9b02f92e92caed4c777cf8536effabfd69dc256dc50507b774b78552362fb78e\"]",
+   "player.rastan/33/04C4/L0/dd7e93065ebe": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"411b493defdfb4a44d3767cef393c4c14fd29c48921d3d89b4bfbe35650a1ab0\"]",
+   "player.rastan/33/04C5/L0/7cff826c4e73": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"12\":3,\"13\":2},0,\"de4e77909861dbf8058ac6c1320dded7b22bd53ec53a5cb1e1296ac4482a3e3e\"]",
+   "player.rastan/33/04C6/L0/591a2c1e357a": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"14\":13},0,\"106ed852e358cd7b0e9234b3d1e974680747f402d41525ef6e81d9e203f25373\"]",
+   "player.rastan/33/04C7/L0/8c5b6defc353": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"726e0e858565ecf179d11c7c34054bfaf4635a34e5cd189b216e6d014063c04a\"]",
+   "player.rastan/33/04C8/L0/9337d899b8cb": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"11\":14,\"14\":13},0,\"9337d899b8cb3ef9ca2a998214387c2155757e9476f4f7c7661ec002bf46644e\"]",
+   "player.rastan/33/04C9/L0/d70a945d81a1": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11},0,\"90008310e985ffb39c4f9e723d189c9fd512b4566a6f380e0b7c301f541891b2\"]",
+   "player.rastan/33/04CA/L0/76e76127d398": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12},0,\"6ef8f00c7ef913e09e63f1e5a3b950089c2f9d87aae1605fd8e593e906cedfd3\"]",
+   "player.rastan/33/04CB/L0/e1cf0670facc": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"aefd6af0bb443e1ce53a3bc0f540a038202efc3e7ddde02d7dde02603c0369c8\"]",
+   "player.rastan/33/04CC/L0/3df3ab800391": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"3df3ab80039124c05b2785b883a6fa9a78a143728bd0533358519e9d6e75d9d3\"]",
+   "player.rastan/33/04CD/L0/6e8c5f74f833": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"14\":13},0,\"26ba1f6203e4e57ce64c80bcede46ed98e60892f78050f7b4134c46d8708dcc6\"]",
+   "player.rastan/33/04CE/L0/512b815f31ee": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"05681281462c1a3b3e2a7160cbcdd0114ededba6a62c3f9fc023c7e4fe4432bc\"]",
+   "player.rastan/33/04CF/L0/8d4a76140578": "[{\"0\":0,\"1\":1,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"14\":13},0,\"6338d7276c0ee095b211ec43d31afc63572cecf512594f7ac384df359f43a0d7\"]",
+   "player.rastan/33/04D0/L0/215c7c0e05ef": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11},0,\"22c1d46d0b2cc2d03bf56c923d6c7244b8dae0f594510683bac8e50c9bfb24f0\"]",
+   "player.rastan/33/04D1/L0/ca4b6722b1c6": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12},0,\"e1514290bf7439ca0d25938a6ca2af3c96dcdb5ac6d00d801868f141e1ae9011\"]",
+   "player.rastan/33/04D2/L0/598a0e0d475b": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"e27e4dbc0d4d65b965da7fc0a92c7235dd09b19ef98c1c0b1abb0a82d7ab9dd8\"]",
+   "player.rastan/33/04D3/L0/775a42d8901e": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"775a42d8901ef467f4f2e365122c38d4abb31a6f1e90e124923edfa541bde87b\"]",
+   "player.rastan/33/04D4/L0/2ee785420ee6": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"14\":13},0,\"4e695437acbe46aa5606e77cd9ee437a732ecc847828a01cf4c88813cd91c283\"]",
+   "player.rastan/33/04D5/L0/7d41de0ebbce": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"14\":13},0,\"279b12145e1b2eed55ef4f3031e0d3fca541c185680ea0c23620e2eb51402896\"]",
+   "player.rastan/33/04D6/L0/25e18cc495fe": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4},0,\"feb5988fb1d5d3be84044113a581100eb993da5f477b1fadc55870c1228e4788\"]",
+   "player.rastan/33/04D7/L0/d4671321b76a": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6},0,\"332abf5495823a2470ced7f3f76c76a88ee520058d1f61895b37a266b7fef303\"]",
+   "player.rastan/33/04D8/L0/870cec2fe88c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11},0,\"9d87281d3c7b79fe68e5da3330e7d2a27527dcd41e1a7baeb82cb03df010b287\"]",
+   "player.rastan/33/04D9/L0/e2be827634c0": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"e2be827634c0cb652d92bc47270320f5d04090c8ba8ca57cc61916a8f8559289\"]",
+   "player.rastan/33/04DA/L0/9a60a407b2b4": "[{\"0\":0,\"1\":1,\"5\":10},0,\"9a60a407b2b414af2f92b1cc82ef9ad07e2b1175239d32632f233fc27f690c9e\"]",
+   "player.rastan/33/04DB/L0/f48c50fd1451": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"48677f31b524f8fcfdacebe93297f9796f6ff756471e9bafe601b456f66c8744\"]",
+   "player.rastan/33/04DC/L0/babd9c8e0708": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5},0,\"babd9c8e070836d93931a1377af5eef138db22275788719349130664a4b81850\"]",
+   "player.rastan/33/04DD/L0/a592f7849e6c": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"15\":7},0,\"506d80a3e2be075befea32360ea0d210fdccb635c30856a443c732a2b9df6680\"]",
+   "player.rastan/33/04DE/L0/4c71cf095724": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14},0,\"e395f7020d36ab067c67559009537d5e9f7b84530f94f0bdd42f8773a3940979\"]",
+   "player.rastan/33/04DF/L0/ebb79ef7686f": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"f779fc128f82400f3374288cc653c3b7981cdeeb9e2e9875ef3eafe6ed9af20b\"]",
+   "player.rastan/33/04E0/L0/a5de76b12d34": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"34e5f4376ec598d69b70a3982824423b9012601534162734e3cbea815876f2b2\"]",
+   "player.rastan/33/04E1/L0/7c079c01a044": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"7c079c01a0442c9b057aeee9c1f921df83d17cc3fce36e1c461920cc39df2961\"]",
+   "player.rastan/33/04E2/L0/960e11e0fd42": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"960e11e0fd423ab6e5fe1cff1e9720e6ff41350b85c75f5ddd82a10bbc7baae6\"]",
+   "player.rastan/33/04E3/L0/2dd207ac87cf": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"4eeae4882bde8477dfa2ba8278777a072953f526405f09af5bacf9959808061f\"]",
+   "player.rastan/33/04E4/L0/ebbd6851a671": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"7bdb8cf28a09343a6b1cb0bb277df3cd35d900d90961eb09558d51cbcc4a2809\"]",
+   "player.rastan/33/04E5/L0/aea36c8fa56f": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"15\":7},0,\"83e7d53a0c4017ff6caa0d76ca4e881ba2ad824602e7ab9dfeb0fa047bf41fa2\"]",
+   "player.rastan/33/04E6/L0/7236fa4751e3": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14},0,\"9e69e5ba1ae45d5dd50133da0abeead006f93a6fcb5c9ae8cc6f09de7c3bd2a3\"]",
+   "player.rastan/33/04E7/L0/51669530f256": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"74a812a11e5c1dfbf360d9b19fb116dc753c294d228f0ea153f9948b8b591f2f\"]",
+   "player.rastan/33/04E8/L0/599adc8c3ecb": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"3f21541c747da4fd5ffb7928a905ae5da4f29d3c901ff2be315242a10d95fcb8\"]",
+   "player.rastan/33/04E9/L0/d8014bcf5fac": "[{\"0\":0,\"1\":1,\"6\":6,\"7\":5},0,\"d8014bcf5facfc7d6621a8b4ec6b5f622735a7e0137977223b1f0b650ae9cddd\"]",
+   "player.rastan/33/04EA/L0/e6bdee4e8a1d": "[{\"0\":0,\"1\":1,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"e6bdee4e8a1de9928c89a04dcd3504dbe8ca7b0603b506b54d227f2ea85db09c\"]",
+   "player.rastan/33/04EB/L0/9b2f5797aa31": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"0b77dbe9ef8e56cbe1c3911efb77b052244adbf3b09ab78c745344ed81cd4270\"]",
+   "player.rastan/33/04EC/L0/599adc8c3ecb": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"3f21541c747da4fd5ffb7928a905ae5da4f29d3c901ff2be315242a10d95fcb8\"]",
+   "player.rastan/33/04ED/L0/7e8f5829ad50": "[{\"0\":0,\"1\":1,\"2\":15,\"8\":12},0,\"170ace57e04ca2c1fe7e8502e5fe78c520fe601b44df5edf4296388606283d6c\"]",
+   "player.rastan/33/04EE/L0/e6bdee4e8a1d": "[{\"0\":0,\"1\":1,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"e6bdee4e8a1de9928c89a04dcd3504dbe8ca7b0603b506b54d227f2ea85db09c\"]",
+   "player.rastan/33/04EF/L0/bfcab7042734": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"844aaea2c1b60293372917f5a49b6fd55b292fe61b568471ef5161708cc6dd0f\"]",
+   "player.rastan/33/04F0/L0/f2de8ba3a74f": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"13\":2},0,\"3a4eb93526c9bbe29bca27e9665317fd18ecaa05c17ba71765f77c44ae97f7b0\"]",
+   "player.rastan/33/04F1/L0/2dc7f376077b": "[{\"0\":0,\"2\":15,\"8\":12},0,\"81467eba65a7f329a3472c86f2423eac16cb03b4a2df35e70721bb41eb77298b\"]",
+   "player.rastan/33/04F2/L0/09e322d3104c": "[{\"0\":0,\"1\":1,\"2\":15,\"6\":6,\"7\":5,\"8\":12},0,\"9ca0d0fb88d1aa93354b7c8ebe54c68e776fbce86d19d6bb555a2c203f15284f\"]",
+   "player.rastan/33/04F3/L0/bc5c60d99d7c": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"8\":12},0,\"5c013256222e8d68ae828e06ecde4eea939a70ccba4f545046219306d8388423\"]",
+   "player.rastan/33/04F4/L0/c386c8c790bc": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14},0,\"3f4b13ede39867f08c644c0596f11bb0d403055ef949590c644b91bd69a80dc4\"]",
+   "player.rastan/33/04F5/L0/d2835841b80f": "[{\"0\":0,\"2\":15,\"8\":12},0,\"25f33712be62f08f2c16aaad7da8d3f9b9b4fd9b79e0e648ea94278e11631a88\"]",
+   "player.rastan/33/04F6/L0/5c20d3801df8": "[{\"0\":0,\"1\":1,\"2\":15,\"8\":12},0,\"04e07a2f8a4866dc6695bfd2a97466c543288c13a49798e9a959538f53c3a520\"]",
+   "player.rastan/33/04F7/L0/0a4e2afaf3f1": "[{\"0\":0,\"2\":15},0,\"fde54baaec818d219d6cd0e874ed6658494a29d0ad147253396a1463fc7a6582\"]",
+   "player.rastan/33/04F8/L0/13d1f3db3439": "[{\"0\":0,\"2\":15,\"8\":12},0,\"1f89e9bba0498014011bc02e7ba34a60b631ca9a68badce0fa5452843f3b3bc5\"]",
+   "player.rastan/33/04F9/L0/7cef1bdc9457": "[{\"0\":0,\"1\":1,\"2\":15,\"7\":5,\"8\":12,\"10\":4},0,\"55a86cf4668c0f8998fef3ba961b503d5712e1904d329025b2ef30c25c035b48\"]",
+   "player.rastan/33/04FA/L0/83031764dc54": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"8\":12,\"10\":4,\"11\":14},0,\"a9621557ca25f3534cf402a5b88d927516ac35ebd57b33292ddfd32312a5460b\"]",
+   "player.rastan/33/04FB/L0/c87d9ec5b514": "[{\"0\":0,\"2\":15,\"8\":12},0,\"15ca8688eb49fbecb521785ccb6e940f3330092d751076c99de96ccdafc63608\"]",
+   "player.rastan/33/04FC/L0/76738639736a": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"8\":12,\"10\":4,\"11\":14},0,\"e71221f29d71b4e6a29ca484331e4d88be45e166026f0568bb0d31694edcdf61\"]",
+   "player.rastan/33/04FD/L0/b315513bd8ae": "[{\"0\":0,\"2\":15,\"8\":12},0,\"3b5f3407f2b9d07c910ee691e41dc6c9fd98273848f4675c740e060af12d83c5\"]",
+   "player.rastan/33/04FE/L0/8e699d2ca73f": "[{\"0\":0,\"2\":15,\"8\":12},0,\"d38dbf7a69b1b8a9a50a31b31a9c79394dac94bb3845844b72b657d3ca6e2ac1\"]",
+   "player.rastan/33/04FF/L0/38723a2e5e8a": "[{\"0\":0},0,\"38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca\"]",
+   "player.rastan/33/0500/L0/77079a5140f6": "[{\"0\":0,\"2\":15,\"8\":12},0,\"69469374f22bfd25c0edae403f7360c6c96ca338c631a9964a7e3e7ad33546e7\"]",
+   "player.rastan/33/0501/L0/76e2d41bd2dc": "[{\"0\":0,\"2\":15,\"8\":12},0,\"0aca1cf616b788d2208d64aff720254bd46177b9cf2eb0256e9746500f9cc333\"]",
+   "player.rastan/33/0502/L0/f340aa7b7db0": "[{\"0\":0,\"2\":15,\"8\":12},0,\"980c7b7e923d5bc714820bf37219a6ac35dfb95dc8d9da6e474cd0323e7db16f\"]",
+   "player.rastan/33/0503/L0/cbfa64708914": "[{\"0\":0,\"2\":15,\"8\":12},0,\"ad99fa59063b2ea7c8ebd7d9afad089527123532e0c05e4b6a22b56e89c4b429\"]",
+   "player.rastan/33/0504/L0/5260d90eb2a5": "[{\"0\":0,\"2\":15,\"8\":12},0,\"a3baae216c195db672138fcaaaac940198f15528cde3986850ab00821851e88b\"]",
+   "player.rastan/33/0505/L0/e105e77f6d4b": "[{\"0\":0,\"2\":15},0,\"ed8632eced6563ce6364ba2cd66d47034829c8ae9167b68ccf27fb64adc50cea\"]",
+   "player.rastan/33/0506/L0/77c4257bfb0d": "[{\"0\":0,\"2\":15,\"8\":12},0,\"56c386b7167fc2f68f01bd5669f6f80d558ccefed7c9d40657e16ac815a293bc\"]",
+   "player.rastan/33/0507/L0/5fead924de97": "[{\"0\":0,\"2\":15},0,\"7f2114099e9780e6a1d516f004c1432dda7aad52638360f383c7b9a8450f1e22\"]",
+   "player.rastan/33/0508/L0/3463f7a243b7": "[{\"0\":0,\"2\":15},0,\"1c3398578e342ea893ef5651217da611f551246331a96e62e1fca80d4e01e804\"]",
+   "player.rastan/33/0509/L0/629c84aac3fb": "[{\"0\":0,\"2\":15},0,\"fec12244cd45ea992fd85c89240f4688df7b7d7880e343c5d5a520c96b197163\"]",
+   "player.rastan/33/050A/L0/a38061e4bfd6": "[{\"0\":0,\"2\":15},0,\"ba3bebb3fa9f2c3025e2d209fffde39c2b29564bb3c0dcbf431c6d242c2f98cd\"]",
+   "player.rastan/33/0519/L0/e1b81f053a2e": "[{\"0\":0,\"1\":1,\"2\":15,\"6\":6,\"7\":5},0,\"3e71109bd8ee561fd0a6ce03925480537f2f252b8213394b21fc6ecc854984d8\"]",
+   "player.rastan/33/051A/L0/85232e5d84b0": "[{\"0\":0,\"1\":1,\"2\":15,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"50e7f1e6bb83f2ab9d440bc50070858d2b50d5505d23865fa1e84d11186ce077\"]",
+   "player.rastan/33/051B/L0/8e05c518b9df": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"5fa0387f3384c96942de39ba0188601b13868712bf866b06f20bb14fff8e384d\"]",
+   "player.rastan/33/051C/L0/f2e5aaa0a32e": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"0e979388bdd062ee0ec4a8d71952f486d5e5ecce44d64c4418336291ae070c6d\"]",
+   "player.rastan/33/051D/L0/3c58b4fe3b3c": "[{\"0\":0,\"2\":15},0,\"c408a422f13fc581aae5e85d3ff77fbef7415494f7557a3abbc7b9037b8006a2\"]",
+   "player.rastan/33/051E/L0/bda8a0ca19e4": "[{\"0\":0,\"2\":15},0,\"b8dfca1718391486a3e1ba942c8395c7a042e119edcb45285c46a24ee8f7f644\"]",
+   "player.rastan/33/051F/L0/fdeb956d6ae2": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"308573e43bda960a8e02b7dc9bdeaad42c5df22013ad390e59885e527cf43c80\"]",
+   "player.rastan/33/0520/L0/578665b722af": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"27e68636ddf8c9e86093fcbf835ebffd81f3164ebf97e9a224d448c2ff137bff\"]",
+   "player.rastan/33/0521/L0/738e02da22e3": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"b42a5354985fc2824cfbca62a4b95cad473e5a46903b34508898b36df657a323\"]",
+   "player.rastan/33/0522/L0/82ea4b68366e": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"0cea665e8fa3b2835a473ded50d931296d62aa445e2eda2ae011cc9cfbd1ef56\"]",
+   "player.rastan/33/0523/L0/c745b7899596": "[{\"0\":0,\"2\":15},0,\"01f47da97412bca69b14fcb39f4ac409915aa7f6673a839a21a865df73cb4580\"]",
+   "player.rastan/33/0524/L0/05aa6a1554d6": "[{\"0\":0,\"2\":15},0,\"c5aad7fa7ec1297425d88affd6ee88b4ef57dd2de2c1d13db5b149d51eecade7\"]",
+   "player.rastan/33/0525/L0/47617e0ed49d": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11},0,\"e7870759612bfab03bd86f9f69fb5b47f0fd04a855bd5ef29d200cd0d796bf33\"]",
+   "player.rastan/33/0526/L0/ad3ff3a97577": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14},0,\"fb989a903e100430d6e32c5142442516775842f22d42588158be0483cc5f34f3\"]",
+   "player.rastan/33/0527/L0/25f58f00acff": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10},0,\"d3036c3f4715c3e80b71ea7ebbfdae48ec8fd61109526631945b158884423154\"]",
+   "player.rastan/33/0528/L0/fa0e8f1779cf": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14},0,\"64fdbbe4d5652ff7c68cd04afd41290a0565a40dd7867288cdf960316bd6f117\"]",
+   "player.rastan/33/0529/L0/b447e7962327": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"d797e56570767c07b8893bbfde2d55c8b89830e2f23b97dff4f149da26727f61\"]",
+   "player.rastan/33/052A/L0/95aede0f1fcc": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"a59648397822eeb603974a23a770ce2f2c15a0b6fa158d94038d7cb49c1787c0\"]",
+   "player.rastan/33/052B/L0/6ad06cd7f0d4": "[{\"0\":0,\"2\":15},0,\"3b5c6d6d141601a23f6dcec1db598faeaed3a23717242aee707c113ddd0e5dbc\"]",
+   "player.rastan/33/052C/L0/4d58304febde": "[{\"0\":0,\"2\":15},0,\"3bf1b67baac6589ec59b3fcb7ac55bff58abbee02eb9b8344e1ac681615f6b7c\"]",
+   "player.rastan/33/052D/L0/4faedc9cb708": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"cc82c4eaf3ad432839c656c50ec265a7b83520321ea957ad1d6e86e5d466e6fd\"]",
+   "player.rastan/33/052E/L0/7c54e117df9c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"f4231870f021c605f8ea171b6004ab4054298f3b75c155e5a4d1f69208db5889\"]",
+   "player.rastan/33/052F/L0/ca38474c38af": "[{\"0\":0,\"2\":15},0,\"56f5c1e1c116bd1015b3e945929e316f402c718d748351bc4e8d4c2b3a7e225f\"]",
+   "player.rastan/33/0530/L0/4545e7f7cfa0": "[{\"0\":0,\"2\":15},0,\"1be374b5c620eb67c95b4c343c6ea45ea99c802e5da651d0efd2b515a995d0bf\"]",
+   "player.rastan/33/057A/L0/ea185f75180a": "[{\"0\":0,\"8\":12,\"9\":11,\"15\":7},0,\"ea185f75180a46f3b501ba32f7a54b2b03b1d76a7ff828ad5d6ce7172630c87a\"]",
+   "player.rastan/33/057B/L0/ff8f0f6aa287": "[{\"0\":0,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"15\":7},0,\"ff8f0f6aa287dce2ee4637098ec230e35a74ebfa951e75b748a23f1924a24bf9\"]",
+   "player.rastan/33/057C/L0/a6a1924c88a9": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2,\"15\":7},0,\"8a24cb5a2d5017e04129a2463bbf442e462a87bd8217c561eef619396befc47a\"]",
+   "player.rastan/33/057D/L0/8cdfba198ce9": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"13\":2,\"15\":7},0,\"3cacd215b464a3617c2db032c05938e816018515296084d14f581d3a8fad222b\"]",
+   "player.rastan/33/057E/L0/bca3806ce647": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"12\":3,\"13\":2,\"15\":7},0,\"56c730cb7c4d57de65224289fc1f709a50a59f78e87304ae0b864c7ccc5740c4\"]",
+   "player.rastan/33/057F/L0/3f0059d765be": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"13\":2,\"15\":7},0,\"1efec752c5d83219ac2c6268f35e05e92cfd5feaaecdd534d746f9c300abb02d\"]",
+   "player.rastan/33/0580/L0/222f0128d97b": "[{\"0\":0,\"1\":1,\"3\":9,\"6\":6,\"8\":12,\"9\":11,\"13\":2,\"15\":7},0,\"222f0128d97be57b51912b2589787ba50ece168bccf0b1a0d4ef17c4d66e449a\"]",
+   "player.rastan/33/0581/L0/7005e758fab6": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"7\":5,\"8\":12,\"9\":11,\"15\":7},0,\"7005e758fab6daa797d47de929460a1d85fa9c480e89a95eb093645f95398130\"]",
+   "player.rastan/33/0582/L0/09abcdf2251c": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"8\":12,\"9\":11,\"15\":7},0,\"a5b2ce8dd04e813e90efc1e35ca3588b134692dba33468fe64bdc69586614dc4\"]",
+   "player.rastan/33/0583/L0/11dac88a41b0": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"15\":7},0,\"21a19c2ea22f2bdd5be0fa1223ca9b89c9e4fc15bcd05526428586fd81a966bd\"]",
+   "player.rastan/33/0584/L0/335201fab7de": "[{\"0\":0,\"8\":12,\"9\":11,\"15\":7},0,\"335201fab7de5062859edb427ee0efb6ff4008ec1e88e695968e5356da4fe9b6\"]",
+   "player.rastan/33/0585/L0/dfb3d79a5839": "[{\"0\":0,\"8\":12,\"9\":11,\"15\":7},0,\"dfb3d79a5839ab2ce13301fe821a07977bbb36334d617bd11dd1f44ae5adcdb2\"]",
+   "player.rastan/33/0586/L0/8535bc1d63fd": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"8\":12,\"9\":11,\"15\":7},0,\"b879965078946500f84cc9292e9645a83ecb2c0d55b79dd5dd9a00a1673912cc\"]",
+   "player.rastan/33/0587/L0/e190967eb47f": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"15\":7},0,\"3bed761b2e100e5af49154ff1014466d754465afce10abffa0b098bac19ded96\"]",
+   "player.rastan/33/0588/L0/6777eb20493e": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"8\":12,\"9\":11,\"15\":7},0,\"7077c185b52a356fb19954c0ce61900a220f8e305b3b208b619c0439265c1ef2\"]",
+   "player.rastan/33/0589/L0/86725e4b06af": "[{\"0\":0,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"15\":7},0,\"b83c60da4cf075c3d2ccf617d0621ed144c4a0765556d822e2456fdbb44a9287\"]",
+   "player.rastan/33/058A/L0/8bd23dbac5eb": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"8\":12,\"10\":4,\"11\":14,\"15\":7},0,\"0422f182f134fc1bd3c79bdd21ed536dca4c14228ff1ed0f57dbd3559e2dab91\"]",
+   "player.rastan/33/058B/L0/f6362c9b2bb8": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14,\"15\":7},0,\"c522ba82b33ae9ef63344d5db840ddf421aab2151432658a7fec93dcf99f0b15\"]",
+   "player.rastan/33/058C/L0/92d2fc40c6dc": "[{\"0\":0,\"8\":12,\"9\":11,\"15\":7},0,\"92d2fc40c6dca265d752df30a9e28e84d2b8b1358f9940b2c2f81273185b7710\"]",
+   "player.rastan/33/058D/L0/b8f58e14237f": "[{\"0\":0,\"8\":12,\"9\":11,\"15\":7},0,\"b8f58e14237f55b5f55df089e5bd6b9cffeac0b070030347a58282cb4f02bc18\"]",
+   "player.rastan/33/058E/L0/b68c3840a3a0": "[{\"0\":0,\"1\":1,\"3\":9,\"5\":10,\"8\":12,\"9\":11,\"10\":4,\"11\":14,\"15\":7},0,\"0f25c6480083ead118d3b374ef2ef800587a27477deb6b68a672f524d1d508be\"]",
+   "player.rastan/33/058F/L0/e0827f5b2d99": "[{\"0\":0,\"1\":1,\"3\":9,\"7\":5,\"8\":12,\"9\":11,\"15\":7},0,\"e0827f5b2d996d0c4ff4e43bb88a44cb4f1fe899d2dbeb9d9651f89ce47c4aa6\"]",
+   "player.rastan/33/0590/L0/13f10275e329": "[{\"0\":0,\"8\":12,\"9\":11,\"15\":7},0,\"13f10275e3296b38937aecc04e8ba17d51755346a3ac2f4e156afc9c6aaacc3c\"]",
+   "player.rastan/33/0591/L0/df32bb86e93f": "[{\"0\":0,\"8\":12,\"9\":11,\"15\":7},0,\"df32bb86e93fc78fcd0e8e7f901d309ef5fee0ba1f0443c0f1c0cf0d47b36538\"]",
+   "player.rastan/33/0592/L0/181b23c06177": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"b21f63f3e2db9a42c03492af01fb33fed1092efd03b37476ffd995403bd1c50b\"]",
+   "player.rastan/33/0593/L0/e6bdee4e8a1d": "[{\"0\":0,\"1\":1,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"e6bdee4e8a1de9928c89a04dcd3504dbe8ca7b0603b506b54d227f2ea85db09c\"]",
+   "player.rastan/33/0594/L0/ff2cb03a498e": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"f743af49c31b8691575e199cd47128d0adfd270f7972118dad0f6129330cae23\"]",
+   "player.rastan/33/0595/L0/599adc8c3ecb": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"3f21541c747da4fd5ffb7928a905ae5da4f29d3c901ff2be315242a10d95fcb8\"]",
+   "player.rastan/33/0596/L0/181b23c06177": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"b21f63f3e2db9a42c03492af01fb33fed1092efd03b37476ffd995403bd1c50b\"]",
+   "player.rastan/33/0597/L0/2ec48761b156": "[{\"0\":0,\"1\":1,\"2\":15,\"6\":6,\"7\":5,\"12\":3,\"13\":2},0,\"49ad7b37d90932a8e31ceb4b82b0a751ec69bb910314fa409ae807a4339d2c74\"]",
+   "player.rastan/33/0598/L0/ea086f1c80f9": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"6\":6,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"f379ec323d02bc32fe42cbe655b77a476fbf3776e8fe2faace7ef7c1b10cab1b\"]",
+   "player.rastan/33/0599/L0/b87877d43170": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"12\":3,\"13\":2},0,\"0b5a8c2c227568b9a004155fb7d588ac4feb47fb490c5e3d156dc7ce604d752f\"]",
+   "player.rastan/33/059A/L0/a811becc1e69": "[{\"0\":0,\"1\":1,\"12\":3,\"13\":2},0,\"a811becc1e6970baafcbc9c7db74bc2cfadc8a8ba918959e99a8b66e04fc7e44\"]",
+   "player.rastan/33/059B/L0/dd30aea3d771": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"290c4873a67e798cb4733394faacd7a220cd3d8d3417e000c9fb5b035cf07dd5\"]",
+   "player.rastan/33/059C/L0/3abc0a4f43a7": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"ad36f32bc3caaa4eab552eea0181aa86d44adb50d1d7477895afc8338e2da918\"]",
+   "player.rastan/33/059D/L0/313d675d419c": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"40abcf71af0ffe8bafeb07b3e260aba634fca09097c32544053665320ed93db4\"]",
+   "player.rastan/33/059E/L0/e64b3121b430": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"12\":3,\"13\":2},0,\"e09c4746ce265b077500c04a83f8ac4ececb4ddda6f6541f7c9a53d7360f833d\"]",
+   "player.rastan/33/059F/L0/e13c2b879316": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"9\":11,\"10\":4,\"11\":14,\"12\":3,\"13\":2},0,\"6d9cdde01c4e93908ca21022ea8ce4d9fad735c13f83bf4bffd7afd6843d597a\"]",
+   "player.rastan/33/05A0/L0/66927a8ead47": "[{\"0\":0,\"2\":15,\"12\":3},0,\"254318f985277ee3e0762161284bada00e6758cf0dd63613ebb547d8f1ed9883\"]",
+   "player.rastan/33/05A1/L0/3efc6c379c0d": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"1ba15b8f38708b847c4f941eaf854a6dfc4479277c6f3013b7bdf03f7dc36174\"]",
+   "player.rastan/33/05A2/L0/7b4bd969ed7f": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"1bb8b6f8efa9e1136eff884070986c6ae32a31a06dd82ead27932d81b80ed9df\"]",
+   "player.rastan/33/05A3/L0/6f6bf59e0706": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"8cea741b67c2c21d180fb19bcfde72ff27cd746481c599fdda11b585f3c082cc\"]",
+   "player.rastan/33/05A4/L0/1fa6671832c2": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"1856dde1f09db695a7222f886ff15e81792e048b772f2809146d81150cbeb7e7\"]",
+   "player.rastan/33/05A5/L0/28d7ca7415db": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"10\":4,\"11\":14,\"12\":3,\"13\":2},0,\"bf1127dbe1d0949da99dd9bca52aabaa50a3e54f45f91e17aa55422bd55773b8\"]",
+   "player.rastan/33/05A6/L0/e2055cb10adc": "[{\"0\":0,\"1\":1,\"2\":15,\"7\":5,\"10\":4,\"12\":3,\"13\":2},0,\"7cbe4217fcac74c94a3953ebbad62a0e2354205c6a8265bb45fab7d23e9ade79\"]",
+   "player.rastan/33/05A7/L0/bf5373b9a5ed": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"7\":5,\"10\":4,\"11\":14},0,\"108deb24d90e5327e93cd96a384e0a2c74d898f649a698194ad8daab4c02c401\"]",
+   "player.rastan/33/05A8/L0/50ba2db14d32": "[{\"0\":0,\"2\":15,\"12\":3},0,\"1674dd480edbc68a8f5a176744d9e1eac448de8bd62118ddc71bb5165531db5a\"]",
+   "player.rastan/33/05A9/L0/28d6427ae1a8": "[{\"0\":0,\"2\":15,\"12\":3},0,\"072296c019ba0c09e9c078c6172529b33582c34811d991779402d543dc54558c\"]",
+   "player.rastan/33/05AA/L0/00f73a1be9b0": "[{\"0\":0,\"2\":15,\"12\":3},0,\"d17582a2b4c87222fba12e737588424893ea1aded2177c203d160e5b59824c5f\"]",
+   "player.rastan/33/05AB/L0/fdab670b345b": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"1ae5ad6979249632f3cd7cb53497d8b9a75f3746200d6152e8540b0766c0f677\"]",
+   "player.rastan/33/05AC/L0/cf832f010027": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"5ed5b7addfe506acad57de6bc08a7377cbc4ca5e6eefc6b52ae1bcfc2bc0f65f\"]",
+   "player.rastan/33/05AD/L0/39330152c4dc": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"cb9be3bf4bd42954869a872bd690253027b22fb45d83205f0b53a76f12844663\"]",
+   "player.rastan/33/05AE/L0/26bd11e53c6e": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"f9b8001001f36dcd50408cf2e5d5e021d3d53db4163ef0bb9514dbf01d83b516\"]",
+   "player.rastan/33/05AF/L0/1d2ffc9eb7e0": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"314f82efe913e550d902cbf7c9d93f48e6cf61f6ae82a87aff3d05d689baf8d9\"]",
+   "player.rastan/33/05B0/L0/38723a2e5e8a": "[{\"0\":0},0,\"38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca\"]",
+   "player.rastan/33/05B1/L0/b1cb6b08de8f": "[{\"0\":0,\"2\":15,\"12\":3},0,\"84ef2f237bd4f1642aa166f99e0f23b170fa8be636ca139760d8b36cb2a4f624\"]",
+   "player.rastan/33/05B2/L0/e77a94298572": "[{\"0\":0,\"2\":15,\"12\":3},0,\"9ede7396d2b0f38254e86ef3faec318ffaa9634347556d1d03e8673aeff4b8a3\"]",
+   "player.rastan/33/05B3/L0/736a72e1e8eb": "[{\"0\":0,\"2\":15,\"12\":3},0,\"4ffc08748a74fa808ef6eb3ccd38e87f8da8a070a967630d02e31a5cc236f50e\"]",
+   "player.rastan/33/05B4/L0/8446c914e54f": "[{\"0\":0,\"2\":15,\"12\":3},0,\"4c78677096051ad6d9ae99989bb7b13e27e86a4e3bf30fd490e300880fb70e00\"]",
+   "player.rastan/33/05B5/L0/e49b25fdf17c": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"a06afba0dd7cb2a8ef4106485243164028a4f228197d2387385bde9499dd236c\"]",
+   "player.rastan/33/05B6/L0/601823a2b35b": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"c430bf3557e0d1e805f043eaf7d55a2f0692c59b214a57a67e7e51b18f227bd6\"]",
+   "player.rastan/33/05B7/L0/ec332132c022": "[{\"0\":0,\"1\":1,\"2\":15,\"12\":3,\"13\":2},0,\"4256ef60fe79a8ab48179adaa744b4a02154486a7132cab2a995621fe7433daf\"]",
+   "player.rastan/33/05B8/L0/d95556fd9344": "[{\"0\":0,\"2\":15,\"12\":3},0,\"d2fb521e06ff70b1ae3ee8621510aa1abc8a98847b12ab2dae3c58d221507edb\"]",
+   "player.rastan/33/05B9/L0/cf695b860fbb": "[{\"0\":0,\"2\":15,\"12\":3},0,\"370bcc20d2ee61c638a008fd8aa4594f231dbd003fcfe6f27a75fee28117995c\"]",
+   "player.rastan/33/05BA/L0/6d776ef6e4fd": "[{\"0\":0,\"2\":15,\"12\":3},0,\"a6a7d9fd2e7168049dacfb021cc970764f52f7e5ba4f2d725aaed6efb6d3999b\"]",
+   "player.rastan/33/05BB/L0/7ce639123171": "[{\"0\":0,\"2\":15,\"12\":3},0,\"c68e7e59e60086963c6b4b8db1d28d88629bc15fc96a685a35566ceb47393e77\"]",
+   "player.rastan/33/05BC/L0/02d9a1e3631c": "[{\"0\":0,\"2\":15,\"12\":3},0,\"3f22c479ad479dd3b0e793b0b4e29dda12bb739b4f7cc980d1e8827db7eca6ee\"]",
+   "player.rastan/33/05BD/L0/19265f970cfe": "[{\"0\":0,\"2\":15,\"12\":3},0,\"a4d230a596cc66d2b196c8cc898668e2df6efe082d5db03849cff6c260e23583\"]",
+   "player.rastan/33/05BE/L0/bb3016f0de15": "[{\"0\":0,\"2\":15,\"12\":3},0,\"b787fbb147a2292e7d98f86c10de17ed49d980dd8d47fc6f92feed8d008f42c3\"]",
+   "player.rastan/33/05BF/L0/07594def9282": "[{\"0\":0,\"2\":15,\"12\":3},0,\"23b99ebe12d67a2881c550563091d3fb113db0b303e14020992f505063d6e4f7\"]",
+   "player.rastan/33/05C0/L0/72925b2c6e83": "[{\"0\":0,\"2\":15,\"12\":3},0,\"224ef6408e4ddf8fbb4dac458b5cc95ac33c74d2c81e9ae37a987cdf56dd673e\"]",
+   "player.rastan/33/05C1/L0/9b04b9f63ba5": "[{\"0\":0,\"2\":15,\"12\":3},0,\"21463ea84342ca02c7d8287fda556b1c2443eefcd422bc13651295bcd2681ffa\"]",
+   "player.rastan/33/060D/L0/9e2b14e8f19c": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"8\":12,\"9\":11,\"12\":3,\"13\":2},0,\"4380c9ec356f850f9c0dce23750d464772e343cd706d794e239361bfbc6ff930\"]",
+   "player.rastan/33/060E/L0/e2d61cc25b68": "[{\"0\":0,\"1\":1,\"2\":15,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5,\"13\":2},0,\"0d6be6e86188cc250a54fe08c202065965db1795d4d63adb3213bce0b9820234\"]",
+   "player.rastan/33/060F/L0/1fbf66d2a854": "[{\"0\":0,\"5\":10,\"6\":6,\"7\":5},0,\"1fbf66d2a854ed759b7f33674ef70fb91b0e448a3417842ca59c1cf7d91ac00a\"]",
+   "player.rastan/33/0610/L0/3c299c68f671": "[{\"0\":0,\"1\":1,\"3\":9,\"4\":8,\"5\":10,\"6\":6,\"7\":5},0,\"3c299c68f6719fd5c152407520a501ffec211acb00f02fc61f6e0541ea52f608\"]"
+  },
+  "copy": "fam0313_disposable"
+ },
+ "tool": "verify_family_authoring.py",
+ "promt": "PROMT-ID-0313",
+ "profile": "Test_3_0",
+ "production_profile_sha256": "72a32b0609062b18a17ff10932f0ba795df7cac5d423e8fab823d2fadbfe887e",
+ "policy": "disposable copy of analysis/graphics_optimizer/editor_policy (deleted after the run)",
+ "summary": "26/26 checks pass"
+}

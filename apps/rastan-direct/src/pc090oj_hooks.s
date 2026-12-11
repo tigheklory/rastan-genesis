@@ -2333,6 +2333,21 @@ genesistan_pc090oj_hook_audit_guard:
 
 /* Scene selection is rare; the emitted-piece hot path indexes this row directly. */
 pc090oj_select_palette_map:
+.if SPRITE_R3S1_OVERLAY
+    moveq   #0, %d0
+    cmpi.b  #PC090OJ_SCENE_GAMEPLAY_ID, genesistan_current_scene_id
+    bne.s   .Lsprite_scope_ready
+    cmpi.w  #46, 0x00FF1242
+    blo.s   .Lsprite_scope_ready
+    cmpi.w  #62, 0x00FF1242
+    bhs.s   .Lsprite_scope_ready
+    moveq   #-1, %d0
+.Lsprite_scope_ready:
+    cmp.b   pc090oj_r3s1_scope, %d0
+    beq.s   .Lsprite_scope_unchanged
+    move.b  %d0, pc090oj_r3s1_scope
+.Lsprite_scope_unchanged:
+.endif
     moveq   #0, %d0
     move.b  genesistan_current_scene_id, %d0
     andi.w  #PALSEL_LUT_SCENE_MASK, %d0
@@ -2626,9 +2641,15 @@ native_frontend_hud_emit:
 .endif
 .Lnq_gameplay:
     movem.l %d0-%d7/%a0-%a3, -(%sp)
+.if SPRITE_R3S1_OVERLAY
+    move.l  %a6, -(%sp)
+.endif
     move.l  %a4, -(%sp)
     bsr     .Lnq_gameplay_retained_cut
     move.l  (%sp)+, %a4
+.if SPRITE_R3S1_OVERLAY
+    move.l  (%sp)+, %a6
+.endif
     movem.l (%sp)+, %d0-%d7/%a0-%a3
     rts
 .Lnq_gameplay_retained_cut:
@@ -2646,6 +2667,13 @@ native_frontend_hud_emit:
 .Lnq_bank_ok:
 .if RASTAN_GAMEPLAY_HUD_SPRITES == 2
     bsr     .Lnq_project_p1_hud
+.endif
+.if SPRITE_R3S1_OVERLAY
+    lea     .Lnq_emit_entry_cached, %a6
+    tst.b   pc090oj_r3s1_scope
+    beq.s   .Lnq_emitter_ready
+    lea     .Lnq_emit_entry_r3s1, %a6
+.Lnq_emitter_ready:
 .endif
     lea     sprite_tile_resident_code, %a2
     lea     pc090oj_cell_used, %a1
@@ -2813,13 +2841,70 @@ profile_native_lane_entry:
     move.w  (%a0)+, %d3
     move.w  (%a0)+, %d4
     move.w  %d6, -(%sp)
+.if SPRITE_R3S1_OVERLAY
+    jsr     (%a6)
+.else
     bsr     .Lnq_emit_entry_cached
+.endif
     move.w  (%sp)+, %d6
     cmpi.w  #NATIVE_SAT_MAX, %d5
     bhs.s   .Lnq_lane_done
     dbra    %d6, .Lnq_lane_loop
 .Lnq_lane_done:
     rts
+
+.if SPRITE_R3S1_OVERLAY
+/* R3-S1 owner is installed by the original palette handoff, independent of
+ * Plane A cursor changes. Resolve the source code of a prebaked legacy key
+ * only if needed. A hit supplies the existing finalized variant and forced
+ * palette-line ABI; a miss proceeds through the original route unchanged. */
+.Lnq_emit_entry_r3s1:
+    btst    #15, %d3                    /* separate native HUD/profile asset */
+    bne.s   .Lnq_emit_entry_cached
+    move.w  %d3, %d0
+    andi.w  #0x0FFF, %d0
+    btst    #13, %d3
+    beq.s   .Lnq_r3s1_source_ready
+    cmpi.w  #SPRITE_LEGACY_VARIANT_CELLS, %d0
+    bhs.s   .Lnq_emit_entry_cached
+    add.w   %d0, %d0
+    lea     pc090oj_variant_source_code, %a1
+    move.w  0(%a1,%d0.w), %d0
+.Lnq_r3s1_source_ready:
+    moveq   #0, %d7
+    move.b  native_sprite_lane, %d7
+    move.w  %d1, %d6
+    andi.w  #0x000F, %d6
+    or.w    %d6, %d7
+    add.w   %d7, %d7
+    lea     pc090oj_r3s1_banks, %a1
+    move.w  0(%a1,%d7.w), %d6
+    beq.s   .Lnq_emit_entry_cached
+    adda.w  %d6, %a1
+    move.w  %d0, %d6
+    lsr.w   #5, %d6
+    moveq   #0, %d7
+    move.b  0(%a1,%d6.w), %d7
+    cmpi.b  #0xFF, %d7
+    beq.s   .Lnq_emit_entry_cached
+    lsl.w   #6, %d7
+    andi.w  #31, %d0
+    add.w   %d0, %d0
+    add.w   %d0, %d7
+    lea     pc090oj_r3s1_pages, %a1
+    move.w  0(%a1,%d7.w), %d6
+    beq.s   .Lnq_emit_entry_cached
+    .global profile_native_r3s1_mapping_hit
+profile_native_r3s1_mapping_hit:
+    move.w  %d6, %d3
+    andi.w  #0x3FFF, %d3
+    subq.w  #1, %d3
+    ori.w   #0xA000, %d3                /* finalized variant + forced SAT line */
+    rol.w   #2, %d6
+    andi.w  #3, %d6
+    andi.w  #0xFFFC, %d1
+    or.w    %d6, %d1
+.endif
 
     .global profile_native_final_piece_entry
 profile_native_final_piece_entry:
@@ -3372,11 +3457,24 @@ vdp_commit_sprites_vram:
 	    btst    #13, %d6
 	    beq.s   .Lvcs_tile_src_notvar
 	    andi.w  #0x0FFF, %d0                 /* vi (0..SPRITE_VARIANT_CELLS-1) */
-	    mulu.w  #128, %d0
-	    lea     rastan_pc090oj, %a1
-	    adda.l  #SPRITE_VARIANT_REGION_OFF, %a1
-	    adda.l  %d0, %a1
-	    bra.s   .Lvcs_tile_src_ready
+.if SPRITE_R3S1_OVERLAY
+        subi.w  #SPRITE_LEGACY_VARIANT_CELLS, %d0
+        bcs.s   .Lvcs_tile_legacy_variant
+        add.w   %d0, %d0
+        lea     pc090oj_r3s1_variant_cells, %a1
+        move.w  0(%a1,%d0.w), %d0
+        bra.s   .Lvcs_tile_region_cell
+.Lvcs_tile_legacy_variant:
+        addi.w  #SPRITE_LEGACY_VARIANT_CELLS, %d0
+.endif
+        addi.w  #SPRITE_VARIANT_REGION_CELL, %d0
+.if SPRITE_R3S1_OVERLAY
+.Lvcs_tile_region_cell:
+.endif
+        mulu.w  #128, %d0
+        lea     rastan_pc090oj, %a1
+        adda.l  %d0, %a1
+        bra.s   .Lvcs_tile_src_ready
 	.Lvcs_tile_src_notvar:
 	    andi.w  #0x0FFF, %d0
 	    btst    #15, %d6
@@ -3573,6 +3671,9 @@ pc090oj_sat_frame_ready:
     .word 0
 current_sprite_palette_map:
     .space 4
+    .global pc090oj_r3s1_scope
+pc090oj_r3s1_scope:
+    .space 2
 /* Per-frame referenced-cell bitmap (49 live bits; rounded storage). */
 pc090oj_cell_used:
     .space 16

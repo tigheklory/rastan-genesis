@@ -1,0 +1,15 @@
+1920x1080 sprite: Lizardman2 frames · 12 colors · Line 10x004BAPPEARSauth L1*0
+note: sprite previews not complete after 30s (captured anyway)
+note: tile thumbnails not complete after 30s (captured anyway)
+note: tile detail images not complete after 30s (captured anyway)
+1920x1080 ok
+1600x900 sprite: Lizardman2 frames · 12 colors · Line 10x004BAPPEARSauth L1*0
+note: sprite previews not complete after 30s (captured anyway)
+note: tile thumbnails not complete after 30s (captured anyway)
+note: tile detail images not complete after 30s (captured anyway)
+1600x900 ok
+1280x720 sprite: Lizardman2 frames · 12 colors · Line 10x004BAPPEARSauth L1*0
+note: sprite previews not complete after 30s (captured anyway)
+note: tile thumbnails not complete after 30s (captured anyway)
+note: tile detail images not complete after 30s (captured anyway)
+1280x720 ok

@@ -4872,7 +4872,7 @@
    {
     "kind": "GAMEPLAY REWARD / PICKUP (family-12)",
     "status": "PROVEN",
-    "detail": "The dying enemy transforms in place into the reward presentation (0x40CCC->0x40D32, base 0x0A5A) when schedule +0x36 is set. 17 reward kinds, anim (kind-1)+0x13 = 0x13..0x23, one authentic tile per kind, compositor selector 2, embedded palette line 0 (kinds 1-13) / line 3 (kinds 14-17), codes $A5A-$A71. Composer: object:item.gameplay_rewards parent with 17 children object:item.reward.kind01..kind17 (CORRECTED under PROMPT-ID-0091/0092; the false 0x30/0x31/0x37 three-bank objects are removed)."
+    "detail": "The dying enemy transforms in place into the reward presentation (0x40CCC->0x40D32, base 0x0A5A) when schedule +0x36 is set. 17 reward kinds, anim (kind-1)+0x13 = 0x13..0x23, one authentic tile per kind, compositor selector 2, embedded palette line 0 (kinds 1-13) / line 3 (kinds 14-17), codes $A5A-$A71. Composer: 17 individual reward objects object:item.reward.kind01..kind17 (PROMT-ID-0321; former shared parent removed) (CORRECTED under PROMPT-ID-0091/0092; the false 0x30/0x31/0x37 three-bank objects are removed)."
    },
    {
     "kind": "REWARD IDENTITY / SCORE",

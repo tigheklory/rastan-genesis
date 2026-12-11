@@ -57,7 +57,8 @@ def r02_r1s2_fire_pc080sn_only():
 def r03_0224_only_proven_contexts():
     assert M.legality("marker.0x0224", "R2-S2") == "CONDITIONAL_PROVEN"
     assert M.legality("marker.0x0224", "R4-S2") == "CONDITIONAL_PROVEN"
-    for sr in ("R1-S1", "R1-S2", "R1-S3", "R3-S1", "R5-S2", "R6-S2"):
+    assert M.legality("marker.0x0224", "R3-S1") == "CONDITIONAL_PROVEN"
+    for sr in ("R1-S1", "R1-S2", "R1-S3", "R5-S2", "R6-S2"):
         assert M.legality("marker.0x0224", sr) == "PROVEN_ABSENT", sr
 
 

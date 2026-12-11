@@ -1,0 +1,335 @@
+{
+ "checks": [
+  {
+   "check": "R3-S1 list shows confirmed unmapped families as ordinary rows with names (all six representative families present)",
+   "pass": true,
+   "detail": {
+    "unmapped_rows": 25,
+    "names": [
+     "Serpent (family 11)",
+     "Four armed insect (family3)",
+     "Horned Warrior (family 4)",
+     "Skeleton (family 6)",
+     "Valkyrie",
+     "Flying Demon \u00b7 type 8",
+     "Flying Demon \u00b7 type 9 (exterior winged enemy)",
+     "Swinging rope \u00b7 $00F4",
+     "Falling water \u00b7 $01FC",
+     "Pit flame \u00b7 $0224",
+     "Scripted hazard \u00b7 $0266",
+     "Rising/falling firepit rocks \u00b7 $09EA"
+    ]
+   }
+  },
+  {
+   "check": "unmapped rows carry actual decoded thumbnails (arcade colours, not placeholders)",
+   "pass": true,
+   "detail": [
+    9,
+    11,
+    15,
+    12,
+    16,
+    7
+   ]
+  },
+  {
+   "check": "Falling water opens in the same sprite editor: arcade+Genesis previews, frame browser with every decoded frame, scope bar (only R3-S1 offered)",
+   "pass": true,
+   "detail": {
+    "frames": 23,
+    "scopes": {
+     "game": false,
+     "round": false,
+     "subround": true,
+     "area": false,
+     "component": false
+    }
+   }
+  },
+  {
+   "check": "starting-mapping choices are explicit; nothing is preselected or auto-approved",
+   "pass": true,
+   "detail": [
+    [
+     "",
+     false,
+     "Choose a starting mapping\u2026"
+    ],
+    [
+     "closest:0",
+     false,
+     "Closest colours on Line 0 \u2014 proposal, needs approval"
+    ],
+    [
+     "closest:1",
+     false,
+     "Closest colours on Line 1 \u2014 proposal, needs approval"
+    ]
+   ]
+  },
+  {
+   "check": "authoring before adding: picking a pen and a palette entry edits the family draft (swap keeps pens distinct)",
+   "pass": true,
+   "detail": {
+    "before": {
+     "line": 0,
+     "map": {
+      "1": 10,
+      "2": 13,
+      "3": 2,
+      "4": 14,
+      "5": 15,
+      "6": 9,
+      "7": 4,
+      "8": 3
+     }
+    },
+    "after": {
+     "line": 0,
+     "map": {
+      "1": 13,
+      "2": 10,
+      "3": 2,
+      "4": 14,
+      "5": 15,
+      "6": 9,
+      "7": 4,
+      "8": 3
+     }
+    }
+   }
+  },
+  {
+   "check": "\u0394E00 / \u0394L / closest perceptual / closest lightness / RGB-hex columns are present for the unmapped family",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Add creates the whole family at once: 23 frames assigned, 40 piece bindings, all provisional (proposal not auto-approved)",
+   "pass": true,
+   "detail": {
+    "frames": 23,
+    "statuses": {
+     "provisional": 40
+    }
+   }
+  },
+  {
+   "check": "the added family carries exactly the authored draft (line + every pen)",
+   "pass": true,
+   "detail": {
+    "line": 0,
+    "map": {
+     "1": 13,
+     "2": 10,
+     "3": 2,
+     "4": 14,
+     "5": 15,
+     "6": 9,
+     "7": 4,
+     "8": 3
+    }
+   }
+  },
+  {
+   "check": "Falling water Genesis preview == server render of the working copy (pixel-exact)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 604,
+    "key": "audit:hazard.r3.01fc:0:decoded"
+   }
+  },
+  {
+   "check": "another Falling water frame is mapped and pixel-exact too",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 1378,
+    "key": "audit:hazard.r3.01fc:6:decoded"
+   }
+  },
+  {
+   "check": "after adding, a palette click remaps the pen for the whole family (all frames) \u2014 same tool as mapped families",
+   "pass": true,
+   "detail": "Mapped pen 3 \u2192 Line 0 entry 14 (swapped with pen 4) \u2014 39 piece(s) in 23 frame(s) \u2014 Save to keep it"
+  },
+  {
+   "check": "Approve marks the Falling water mapping decided (explicit approval by the author)",
+   "pass": true,
+   "detail": {
+    "decided": 40
+   }
+  },
+  {
+   "check": "in-panel build producer check: Falling water compiles, all 40 pieces come from the R3-S1 overlay",
+   "pass": true,
+   "detail": "Build producer accepts it. Falling water \u00b7 $01FC: 0 piece(s) use the game cell, 40 come from the R3-S1 overlay. Overlay total: 292 entries, 413 inherited exact matches, 233 distinct pen maps, 289 new ROM payloads (36992 bytes). region c727e"
+  },
+  {
+   "check": "Skeleton added: 22 frames, 88 pieces, provisional",
+   "pass": true,
+   "detail": {
+    "provisional": 88
+   }
+  },
+  {
+   "check": "Skeleton frame pixel-exact vs server render",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 511,
+    "key": "audit:enemy.field.family6:4:decoded"
+   }
+  },
+  {
+   "check": "Skeleton approved",
+   "pass": true,
+   "detail": {
+    "decided": 88
+   }
+  },
+  {
+   "check": "explicitly inheriting an existing game mapping (Four-armed insect) adds it as decided with exactly that mapping",
+   "pass": true,
+   "detail": {
+    "decided": 91
+   }
+  },
+  {
+   "check": "every pre-existing binding, game mapping and frame assignment is unchanged (only the three new families were added)",
+   "pass": true,
+   "detail": {
+    "bindings": true,
+    "usage": true
+   }
+  },
+  {
+   "check": "Save \u2192 Reload: the three families are mapped Test 3.0 families (no longer listed as unmapped) with their decisions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "after reload the Falling water family mapping equals what was authored",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production generator gen_reindexed_pc090oj.py compiles the saved copy with the new families",
+   "pass": true,
+   "detail": "pc090oj_editor.bin: base 904 codes, 123 variant cells, 75 divergent codes in 2 block(s); region 4629 cells; profile_sha=6c58f9595cfc742d asset_sha=d9173151d3bccbf7"
+  },
+  {
+   "check": "hazard.r3.01fc: every piece is emitted \u2014 overlay cell bytes == authored indexed payload and SAT palette line == authored line",
+   "pass": true,
+   "detail": {
+    "pieces": 40,
+    "overlay_entries": 40,
+    "line": [
+     0
+    ],
+    "missing": [],
+    "bad_line": [],
+    "bad_bytes": []
+   }
+  },
+  {
+   "check": "enemy.field.family6: every piece is emitted \u2014 overlay cell bytes == authored indexed payload and SAT palette line == authored line",
+   "pass": true,
+   "detail": {
+    "pieces": 88,
+    "overlay_entries": 88,
+    "line": [
+     0
+    ],
+    "missing": [],
+    "bad_line": [],
+    "bad_bytes": []
+   }
+  },
+  {
+   "check": "enemy.field.family3: every piece is emitted \u2014 overlay cell bytes == authored indexed payload and SAT palette line == authored line",
+   "pass": true,
+   "detail": {
+    "pieces": 91,
+    "overlay_entries": 33,
+    "line": [
+     1
+    ],
+    "missing": [],
+    "bad_line": [],
+    "bad_bytes": []
+   }
+  },
+  {
+   "check": "every overlay entry that existed in production keeps its palette line (unrelated mappings unchanged)",
+   "pass": true,
+   "detail": {
+    "production_entries": 252,
+    "copy_entries": 413,
+    "new_rom_payloads": [
+     249,
+     410
+    ]
+   }
+  },
+  {
+   "check": "game-level (R1/R2) sprite decisions are byte-identical to production",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production Test_3_0.json is byte-identical before and after the run",
+   "pass": true,
+   "detail": "72a32b0609062b18"
+  }
+ ],
+ "log": [
+  "PASS R3-S1 list shows confirmed unmapped families as ordinary rows with names (all six representative families present) \u2014 {\"unmapped_rows\": 25, \"names\": [\"Serpent (family 11)\", \"Four armed insect (family3)\", \"Horned Warrior (family 4)\", \"Skeleton (family 6)\", \"Valkyrie\", \"Flying Demon \\u00b7 type 8\", \"Flying Demon \\u00b7 type 9 (exterior winged enemy)\", \"Swinging rope \\u00b7 $00F4\", \"Falling water \\u00b7 $01FC\", \"Pit flame \\u00b7 $0224\", \"Scripted hazard \\u00b7 $0266\", \"Rising/falling firepit rocks \\u00b7 $09EA\"]}",
+  "PASS unmapped rows carry actual decoded thumbnails (arcade colours, not placeholders) \u2014 [9, 11, 15, 12, 16, 7]",
+  "PASS Falling water opens in the same sprite editor: arcade+Genesis previews, frame browser with every decoded frame, scope bar (only R3-S1 offered) \u2014 {\"frames\": 23, \"scopes\": {\"game\": false, \"round\": false, \"subround\": true, \"area\": false, \"component\": false}}",
+  "PASS starting-mapping choices are explicit; nothing is preselected or auto-approved \u2014 [[\"\", false, \"Choose a starting mapping\\u2026\"], [\"closest:0\", false, \"Closest colours on Line 0 \\u2014 proposal, needs approval\"], [\"closest:1\", false, \"Closest colours on Line 1 \\u2014 proposal, needs approval\"]]",
+  "PASS authoring before adding: picking a pen and a palette entry edits the family draft (swap keeps pens distinct) \u2014 {\"before\": {\"line\": 0, \"map\": {\"1\": 10, \"2\": 13, \"3\": 2, \"4\": 14, \"5\": 15, \"6\": 9, \"7\": 4, \"8\": 3}}, \"after\": {\"line\": 0, \"map\": {\"1\": 13, \"2\": 10, \"3\": 2, \"4\": 14, \"5\": 15, \"6\": 9, \"7\": 4, \"8\": 3}}}",
+  "PASS \u0394E00 / \u0394L / closest perceptual / closest lightness / RGB-hex columns are present for the unmapped family",
+  "PASS Add creates the whole family at once: 23 frames assigned, 40 piece bindings, all provisional (proposal not auto-approved) \u2014 {\"frames\": 23, \"statuses\": {\"provisional\": 40}}",
+  "PASS the added family carries exactly the authored draft (line + every pen) \u2014 {\"line\": 0, \"map\": {\"1\": 13, \"2\": 10, \"3\": 2, \"4\": 14, \"5\": 15, \"6\": 9, \"7\": 4, \"8\": 3}}",
+  "PASS Falling water Genesis preview == server render of the working copy (pixel-exact) \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 604, \"key\": \"audit:hazard.r3.01fc:0:decoded\"}",
+  "PASS another Falling water frame is mapped and pixel-exact too \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 1378, \"key\": \"audit:hazard.r3.01fc:6:decoded\"}",
+  "PASS after adding, a palette click remaps the pen for the whole family (all frames) \u2014 same tool as mapped families \u2014 \"Mapped pen 3 \\u2192 Line 0 entry 14 (swapped with pen 4) \\u2014 39 piece(s) in 23 frame(s) \\u2014 Save to keep it\"",
+  "PASS Approve marks the Falling water mapping decided (explicit approval by the author) \u2014 {\"decided\": 40}",
+  "PASS in-panel build producer check: Falling water compiles, all 40 pieces come from the R3-S1 overlay \u2014 \"Build producer accepts it. Falling water \\u00b7 $01FC: 0 piece(s) use the game cell, 40 come from the R3-S1 overlay. Overlay total: 292 entries, 413 inherited exact matches, 233 distinct pen maps, 289 new ROM payloads (36992 bytes). region c727e\"",
+  "PASS Skeleton added: 22 frames, 88 pieces, provisional \u2014 {\"provisional\": 88}",
+  "PASS Skeleton frame pixel-exact vs server render \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 511, \"key\": \"audit:enemy.field.family6:4:decoded\"}",
+  "PASS Skeleton approved \u2014 {\"decided\": 88}",
+  "PASS explicitly inheriting an existing game mapping (Four-armed insect) adds it as decided with exactly that mapping \u2014 {\"decided\": 91}",
+  "PASS every pre-existing binding, game mapping and frame assignment is unchanged (only the three new families were added) \u2014 {\"bindings\": true, \"usage\": true}",
+  "PASS Save \u2192 Reload: the three families are mapped Test 3.0 families (no longer listed as unmapped) with their decisions",
+  "PASS after reload the Falling water family mapping equals what was authored"
+ ],
+ "facts": {
+  "water": {
+   "line": 0,
+   "map": {
+    "1": 13,
+    "2": 10,
+    "3": 14,
+    "4": 2,
+    "5": 15,
+    "6": 9,
+    "7": 4,
+    "8": 3
+   }
+  },
+  "skeleton_line": 0
+ },
+ "tool": "verify_unmapped_authoring.py",
+ "promt": "PROMT-ID-0315",
+ "profile": "Test_3_0",
+ "production_profile_sha256": "72a32b0609062b18a17ff10932f0ba795df7cac5d423e8fab823d2fadbfe887e",
+ "policy": "disposable copy of analysis/graphics_optimizer/editor_policy (deleted after the run)",
+ "summary": "27/27 checks pass"
+}

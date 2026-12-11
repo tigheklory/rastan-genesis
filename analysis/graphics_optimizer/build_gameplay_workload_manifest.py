@@ -39,6 +39,7 @@ unresolved constraint (never as absence, never as a safe/free line).
 import hashlib
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -519,12 +520,165 @@ def added_identities(base_graphics, membership):
     return items
 
 
+def reconcile_creation_routes(objects):
+    """Attach proven route discoveries to the existing workload identities."""
+    sys.path.insert(0, os.path.join(ROOT, "tools/analysis"))
+    sys.path.insert(0, os.path.join(ROOT, "tools/graphics_optimizer"))
+    from enumerate_arcade_actor_routes import enumerate_routes, template, TEMPLATE_START
+    from compositor_vm import ActorRenderState, decode_tile, visible_pieces
+
+    by_id = {row["stable_id"]: row for row in objects}
+
+    def qualify(row, subround, records, source):
+        row["census_class"] = "INCLUDED_PROVEN"
+        row["appearance"][subround] = {
+            "status": CONDITIONAL_PROVEN, "records": records,
+            "record_role": "SPAWN_OR_SCHEDULE_EVIDENCE", "evidence": [source],
+        }
+
+    def new(stable_id, name, base, record_type, source):
+        row = {
+            "stable_id": stable_id, "canonical_name": name, "aliases": [],
+            "gameplay_category": "SCRIPTED_ACTOR", "census_class": "INCLUDED_UNRESOLVED",
+            "hardware_domain": "PC090OJ", "hardware_domain_provenance": source,
+            "arcade_identity": {"base": f"0x{base:04X}", "record_type": record_type},
+            "graphics_resource": {"id": f"gfx:0x{base:04X}", "base": f"0x{base:04X}",
+                                  "actor_manifest_entries": [], "shared_with": [],
+                                  "provenance": source + " with frame or template evidence in the route audit."},
+            "spawn_source": source, "appearance": appearance(evidence=[source]),
+            "current_genesis_usage_id": None, "visibility_lifetime": "LIFETIME_UNRESOLVED",
+            "palette_source": "Original compositor attributes. Live variants remain under audit.",
+            "unresolved_reason": "The route audit provides source evidence. The generic authoring "
+                                 "workflow has no Composer usage key for this identity yet.",
+        }
+        objects.append(row)
+        return row
+
+    def initial_frame(base, selector, mode):
+        return {
+            "selector": selector, "compositor": mode, "scope": "source initial pose",
+            "components": [
+                dict(source_code=p.tile, x=((p.x+256)&511)-256, y=((p.y+256)&511)-256,
+                     flip_x=p.hflip, flip_y=p.vflip, palette_nibble=p.palette,
+                     opaque_pens=sorted({pen for row in decode_tile(p.tile) for pen in row} - {0}))
+                for p in visible_pieces(ActorRenderState(base, selector, mode, facing_02=1))
+            ],
+        }
+
+    def qualified_frames(row, base, mode, selectors, rounds, scope):
+        row["source_preview"] = {
+            "rounds": rounds, "scope": scope, "palette_kind": "arcade_field_pool",
+            "frames": [initial_frame(base, selector, mode) for selector in selectors],
+        }
+
+    row = new("scripted.type1c", "Leaping fish (provisional, type $1C)", 0x0547, "0x1C",
+              "$045EFC / $04B9C4 → $04BBCA → $04543E/$045CFC")
+    qualify(row, "R2-S1", [33,36,37], "Live cursors $22/$25/$26 → $04BBCA shared tail.")
+    qualify(row, "R5-S1", [102], "Live cursor $67, strip group ≥4 → $04BBA6/$04BBCA.")
+    row["frame_evidence"] = initial_frame(0x0547, 0xBA, 1)
+    row["palette_source"] = "Initial nibble $F, field bank $3F under control $0060."
+    row["notes"] = ["$0422D0 selects state $13 and $04213A dispatches to $042422. "
+                    "Phase +$052F and counter +$0E select $BA/$BC/$BE/$C0/$C2. "
+                    "$0530 selects the motion duration for phases 0 and 2, and $0531 alternates facing. "
+                    "$042494 clears the actor when the guarded +$34 range is reached."]
+    qualified_frames(row, 0x0547, 1, range(0xBA, 0xC3, 2), [2, 5],
+                     "Record type $1C, initial and state-$13 selector writes. "
+                     "Fish poses $BA/$BC/$BE use bank $3F. $C0/$C2 use bank $30 and draw "
+                     "fragmentary artwork. The exact on-screen timing of those phases is open.")
+
+    row = new("scripted.type1d", "Rotating rock (provisional, type $1D)", 0x0D5F, "0x1D",
+              "$04B9C4 → $04BA56/$04BA8E → $04543E/$045CFC")
+    qualify(row, "R5-S2", [112], "Live cursor $71, strip groups 3 and 6 seed slots $0708/$06C8.")
+    row["graphics_resource"]["shared_with"] = ["scripted.type0d"]
+    row["notes"] = ["Both slots clear via $04092E before template load, leaving compositor 0. "
+                    "$0422C2 sets state $0E, which dispatches to $0424C8 and selects movement row 9. "
+                    "$0424EC retires the slot when masked X is $150–$15F. Otherwise $042698 "
+                    "selects $C5–$C8/$F8–$FB. The type-$1B same-base transient uses a separate mode."]
+    row["palette_source"] = "Embedded bank $3C under field control $0060."
+    qualified_frames(row, 0x0D5F, 0, (*range(0xC5, 0xC9), *range(0xF8, 0xFC)), [5],
+                     "Record type $1D, state-$0E pose cycle.")
+
+    row = new("scripted.type12", "Striped flying insect (provisional, type $12)", 0x0400, "0x12",
+              "$045EFC → $045B18/$04543E; Round 2 selects this type in the large-bat slot")
+    qualify(row, "R2-S1", [25,29,32,34,36,37], "R2 bat-group gates in the 0154 census.")
+    qualify(row, "R2-S2", [41], "R2 bat-group gate in the 0154 census.")
+    row["graphics_resource"]["shared_with"] = ["enemy.field.family11"]
+    row["notes"] = ["Shares a base with field family 11. Resolve the scripted motion and palette "
+                    "domain separately from both serpent and large bat."]
+    qualified_frames(row, 0x0400, 1, [0xB1], [2],
+                     "Type $12 constructor pose. Later scripted selectors are open.")
+
+    for eid, name, base, source in (
+        ("effect.parent_linked_fire", "Parent-linked fire", 0x0D5C, "$04354E"),
+        ("effect.player_fire_shots", "Fire Sword shots", 0x09D9, "$051DAE/$05164A/$05474E"),
+    ):
+        row = new(eid, name, base, None, source)
+        qualify(row, "R3-S1", [], source + " is covered by the existing R3-S1 source audit.")
+        resource = {"effect.parent_linked_fire": "hazard.r3.fire_child"}.get(eid, eid)
+        row["frame_evidence"] = {"existing_audit_entity": resource}
+        row["palette_source"] = "Bank $30 in the qualified R3-S1 decoded frames."
+
+    row = new("marker.0x0D06", "Blue wave hazard (provisional, base $0D06)", 0x0D06, "marker-chain",
+              "$04AF0A/$04BEB4/$04C384/$04CA20 → $046790")
+    row["notes"] = ["$04145A requires an exact marker match before setting state $22/selector $29. "
+                    "The $043636 same-marker path selects $25/$26 and $29–$2F. On marker loss, "
+                    "R5 $73 re-arms as $0224/$67, while R6 clears the slot. "
+                    "The route audit records guard and stored marker witnesses."]
+    row["appearance"]["R3-S1"]["evidence"].append("0208/0213 source exclusion is route-specific.")
+    for subround, records in (("R5-S2", [109,110,112]), ("R6-S2", [132,135])):
+        qualify(row, subround, records, "Source-seeded hunters and matching backing markers. "
+                "Live ring publication and actor survival are conditional.")
+    row["frame_evidence"] = {"route_paths_ref": "#/creation_route_audit/base_0D06_paths"}
+    row["palette_source"] = "Embedded bank $30 under field control $0060, including the initial $29."
+    qualified_frames(row, 0x0D06, 2, (0x25,0x26,*range(0x29,0x30)), [3,5,6],
+                     "State-$22 graphical resource. R3 cells are an S2 reference. "
+                     "R5/R6 appearance remains conditional on original marker publication.")
+
+    demon = by_id["enemy.flying_demon"]
+    qualify(demon, "R6-S1", [116,121], "$04C6A4/$04C3BE reaches $04C440 and $04C610.")
+    qualify(demon, "R6-S2", [131], "$04C6A4/$04C3BE reaches $04C4EA.")
+    demon.setdefault("notes", []).append(
+        "R6 caller wrapper corrects older round annotations. All three callers write spawn "
+        "selector 1, choosing type $09 at $04C440/$04C4EA/$04C610.")
+
+    for eid, frame_id, records, source in (
+        ("marker.0x01FC", "hazard.r3.01fc", [49], "$0465B2 and both $4B/$57 marker matches at cursor 50"),
+        ("marker.0x0224", "hazard.r3.0224", [], "$04AF1A/$04AFAE and linked pit-flame routes"),
+        ("marker.0x00F4", "hazard.r3.00f4", [55], "$04B118/$041BCA swinging rope"),
+        ("marker.0x09EA", "hazard.r3.09ea", [], "$041752/$041774 → $04AF1A, firepit rock creation"),
+        ("enemy.large_bat", "enemy.large_bat", [], "$04AE62 scripted encounter and type-$0A publication"),
+        ("enemy.small_bat", "enemy.small_bat", [], "$04AE62 scripted encounter and type-$0B publication"),
+        ("scripted.type0c", "scripted.bat_leader", [], "Type $0C displays pickup art at three original selector offsets"),
+    ):
+        row = by_id[eid]
+        qualify(row, "R3-S1", records, source)
+        row["frame_evidence"] = {"R3-S1": {"existing_audit_entity": frame_id}}
+    by_id["scripted.type0c"]["canonical_name"] = "Scripted weapon pickup (type $0C)"
+    by_id["scripted.type0c"].setdefault("notes", []).append(
+        "R3-S1 offsets 0/3/6 select Fire Sword, Axe and Hammer respectively. One linked slot "
+        "with three graphical variants. The older 'bat leader' is a source audit ID.")
+    by_id["marker.0x01FC"]["palette_source"] = "R3-S1 falling water uses effective bank $3F (0314 paired MAME)."
+
+    # Reuse the structural component records. Keep them tied to the boss
+    # group, with separate source graphics and independent palette authority.
+    parts = []
+    for record_type in range(0x18, 0x1B):
+        info = template(TEMPLATE_START + (record_type-8)*8)
+        pose = initial_frame(info["base"], info["initial_selector"], 2)
+        parts.append(dict(record_type=record_type, base=info["base"], frame=pose))
+    by_id["boss.r6.auxiliary"]["frame_evidence"] = {
+        "R6-S3": {"components": parts, "reference": "analysis/actor_decompilation/boss_structural_components.tsv",
+                  "palette": "Compositor nibbles only. Field palette pool is not boss colour authority."}}
+    return enumerate_routes(objects)
+
+
 def main():
     m0154, gfx = load()
     membership = gfx.get("phase2_marker_round_membership", {}).get("by_round", {})
     carried, base_graphics = carry_0154(m0154, gfx)
     added = added_identities(base_graphics, membership)
     objects = carried + added
+    creation_audit = reconcile_creation_routes(objects)
     objects.sort(key=lambda o: o["stable_id"])
 
     # census tallies
@@ -561,6 +715,7 @@ def main():
         "census_tally": tally,
         "object_count": len(objects),
         "objects": objects,
+        "creation_route_audit": creation_audit,
     }
     with open(OUT, "w") as f:
         json.dump(doc, f, indent=1, sort_keys=True)

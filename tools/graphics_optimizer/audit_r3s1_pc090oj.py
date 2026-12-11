@@ -6,6 +6,7 @@ from html import escape
 from struct import unpack_from
 import csv
 import json
+import sys
 
 import audit_r3s1_layer_a as prior
 import compositor_vm as vm
@@ -337,6 +338,35 @@ def hazard_frame_is_retained(frame, cursor):
     return bool(starts and starts[0] < cursor <= frame.get("retained_through_live_cursor", LAST + 1))
 
 
+def falling_water_frames():
+    # Reuse the production decoder for the original 03C4D2 position programs.
+    sys.path.insert(0, str(ROOT / "tools/translation"))
+    from precompute_pc090oj_frame_table import decode_universal_special
+
+    base = 0x01FC
+    evidence = "$0465B2/$046790 → $0418A2/$04396A → $03D054"
+    for selector in range(0x87, 0x90):
+        meta = {"base": base, "compositor": 0, "animation": selector,
+                "program_rom_address": vm.program_address(selector, 0),
+                "hazard_sequence": "Falling-water stream · markers $4B/$57",
+                "candidate_live_cursors": [50], "evidence": evidence,
+                "visual_qualification": "recognizable_gameplay"}
+        if selector not in (0x8A, 0x8C):
+            yield {**program_frame(base, 0, selector, evidence, budget=10), **meta}
+            continue
+        for step in (*range(8), 0x20):
+            records = decode_universal_special(ROM, 0, selector, False, step)
+            assert records is not None, (selector, step)
+            pieces = [piece((base + delta) & 0x1FFF, x, y, bool(attr & 0x4000),
+                            bool(attr & 0x8000), attr & 15, f"sat_{i}")
+                      for i, (x, y, delta, attr, _, _) in enumerate(records)]
+            result = frame({**meta, "position_step": step, "seed_selector": selector - 1,
+                            "applies_actor_y_adjustment": True}, pieces)
+            if not pieces:
+                result["decode_status"] = "no_known_visible_pieces"
+            yield result
+
+
 def scripted_hazard_entities():
     # Cursor lists identify supported activation/placement neighborhoods. Later
     # retention is separately admitted as a conservative possibility in workloads.
@@ -349,6 +379,10 @@ def scripted_hazard_entities():
     late = [59, 60, 61]
     kill_selectors = range(0x70, 0x74)
     retirement = "conditional_generic_retirement"
+    yield entity("hazard.r3.01fc", falling_water_frames(), "$0465B2/$046790",
+                 "source_decoded_visible_routes", base=0x01FC,
+                 occupancy="Marker match required. Backing record 49 contains $4B/$57; "
+                           "both actors were observed at cursor 50. Retention remains conservative.")
     kill_route = ("$043F52/$0448B2 → $040E0E; +08 starts at $FF, then wraps to zero. "
                   "One materialized slot until clear or replacement.")
     pairs = [

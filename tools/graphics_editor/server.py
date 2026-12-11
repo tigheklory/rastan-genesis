@@ -32,6 +32,8 @@ POLICY_DIR = os.environ.get("RASTAN_PALETTE_POLICY_DIR") or CANONICAL_POLICY_DIR
 os.makedirs(POLICY_DIR, exist_ok=True)
 import threading as _threading
 import profile_resolution as _pr     # PROMT-ID-0287: the ONE shared palette-profile/v2 resolver
+import sprite_family_authoring as _sfa   # PROMT-ID-0313: family-level sprite authoring + inheritance
+import stage_positions as _stage_positions   # PROMT-ID-0317: record -> palette configuration
 _SAVE_LOCK = _threading.Lock()
 _COLORS = _pr.ArcadeColorSource()
 _GFX = _pr.SourceGraphics()
@@ -1237,15 +1239,17 @@ _REWARD_TABLE = [
 ]
 _REWARD_USAGES_CACHE = None
 def gameplay_reward_usages():
-    """PROMPT-ID-0091 (Cody PROMPT-ID-0090): the 17 gameplay rewards as ONE parent object with 17 individual
-    children. The false three-bank model ($30/$31/$37) is removed. Source path: schedule +$36 ->
+    """PROMT-ID-0321: the 17 gameplay reward kinds are 17 INDIVIDUAL sprite objects (object_id = map_key =
+    object:item.reward.kindNN). They were previously one parent object whose 17 "frames" were in fact different
+    gameplay items; each kind is one source record = one authentic tile and has no animation alternatives.
+    History (PROMPT-ID-0091 / Cody PROMPT-ID-0090): 17 individual children. The false three-bank model ($30/$31/$37) is removed. Source path: schedule +$36 ->
     $40CCC/$40D32 -> family 12, base $0A5A -> compositor 2 -> anim $13-$23 -> embedded palette line 0 (kinds
     1-13) or 3 (kinds 14-17). One reward child = ONE source record = ONE authentic tile. NOTHING is
     auto-mapped to a Genesis line (Tighe authors targets)."""
     global _REWARD_USAGES_CACHE
     if _REWARD_USAGES_CACHE is not None:
         return _REWARD_USAGES_CACHE
-    parent = "object:item.gameplay_rewards"
+    import appearance_authority as _aa
     out = []
     for kind, anim, code, ident, value, line in _REWARD_TABLE:
         pcs = _comp_pieces(0x0A5A, anim, 2, minp=1)
@@ -1266,19 +1270,22 @@ def gameplay_reward_usages():
                                 "pixel_count": used[idx], "genesis_rgb8": disp, "genesis_cram": cram})
         xs = [p["x"] for p in pcs]; ys = [p["y"] for p in pcs]
         child = "object:item.reward.kind%02d" % kind
+        alias = (_aa.HUMAN_ALIASES.get("reward.kind%02d" % kind) or {}).get("alias")
         out.append({
             "usage_id": "usage:reward_kind%02d:anim0x%02X" % (kind, anim),
-            "object_id": parent, "map_key": child, "child_id": child,
+            "object_id": child, "map_key": child, "child_id": child,
             "group_label": "Gameplay Rewards",
-            "frame_category": ("Kinds 1-13 · embedded line 0" if line == 0 else "Kinds 14-17 · embedded line 3"),
-            "frame_label": "Kind %d · code $%03X" % (kind, code), "frame_order": kind,
+            "frame_category": "fullbody",
+            "frame_label": "Kind %02d · code $%03X" % (kind, code), "frame_order": 0,
             "player_counts": None, "weapon_counts": None,
-            "display_name": "Gameplay Rewards", "variant_label": "Kind %d (identity $%02X)" % (kind, ident),
+            "display_name": "Gameplay Reward Kind %02d" % kind, "variant_label": "Kind %d (identity $%02X)" % (kind, ident),
             "sprite_bank": "0x3%X" % line, "sprite_banks": ["0x3%X" % line], "multi_bank": False,
             "scene_key": None, "round": None, "subround": None, "base": "0x0A5A", "family": 12,
             "provisional": True, "membership": "shared", "view": "authoring", "authorable": True,
-            "hardware_class": "PC090OJ sprite", "human_identity_status": "pending",
-            "human_identity_label": "Reward kind %d — item name PENDING" % kind,
+            "hardware_class": "PC090OJ sprite", "human_identity_status": "alias" if alias else "pending",
+            "human_identity_label": ("%s (Tighe visual alias) — Reward kind %d" % (alias, kind)) if alias
+                                    else "Reward kind %d — item name not established" % kind,
+            "human_alias": alias,
             "mapping_scope": "shared", "confidence": "source PROVEN · human name PENDING",
             "reward_meta": {"kind": kind, "identity_byte": "0x%02X" % ident, "value": "0x%04X" % value,
                             "anim": "0x%02X" % anim, "code": "0x%03X" % code, "compositor": 2,
@@ -3062,6 +3069,8 @@ class Hd(BaseHTTPRequestHandler):
             return self._s(200, open(os.path.join(HERE, "index.html"), "rb").read(), "text/html")
         if u.path == "/progressive.js":
             return self._s(200, open(os.path.join(HERE, "progressive.js"), "rb").read(), "application/javascript")
+        if u.path == "/workspace.js":   # PROMT-ID-0312 unified Stage/Area workspace
+            return self._s(200, open(os.path.join(HERE, "workspace.js"), "rb").read(), "application/javascript")
         if u.path.endswith(".js"):
             return self._s(200, open(os.path.join(HERE, "app.js"), "rb").read(), "application/javascript")
         if u.path.startswith("/api/progressive/"):
@@ -3294,12 +3303,15 @@ class Hd(BaseHTTPRequestHandler):
                                    "palette-profile/v2 profile %s; use manual progressive edits" % ppid,
                                    "disabled_v2_automatic_operation": u.path}).encode())
         if u.path in ("/api/progressive/resolve", "/api/progressive/render", "/api/progressive/subscribers",
-                      "/api/progressive/scenes"):
+                      "/api/progressive/scenes", "/api/progressive/sprite", "/api/progressive/positions"):
             params = {k: [str(v)] for k, v in (body.get("params") or {}).items() if v is not None}
             params["p"] = [str(body.get("profile_id") or "")]
             return self._progressive_get(u.path, params, body.get("working"), via_post=True)
         if u.path == "/api/progressive/edit":
             return self._progressive_edit(body)
+        if u.path in ("/api/sprite_family/model", "/api/sprite_family/plan", "/api/sprite_family/producer",
+                      "/api/sprite_family/unmapped", "/api/sprite_family/start", "/api/sprite_family/add"):
+            return self._sprite_family(u.path, body)
         if u.path == "/api/profile/branch":
             return self._branch_v2(body)
         if u.path == "/api/phase_automap":
@@ -3466,6 +3478,9 @@ class Hd(BaseHTTPRequestHandler):
                 return self._err(403, "automatic palette-profile/v2 mutation is disabled (minimum release); "
                                       "operation %r rejected" % op)
             try:
+                # PROMT-ID-0313: a game mapping changed through the legacy panels must carry its Test 3.0
+                # inheritors with it (pieces that inherited the old value follow; overrides stay).
+                propagated = _sfa.propagate_on_save(old.profile, new, set(meta.get("planned_game_keys") or ()))
                 _pr.validate_v2(new, purpose="authoring", colors=_COLORS)
                 changes = _pr.write_set(old.profile, new)
                 bch = _pr.binding_changes(old.profile, new)
@@ -3479,8 +3494,57 @@ class Hd(BaseHTTPRequestHandler):
             except _pr.ProfileError as e:
                 return self._err(422, "v2 save rejected: %s" % e, errors=e.errors)
             sha = _publish_profile(pid, new)
-        return self._s(200, json.dumps({"ok": True, "profile_id": pid, "sha256": sha,
-                                        "write_set_size": len(changes), "binding_changes": len(bch)}).encode())
+        out = {"ok": True, "profile_id": pid, "sha256": sha, "write_set_size": len(changes),
+               "binding_changes": len(bch), "propagated": propagated}
+        if propagated:
+            out["profile"] = new        # the client adopts what was actually saved
+        return self._s(200, json.dumps(out).encode())
+
+    def _sprite_family(self, path, body):
+        """PROMT-ID-0313: family-level sprite authoring (sprite_family_authoring.py).  Plans run against the
+        editor's unsaved working copy and are returned (never written); Save publishes them as usual."""
+        pid = body.get("profile_id")
+        try:
+            lp = self._load_v2_for(pid)
+            prof = lp.profile
+            working = body.get("working")
+            if working is not None:
+                prof = _pr.strip_decoration(working)
+                if prof.get("profile_id") != pid or prof.get("schema") != _pr.SCHEMA_V2:
+                    raise _pr.ProfileError("working copy does not match profile %s" % pid)
+            sid = body.get("scene")
+            m = _re.match(r"PAL-R(\d+)-", sid or "")
+            rnd = int(m.group(1)) if m else 3
+            pal = lambda bank: _arcade_round_palette(rnd, bank & 0xF) if 0x30 <= bank <= 0x3F else None
+            if path == "/api/sprite_family/model":
+                return self._s(200, json.dumps(_sfa.family_model(prof, sid, body.get("use"), pal)).encode())
+            if path == "/api/sprite_family/unmapped":     # PROMT-ID-0315
+                return self._s(200, json.dumps({"scene": sid, "families": _sfa.unmapped_families(prof, sid)}).encode())
+            if path == "/api/sprite_family/start":
+                return self._s(200, json.dumps(_sfa.start_options(prof, sid, body.get("use"), _COLORS)).encode())
+            if path == "/api/sprite_family/add":
+                if lp.read_only:
+                    raise _pr.ProfileError("profile %s is read-only" % pid)
+                if working is not None:
+                    _pr.validate_v2(prof, purpose="authoring", colors=_COLORS)
+                res = _sfa.add_family(prof, {"scene": sid, "use": body.get("use"), "banks": body.get("banks")}, _COLORS, _GFX)
+                return self._s(200, json.dumps({"ok": True, "profile": res["profile"], "summary": res["summary"],
+                                                "model": _sfa.family_model(res["profile"], sid, body.get("use"), pal)}).encode())
+            if path == "/api/sprite_family/producer":
+                return self._s(200, json.dumps(_sfa.producer_check(
+                    prof, (sid, body.get("use"), int(body.get("bank"))) if body.get("use") else None)).encode())
+            if lp.read_only:
+                raise _pr.ProfileError("profile %s is read-only" % pid)
+            if working is not None:
+                _pr.validate_v2(prof, purpose="authoring", colors=_COLORS)
+            edit = dict(body.get("edit") or {}, scene=sid)
+            plan = _sfa.plan_family_edit(prof, edit, _COLORS, _GFX)
+            return self._s(200, json.dumps({"ok": True, "profile": plan["profile"], "summary": plan["summary"],
+                                            "model": _sfa.family_model(plan["profile"], sid, edit.get("use"), pal)}).encode())
+        except _pr.ProfileError as e:
+            return self._err(422, str(e), errors=getattr(e, "errors", None))
+        except (KeyError, ValueError, TypeError) as e:
+            return self._err(400, "bad request: %s" % e)
 
     def _progressive_edit(self, body):
         pid = body.get("profile_id")
@@ -3557,6 +3621,19 @@ class Hd(BaseHTTPRequestHandler):
                                                 "purpose": ext["purpose"],
                                                 "scenes": {sid: _scene_summary(sc) for sid, sc in ext["scenes"].items()}}).encode())
             sid = q.get("scene", [""])[0]
+            if path == "/api/progressive/positions":
+                # PROMT-ID-0317: backing record -> applicable geography (source-qualified, read-only).
+                if sid not in ext["scenes"]:
+                    raise _pr.ProfileError("unknown scene %s" % sid)
+                geos = _scene_summary(ext["scenes"][sid])["geographies"]
+                slim = {g: {"sunset_rows": v["sunset_rows"], "states": v["states"]} for g, v in geos.items()}
+                try:
+                    out = _stage_positions.positions(prof, sid, slim)
+                except Exception as e:      # source data unavailable/inconsistent: say so, never guess
+                    out = {"supported": False, "reason": "automatic record resolution unavailable: %s" % e,
+                           "labels": {g: _stage_positions.label(g) for g in slim}}
+                out.update({"profile_id": pid, "scene": sid})
+                return self._s(200, json.dumps(out).encode())
             gid = q.get("geo", [""])[0]
             sunset = q.get("sunset", [""])[0] or None
             state = q.get("state", ["initializer"])[0] or "initializer"
@@ -3627,6 +3704,25 @@ class Hd(BaseHTTPRequestHandler):
                 if entry is None:
                     return self._err(404, "unknown sprite usage %s" % uid)
                 return self._png(_render_pieces(entry, ext["bindings"], res, z), as_json)
+            if path == "/api/progressive/sprite":
+                # PROMT-ID-0312: one assembled sprite facing as raw source pens + per-piece binding and the
+                # arcade bank colours, so the unified sprite workspace draws arcade AND Genesis views from
+                # the same geometry and can pixel-pick a source pen -> Test 3.0 line/index exactly.
+                scene = ext["scenes"][sid]
+                uid = q.get("usage", [""])[0]
+                entry = (scene.get("sprite_assignments") or {}).get(uid)
+                if entry is None and uid.startswith("audit:"):    # PROMT-ID-0315: not mapped in Test 3.0 yet
+                    m = _re.match(r"PAL-R(\d+)-", sid)
+                    rnd = int(m.group(1)) if m else 3
+                    try:
+                        fd = _sfa.unmapped_frame(sid, uid, lambda bank: _arcade_round_palette(rnd, bank & 0xF) if 0x30 <= bank <= 0x3F else None)
+                    except _pr.ProfileError as e:
+                        return self._err(404, str(e))
+                    return self._s(200, json.dumps(fd).encode())
+                if entry is None:
+                    return self._err(404, "unknown sprite usage %s" % uid)
+                m = _re.match(r"PAL-R(\d+)-", sid)
+                return self._s(200, json.dumps(_sprite_frame(entry, ext["bindings"], int(m.group(1)) if m else 1)).encode())
             return self._err(404, "nf")
         except _pr.ProfileError as e:
             return self._err(422, str(e), errors=e.errors)
@@ -3760,6 +3856,48 @@ def _render_pieces(pieces, bindings, res, z):
                         for dx in range(z):
                             r[(ox + x * z + dx) * 3:(ox + x * z + dx) * 3 + 3] = c
     return png(W, H, rows)
+
+
+def _sprite_frame(pieces, bindings, rnd):
+    """PROMT-ID-0312: geometry of one Test 3.0 sprite facing at 1x.  `owner[y*w+x]` = 1 + piece index of the
+    topmost opaque piece (0 = empty), `pen[...]` = its raw source pen.  Each piece carries its binding's
+    Genesis line/index map and its ARCADE bank colours (per-round 0x3BA88 -> 0x4FD02 table, effective bank
+    0x30 + nibble - the same decode the Bestiary and the R1-R3 rosters use).  No colour is invented here."""
+    if not pieces:
+        return {"w": 0, "h": 0, "owner": [], "pen": [], "pieces": []}
+    minx = min(p["x"] for p in pieces); miny = min(p["y"] for p in pieces)
+    W = max(p["x"] for p in pieces) + 16 - minx
+    H = max(p["y"] for p in pieces) + 16 - miny
+    owner = [0] * (W * H); pen = [0] * (W * H)
+    out, pal_cache = [], {}
+    for n, p in enumerate(pieces):
+        b = bindings[p["binding"]]
+        bank = int(b["source_bank"])
+        if 0x30 <= bank <= 0x3F:
+            if bank not in pal_cache:
+                pal_cache[bank] = _arcade_round_palette(rnd, bank & 0xF)
+            apal = pal_cache[bank]
+        else:
+            apal = None
+        out.append({"binding": p["binding"], "use": b["use"], "line": b["line"], "index_map": b["index_map"],
+                    "opaque_pens": b["opaque_pens"], "transparent_pens": b["transparent_pens"],
+                    "status": b["status"], "source_code": b["source_code"], "source_bank": bank,
+                    "arcade_palette": apal, "x": p["x"] - minx, "y": p["y"] - miny,
+                    "flip_x": p["flip_x"], "flip_y": p["flip_y"]})
+    for n in range(len(pieces) - 1, -1, -1):          # first piece drawn last (highest SAT priority on top)
+        p, b = pieces[n], bindings[pieces[n]["binding"]]
+        src = _GFX.source_pixels(b)
+        opaque = set(b["opaque_pens"])
+        ox = p["x"] - minx; oy = p["y"] - miny
+        for y in range(16):
+            sy = 15 - y if p["flip_y"] else y
+            for x in range(16):
+                sx = 15 - x if p["flip_x"] else x
+                v = src[sy * 16 + sx]
+                if v and v in opaque:
+                    k = (oy + y) * W + ox + x
+                    owner[k] = n + 1; pen[k] = v
+    return {"w": W, "h": H, "round": rnd, "owner": owner, "pen": pen, "pieces": out}
 
 
 def _active_profile():

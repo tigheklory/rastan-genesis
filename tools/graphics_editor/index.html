@@ -1,139 +1,188 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Rastan Palette Composer v0.5.1</title>
-<link rel="stylesheet" href="/style.css"></head>
+<html><head><meta charset="utf-8"><title>Rastan Palette Composer v0.11.0</title>
+<link rel="stylesheet" href="/style.css?v=0321"></head>
 <body>
 <header>
-  <b>Rastan Palette Composer <span class="v" id="appver">v0.5.1</span></b>
-  <button id="help">How to use</button>
-  <span class="sep">|</span>
-  <select id="profile"></select>
-  <input id="newprofile" placeholder="new profile name"/>
-  <button id="branch">Create editable profile</button>
-  <button id="save">Save</button>
-  <button id="reload">Reload</button>
-  <button id="undo">Undo</button><button id="redo">Redo</button>
+  <span class="brand"><span class="brand-long">Rastan </span>Palette Composer <span class="v" id="appver">v0.11.0</span></span>
+  <div class="grp">
+    <select id="profile" aria-label="Palette profile" title="Palette profile"></select>
+    <span id="profchip" class="chip"></span>
+  </div>
+  <span class="sep"></span>
+  <div class="grp">
+    <button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+    <button id="save" title="Save this profile">Save</button>
+    <button id="reload" title="Discard unsaved edits and reload the profile">Reload</button>
+  </div>
   <span id="dirty" class="dirty"></span>
-  <span id="status" class="status"></span>
-  <span class="ro">arcade oracle = READ-ONLY · Build 313</span>
+  <span id="status" class="status" role="status"></span>
+  <div class="grp">
+    <input id="newprofile" placeholder="new profile name" aria-label="New profile name"/>
+    <button id="branch" title="Copy the current profile into a new editable profile">Create editable copy</button>
+  </div>
+  <span class="sep"></span>
+  <label class="toggle" title="Show IDs, hashes, addresses, provenance and coverage diagnostics"><input type="checkbox" id="techtoggle"/> Technical details</label>
+  <button id="help" title="How to use the Palette Composer" aria-label="Help">?</button>
+  <span class="ro tech">arcade oracle = READ-ONLY · Build 313</span>
 </header>
 <div id="scopebar" class="scopebar"></div>
-<div id="pstatus" class="pstatus"></div>
-<!-- RG-022: 18-subround / per-environment palette scope selector (self-contained; additive). -->
+<div id="pstatus" class="pstatus tech"></div>
+<!-- RG-022: 18-subround / per-environment palette scope selector. -->
 <div id="subroundpanel" class="subroundpanel">
-  <div class="srp-head"><b>Subround palette scope</b>
-    <span id="srp-current" class="srp-current">select a subround</span></div>
+  <span class="srp-label">Stage</span>
   <div id="srp-grid" class="srp-grid"></div>
-  <div id="srp-envs" class="srp-envs"></div>
+  <div id="srp-envs" class="srp-envs"><span class="srp-current" id="srp-current">select a stage</span></div>
+  <div id="srp-detail" class="srp-detail tech"></div>
 </div>
 <script>
 (function(){
-  var cur=null;
-  var STAT={missing:'#a33',provisional:'#a80',approved:'#2a7',mixed:'#669'};
-  var NAT={native_converted:'●',native_not_converted:'○'};
-  function esc(s){return String(s).replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});}
-  function envStat(sr){ // worst palette status among authorable envs
-    var s='approved';var rank={approved:0,mixed:1,provisional:2,missing:3};
-    (sr.environments||[]).forEach(function(e){if(e.authorable&&rank[e.palette_status]>rank[s])s=e.palette_status;});
-    return s;}
+  var cur=null,loadedKey=null;
+  var STAT={missing:'#c04848',provisional:'#c79a3a',approved:'#3fb36f',mixed:'#6a7bb0'};
+  function esc(s){return String(s).replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});}
+  function envStat(sr){var s='approved';var rank={approved:0,mixed:1,provisional:2,missing:3};
+    (sr.environments||[]).forEach(function(e){if(e.authorable&&rank[e.palette_status]>rank[s])s=e.palette_status;});return s;}
+  function nice(env){return String(env).toLowerCase().replace(/(^|[-_ ])([a-z])/g,function(m,p,c){return (p?' ':'')+c.toUpperCase();});}
+  function load(sk,rec){if(!window.loadSubroundScene){alert('editor not ready');return;}
+    window.loadSubroundScene(sk,rec);loadedKey=sk;if(cur)renderEnvs(cur);}
   function renderEnvs(sr){
-    var el=document.getElementById('srp-envs');
-    document.getElementById('srp-current').textContent=
-      sr.key+' — '+sr.name+'  ['+sr.native+(sr.mode?(' / '+sr.mode):'')+']';
-    var h='<table class="srp-envtab"><tr><th>environment</th><th>family</th><th>records</th><th>scene_key</th><th>palette</th><th>load</th><th>decisions</th></tr>';
-    (sr.environments||[]).forEach(function(e,ix){
-      var ps=e.authorable?e.palette_status:'reserved (Line 2 / arcade)';
-      var col=e.authorable?(STAT[e.palette_status]||'#888'):'#777';
+    // PROMT-ID-0317: normal browsing = Stage + Position (record); the workspace position bar owns #srp-envs.
+    if(window.WS&&window.WS.renderPositionBar){window.WS.renderPositionBar();renderDetail(sr);return;}
+    var el=document.getElementById('srp-envs'),h='';
+    var envs=(sr.environments||[]);
+    envs.forEach(function(e,ix){
       var canLoad=(e.family==='PLANEA')&&sr.native==='native_converted';
-      // PROMT-ID-0156: PC090OJ sprite roster is now driven by the PROMT-ID-0154 appearance manifest.
-      var apc=(typeof O!=='undefined'&&O&&O.appearance_authority&&O.appearance_authority.manifest_identity_counts)?O.appearance_authority.manifest_identity_counts[sr.key]:undefined;
-      var pc090Cell=(apc!==undefined)?('<span class="dim">'+apc+' gameplay sprite identities · see Objects tab (appearance authority)</span>'):'<span class="dim">sprites — appearance authority (Objects tab)</span>';
-      var loadCell=canLoad?('<button class="srp-load" data-sk="'+esc(e.scene_key)+'" data-r="'+(e.records||[]).join(',')+'">Load into editor ▸</button>')
-                  :(e.family==='PC090OJ'?pc090Cell:'<span class="dim">—</span>');
-      h+='<tr><td>'+esc(e.env)+'</td><td>'+esc(e.family)+'</td><td>'+JSON.stringify(e.records||[])+
-         '</td><td class="srp-key">'+esc(e.scene_key)+'</td><td style="color:'+col+'">'+esc(ps)+
-         '</td><td>'+loadCell+'</td><td>'+((e.decisions||[]).map(function(d){return esc(d.id)+' ('+esc(d.status)+')';}).join('<br>')||'—')+'</td></tr>';
+      if(canLoad){h+='<button class="srp-env srp-load'+(e.scene_key===loadedKey?' on':'')+'" data-sk="'+esc(e.scene_key)+'" data-r="'+(e.records||[]).join(',')+
+        '" title="Load the '+esc(nice(e.env))+' background">'+esc(nice(e.env))+'</button>';}
     });
-    el.innerHTML=h+'</table><div class="srp-note">Line 2 / Plane B is arcade-controlled and never authored. '+
-      'Palette colors require Tighe approval; the editor never auto-approves or substitutes another subround\'s colors.</div>';
+    if(!h)h='<span class="srp-current">'+esc(sr.key)+' — not converted yet (no native background)</span>';
+    el.innerHTML=h;
     Array.prototype.forEach.call(el.querySelectorAll('.srp-load'),function(b){
-      b.onclick=function(){
-        var rec=b.dataset.r?b.dataset.r.split(',').map(Number):null;
-        if(window.loadSubroundScene){window.loadSubroundScene(b.dataset.sk,rec);
-          document.getElementById('srp-current').textContent='LOADED: '+b.dataset.sk+' (records '+(rec?rec.join('–'):'?')+') — see Layer A';}
-        else{alert('editor not ready');}
-      };
-    });
+      b.onclick=function(){load(b.dataset.sk,b.dataset.r?b.dataset.r.split(',').map(Number):null);};});
+    renderDetail(sr);
+  }
+  function renderDetail(sr){
+    var envs=(sr.environments||[]);
+    // full engineering table (technical details only)
+    var t='<div class="srp-note">'+esc(sr.key)+' — '+esc(sr.name)+' ['+esc(sr.native)+(sr.mode?(' / '+esc(sr.mode)):'')+']</div>'+
+      '<table class="srp-envtab"><tr><th>environment</th><th>family</th><th>records</th><th>scene_key</th><th>palette</th><th>decisions</th></tr>';
+    envs.forEach(function(e){var ps=e.authorable?e.palette_status:'reserved (Line 2 / arcade)';
+      var apc=(typeof O!=='undefined'&&O&&O.appearance_authority&&O.appearance_authority.manifest_identity_counts)?O.appearance_authority.manifest_identity_counts[sr.key]:undefined;
+      t+='<tr><td>'+esc(e.env)+'</td><td>'+esc(e.family)+(e.family==='PC090OJ'&&apc!==undefined?' ('+apc+' identities)':'')+'</td><td>'+JSON.stringify(e.records||[])+
+        '</td><td class="srp-key">'+esc(e.scene_key)+'</td><td style="color:'+(e.authorable?(STAT[e.palette_status]||'#888'):'#777')+'">'+esc(ps)+
+        '</td><td>'+((e.decisions||[]).map(function(d){return esc(d.id)+' ('+esc(d.status)+')';}).join('<br>')||'—')+'</td></tr>';});
+    document.getElementById('srp-detail').innerHTML=t+'</table><div class="srp-note">Line 2 / Plane B is arcade-controlled and never authored. Palette colors require Tighe approval; the editor never auto-approves or substitutes another subround\'s colors.</div>';
   }
   function render(map){
-    var g=document.getElementById('srp-grid');var h='';
+    var g=document.getElementById('srp-grid');var h='',lastR=null;
     (map.subrounds||[]).forEach(function(sr,i){
-      var st=envStat(sr);
-      h+='<button class="srp-cell" data-i="'+i+'" title="'+esc(sr.native)+'" '+
-         'style="border-left:4px solid '+(STAT[st]||'#888')+'">'+
-         (NAT[sr.native]||'?')+' '+esc(sr.key)+'</button>';
+      var r=(/^R(\d+)/.exec(sr.key)||[])[1];
+      if(r!==lastR){if(lastR!==null)h+='</div>';h+='<div class="srp-round">';lastR=r;}
+      var st=envStat(sr),conv=sr.native==='native_converted';
+      h+='<button class="srp-cell'+(conv?'':' notconv')+'" data-i="'+i+'" data-key="'+esc(sr.key)+'" title="'+esc(sr.key+' — '+(sr.name||'')+(conv?'':' (not converted yet)')+' · palette '+st)+'" '+
+         'style="border-left-color:'+(STAT[st]||'#888')+'">'+esc(sr.key)+'</button>';
     });
+    if(lastR!==null)h+='</div>';
     g.innerHTML=h;
     Array.prototype.forEach.call(g.querySelectorAll('.srp-cell'),function(b){
-      b.onclick=function(){cur=map.subrounds[+b.dataset.i];renderEnvs(cur);
+      b.onclick=function(){cur=map.subrounds[+b.dataset.i];
         Array.prototype.forEach.call(g.querySelectorAll('.srp-cell'),function(x){x.classList.remove('srp-on');});
         b.classList.add('srp-on');
-        // Auto-load the subround's primary background environment into the editor on selection.
         var prim=(cur.environments||[]).filter(function(e){return e.family==='PLANEA'&&cur.native==='native_converted';})[0];
-        if(prim&&window.loadSubroundScene){
-          var rec=prim.records||[0,15];
-          window.loadSubroundScene(prim.scene_key,rec);
-          document.getElementById('srp-current').textContent=cur.key+' — '+cur.name+'  → LOADED '+prim.env+' ('+prim.scene_key+', records '+rec.join('–')+')';
-        } else if(window.loadSubroundScene){
-          window.loadSubroundScene(null,null);   // not converted yet: fall back to R1-P1 corpus
-          document.getElementById('srp-current').textContent=cur.key+' — '+cur.name+'  ['+cur.native+(cur.mode?(' / '+cur.mode):'')+'] — no native background yet';
-        }
+        if(prim&&window.loadSubroundScene){loadedKey=prim.scene_key;renderEnvs(cur);window.loadSubroundScene(prim.scene_key,prim.records||[0,15]);}
+        else{loadedKey=null;renderEnvs(cur);if(window.loadSubroundScene)window.loadSubroundScene(null,null);}
       };
     });
   }
+  // PROMT-ID-0312: the unified workspace re-renders the plain Area buttons for legacy stages and selects a
+  // Stage programmatically (diagnostic scene selector, capture tooling) through the same click path.
+  window.srpRefreshEnvs=function(){if(cur)renderEnvs(cur);};
+  window.srpCurrent=function(){return cur;};
+  window.srpSelect=function(key){var b=document.querySelector('#srp-grid .srp-cell[data-key="'+key+'"]');if(b)b.click();return !!b;};
   fetch('/api/subrounds').then(function(r){return r.json();}).then(render)
-    .catch(function(e){document.getElementById('srp-grid').textContent='subround map unavailable: '+e;});
+    .catch(function(e){document.getElementById('srp-grid').textContent='stage map unavailable: '+e;});
 })();
 </script>
 <div id="helpbox" class="hide">
   <b>How to use</b>
   <ol>
-    <li><b>Create editable profile</b> (baseline is read-only).</li>
-    <li>Pick an <b>Object</b> on the left → the center shows the <b>Source Colors it actually uses</b>.</li>
-    <li>Click a <b>Source Color</b>. Click a second source color to <b>Compare</b> (ΔE00), or…</li>
-    <li>Click a <b>Genesis Target</b> entry (top-right grid) → <b>Map source here</b>.</li>
-    <li>Adjust the <b>legal Genesis color</b> with the R/G/B level sliders.</li>
-    <li>Map colors from <b>other objects</b> to the <b>same</b> target entry to share (cross-object).</li>
-    <li>Compare Arcade vs Genesis in the <b>previews</b>. Resolve warnings. <b>Save</b>.</li>
+    <li>Pick a <b>Stage</b>, then a <b>Position</b> (record) with ◀ ▶ or the list. The palette for that position is chosen automatically and every tab follows it. Where a record passes through more than one palette configuration, a <b>Palette</b> list lets you pick which one; sky rows and animation phases appear only where the arcade has them. Stages marked ● have a Test 3.0 configuration. Copy the profile with <b>Create editable copy</b> if it is read-only.</li>
+    <li><b>Sprites</b> tab: click a sprite. Its arcade and Genesis previews appear side by side; its source colors appear below.</li>
+    <li><b>Layer A</b> tab: click a tile in the stage map or the tile library.</li>
+    <li>Click a <b>source color</b> (or a pixel in the Genesis preview), then click an entry in the <b>Genesis palette</b> at right to map it. You can also drag a color onto an entry.</li>
+    <li>Click a Genesis palette entry to adjust its color with the R/G/B controls.</li>
+    <li>Compare the previews, fix any red errors, then <b>Save</b>.</li>
   </ol>
-  <div class="dim">PROVEN=full arcade evidence · PARTIAL/UNKNOWN=incomplete (shown honestly) · MRD "Must Stay Distinct"=two colors used inside one sprite may never merge · Exact match=identical palette content (lossless) · Natural Genesis=quantized target color · Target line/entry=one of 4 CRAM lines × 16 · Profile=a saved set of your choices.</div>
+  <div class="dim">Line 2 (🔒) belongs to the arcade background (Layer B): its colors can be reused but not edited. "Must stay distinct" = two colors used inside one sprite may never be merged. Drag the dividers between panels to resize them. <b>Technical details</b> shows IDs, hashes, addresses and evidence status, plus a manual configuration override for investigating transitions.</div>
 </div>
 <div id="main">
   <aside id="left">
-    <div class="tabs"><button data-t="objects" class="on">Sprites</button><button data-t="layera">Layer A</button><button data-t="contexts">Contexts</button><button data-t="palettes">Palettes</button><button data-t="progressive" title="palette-profile/v2 progressive scenes">Progressive</button></div>
+    <div class="tabs" role="tablist"><button data-t="objects" class="on">Sprites</button><button data-t="layera">Layer A</button><button data-t="contexts">Contexts</button><button data-t="palettes" class="tech">Palettes</button><button data-t="progressive" class="tech" title="Diagnostic view of the Test 3.0 progressive configuration (the same resolution the normal workspace uses)">Progressive (diagnostic)</button></div>
     <div id="list"></div>
   </aside>
+  <div class="splitter" id="split-left" role="separator" aria-orientation="vertical" aria-label="Resize asset panel" tabindex="0"></div>
   <section id="center">
-    <h3 id="srchdr">Arcade source colors <span class="dim">(select an object)</span></h3>
+    <h3 id="srchdr">Select a sprite</h3>
+    <div id="previews"></div>
+    <h3>Source colors</h3>
     <div id="srccolors" class="apal"></div>
     <h3>Source → Genesis mapping</h3>
     <div id="maptable"></div>
-    <h3>Arcade source vs Genesis target <span class="dim">(decoded from ROM, nearest-neighbor)</span></h3>
-    <div id="previews"></div>
   </section>
+  <div class="splitter" id="split-right" role="separator" aria-orientation="vertical" aria-label="Resize palette panel" tabindex="0"></div>
   <aside id="right">
-    <div class="legacy-palette-panel">
-      <h3>Genesis target palette <span class="dim">(4 lines × 16; click an entry)</span></h3>
+    <div class="legacy-palette-panel palette-sticky">
+      <h3>Genesis palette <span class="dim">— click a line name to make it active, click an entry to edit or map</span></h3>
       <div id="genlines"></div>
     </div>
-    <h3>Properties / Editor</h3>
+    <h3 id="propshdr">Selection</h3>
     <div id="props"></div>
     <div class="legacy-palette-panel">
-      <h3>Validation</h3>
+      <h3>Checks</h3>
       <div id="valid"></div>
     </div>
   </aside>
 </div>
-<footer id="foot"></footer>
-<script src="/app.js?v=0289"></script>
-<script src="/progressive.js?v=0289"></script>
+<footer id="foot" class="tech"></footer>
+<script>
+/* PROMT-ID-0311 layout helpers: technical-details toggle, resizable panes, keyboard activation. */
+(function(){
+  var root=document.documentElement,body=document.body;
+  function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  var tt=document.getElementById('techtoggle');
+  function setTech(on){body.classList.toggle('tech-on',!!on);tt.checked=!!on;store('pc_tech',on?'1':'0');}
+  setTech(read('pc_tech')==='1');
+  tt.onchange=function(){setTech(tt.checked);};
+  // resizable panes: drag or Left/Right arrow keys (Shift = larger steps); double-click resets
+  function pane(splitId,varName,sign,minW,key){
+    var sp=document.getElementById(splitId),saved=read(key);
+    if(saved)root.style.setProperty(varName,saved+'px');
+    function cur(){var t=document.getElementById(splitId==='split-left'?'left':'right');return t.getBoundingClientRect().width;}
+    function set(w){var max=Math.max(minW,window.innerWidth*0.6);w=Math.max(minW,Math.min(max,Math.round(w)));root.style.setProperty(varName,w+'px');store(key,w);}
+    sp.addEventListener('pointerdown',function(e){e.preventDefault();sp.setPointerCapture(e.pointerId);sp.classList.add('drag');
+      var x0=e.clientX,w0=cur();
+      function mv(ev){set(w0+sign*(ev.clientX-x0));}
+      function up(){sp.classList.remove('drag');sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);}
+      sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up);});
+    sp.addEventListener('keydown',function(e){var st=e.shiftKey?64:16;
+      if(e.key==='ArrowLeft'){set(cur()-sign*st);e.preventDefault();}
+      else if(e.key==='ArrowRight'){set(cur()+sign*st);e.preventDefault();}});
+    sp.addEventListener('dblclick',function(){root.style.removeProperty(varName);try{localStorage.removeItem(key);}catch(e){}});
+  }
+  pane('split-left','--left-w',1,220,'pc_left_w');
+  pane('split-right','--right-w',-1,440,'pc_right_w');
+  // keyboard: clickable rows, cards and swatches are focusable and activate with Enter/Space
+  var SEL='.row:not(.disabled),.laCard,.sw,.lbl';
+  new MutationObserver(function(){Array.prototype.forEach.call(document.querySelectorAll(SEL),function(n){if(!n.hasAttribute('tabindex'))n.setAttribute('tabindex','0');});})
+    .observe(document.getElementById('main'),{childList:true,subtree:true});
+  document.addEventListener('keydown',function(e){var t=e.target;
+    if((e.key==='Enter'||e.key===' ')&&t&&t.matches&&t.matches(SEL)){e.preventDefault();t.click();}
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&t&&!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)){
+      if(e.key==='z'&&!e.shiftKey){document.getElementById('undo').click();e.preventDefault();}
+      else if(e.key==='y'||(e.key==='z'&&e.shiftKey)){document.getElementById('redo').click();e.preventDefault();}}});
+})();
+</script>
+<script src="/app.js?v=0321"></script>
+<script src="/progressive.js?v=0321"></script>
+<script src="/workspace.js?v=0321"></script>
 </body></html>

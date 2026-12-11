@@ -1964,3 +1964,51 @@ Backing segment 55 uses the retained encounter to create base-$00F4 state $20 in
 Status ACTIVE. Confidence CONFIRMED by original arcade disassembly, source SAT captures and Genesis NTSC hardware SAT readback. Related issue OPEN-017.
 
 Round-3 mode-0 base-$09EA state-$15 rocks at markers $6E–$70 publish $F7 then $F6. The $F6 position-only program at $03C636 retains the four slots from $F7 in bank $3C. Using $F5 as their graphics predecessor loses the intended rocks even with correct activation and moving collision. Build 0602 selects an offline $F7-seeded subframe bank for this semantic family and leaves other $F6 consumers on their existing path. [Evidence](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0302_build0602_firepit_rock_platforms.md).
+
+
+## KF-107 — R3-S1 falling water is the PC090OJ base-$01FC marker pair
+
+- **Status:** ACTIVE
+- **Confidence:** CONFIRMED by original arcade code and paired Original Arcade and Genesis NTSC MAME attribute and palette reads
+- **Applicability:** GLOBAL (original arcade R3-S1; fallback observation specific to Build 0607)
+- **Rediscovery Hazard:** NORMAL
+- **Addresses:** original arcade PC $0465B2/$046790, $0418A2, $04396A, $03C4D2. Arcade HW $D00000 object RAM and bank-$3F palette $2007E0.
+- **Source Documents:** docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0314_r3s1_sprite_mapping_coverage.md
+- **Related Issues:** OPEN-006
+- **Last verified:** 2026-12-10 (Build 0607)
+
+**Finding.** Backing record 49 markers $4B/$57 materialize A5+$0488 and A5+$0448. State $19 publishes base $01FC through compositor 0 and bank $3F. Selectors $8A/$8C update positions using graphics from $89/$8B. At cursor 50 the native SAT publishes the same eight visible water pieces as the original arcade. Build 0607 uses L3 fallback for this unbound family.
+
+**Use as prior.** Qualify the moving stream with PC090OJ bank $3F and the state-$19 selectors. The pool and terrain waterfall have their own PC080SN palette data. Earlier R1-S2 stream claims remain outside this evidence.
+
+
+## KF-108 — Shared template bytes can serve different scripted record types
+
+- **Status:** ACTIVE
+- **Confidence:** CONFIRMED by original 68000 control flow and ROM table bytes
+- **Applicability:** GLOBAL (original arcade program)
+- **Rediscovery Hazard:** NORMAL
+- **Addresses:** arcade PCs $045B3A–$045B54, $04BBCA–$04BBEC, $04BA56–$04BAB0. Original ROM table $045592–$045642.
+- **Source Documents:** docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0316_gamewide_actor_route_census.md
+- **Related Issues:** OPEN-006
+- **Last verified:** 2026-12-11 (original arcade ROM, Build 0607 workspace)
+
+**Finding.** Round 2 writes type $12 and compositor 1 into the slot that carries type $0A in other rounds. Type $12 uses base $0400. The $04BBCA tail reached from R2 and R5 installs type $1C, base $0547, compositor 1. R5 also sets type $1D, base $0D5F, through $04BA8E. Types $0D and $1D read identical eight-byte template payloads.
+
+**Use as prior.** Qualify these identities by constructor and record type before joining graphics, palette or appearance. A shared template base can identify reusable graphics while the spawn conditions and live state remain distinct.
+
+
+## KF-109 — Later scripted variants require caller and marker context
+
+- **Status:** ACTIVE
+- **Confidence:** CONFIRMED by original 68000 branches and ROM tables
+- **Applicability:** GLOBAL (original arcade)
+- **Rediscovery Hazard:** HIGH
+- **Addresses:** original arcade PCs $04510A, $04C6A4, $04C3BE, $04C440/$04C4EA/$04C610, $046790/$045248, $04145A, $043636 and $03F042.
+- **Source Documents:** docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0318_scripted_actor_route_resolution.md
+- **Related Issues:** OPEN-006
+- **Last verified:** 2026-12-11 (Build 0607 workspace)
+
+**Finding.** Round 6 dispatch reaches $04C3BE and has three direct type-$09 Flying Demon creation routes. The $0D06 constructor seeds its hunter at Y=$0180. A matching marker materializes state $22; retained marker equality continues the pose cycle. The marker-$79 publisher tests unsigned actor +$34 before choosing visible publication or parked slots.
+
+**Use as prior.** Treat this wrapper and marker evidence as canonical unless contradicted by explicit source or runtime evidence. The older 0188 R6 absence statement is superseded. Stored marker hits show where a match is possible; the live ring, actor lifetime and publisher still gate visibility.

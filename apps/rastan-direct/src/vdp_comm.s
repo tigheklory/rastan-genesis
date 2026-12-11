@@ -22,6 +22,7 @@
     .global vdp_refresh_test_lines_if_scene_changed
     .global diagnostic_palette_active_asset
     .global diagnostic_palette_active_visual_index
+    .extern pc090oj_r3s1_scope
     .extern pc090oj_select_palette_map
     .extern editor_layera_palette
     .extern test_sprite_line0
@@ -421,20 +422,24 @@ vdp_install_test_lines:
     moveq   #0, %d2
     move.w  0x1242(%a5), %d2
     cmpi.w  #(6 * 23), %d2
-    bhs.w   .Liti_done
+    bhs.w   .Liti_unowned
     lea     diagnostic_palette_scene_select, %a0
     move.b  0(%a0,%d2.w), %d2
     bne.s   .Liti_authored_asset
 .if FG_PROGRESSIVE_CAVE_CRAM
-    /* The progressive R3-S1 asset uses the VBlank palette source. Its
-     * inherited sprite mappings still acquire the gameplay LUT at this
-     * original handoff, even without a legacy scene-asset ID. */
+    /* The original gameplay palette handoff also selects the authored R3-S1
+     * sprite scope, even without a legacy scene-asset ID. */
     cmpi.w  #46, 0x1242(%a5)
-    blo.s   .Liti_done
+    blo.s   .Liti_unowned
     cmpi.w  #62, 0x1242(%a5)
-    bhs.s   .Liti_done
+    bhs.s   .Liti_unowned
     bsr     pc090oj_select_palette_map
+    bra.s   .Liti_done
 .endif
+.Liti_unowned:
+    tst.b   pc090oj_r3s1_scope
+    beq.s   .Liti_done
+    clr.b   pc090oj_r3s1_scope
     bra.s   .Liti_done
 .Liti_authored_asset:
     move.w  %d2, diagnostic_palette_active_asset

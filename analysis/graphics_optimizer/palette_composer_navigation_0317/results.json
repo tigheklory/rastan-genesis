@@ -1,0 +1,545 @@
+{
+ "checks": [
+  {
+   "check": "R1-S1: one Position control (records 0–15, caves named by record); no separate Area buttons in normal browsing",
+   "pass": true,
+   "detail": {
+    "records": [
+     "Record 0 · Outdoor",
+     "Record 1 · Outdoor",
+     "Record 2 · Outdoor",
+     "Record 3 · Outdoor",
+     "Record 4 · Cave S4",
+     "Record 5 · Cave S4",
+     "…"
+    ],
+    "visible_area_buttons": []
+   }
+  },
+  {
+   "check": "R1-S1 ▶▶ outdoor record 3 -> cave record 5: map follows (record 5), palette stays the stage's one Round 1 context and says so",
+   "pass": true,
+   "detail": {
+    "header": "Stage map — record 5 (Genesis colors)",
+    "palette": "Round 1 / Phase 1 — one palette for every record of R1-S1",
+    "scope": "context:gameplay.r01.p01"
+   }
+  },
+  {
+   "check": "switching R1 -> R3 starts at record 46 with the entry-46 configuration, resolved (no R1 palette or checks carried over)",
+   "pass": true,
+   "detail": {
+    "rec": 46,
+    "geo": "entry-46",
+    "row": null,
+    "state": "initializer",
+    "ready": true,
+    "err": null,
+    "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "active": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "override": null,
+    "valid": "No palette conflicts at record 46 · Cave entrance · record 46",
+    "pal": "Test 3.0 palette\n· R3-S1 · record 46 · Cave entrance · record 46\nLine 0 ⛓\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\nLine 1 ⛓\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\nL",
+    "chip": "✓ resolved"
+   }
+  },
+  {
+   "check": "▶ forward through every R3-S1 record 46→61: each resolves its source-qualified default configuration (and sky row)",
+   "pass": true,
+   "detail": [
+    [
+     46,
+     "entry-46",
+     null
+    ],
+    [
+     47,
+     "47-48",
+     null
+    ],
+    [
+     48,
+     "48-49",
+     null
+    ],
+    [
+     49,
+     "49-50",
+     null
+    ],
+    [
+     50,
+     "waterfall",
+     null
+    ],
+    [
+     51,
+     "51_52",
+     null
+    ],
+    [
+     52,
+     "52_53_qualified",
+     null
+    ],
+    [
+     53,
+     "53_54",
+     null
+    ],
+    [
+     54,
+     "54_55",
+     null
+    ],
+    [
+     55,
+     "55_56_opaque_prefix",
+     null
+    ],
+    [
+     56,
+     "56_57",
+     "4"
+    ],
+    [
+     57,
+     "57_58",
+     "5"
+    ],
+    [
+     58,
+     "58_59-prefix",
+     "5"
+    ],
+    [
+     59,
+     "59_60",
+     "6"
+    ],
+    [
+     60,
+     "60_61",
+     "6"
+    ],
+    [
+     61,
+     "61_exit",
+     "7"
+    ]
+   ]
+  },
+  {
+   "check": "Layer-A map at every record: no grey 'not in this configuration' terrain under the automatic configuration",
+   "pass": true,
+   "detail": {
+    "46": 0,
+    "47": 0,
+    "48": 0,
+    "49": 0,
+    "50": 0,
+    "51": 0,
+    "52": 0,
+    "53": 0,
+    "54": 0,
+    "55": 0,
+    "56": 0,
+    "57": 0,
+    "58": 0,
+    "59": 0,
+    "60": 0,
+    "61": 0
+   }
+  },
+  {
+   "check": "manual configuration override (Technical details) still allows the old 'entry palette at record 58' investigation, clearly labelled — it is what produced grey terrain",
+   "pass": true,
+   "detail": {
+    "grey_cells_with_entry46_at_58": {
+     "cells": 1632,
+     "grey": 1632
+    },
+    "automatic": {
+     "cells": 1632,
+     "grey": 0
+    }
+   }
+  },
+  {
+   "check": "'Return to automatic' restores the record's configuration",
+   "pass": true,
+   "detail": "58_59-prefix"
+  },
+  {
+   "check": "◀ backward 61→55 re-resolves each record (no configuration left over from the later record)",
+   "pass": true,
+   "detail": [
+    [
+     60,
+     "60_61"
+    ],
+    [
+     59,
+     "59_60"
+    ],
+    [
+     58,
+     "58_59-prefix"
+    ],
+    [
+     57,
+     "57_58"
+    ],
+    [
+     56,
+     "56_57"
+    ],
+    [
+     55,
+     "55_56_opaque_prefix"
+    ]
+   ]
+  },
+  {
+   "check": "Layer-A note describes the current record and configuration (not the previous one)",
+   "pass": true,
+   "detail": "Genesis tile colors come from the Test 3.0 palette for record 55 (Masonry / exterior handoff · records 55–56). Grey tiles in the Genesis map are not used by this configuration. Mapping filter = used in this configuration."
+  },
+  {
+   "check": "record 55 offers its valid palette states (labelled, default marked); the chosen state applies and is remembered for that record",
+   "pass": true,
+   "detail": {
+    "options": [
+     [
+      "55_56_opaque_prefix",
+      "Masonry before the gap · records 55–56 (default here)"
+     ],
+     [
+      "55_56-handoff",
+      "Masonry / exterior handoff · records 55–56"
+     ],
+     [
+      "exterior",
+      "Exterior (sunset begins)"
+     ]
+    ],
+    "after_revisit": "55_56-handoff"
+   }
+  },
+  {
+   "check": "sky rows appear only where the arcade shows them (record 58: rows 5/6) and select the resolved row",
+   "pass": true,
+   "detail": {
+    "rows": [
+     "5",
+     "6"
+    ]
+   }
+  },
+  {
+   "check": "animation phase only where applicable (none at 47; waterfall phases at 50), resolved per phase",
+   "pass": true,
+   "detail": "active_1"
+  },
+  {
+   "check": "rapid record changes (47→52→58→53): the palette shown is the final record's, never an earlier response",
+   "pass": true,
+   "detail": {
+    "rec": 53,
+    "geo": "53_54",
+    "row": null,
+    "state": "active_1",
+    "ready": true,
+    "err": null,
+    "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "active": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "override": null,
+    "valid": "No palette conflicts at record 53 · Masonry passage · records 53–54",
+    "pal": "Test 3.0 palette\n· R3-S1 · record 53 · Masonry passage · records 53–54\nLine 0 ⛓\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\nLine 1 ⛓\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n1",
+    "chip": "✓ resolved"
+   }
+  },
+  {
+   "check": "while the palette is resolving, the checks never claim 'no conflicts' and the bar says resolving",
+   "pass": true,
+   "detail": {
+    "rec": 54,
+    "geo": "54_55",
+    "row": null,
+    "state": "active_1",
+    "ready": false,
+    "err": null,
+    "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "active": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "override": null,
+    "valid": "Checks run once the palette for record 54 has resolved…",
+    "pal": "Test 3.0 palette\n· R3-S1 · record 54 · Masonry passage · records 54–55\nResolving the palette for record 54 (Masonry passage)…\nLine 0\nLine 1\nLine 2\nLine 3",
+    "chip": "resolving…"
+   }
+  },
+  {
+   "check": "a failed resolution shows an actionable message with Retry (no indefinite 'Resolving', no conflict claim); Retry resolves",
+   "pass": true,
+   "detail": {
+    "palette_panel": "Test 3.0 palette\n· R3-S1 · record 57 · Exterior · records 57–58\nThe palette for record 57 could not be resolved: resolver unavailable (simulated) Retry\nLine 0\nL",
+    "checks": "Checks unavailable: the palette did not resolve"
+   }
+  },
+  {
+   "check": "R3 → R1: progressive palette released, checks re-run for R1, Layer-A filters and the map selection cleared",
+   "pass": true,
+   "detail": {
+    "valid": "3 sprite color pairs that must stay distinct now share one entry",
+    "bank_filter_before": "0x001"
+   }
+  },
+  {
+   "check": "R1 → R3 again: fresh at record 46 / entry-46 (no remembered override or record from before)",
+   "pass": true,
+   "detail": {
+    "rec": 46,
+    "geo": "entry-46",
+    "row": null,
+    "state": "initializer",
+    "ready": true,
+    "err": null,
+    "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "active": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "override": null,
+    "valid": "No palette conflicts at record 46 · Cave entrance · record 46",
+    "pal": "Test 3.0 palette\n· R3-S1 · record 46 · Cave entrance · record 46\nLine 0 ⛓\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\nLine 1 ⛓\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\nL",
+    "chip": "✓ resolved"
+   }
+  },
+  {
+   "check": "sprite family selection and family-level edit work after navigating to record 57 (enemy.field.family0: pen 1 → Line 1 entry 13)",
+   "pass": true,
+   "detail": {
+    "use": "enemy.field.family0",
+    "before": 1,
+    "after": 13
+   }
+  },
+  {
+   "check": "Undo replaces the working copy and the palette re-resolves for it (no stale palette, no stuck 'Resolving')",
+   "pass": true,
+   "detail": {
+    "immediately_after_undo": "stale-detected"
+   }
+  },
+  {
+   "check": "unmapped sprite workflow (0315) still adds a whole family after navigation (falling water, provisional)",
+   "pass": true,
+   "detail": {
+    "assignments": 23
+   }
+  },
+  {
+   "check": "after Save + Reload, position navigation still resolves (record 60 → Fortress)",
+   "pass": true,
+   "detail": {
+    "rec": 60,
+    "geo": "60_61",
+    "row": "6",
+    "state": "initializer",
+    "ready": true,
+    "err": null,
+    "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "active": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "override": null,
+    "valid": "No palette conflicts at record 60 · Fortress · records 60–61",
+    "pal": "Test 3.0 palette\n· R3-S1 · record 60 · Fortress · records 60–61\nLine 0 ⛓\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\nLine 1 ⛓\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\nLi",
+    "chip": "✓ resolved"
+   }
+  },
+  {
+   "check": "no JavaScript errors during the run",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "saved copy: browsing changed no configuration data (geographies identical to production; only the authored sprite edits differ)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production Test_3_0.json is byte-identical before and after the run",
+   "pass": true,
+   "detail": "72a32b0609062b18"
+  }
+ ],
+ "log": [
+  "PASS R1-S1: one Position control (records 0–15, caves named by record); no separate Area buttons in normal browsing — {\"records\": [\"Record 0 · Outdoor\", \"Record 1 · Outdoor\", \"Record 2 · Outdoor\", \"Record 3 · Outdoor\", \"Record 4 · Cave S4\", \"Record 5 · Cave S4\", \"…\"], \"visible_area_buttons\": []}",
+  "PASS R1-S1 ▶▶ outdoor record 3 -> cave record 5: map follows (record 5), palette stays the stage's one Round 1 context and says so — {\"header\": \"Stage map — record 5 (Genesis colors)\", \"palette\": \"Round 1 / Phase 1 — one palette for every record of R1-S1\", \"scope\": \"context:gameplay.r01.p01\"}",
+  "PASS switching R1 -> R3 starts at record 46 with the entry-46 configuration, resolved (no R1 palette or checks carried over) — {\"rec\": 46, \"geo\": \"entry-46\", \"row\": null, \"state\": \"initializer\", \"ready\": true, \"err\": null, \"scene\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"active\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"override\": null, \"valid\": \"No palette conflicts at record 46 · Cave entrance · record 46\", \"pal\": \"Test 3.0 palette\\n· R3-S1 · record 46 · Cave entrance · record 46\\nLine 0 ⛓\\n0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\nLine 1 ⛓\\n0\\n1\\n2\\",
+  "PASS ▶ forward through every R3-S1 record 46→61: each resolves its source-qualified default configuration (and sky row) — [[46, \"entry-46\", null], [47, \"47-48\", null], [48, \"48-49\", null], [49, \"49-50\", null], [50, \"waterfall\", null], [51, \"51_52\", null], [52, \"52_53_qualified\", null], [53, \"53_54\", null], [54, \"54_55\", null], [55, \"55_56_opaque_prefix\", null], [56, \"56_57\", \"4\"], [57, \"57_58\", \"5\"], [58, \"58_59-prefix\", \"5\"], [59, \"59_60\", \"6\"], [60, \"60_61\", \"6\"], [61, \"61_exit\", \"7\"]]",
+  "PASS Layer-A map at every record: no grey 'not in this configuration' terrain under the automatic configuration — {\"46\": 0, \"47\": 0, \"48\": 0, \"49\": 0, \"50\": 0, \"51\": 0, \"52\": 0, \"53\": 0, \"54\": 0, \"55\": 0, \"56\": 0, \"57\": 0, \"58\": 0, \"59\": 0, \"60\": 0, \"61\": 0}",
+  "PASS manual configuration override (Technical details) still allows the old 'entry palette at record 58' investigation, clearly labelled — it is what produced grey terrain — {\"grey_cells_with_entry46_at_58\": {\"cells\": 1632, \"grey\": 1632}, \"automatic\": {\"cells\": 1632, \"grey\": 0}}",
+  "PASS 'Return to automatic' restores the record's configuration — \"58_59-prefix\"",
+  "PASS ◀ backward 61→55 re-resolves each record (no configuration left over from the later record) — [[60, \"60_61\"], [59, \"59_60\"], [58, \"58_59-prefix\"], [57, \"57_58\"], [56, \"56_57\"], [55, \"55_56_opaque_prefix\"]]",
+  "PASS Layer-A note describes the current record and configuration (not the previous one) — \"Genesis tile colors come from the Test 3.0 palette for record 55 (Masonry / exterior handoff · records 55–56). Grey tiles in the Genesis map are not used by this configuration. Mapping filter = used in this configuration.\"",
+  "PASS record 55 offers its valid palette states (labelled, default marked); the chosen state applies and is remembered for that record — {\"options\": [[\"55_56_opaque_prefix\", \"Masonry before the gap · records 55–56 (default here)\"], [\"55_56-handoff\", \"Masonry / exterior handoff · records 55–56\"], [\"exterior\", \"Exterior (sunset begins)\"]], \"after_revisit\": \"55_56-handoff\"}",
+  "PASS sky rows appear only where the arcade shows them (record 58: rows 5/6) and select the resolved row — {\"rows\": [\"5\", \"6\"]}",
+  "PASS animation phase only where applicable (none at 47; waterfall phases at 50), resolved per phase — \"active_1\"",
+  "PASS rapid record changes (47→52→58→53): the palette shown is the final record's, never an earlier response — {\"rec\": 53, \"geo\": \"53_54\", \"row\": null, \"state\": \"active_1\", \"ready\": true, \"err\": null, \"scene\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"active\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"override\": null, \"valid\": \"No palette conflicts at record 53 · Masonry passage · records 53–54\", \"pal\": \"Test 3.0 palette\\n· R3-S1 · record 53 · Masonry passage · records 53–54\\nLine 0 ⛓\\n0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\nLine 1 ⛓\\n0\\",
+  "PASS while the palette is resolving, the checks never claim 'no conflicts' and the bar says resolving — {\"rec\": 54, \"geo\": \"54_55\", \"row\": null, \"state\": \"active_1\", \"ready\": false, \"err\": null, \"scene\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"active\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"override\": null, \"valid\": \"Checks run once the palette for record 54 has resolved…\", \"pal\": \"Test 3.0 palette\\n· R3-S1 · record 54 · Masonry passage · records 54–55\\nResolving the palette for record 54 (Masonry passage)…\\nLine 0\\nLine 1\\nLine 2\\nLine 3\"",
+  "PASS a failed resolution shows an actionable message with Retry (no indefinite 'Resolving', no conflict claim); Retry resolves — {\"palette_panel\": \"Test 3.0 palette\\n· R3-S1 · record 57 · Exterior · records 57–58\\nThe palette for record 57 could not be resolved: resolver unavailable (simulated) Retry\\nLine 0\\nL\", \"checks\": \"Checks unavailable: the palette did not resolve\"}",
+  "PASS R3 → R1: progressive palette released, checks re-run for R1, Layer-A filters and the map selection cleared — {\"valid\": \"3 sprite color pairs that must stay distinct now share one entry\", \"bank_filter_before\": \"0x001\"}",
+  "PASS R1 → R3 again: fresh at record 46 / entry-46 (no remembered override or record from before) — {\"rec\": 46, \"geo\": \"entry-46\", \"row\": null, \"state\": \"initializer\", \"ready\": true, \"err\": null, \"scene\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"active\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"override\": null, \"valid\": \"No palette conflicts at record 46 · Cave entrance · record 46\", \"pal\": \"Test 3.0 palette\\n· R3-S1 · record 46 · Cave entrance · record 46\\nLine 0 ⛓\\n0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\nLine 1 ⛓\\n0\\n1\\n2\\",
+  "PASS sprite family selection and family-level edit work after navigating to record 57 (enemy.field.family0: pen 1 → Line 1 entry 13) — {\"use\": \"enemy.field.family0\", \"before\": 1, \"after\": 13}",
+  "PASS Undo replaces the working copy and the palette re-resolves for it (no stale palette, no stuck 'Resolving') — {\"immediately_after_undo\": \"stale-detected\"}",
+  "PASS unmapped sprite workflow (0315) still adds a whole family after navigation (falling water, provisional) — {\"assignments\": 23}",
+  "PASS after Save + Reload, position navigation still resolves (record 60 → Fortress) — {\"rec\": 60, \"geo\": \"60_61\", \"row\": \"6\", \"state\": \"initializer\", \"ready\": true, \"err\": null, \"scene\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"active\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"override\": null, \"valid\": \"No palette conflicts at record 60 · Fortress · records 60–61\", \"pal\": \"Test 3.0 palette\\n· R3-S1 · record 60 · Fortress · records 60–61\\nLine 0 ⛓\\n0\\n1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\nLine 1 ⛓\\n0\\n1\\n2\\n3\\n4\\",
+  "PASS no JavaScript errors during the run — []"
+ ],
+ "facts": {
+  "positions": [
+   {
+    "record": 46,
+    "default": "entry-46",
+    "row": null,
+    "options": [
+     "entry-46",
+     "46-47"
+    ]
+   },
+   {
+    "record": 47,
+    "default": "47-48",
+    "row": null,
+    "options": [
+     "47-48"
+    ]
+   },
+   {
+    "record": 48,
+    "default": "48-49",
+    "row": null,
+    "options": [
+     "48-49"
+    ]
+   },
+   {
+    "record": 49,
+    "default": "49-50",
+    "row": null,
+    "options": [
+     "49-50"
+    ]
+   },
+   {
+    "record": 50,
+    "default": "waterfall",
+    "row": null,
+    "options": [
+     "waterfall"
+    ]
+   },
+   {
+    "record": 51,
+    "default": "51_52",
+    "row": null,
+    "options": [
+     "51_52"
+    ]
+   },
+   {
+    "record": 52,
+    "default": "52_53_qualified",
+    "row": null,
+    "options": [
+     "52_53_qualified"
+    ]
+   },
+   {
+    "record": 53,
+    "default": "53_54",
+    "row": null,
+    "options": [
+     "53_54"
+    ]
+   },
+   {
+    "record": 54,
+    "default": "54_55",
+    "row": null,
+    "options": [
+     "54_55"
+    ]
+   },
+   {
+    "record": 55,
+    "default": "55_56_opaque_prefix",
+    "row": null,
+    "options": [
+     "55_56_opaque_prefix",
+     "55_56-handoff",
+     "exterior"
+    ]
+   },
+   {
+    "record": 56,
+    "default": "56_57",
+    "row": "4",
+    "options": [
+     "exterior",
+     "56_57"
+    ]
+   },
+   {
+    "record": 57,
+    "default": "57_58",
+    "row": "5",
+    "options": [
+     "56_57",
+     "57_58"
+    ]
+   },
+   {
+    "record": 58,
+    "default": "58_59-prefix",
+    "row": "5",
+    "options": [
+     "57_58",
+     "58_59-prefix",
+     "58_59-joint"
+    ]
+   },
+   {
+    "record": 59,
+    "default": "59_60",
+    "row": "6",
+    "options": [
+     "58_59-joint",
+     "59_60"
+    ]
+   },
+   {
+    "record": 60,
+    "default": "60_61",
+    "row": "6",
+    "options": [
+     "59_60",
+     "60_61"
+    ]
+   },
+   {
+    "record": 61,
+    "default": "61_exit",
+    "row": "7",
+    "options": [
+     "60_61",
+     "61_exit"
+    ]
+   }
+  ],
+  "js_errors": [],
+  "saved_copy": "nav0317_disposable"
+ },
+ "tool": "verify_stage_navigation.py",
+ "promt": "PROMT-ID-0317",
+ "profile": "Test_3_0",
+ "production_profile_sha256": "72a32b0609062b18a17ff10932f0ba795df7cac5d423e8fab823d2fadbfe887e",
+ "policy": "disposable copy of analysis/graphics_optimizer/editor_policy (deleted after the run)",
+ "summary": "24/24 checks pass"
+}

@@ -30,7 +30,7 @@ function effCramAt(line,i){
 // (Without this, Layer-A color tools wrote the base and one subround's palette leaked into another.)
 function setTgt(line,i,cram){tplSetAt(SCOPE,line,i,cram);}
 function effLine(line){const a=[];for(let i=0;i<16;i++)a[i]=effEntry(line,i).cram;return a;}
-function setEntry(line,i,cram){if(guardProtected(line))return false;const cp=ctxPolicies();
+function setEntry(line,i,cram){if(progStageBlocked())return false;if(guardProtected(line))return false;const cp=ctxPolicies();
  (cp[SCOPE]=cp[SCOPE]||{tpl:{}});cp[SCOPE].tpl=cp[SCOPE].tpl||{};cp[SCOPE].tpl[line]=cp[SCOPE].tpl[line]||{};
  const created=cp[SCOPE].tpl[line][i]===undefined;cp[SCOPE].tpl[line][i]=cram;
  if(created)$('#status').textContent='LOCAL OVERRIDE CREATED · '+ctxName(SCOPE)+' · L'+line+':'+i;return true;}
@@ -53,15 +53,24 @@ function setPlaneMapping(uid,mapping){ // manual edits write at the active scope
  if(SCOPE&&ctxById(SCOPE)){ctxPlaneMaps(SCOPE)[uid]=mapping;}else{(POL.plane_usage_palette_mappings=POL.plane_usage_palette_mappings||{})[uid]=mapping;}}
 function delPlaneMapping(uid){if(SCOPE&&ctxById(SCOPE)){const t=(ctxPolicies()[SCOPE]||{}).plane_usage_palette_mappings;if(t)delete t[uid];}delete (POL.plane_usage_palette_mappings||{})[uid];}
 const planeMap=uid=>{const e=effPlaneMapping(uid);return e?e.m:null;};
-function renderScopeBar(){const b=$('#scopebar');if(!b)return;
+// PROMT-ID-0311: plain-language profile state chip (read-only vs editable) in the toolbar.
+function renderProfChip(){const c=document.getElementById('profchip');if(!c||!POL)return;const ro=!!(POL.immutable||(POL._v2&&POL._v2.read_only));
+ c.className='chip '+(ro?'ro-chip':'ed-chip');c.textContent=ro?'Read-only':'Editable';c.title=ro?'Use "Create editable copy" to make changes':'Edits can be saved to this profile';}
+// PROMT-ID-0312: unified workspace (workspace.js). WSP() = the selected Stage resolves through the Test 3.0
+// progressive palette; legacy palette/mapping writes are then refused (they would not reach that palette).
+const WSP=()=>!!(window.WS&&window.WS.active());
+function progStageBlocked(){if(!WSP())return false;$('#status').textContent='This stage uses the Test 3.0 palette: edit colors by clicking a palette entry, and mappings with the sprite/tile mapping controls.';return true;}
+const escH=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+function renderScopeBar(){const b=$('#scopebar');if(!b)return;renderProfChip();
  const progressive=TAB==='progressive'&&isV2();
  const leavingProgressive=!progressive&&document.body.classList.contains('progressive-scope');
  document.body.classList.toggle('progressive-scope',progressive);
  if(progressive&&window.PROG){window.PROG.renderScope(b);return;}
  if(leavingProgressive)$('#props').replaceChildren();
+ if(WSP()){window.WS.renderScope(b);return;}
  const seg=scopeSegment();
  const nlocal=(()=>{const c=(POL&&POL.context_policies||{})[SCOPE];let n=0;if(c&&c.tpl)Object.values(c.tpl).forEach(l=>n+=Object.keys(l).length);return n;})();
- b.innerHTML='EDITING SCOPE: <b>'+ctxName(SCOPE).toUpperCase()+'</b> <span class="cid">'+SCOPE+'</span>'+(seg!=null?' · segment '+seg:'')+' · local overrides: '+nlocal;
+ b.innerHTML='Editing <b>'+escH(ctxName(SCOPE))+'</b>'+(seg!=null?' · segment '+seg:'')+(nlocal?' · '+nlocal+' local color override'+(nlocal===1?'':'s'):'')+' <span class="cid tech">'+escH(SCOPE)+'</span>';
  b.title='All palette color edits apply to this context. Child contexts inherit unless overridden.';}
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 // Palette-mapping key: all frames of one object (e.g. every Rastan torso/leg/full-body frame) share
@@ -134,7 +143,7 @@ function v2AutoBlocked(){if(!isV2())return false;$('#status').textContent='autom
 async function loadProfile(pid){const r0=await fetch('/api/policy?p='+encodeURIComponent(pid));const d0=await r0.json();if(!r0.ok){alert(d0.error||('cannot load profile '+pid));return;}POL=d0;if(isV2()){loadProfileV2Tail(pid);return;}if(POL._v2&&POL._v2.read_only){DIRTY=false;$('#profile').value=pid;$('#pstatus').textContent='READ-ONLY: '+((POL._v2.notes||[]).join('; ')||'unsupported profile');$('#save').disabled=true;renderTarget();renderSource();validate();return;}if(!POL.target_palette_lines)POL.target_palette_lines=[...Array(4)].map(()=>Array(16).fill(null));if(!POL.usage_palette_mappings)POL.usage_palette_mappings={};if(!POL.plane_usage_palette_mappings)POL.plane_usage_palette_mappings={};if(!POL.context_policies)POL.context_policies={};if(!POL.reserved_lines)POL.reserved_lines=[2];DIRTY=false;renderScopeBar();$('#dirty').textContent='';$('#profile').value=pid;$('#pstatus').textContent=POL.immutable?'immutable baseline — Create editable profile to edit':('editable · parent '+(POL.parent||'—'));$('#save').disabled=!!POL.immutable;renderTarget();renderSource();validate();if(TAB==='progressive')renderList();}
 function loadProfileV2Tail(pid){DIRTY=false;UNDO=[];REDO=[];renderScopeBar();$('#dirty').textContent='';$('#profile').value=pid;const v=POL._v2||{};$('#pstatus').textContent='palette-profile/v2 ('+(v.purpose||'?')+') · parent '+(POL.parent||'—')+' · snapshot · rev '+(v.base_sha256||'').slice(0,12)+(v.read_only?' · READ-ONLY':'')+' · automatic operations disabled';$('#save').disabled=!!v.read_only;renderTarget();renderSource();validate();if(window.PROG)window.PROG.onProfile(POL);}
 async function branchV2(base){const r=await fetch('/api/profile/branch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:POL.profile_id,profile_id:base,display_name:base})});const d=await r.json();if(!r.ok)return alert(d.error);const o=el('option',null,base);o.value=base;$('#profile').appendChild(o);await loadProfile(base);$('#status').textContent='branched '+base+' (deep copy; parent '+d.parent+' '+d.parent_sha256.slice(0,12)+')';}
-async function saveV2(){const body=Object.assign({},POL,{_save:{base_sha256:(POL._v2||{}).base_sha256,operation:'manual'}});const r=await fetch('/api/policy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(r.ok){POL._v2.base_sha256=d.sha256;DIRTY=false;$('#dirty').textContent='saved';$('#pstatus').textContent=$('#pstatus').textContent.replace(/rev [0-9a-f]*/,'rev '+d.sha256.slice(0,12));if(window.PROG)window.PROG.onSaved(POL);}else{alert((d.stale?'STALE SAVE REJECTED — reload the profile. ':'')+d.error);}}
+async function saveV2(){const body=Object.assign({},POL,{_save:{base_sha256:(POL._v2||{}).base_sha256,operation:'manual',planned_game_keys:[...(window.FAMILY_GAME_KEYS||[])]}});const r=await fetch('/api/policy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(r.ok){if(d.profile){const v=POL._v2;POL=d.profile;POL._v2=v;$('#status').textContent='Saved · game mapping change carried to '+d.propagated.map(x=>x.pieces+' '+x.scene+' piece(s)').join(', ');}if(window.FAMILY_GAME_KEYS)window.FAMILY_GAME_KEYS.clear();POL._v2.base_sha256=d.sha256;DIRTY=false;$('#dirty').textContent='saved';$('#pstatus').textContent=$('#pstatus').textContent.replace(/rev [0-9a-f]*/,'rev '+d.sha256.slice(0,12));if(window.PROG)window.PROG.onSaved(POL);}else{alert((d.stale?'STALE SAVE REJECTED — reload the profile. ':'')+d.error);}}
 function branch(){const base=($('#newprofile').value||'').trim().replace(/[^a-z0-9_\-]/gi,'_');if(!base)return alert('type a profile name first');if(isV2()){if(DIRTY&&!confirm('Unsaved v2 changes are not part of the branch (it deep-copies the saved snapshot). Continue?'))return;return branchV2(base);}POL={profile_id:base,display_name:base,parent:POL.profile_id,immutable:false,schema:'palette-profile/v1',target_palette_lines:JSON.parse(JSON.stringify(POL.target_palette_lines)),usage_palette_mappings:JSON.parse(JSON.stringify(POL.usage_palette_mappings)),plane_usage_palette_mappings:JSON.parse(JSON.stringify(POL.plane_usage_palette_mappings||{})),context_policies:JSON.parse(JSON.stringify(POL.context_policies||{})),reserved_lines:[2],line_owners:POL.line_owners,object_labels:{}};const o=el('option',null,base);o.value=base;$('#profile').appendChild(o);$('#profile').value=base;$('#save').disabled=false;DIRTY=true;$('#dirty').textContent='● unsaved';$('#pstatus').textContent='editable (unsaved) · parent '+POL.parent;validate();}
 async function save(){if(POL.immutable)return alert('Baseline is immutable. Click "Create editable profile" first.');if(isV2())return saveV2();const r=await j('/api/policy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(POL)});if(r.ok){DIRTY=false;$('#dirty').textContent='saved';}else alert(r.error);}
 
@@ -144,19 +153,20 @@ function renderList(){const L=$('#list');L.innerHTML='';renderScopeBar();
  if(TAB==='layera'){window._layerActive=true;return renderLayerA(L);}
  ensureCenter();
  if(TAB==='objects'){
-  const gb=el('div','groupbar');gb.appendChild(el('span','dim','Shared Palette Group: '+GROUP.size+' '));
-  if(GROUP.size>=1){mkbtn(gb,'Derive Shared Palette',()=>solveGroup(false,'delta_e'));const lb=mkbtn(gb,'Derive Luminance/Hue Palette',()=>solveGroup(false,'luminance_hue'));lb.title='Prioritizes preserving perceptual brightness (OKLab L), then chooses hues between compatible source colors.';mkbtn(gb,'Compare Solvers',()=>compareSolvers());mkbtn(gb,'Clear',()=>{GROUP.clear();renderList();});}
-  L.appendChild(gb);
+  if(WSP()&&window.WS.spriteList(L))return;
+  if(GROUP.size>=1){const gb=el('div','groupbar');gb.appendChild(el('span','dim',GROUP.size+' sprite'+(GROUP.size===1?'':'s')+' ticked for a shared palette'));
+   mkbtn(gb,'Derive Shared Palette',()=>solveGroup(false,'delta_e'));const lb=mkbtn(gb,'Derive Luminance/Hue Palette',()=>solveGroup(false,'luminance_hue'));lb.title='Prioritizes preserving perceptual brightness (OKLab L), then chooses hues between compatible source colors.';mkbtn(gb,'Compare Solvers',()=>compareSolvers());mkbtn(gb,'Clear',()=>{GROUP.clear();renderList();});
+   L.appendChild(gb);}
   // PROMPT-ID-0006 Req 4: honest per-scene sprite coverage — never present R1/P1 enemies as another
   // scene's roster without disclosure. Lazy-fetch + re-render (renderList is sync).
   if(ACTIVE_SCENE){
    const cov=SPR_COV[ACTIVE_SCENE];
    if(cov===undefined){SPR_COV[ACTIVE_SCENE]=null;j('/api/scene_sprite_coverage?scene='+encodeURIComponent(ACTIVE_SCENE)).then(c=>{SPR_COV[ACTIVE_SCENE]=c||null;if(TAB==='objects')renderList();}).catch(()=>{});}
    else if(cov&&cov.coverage_status&&cov.coverage_status!=='PROVEN_COMPLETE'){
-    const nb=el('div','warn');nb.style.cssText='border:1px solid #a86;background:#1c1710;color:#d9c9a0;padding:6px 8px;margin:4px 0;font-size:12px;border-radius:4px;';
-    nb.textContent=ACTIVE_SCENE+' — sprite coverage: '+cov.coverage_status+'. '+(cov.substitution_warning||'')+' '+(cov.note||'');
+    const nb=el('div','note');nb.appendChild(el('span',null,'This stage\'s sprite list may be incomplete. '));
+    nb.appendChild(el('span','tech',ACTIVE_SCENE+' — sprite coverage: '+cov.coverage_status+'. '+(cov.substitution_warning||'')+' '+(cov.note||'')));
     L.appendChild(nb);
-    if(Array.isArray(cov.roster)&&cov.roster.length){const rl=el('div','dim');rl.style.cssText='margin:2px 0 6px;font-size:11px;';rl.textContent='known for this scene: '+cov.roster.join(', ');L.appendChild(rl);}
+    if(Array.isArray(cov.roster)&&cov.roster.length){const rl=el('div','dim tech');rl.style.cssText='margin:2px 10px 6px;font-size:12px;';rl.textContent='known for this scene: '+cov.roster.join(', ');L.appendChild(rl);}
    }
   }
   // PROMPT-ID-0038 §10: scene-membership filter (from the corrected Bestiary). A scene-tagged usage (the
@@ -168,16 +178,15 @@ function renderList(){const L=$('#list');L.innerHTML='';renderScopeBar();
   // palette-author; RESEARCH reveals unresolved producers/controllers + every scene. Hazard/palette-pending
   // groups still appear in AUTHORING but DISABLED (SOURCE SUBSET PENDING) and can never author a mapping.
   const research=!!window._research;
-  const tb=el('div','groupbar');tb.appendChild(el('span','dim','View: '));
+  const tb=el('div','groupbar');
   const mkmode=(lbl,on,fn)=>{const b=el('button','mini'+(on?' on':''),lbl);b.onclick=fn;return b;};
-  tb.appendChild(mkmode('Authoring',!research,()=>{window._research=false;renderList();}));
-  tb.appendChild(mkmode('Research / Diagnostic',research,()=>{window._research=true;renderList();}));
-  if(research)tb.appendChild(el('span','dim',' — unresolved producers, controllers & all scenes shown'));
+  const m1=mkmode('This stage',!research,()=>{window._research=false;renderList();});m1.title='Sprites that appear in the selected stage (authoring view)';tb.appendChild(m1);
+  const m2=mkmode('All sprites',research,()=>{window._research=true;renderList();});m2.title='Every sprite, including unresolved producers and other stages (research view)';tb.appendChild(m2);
   L.appendChild(tb);
   // Legacy mapping banner (§40): preserve, don't delete, mappings whose key no longer matches any object.
   const liveKeys=new Set();O.usages.forEach(u=>{liveKeys.add(MK(u));if(u.child_id)liveKeys.add(u.child_id);if(u.object_id)liveKeys.add(u.object_id);});
   const legacy=Object.keys(POL.usage_palette_mappings||{}).filter(k=>!liveKeys.has(k));
-  if(legacy.length){const lb=el('div','warn');lb.style.cssText='border:1px solid #a86;background:#1c1710;color:#d9c9a0;padding:6px 8px;margin:4px 0;font-size:12px;border-radius:4px;';
+  if(legacy.length){const lb=el('div','warn tech');lb.style.cssText='border:1px solid #a86;background:#1c1710;color:#d9c9a0;padding:6px 8px;margin:4px 0;font-size:12px;border-radius:4px;';
    lb.innerHTML='<b>LEGACY / NEEDS REVIEW:</b> '+legacy.length+' saved mapping(s) reference a disproven/renamed object — preserved, NOT applied: <span class="mono">'+legacy.join(', ')+'</span>';L.appendChild(lb);}
   // PROMT-ID-0158: the ONE joined semantic model governs gameplay objects. `membership`/`field_phase1`
   // are KEPT on the usage for audit but are NOT_GAMEPLAY_APPEARANCE_AUTHORITY. Each usage carries its
@@ -203,37 +212,58 @@ function renderList(){const L=$('#list');L.innerHTML='';renderScopeBar();
   // group usages by object_id -> ONE palette-domain row (preview frames are representations, not consumers)
   const doms={};sceneUsages.forEach(u=>{(doms[u.object_id]=doms[u.object_id]||[]).push(u);});
   let lastGroup=null;
-  Object.entries(doms).forEach(([oid,reps])=>{const u0=reps[0];const ab=u0.appearance_authority;
+  // PROMT-ID-0312: related variants (e.g. the per-round castle Green Sword Knight objects) form ONE family
+  // row; the variant for the selected stage is shown, the others stay reachable through its variant selector.
+  const famName=reps=>{const a=reps[0].appearance_authority;return (a&&a.canonical_name)?a.canonical_name:reps[0].display_name.split(' (')[0];};
+  const fams=new Map();Object.entries(doms).forEach(([oid,reps])=>{const k=famName(reps);if(!fams.has(k))fams.set(k,[]);fams.get(k).push([oid,reps]);});
+  const FAMSEL=window._famSel||(window._famSel={});
+  [...fams.entries()].forEach(([fname,vars])=>{
+   const pick=vars.find(([o])=>U&&U.object_id===o)||vars.find(([o])=>FAMSEL[fname]===o)||vars.find(([,r])=>SR&&r[0].subround===SR)||vars[0];
+   const [oid,reps]=pick;const u0=reps[0];const ab=u0.appearance_authority;
    // PALTOOL-025: CANONICAL technical identity LEADS; the human alias is secondary (Tighe visual).
    const dname=(ab&&ab.canonical_name)?ab.canonical_name:u0.display_name.split(' (')[0];
    if(u0.group_label&&u0.group_label!==lastGroup){lastGroup=u0.group_label;L.appendChild(el('div','grouphdr',u0.group_label));}
    const disabled=u0.authorable===false;
-   const r=el('div','row'+(disabled?' disabled':''));
+   const r=el('div','row sprow'+(disabled?' disabled':''));
    if(!disabled){const ck=el('input');ck.type='checkbox';   // group checkbox: ONE representative per object
-    ck.checked=GROUP.has(u0.usage_id);
+    ck.checked=GROUP.has(u0.usage_id);ck.title='Tick to include in a shared palette';
     ck.onclick=e=>{e.stopPropagation();if(ck.checked)GROUP.add(u0.usage_id);else GROUP.delete(u0.usage_id);renderList();};
     r.appendChild(ck);}
-   r.appendChild(el('span',null,' '+dname+' '));
+   // PROMT-ID-0311: ROM-decoded thumbnail (same /api/render as the large preview) + readable family name;
+   // engineering badges live in a technical-details block.
+   r.appendChild(spriteThumb(reps.find(x=>x.frame_category==='fullbody')||u0,dname));
+   const nb=el('div','sname');{const nm=el('span','nm',dname);if(u0.subround){const st=el('span','dim',' · '+u0.subround);nm.appendChild(st);}nb.appendChild(nm);}
+   {const sub=[];const _al=(ab&&ab.human_alias&&ab.human_alias.alias)||u0.human_alias;if(_al)sub.push('“'+_al+'”');
+    const pcs=u0.player_counts;if(pcs)sub.push(pcs.fullbody+' poses');else if(reps.length>1)sub.push(reps.length+' frames');
+    if(u0.n_used)sub.push(u0.n_used+' colors');
+    const mm=(POL.usage_palette_mappings||{})[MK(u0)];
+    if(disabled)sub.push(u0.hazard_pending?'source pending':'palette pending');else sub.push(mm&&Object.keys(mm.index_map||{}).length?('Line '+mm.line):'not mapped');
+    if(vars.length>1)sub.push(vars.length+' variants');
+    nb.appendChild(el('span','sub',sub.join(' · ')));}
+   if(vars.length>1){const vs=el('select','varsel');vs.title='Other variants of this family';
+    vars.forEach(([o,r],i)=>{const op=el('option',null,(r[0].subround||r[0].scene_key||('variant '+(i+1)))+(SR&&r[0].subround===SR?' (this stage)':''));op.value=o;if(o===oid)op.selected=true;vs.appendChild(op);});
+    vs.onclick=e=>e.stopPropagation();vs.onchange=e=>{e.stopPropagation();FAMSEL[fname]=vs.value;const v=vars.find(([o])=>o===vs.value);if(v)selectUsage(v[1][0]);renderList();};nb.appendChild(vs);}
+   const bd=el('div','badges tech');nb.appendChild(bd);r.appendChild(nb);
    // PROMT-ID-0158 joined-model badges (joined-model-governed objects only).
    if(ab){
-    if(ab.arcade_identity&&ab.arcade_identity.base){const tb=el('span','badge SCOPE',ab.arcade_identity.base);tb.title='arcade technical identity (base)';r.appendChild(tb);}
-    if(ab.human_alias){const ht=el('span','badge OTHER','human: '+ab.human_alias.alias);ht.title='Human alias ('+ab.human_alias.provenance+') — NOT a technical identity';r.appendChild(ht);}
-    if(SR){const st=apStatus(u0);const sb=el('span','badge '+apBadge(st),apShort(st));sb.title='Joined-model subround appearance for '+SR;r.appendChild(sb);}
-    const eff=ab.test2_effective_line||{};const al=eff.line;const lb=el('span','badge SCOPE','auth L'+(al==null?'—':al)+(eff.source==='LIVE_PROFILE'?'':'*'));lb.title='Test 2.0 EFFECTIVE authored line ('+(eff.source||'UNMAPPED')+'); * = historical snapshot fallback';r.appendChild(lb);
-    const bc=(ab.build_consumption||{}).status;const okc=bc==='PROVEN_CURRENT_CONSUMER';const cb=el('span','badge '+(okc?'PROVEN':'OTHER'),okc?'0573 ✓':'0573 ?');cb.title='LIVE production consumption: '+bc;r.appendChild(cb);
-    if(al===2){const pb=el('span','badge OTHER','L2 LEGACY/POLICY');pb.title='Preserved legacy assignment on protected Line 2 (policy conflict); loads unchanged, relocatable';r.appendChild(pb);}
-    if(ab.quarantined_legacy_key){const qb=el('span','badge OTHER','QUARANTINED');qb.title='Legacy/migration key — loads but not an authorable actor (PALTOOL-003/004/005)';r.appendChild(qb);}
-    if(ab.hardware_domain&&ab.hardware_domain!=='PC090OJ'){const hb=el('span','badge OTHER',ab.hardware_domain);hb.title='hardware domain';r.appendChild(hb);}
+    if(ab.arcade_identity&&ab.arcade_identity.base){const tb=el('span','badge SCOPE',ab.arcade_identity.base);tb.title='arcade technical identity (base)';bd.appendChild(tb);}
+    if(ab.human_alias||u0.human_alias){const ht=el('span','badge OTHER','human: '+((ab.human_alias&&ab.human_alias.alias)||u0.human_alias));ht.title='Human alias ('+((ab.human_alias&&ab.human_alias.provenance)||'TIGHE_VISUAL_IDENTIFICATION')+') — NOT a technical identity';bd.appendChild(ht);}
+    if(SR){const st=apStatus(u0);const sb=el('span','badge '+apBadge(st),apShort(st));sb.title='Joined-model subround appearance for '+SR;bd.appendChild(sb);}
+    const eff=ab.test2_effective_line||{};const al=eff.line;const lb=el('span','badge SCOPE','auth L'+(al==null?'—':al)+(eff.source==='LIVE_PROFILE'?'':'*'));lb.title='Test 2.0 EFFECTIVE authored line ('+(eff.source||'UNMAPPED')+'); * = historical snapshot fallback';bd.appendChild(lb);
+    const bc=(ab.build_consumption||{}).status;const okc=bc==='PROVEN_CURRENT_CONSUMER';const cb=el('span','badge '+(okc?'PROVEN':'OTHER'),okc?'0573 ✓':'0573 ?');cb.title='LIVE production consumption: '+bc;bd.appendChild(cb);
+    if(al===2){const pb=el('span','badge OTHER','L2 LEGACY/POLICY');pb.title='Preserved legacy assignment on protected Line 2 (policy conflict); loads unchanged, relocatable';bd.appendChild(pb);}
+    if(ab.quarantined_legacy_key){const qb=el('span','badge OTHER','QUARANTINED');qb.title='Legacy/migration key — loads but not an authorable actor (PALTOOL-003/004/005)';bd.appendChild(qb);}
+    if(ab.hardware_domain&&ab.hardware_domain!=='PC090OJ'){const hb=el('span','badge OTHER',ab.hardware_domain);hb.title='hardware domain';bd.appendChild(hb);}
    }
-   if(u0.n_used)r.appendChild(el('span','badge PROVEN',u0.n_used+'c'));
+   if(u0.n_used)bd.appendChild(el('span','badge PROVEN',u0.n_used+'c'));
    const hi=u0.human_identity_status;
-   if(hi)r.appendChild(el('span','badge '+(hi==='proven'?'PROVEN':hi==='partial'?'PARTIAL':'OTHER'),'id:'+hi));
-   if(u0.hazard_pending)r.appendChild(el('span','badge OTHER','SOURCE SUBSET PENDING'));
-   else if(disabled)r.appendChild(el('span','badge OTHER','PALETTE PENDING'));
-   if(u0.mapping_scope)r.appendChild(el('span','badge SCOPE',u0.mapping_scope));
+   if(hi)bd.appendChild(el('span','badge '+(hi==='proven'?'PROVEN':hi==='partial'?'PARTIAL':'OTHER'),'id:'+hi));
+   if(u0.hazard_pending)bd.appendChild(el('span','badge OTHER','SOURCE SUBSET PENDING'));
+   else if(disabled)bd.appendChild(el('span','badge OTHER','PALETTE PENDING'));
+   if(u0.mapping_scope)bd.appendChild(el('span','badge SCOPE',u0.mapping_scope));
    const pc=u0.player_counts;
-   if(pc)r.appendChild(el('span','badge OTHER',pc.fullbody+' pairs · '+pc.torso+' torso · '+pc.legs+' legs'));
-   else if(reps.length>1)r.appendChild(el('span','badge OTHER',reps.length+' frames'));
+   if(pc)bd.appendChild(el('span','badge OTHER',pc.fullbody+' pairs · '+pc.torso+' torso · '+pc.legs+' legs'));
+   else if(reps.length>1)bd.appendChild(el('span','badge OTHER',reps.length+' frames'));
    r.onclick=()=>{document.querySelectorAll('#list .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');if(!(U&&U.object_id===oid))selectUsage(reps[0]);renderList();};
    if(U&&U.object_id===oid)r.classList.add('sel');L.appendChild(r);
    // FRAME BROWSER for the selected multi-frame object (shared palette mapping; preview follows frame)
@@ -246,18 +276,20 @@ function renderList(){const L=$('#list');L.innerHTML='';renderScopeBar();
    const liveStable=new Set();sceneUsages.forEach(u=>{if(u.appearance_authority)liveStable.add(u.appearance_authority.stable_id);});
    const roster=((O.appearance_authority||{}).rosters||{})[SR]||[];
    const metaOnly=roster.filter(e=>!liveStable.has(e.stable_id)&&(e.authoring||{}).availability!=='LIVE_EDITABLE');
-   if(metaOnly.length){L.appendChild(el('div','grouphdr','Appearance present — not live-editable here (graphics-resource check)'));
+   if(metaOnly.length){L.appendChild(el('div','grouphdr','In this stage — not editable here yet'));
     metaOnly.forEach(e=>{const r=el('div','row disabled');
-     r.appendChild(el('span',null,' '+(e.canonical_name||e.stable_id)+' '));
-     if(e.arcade_identity&&e.arcade_identity.base)r.appendChild(el('span','badge SCOPE',e.arcade_identity.base));
-     r.appendChild(el('span','badge '+apBadge(e.appearance_status),apShort(e.appearance_status)));
-     const av=(e.authoring||{}).availability;r.appendChild(el('span','badge OTHER',av==='AUTHORING_UNAVAILABLE'?'AUTHORING UNAVAILABLE':'GRAPHICS NOT LIVE-EDITABLE'));
-     if(e.census_class)r.appendChild(el('span','badge SCOPE',e.census_class));
-     L.appendChild(r);});}
-   L.appendChild(renderOccupancyPanel(SR));
+     r.appendChild(el('span',null,(e.canonical_name||e.stable_id)));
+     const bd=el('span','tech');
+     if(e.arcade_identity&&e.arcade_identity.base)bd.appendChild(el('span','badge SCOPE',e.arcade_identity.base));
+     bd.appendChild(el('span','badge '+apBadge(e.appearance_status),apShort(e.appearance_status)));
+     const av=(e.authoring||{}).availability;bd.appendChild(el('span','badge OTHER',av==='AUTHORING_UNAVAILABLE'?'AUTHORING UNAVAILABLE':'GRAPHICS NOT LIVE-EDITABLE'));
+     if(e.census_class)bd.appendChild(el('span','badge SCOPE',e.census_class));
+     r.appendChild(bd);L.appendChild(r);});}
+   const occ=renderOccupancyPanel(SR);occ.classList.add('tech');L.appendChild(occ);
   }
-  O.objects.filter(o=>statusOf(o)!=='PROVEN').forEach(o=>{const r=el('div','row');r.appendChild(el('span',null,(o.display_name||o.id)+' '));r.appendChild(el('span','badge '+statusOf(o),statusOf(o)));r.onclick=()=>{document.querySelectorAll('#list .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');U=null;$('#srccolors').innerHTML='';$('#maptable').innerHTML='';$('#previews').innerHTML='<div class="dim">NO PROVEN GRAPHICS PREVIEW AVAILABLE for '+(o.display_name||o.id)+'</div>';};L.appendChild(r);});}
- if(TAB==='contexts'){L.appendChild(el('div','dim','Click a context = set the active EDITING SCOPE. Children inherit unless overridden.'));
+  const unproven=O.objects.filter(o=>statusOf(o)!=='PROVEN');if(unproven.length)L.appendChild(el('div','grouphdr','Not yet identified'));
+  unproven.forEach(o=>{const r=el('div','row');r.appendChild(el('span',null,(o.display_name||o.id)+' '));r.appendChild(el('span','badge tech '+statusOf(o),statusOf(o)));r.onclick=()=>{document.querySelectorAll('#list .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');U=null;$('#srccolors').innerHTML='';$('#maptable').innerHTML='';$('#previews').innerHTML='<div class="dim">NO PROVEN GRAPHICS PREVIEW AVAILABLE for '+(o.display_name||o.id)+'</div>';};L.appendChild(r);});}
+ if(TAB==='contexts'){L.appendChild(el('div','hint','Click a context to edit at that level. Lower levels inherit its colors unless they override them.')).style.margin='8px 10px';
   const depth=id=>ctxChain(id).length-1;
   O.contexts.forEach(c=>{const r=el('div','row'+(c.id===SCOPE?' sel':''));r.style.paddingLeft=(6+depth(c.id)*12)+'px';
    r.appendChild(el('span',null,(c.display||c.id)));const cov=ctxCoverage(c);r.appendChild(el('span','badge '+(cov==='COMPLETE'?'PROVEN':cov==='PARTIAL'?'PARTIAL':'UNKNOWN'),cov));
@@ -290,11 +322,19 @@ function renderFrameBrowser(reps){
  nav.appendChild(sel);wrap.appendChild(nav);
  return wrap;
 }
+// Sprite-list thumbnail: actual ROM-decoded art at the largest integer scale that fits 62px.
+function spriteThumb(u,name){const th=el('div','thumb');
+ const art=u&&((u.pieces&&u.pieces.length)||(u.plane_tiles&&u.plane_tiles.length))&&!u.hazard_pending;
+ if(!art){th.classList.add('empty');th.textContent='no preview';return th;}
+ const im=new Image();im.loading='lazy';im.alt=name;im.draggable=false;
+ im.onload=()=>{const z=Math.min(62/im.naturalWidth,62/im.naturalHeight);const s=z>=1?Math.floor(z):z;im.style.width=(im.naturalWidth*s)+'px';im.style.height=(im.naturalHeight*s)+'px';};
+ im.onerror=()=>{th.classList.add('empty');th.textContent='no preview';};
+ im.src='/api/render?usage='+encodeURIComponent(u.usage_id);th.appendChild(im);return th;}
 function selectUsage(u){U=u;SRC=null;CMP=null;const m=POL.usage_palette_mappings[MK(u)];if(m&&m.line!=null)ACTIVE=m.line;renderTarget();renderSource();renderPreviews();}
 function swBox(rgb,cls){const s=el('div','sw'+(cls?' '+cls:''));s.style.background=rgb?`rgb(${rgb.join(',')})`:'#20202a';return s;}
 
 function renderSource(){const S=$('#srccolors');S.innerHTML='';if(!U){S.innerHTML='<div class="dim">Select an object (left) to see the colors it actually uses.</div>';return;}
- $('#srchdr').textContent='ARCADE SOURCE — '+U.display_name+' (bank '+U.sprite_bank+', '+U.n_used+' used colors)';
+ $('#srchdr').innerHTML=escH(U.display_name)+(U.human_alias?' <span class="dim">“'+escH(U.human_alias)+'”</span>':'')+' <span class="dim">'+U.n_used+' colors</span><span class="dim tech"> · bank '+escH(U.sprite_bank)+' · '+escH(U.usage_id)+'</span>';
  // primary actions bar
  const bar=el('div','actbar');
  mkbtn(bar,'Auto-fill Object',()=>autoFill());mkbtn(bar,'Recommend Line',()=>recommendLine());
@@ -306,7 +346,7 @@ function renderSource(){const S=$('#srccolors');S.innerHTML='';if(!U){S.innerHTM
  db.disabled=!edl;
  db.title=edl?('Fill Genesis Line '+ACTIVE+' with '+U.used_colors.length+' proven arcade colors from '+U.display_name+' and map every source index — one Undo. Replaces any existing colors on Line '+ACTIVE+'.'):'Select an editable Genesis line (click LINE 0/1/3 at right); Line 2 is arcade-protected.';
  mkbtn(bar,'Reset Mapping',()=>{pushUndo();delete POL.usage_palette_mappings[MK(U)];afterChange();});
- S.appendChild(bar);S.appendChild(el('div','dim','Drag a color onto a Genesis entry (right) — or click a color, then a target entry. Click two colors to Compare.'));
+ S.appendChild(bar);S.appendChild(el('div','hint','Click a color, then a Genesis palette entry at right to map it — or drag the color onto the entry.'));
  const grid=el('div','apal');
  U.used_colors.forEach(c=>{const cell=el('div','ccell');const sw=swBox(c.arcade_rgb8);sw.draggable=true;if(SRC&&SRC.src_index===c.src_index)sw.classList.add('picked');sw.title=`src idx ${c.src_index} ${c.hex} · ${c.pixel_count}px · Genesis ${c.genesis_cram}`;
   sw.ondragstart=e=>{SRC=c;e.dataTransfer.setData('text/plain','src');};
@@ -378,7 +418,8 @@ function findSimilar(c){const P=$('#props');P.innerHTML='';P.appendChild(txt('SI
   row.appendChild(el('span',null,'ΔE '+r.de.toFixed(2)+(r.exact?' EXACT':r.sameNat?' =nat':'')));row.appendChild(el('span',r.diffObj?'':'dim',r.diffObj?'cross-obj':'same'));T.appendChild(row);});
  P.appendChild(T);}
 function showColorProps(c){const P=$('#props');const lab=rgb2lab(c.arcade_rgb8),ok=oklab(c.arcade_rgb8);
- P.innerHTML='';P.appendChild(txt(`SOURCE COLOR (src idx ${c.src_index})\narcade RGB: ${c.arcade_rgb8.join(', ')}\nhex: ${c.hex}\npixels used: ${c.pixel_count}\nnatural Genesis: ${c.genesis_cram} rgb(${c.genesis_rgb8.join(',')})\nLab: ${lab.map(x=>x.toFixed(1)).join(', ')}\nOKLab: ${ok.slice(0,3).map(x=>x.toFixed(3)).join(', ')}\nOKLCH: L${ok[0].toFixed(3)} C${ok[3].toFixed(3)} H${ok[4].toFixed(0)}`));
+ P.innerHTML='';{const h=el('div','fline');const s=swBox(c.arcade_rgb8);h.appendChild(s);h.appendChild(el('span',null,'Source color i'+c.src_index+' · '+c.hex+' · '+c.pixel_count+' pixels'));P.appendChild(h);}
+ P.appendChild(txt(`SOURCE COLOR (src idx ${c.src_index})\narcade RGB: ${c.arcade_rgb8.join(', ')}\nhex: ${c.hex}\npixels used: ${c.pixel_count}\nnatural Genesis: ${c.genesis_cram} rgb(${c.genesis_rgb8.join(',')})\nLab: ${lab.map(x=>x.toFixed(1)).join(', ')}\nOKLab: ${ok.slice(0,3).map(x=>x.toFixed(3)).join(', ')}\nOKLCH: L${ok[0].toFixed(3)} C${ok[3].toFixed(3)} H${ok[4].toFixed(0)}`)).classList.add('tech');
  // AUTO closest-ΔE in ACTIVE line (Part 4)
  const cl=closestInLine(c,ACTIVE);
  if(cl.absolute){const legalSame=cl.legal&&cl.legal.index===cl.absolute.index;
@@ -390,10 +431,10 @@ function showColorProps(c){const P=$('#props');const lab=rgb2lab(c.arcade_rgb8),
   if(!legalSame&&cl.legal){P.appendChild(el('div','vitem PASS',`CLOSEST LEGAL: L${ACTIVE}:${cl.legal.index} ΔE00 ${cl.legal.de.toFixed(2)}`));}
   const tgtEntry=cl.legal||cl.absolute;mkbtn(P,'Map to Closest Legal (L'+ACTIVE+':'+tgtEntry.index+')',()=>{SRC=c;TGT={line:ACTIVE,index:tgtEntry.index};renderTarget();mapWithAuto(ACTIVE,tgtEntry.index);});
  } else {P.appendChild(el('div','vitem WARN','No existing target colors in LINE '+ACTIVE+'.'));mkbtn(P,'Add Natural Genesis Color (free entry)',()=>{const fi=POL.target_palette_lines[ACTIVE].findIndex((x,k)=>x==null&&k!==0);if(fi<0)return alert('line full');SRC=c;TGT={line:ACTIVE,index:fi};mapWithAuto(ACTIVE,fi);});}
- const info=el('div','vitem WARN','Drag this color to a Genesis entry, or click a target entry to map. Find Matches = global corpus search.');P.appendChild(info);
+ P.appendChild(el('div','hint','Click a Genesis palette entry to map this color, or drag it there. Find Matches searches every sprite for similar colors.'));
  mkbtn(P,'Find Matches (global corpus)',()=>findSimilar(c));
  mkbtn(P,'Compare (pick another color next)',()=>{window._cmpMode=true;$('#status').textContent='compare mode: click another source color';});}
-function mapWithAuto(line,index){if(v2AutoBlocked())return;/* map SRC to target line/index; auto best legal color if empty; MRD-checked */
+function mapWithAuto(line,index){if(progStageBlocked())return;if(v2AutoBlocked())return;/* map SRC to target line/index; auto best legal color if empty; MRD-checked */
  if(!U||!SRC)return;if(POL.immutable)return alert('Create an editable profile first.');
  // Line 2 (protected): colors are arcade-controlled and NOT editable, but an EXISTING Line-2 color
  // may be REUSED. Allow mapping onto an occupied index; refuse creating a new color here.
@@ -427,16 +468,16 @@ function renderMapTable(){const T=$('#maptable');T.innerHTML='';if(!U)return;con
 
 function renderTarget(){const G=$('#genlines');G.innerHTML='';if(!POL)return;
  // capacity banner: only editable lines count
- const ed=editableLines();const bn=el('div','vitem WARN');bn.innerHTML='AVAILABLE FOR LAYER A + SPRITES: Lines '+ed.join(', ')+' · <b>Line 2 = LAYER B (arcade controlled) PROTECTED</b> · capacity '+(ed.length*15)+' entries ('+ed.length+'×15)';G.appendChild(bn);
+ const ed=editableLines();const bn=el('div','vitem WARN tech');bn.innerHTML='AVAILABLE FOR LAYER A + SPRITES: Lines '+ed.join(', ')+' · <b>Line 2 = LAYER B (arcade controlled) PROTECTED</b> · capacity '+(ed.length*15)+' entries ('+ed.length+'×15)';G.appendChild(bn);
  // PROMPT-ID-0091 §29: backdrop BLACK invariant (project-level production invariant, not a Tighe color).
- const bi=(O&&O.backdrop_invariant)||{};const bd=el('div','vitem PASS');
+ const bi=(O&&O.backdrop_invariant)||{};const bd=el('div','vitem PASS tech');
  bd.innerHTML='<b>'+(bi.label||'Backdrop: Line 0 / Index 0 — BLACK invariant')+'</b> ('+(bi.required_cram||'0x0000')+') · '+(bi.note||'project-level production invariant; Cody owns the scene-package fix');G.appendChild(bd);
  // §30: R1-S3 Line 2 is CONDITIONAL (Plane B active; occlusion not proven) and stays locked — never freed here.
- if(ACTIVE_SCENE==='PAL-R1-S3-PLANEA-BOSS'){const c2=el('div','vitem WARN');
+ if(ACTIVE_SCENE==='PAL-R1-S3-PLANEA-BOSS'){const c2=el('div','vitem WARN tech');
   c2.innerHTML='<b>R1-S3 LINE 2 — CONDITIONAL:</b> Plane B still has nonblank data + active publication; visual occlusion NOT proven, so Line 2 stays locked/protected. Only Cody evidence of a safe interval would show "FREE IN THIS SCENE ONLY". Global Line-2 protection is unchanged.';G.appendChild(c2);}
  for(let line=0;line<4;line++){const prot=isProtected(line);const row=el('div','line'+(line===ACTIVE&&!prot?' activeline':'')+(prot?' protline':''));
-  const lb=el('span','lbl'+(line===ACTIVE&&!prot?' on':''),prot?('L'+line+' 🔒'):('LINE '+line+(line===ACTIVE?' ▸':'')));lb.style.cursor='pointer';
-  lb.title=prot?'LINE '+line+' — LAYER B — ARCADE CONTROLLED — PROTECTED':'';
+  const lb=el('span','lbl'+(line===ACTIVE&&!prot?' on':''),prot?('Line '+line+' 🔒'):('Line '+line+(line===ACTIVE?' ▸':'')));lb.style.cursor='pointer';
+  lb.title=prot?'Line '+line+' — Layer B background, arcade controlled: colors can be reused, not edited':('Make Line '+line+' the active line');
   lb.onclick=()=>{ACTIVE=line;renderTarget();if(TAB==='layera')renderLayerA($('#list'));else if(TAB==='objects'&&U)renderSource();if(prot)showProtected(line);else if(SRC)showColorProps(SRC);};row.appendChild(lb);
   const clc=(SRC&&!prot)?closestInLine(SRC,line):null;
   // current object's existing target assignments on this line (for the "assigned to index" tags)
@@ -493,7 +534,7 @@ function showTarget(){const P=$('#props');P.innerHTML='';if(!TGT)return;if(isPro
  const cl=el('button','mini','clear entry (base)');cl.onclick=()=>{pushUndo();POL.target_palette_lines[TGT.line][TGT.index]=null;Object.values(POL.usage_palette_mappings).forEach(m=>{if(m.line===TGT.line)for(const k in m.index_map)if(m.index_map[k]===TGT.index)delete m.index_map[k];});afterChange();};P.appendChild(cl);}
 function sourcesAt(line,index){const out=[];for(const[uid,m]of Object.entries(POL.usage_palette_mappings)){if(m.line!==line)continue;for(const[si,ti]of Object.entries(m.index_map||{}))if(+ti===index){const u=usageByMapKey(uid)||O.usages.find(x=>x.usage_id===uid);out.push({name:u?u.display_name:uid,si});}}return out;}
 
-function mapSrcToTarget(){if(POL.immutable)return alert('Create an editable profile first.');if(guardProtected(TGT.line))return;const uid=MK(U);const m=POL.usage_palette_mappings[uid]||(POL.usage_palette_mappings[uid]={line:TGT.line,index_map:{}});
+function mapSrcToTarget(){if(progStageBlocked())return;if(POL.immutable)return alert('Create an editable profile first.');if(guardProtected(TGT.line))return;const uid=MK(U);const m=POL.usage_palette_mappings[uid]||(POL.usage_palette_mappings[uid]={line:TGT.line,index_map:{}});
  if(m.line!==TGT.line){if(Object.keys(m.index_map).length&&!confirm('This usage was mapped to line '+m.line+'. Move all its mappings to line '+TGT.line+'?'))return;m.line=TGT.line;}
  // MRD check: does any already-mapped src of THIS usage that must stay distinct from SRC share this target index?
  for(const[si,ti]of Object.entries(m.index_map)){if(+ti===TGT.index&&+si!==SRC.src_index){const pair=U.mrd_pairs.some(([a,b])=>(a===+si&&b===SRC.src_index)||(b===+si&&a===SRC.src_index));if(pair){$('#status').textContent='';return alert('MERGE FORBIDDEN — internal detail would be lost: src i'+SRC.src_index+' and src i'+si+' both appear in '+U.display_name+' and must stay distinct.');}}}
@@ -512,7 +553,7 @@ function compareTool(a,b){if(!a){$('#status').textContent='pick a first source c
  P.appendChild(txt(`compromise ΔE00(A)=${comp.dA.toFixed(2)} ΔE00(B)=${comp.dB.toFixed(2)} worst=${comp.worst.toFixed(2)} (minimizes worst-case)`));}
 function bestCompromise(a,b){let best=null;for(let R=0;R<8;R++)for(let G=0;G<8;G++)for(let B=0;B<8;B++){const rgb=[LV[R],LV[G],LV[B]];const dA=deltaE00(a,rgb),dB=deltaE00(b,rgb),worst=Math.max(dA,dB);if(!best||worst<best.worst)best={cram:'0x'+(((B<<9)|(G<<5)|(R<<1))>>>0).toString(16).padStart(4,'0').toUpperCase(),dA,dB,worst};}return best;}
 
-let ZOOM=(function(){try{return +localStorage.getItem('rz_zoom')||4;}catch(e){return 4;}})();
+let ZOOM=(function(){try{const v=localStorage.getItem('rz_zoom');return (!v||v==='fit')?'fit':(+v||'fit');}catch(e){return 'fit';}})();
 let SHOWB=false;
 function setZoom(z){ZOOM=z;try{localStorage.setItem('rz_zoom',z);}catch(e){}renderPreviews();}
 async function renderPreviews(){const P=$('#previews');P.innerHTML='';if(!U)return;
@@ -529,29 +570,30 @@ async function renderPreviews(){const P=$('#previews');P.innerHTML='';if(!U)retu
     +(U.authorable===false?'<br><i>Not authorable until the exact source is proven — no fabricated mapping is created against pending codes.</i>':'');
   P.appendChild(b);return;}
  // Boss (and other) groups whose source line is proven but exact RGB is pending: show the status banner.
- if(U.palette_status){const ps=U.palette_status;const pb=el('div','warn');pb.style.cssText='border:1px solid #88a;background:#10131c;color:#a0b0d9;padding:6px 8px;margin:0 0 6px;font-size:12px;border-radius:4px;';
+ if(U.palette_status){const ps=U.palette_status;const pb=el('div','warn tech');pb.style.cssText='border:1px solid #88a;background:#10131c;color:#a0b0d9;padding:6px 8px;margin:0 0 6px;font-size:12px;border-radius:4px;';
   pb.innerHTML='<b>Source line '+ps.source_line+' — '+(ps.source_line_proven?'PROVEN':'?')+'</b> · RGB '+ps.rgb_status+'. '+(ps.note||'');P.appendChild(pb);}
  const uid=encodeURIComponent(U.usage_id),bw=U.bounds[0];
  // zoom bar
- const zb=el('div','zoombar');zb.appendChild(el('span','dim','zoom: '));
+ const zb=el('div','zoombar');zb.appendChild(el('span','dim','Zoom'));
  [['Fit','fit'],['1×',1],['2×',2],['4×',4],['8×',8]].forEach(([lbl,z])=>{const b=el('button','mini'+(z===ZOOM?' on':''),lbl);b.onclick=()=>setZoom(z==='fit'?'fit':z);zb.appendChild(b);});
  const bm=el('button','mini','−');bm.onclick=()=>setZoom(Math.max(1,(ZOOM==='fit'?4:ZOOM)-1));zb.appendChild(bm);
  const bp=el('button','mini','+');bp.onclick=()=>setZoom((ZOOM==='fit'?4:ZOOM)+1);zb.appendChild(bp);
  const cb=el('label','dim');const ck=el('input');ck.type='checkbox';ck.checked=SHOWB;ck.onchange=()=>{SHOWB=ck.checked;renderPreviews();};cb.appendChild(ck);cb.appendChild(el('span',null,' piece boundaries'));zb.appendChild(cb);
  const UNIT=U.layera_tiles?'tiles':'pieces';
- const zlab=el('span','dim','  '+U.preview_type+' · '+U.n_pieces+' '+UNIT+' · bank '+U.sprite_bank);zb.appendChild(zlab);
+ const zlab=el('span','dim tech','  '+U.preview_type+' · '+U.n_pieces+' '+UNIT+' · bank '+U.sprite_bank);zb.appendChild(zlab);
  P.appendChild(zb);
- const b=SHOWB?'&boundaries=1':'';const AVAIL=300;
+ const b=SHOWB?'&boundaries=1':'';
+ const AVW=Math.max(120,Math.floor(((P.clientWidth||$('#center').clientWidth||600)-40)/2)),AVH=Math.max(160,Math.floor(window.innerHeight*0.5));
  // uniform integer scale from the ACTUAL native PNG dims (source & target are identical geometry)
  function sizeImg(img){const nW=img.naturalWidth,nH=img.naturalHeight;let Z=ZOOM;
-   if(Z==='fit'){Z=Math.max(1,Math.floor(Math.min(AVAIL/nW,AVAIL/nH)));}
+   if(Z==='fit'){Z=Math.max(1,Math.floor(Math.min(AVW/nW,AVH/nH)));}
    img.style.width=(nW*Z)+'px';img.style.height=(nH*Z)+'px';  // BOTH dims, same scalar
    zlab.textContent=`  zoom: ${ZOOM==='fit'?'Fit('+Z+'×)':Z+'×'} · display ${nW*Z}×${nH*Z}px · source ${nW}×${nH}px · ${U.preview_type} · ${U.n_pieces} ${UNIT}`;}
- const s=el('div','pv');s.appendChild(el('div','pvh',(U.composite_proven?'TRUE ARCADE COMPOSITE':'PROVEN CELL SHEET — NOT COMPOSITE')));
+ const s=el('div','pv');{const h=el('div','pvh','Arcade ');h.appendChild(el('span','dim tech',(U.composite_proven?'true arcade composite':'proven cell sheet — not composite')));s.appendChild(h);}
  const i1=new Image();i1.className='pimg';i1.onload=()=>sizeImg(i1);i1.src=`/api/render?usage=${uid}${b}`;s.appendChild(i1);P.appendChild(s);
  const map=POL.usage_palette_mappings[MK(U)];const pal=[[0,0,0]];for(let i=1;i<16;i++)pal[i]=[60,60,72];
  U.used_colors.forEach(c=>{let rgb=c.genesis_rgb8;if(map&&map.index_map[c.src_index]!=null){const cr=effCramAt(map.line,map.index_map[c.src_index]);const g=cramToRGB(cr);if(g)rgb=g;}pal[c.src_index]=rgb;});
- const t=el('div','pv');t.appendChild(el('div','pvh','GENESIS TARGET (same geometry, mapped colors) — click a pixel to pick its CRAM entry'));
+ const t=el('div','pv');{const h=el('div','pvh','Genesis ');h.appendChild(el('span','dim','— click a pixel to select its color'));t.appendChild(h);}
  const i2=new Image();i2.className='pimg pickable';i2.onload=()=>sizeImg(i2);i2.src=`/api/render?usage=${uid}&target=${encodeURIComponent(JSON.stringify(pal))}${b}`;
  i2.onclick=e=>spritePixelPick(e,i2);t.appendChild(i2);P.appendChild(t);}
 let _HIT={};
@@ -572,7 +614,7 @@ function renderContextInfo(id){const c=ctxById(id);if(!c)return;const P=$('#prop
  const cov=ctxCoverage(c);const seg=scopeSegment();
  P.appendChild(txt(`CONTEXT\nName: ${c.display||c.id}\nStable ID: ${c.id}\nParent: ${c.parent||'—'}\nEditing scope: ACTIVE\nSource coverage: ${cov}\nPalette evidence: ${cov}\nEditable policy: YES\nInherits from: ${ctxChain(id).slice(0,-1).map(x=>x.display).join(' → ')||'(root)'}\nLocal overrides: ${nlocal}`));
  if(cov==='UNKNOWN')P.appendChild(el('div','vitem WARN','CORPUS INCOMPLETE / NOT YET PROVEN FOR THIS CONTEXT — R1/P1 evidence is not authoritative here.'));
- if(seg!=null)mkbtn(P,'Open Segment '+seg+' map (Layer A)',()=>{TAB='layera';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='layera'));LAVIEW='map';LAMAPSEG=seg;renderList();});
+ if(seg!=null)mkbtn(P,'Open Segment '+seg+' map (Layer A)',()=>{TAB='layera';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='layera'));LAVIEW='map';if(ACTIVE_SCENE&&window.WS&&SCENE_RECORDS&&seg>=SCENE_RECORDS[0]&&seg<=SCENE_RECORDS[1]){window.WS.setRecord(seg);}else LAMAPSEG=seg;renderList();});
  if(nlocal)mkbtn(P,'Reset local overrides ('+nlocal+')',()=>{pushUndo();delete POL.context_policies[id];afterChange();renderContextInfo(id);});
  mkbtn(P,'Create full local copy (Lines 0/1/3)',()=>{pushUndo();const cp=ctxPolicies();cp[id]=cp[id]||{tpl:{}};editableLines().forEach(l=>{cp[id].tpl[l]=cp[id].tpl[l]||{};for(let i=1;i<16;i++){const v=effEntry(l,i).cram;if(v!=null)cp[id].tpl[l][i]=v;}});afterChange();renderContextInfo(id);});}
 function ctxFit(c){const seg=O.coexistence.layer_a_active_banks_per_segment||{};let maxA=0;Object.values(seg).forEach(a=>maxA=Math.max(maxA,a.length));
@@ -638,11 +680,12 @@ function txt(s){return el('div','mono',s);}
 function validate(){const V=$('#valid');V.innerHTML='';let err=0;
  // MRD violations across all usages
  let mrdV=0;for(const[uid,m]of Object.entries(POL.usage_palette_mappings)){const u=usageByMapKey(uid)||O.usages.find(x=>x.usage_id===uid);if(!u)continue;for(const[a,b]of u.mrd_pairs){if(m.index_map[a]!=null&&m.index_map[a]===m.index_map[b])mrdV++;}}
- if(mrdV){V.appendChild(el('div','vitem ERROR',`MRD violations (internal detail merged): ${mrdV}`));err++;}else V.appendChild(el('div','vitem PASS','MRD: 0 internal-detail merges'));
+ if(mrdV){V.appendChild(el('div','vitem ERROR',`${mrdV} sprite color pair${mrdV===1?'':'s'} that must stay distinct now share one entry`));err++;}else V.appendChild(el('div','vitem PASS tech','MRD: 0 internal-detail merges'));
  const linesUsed=POL.target_palette_lines.filter(l=>l.some(x=>x!=null)).length;
- V.appendChild(el('div','vitem '+(linesUsed<=4?'PASS':'ERROR'),`target lines used: ${linesUsed}/4`));
- POL.target_palette_lines.forEach((l,i)=>{const n=l.filter((x,k)=>x!=null&&k!==0).length;if(n>15){V.appendChild(el('div','vitem ERROR',`Line ${i}: ${n}/15 nontransparent (overflow)`));err++;}});
- const maps=Object.keys(POL.usage_palette_mappings).length;V.appendChild(el('div','vitem '+(err?'ERROR':'PASS'),`usages mapped: ${maps} · errors: ${err}`));}
+ V.appendChild(el('div','vitem '+(linesUsed<=4?'PASS tech':'ERROR'),`target lines used: ${linesUsed}/4`));
+ POL.target_palette_lines.forEach((l,i)=>{const n=l.filter((x,k)=>x!=null&&k!==0).length;if(n>15){V.appendChild(el('div','vitem ERROR',`Line ${i} has ${n} colors — only 15 fit`));err++;}});
+ const maps=Object.keys(POL.usage_palette_mappings).length;V.appendChild(el('div','vitem tech '+(err?'ERROR':'PASS'),`usages mapped: ${maps} · errors: ${err}`));
+ if(!err)V.appendChild(el('div','vitem PASS','No conflicts in the legacy palette mappings'+(ACTIVE_SCENE?' ('+ctxName(SCOPE)+')':'')));}
 // ================= PROMT-ID-0156 appearance-authority helpers =================
 // Derive the active subround (R#-S#) from the active PLANEA scene key, or null when none is selected.
 function apActiveSubround(){if(!ACTIVE_SCENE)return null;const m=/^PAL-(R\d+-S\d+)-/.exec(ACTIVE_SCENE);return m?m[1]:null;}
@@ -676,10 +719,10 @@ function renderOccupancyPanel(sr){const AP=O.appearance_authority||{};const occ=
  return box;}
 
 // ================= LAYER A workspace =================
-let LA=null,LAP=new Set(),LADET=null,LAUSAGE=null,LAZOOM=4,LAPAGE=0,LASRC=null;
+let LA=null,LAP=new Set(),LADET=null,LAUSAGE=null,LAZOOM=6,LAPAGE=0,LASRC=null;
 let ACTIVE_SCENE=null,LA_SCENE=undefined,SCENE_RECORDS=null,PR_EV=undefined,SPR_COV={};
 function sceneQS(pfx){return ACTIVE_SCENE?(pfx+'scene='+encodeURIComponent(ACTIVE_SCENE)):'';}
-let LAVIEW='library',LAMAPSEG=null,LAMAP=null,LAMAPZOOM=1,LAMAPMODE='arcade',LAMAPGRID=false,LAMAPSEL=null;
+let LAVIEW='library',LAMAPSEG=null,LAMAP=null,LAMAPZOOM=null,LAMAPMODE='arcade',LAMAPGRID=false,LAMAPSEL=null;
 const LAFILT={q:'',seg:'',bank:'',pal:'',map:'',anim:''};
 const LAPP=200;
 window.loadSubroundScene=function(sceneKey,records){ACTIVE_SCENE=sceneKey||null;SCENE_RECORDS=(records&&records.length===2)?records:null;
@@ -689,14 +732,21 @@ window.loadSubroundScene=function(sceneKey,records){ACTIVE_SCENE=sceneKey||null;
  // authors on its OWN scene-key context (isolated), and deselecting returns to r01.p01.
  if(sceneKey){SCOPE=(sceneKey==='PAL-R1-S1-PLANEA-OUTDOOR')?'context:gameplay.r01.p01':sceneKey;}
  else{SCOPE='context:gameplay.r01.p01';}
- LA=null;LAMAP=null;LADET=null;LAUSAGE=null;LAP.clear();LAMAPSEG=SCENE_RECORDS?SCENE_RECORDS[0]:0;LAVIEW='map';TAB='layera';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='layera'));renderScopeBar();renderTarget();renderList();};
+ LA=null;LAMAP=null;LADET=null;LAUSAGE=null;LASRC=null;LAP.clear();LAMAPSEG=SCENE_RECORDS?SCENE_RECORDS[0]:0;LAVIEW='map';
+ // PROMT-ID-0317: tile filters, page and the selected map tile belong to the previous stage.
+ LAMAPSEL=null;LAPAGE=0;Object.keys(LAFILT).forEach(k=>LAFILT[k]='');
+ // PROMT-ID-0312: a Stage change never retains the previous stage's selection or palette scope.
+ U=null;SRC=null;CMP=null;TGT=null;GROUP.clear();if(window.WS)window.WS.onStage();
+ if(TAB==='contexts'||TAB==='palettes'){TAB='objects';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='objects'));}
+ ensureCenter();if($('#previews'))['#previews','#srccolors','#maptable'].forEach(q=>$(q).innerHTML='');if($('#srchdr'))$('#srchdr').textContent='Select a sprite';$('#props').innerHTML='';
+ renderScopeBar();renderTarget();validate();renderList();};
 async function renderLayerA(L){
  if(!LA||LA_SCENE!==ACTIVE_SCENE){L.innerHTML='<div class="dim">Loading Layer-A corpus…</div>';LA=await j('/api/layera'+sceneQS('?'));LA_SCENE=ACTIVE_SCENE;}
  if(!POL.plane_usage_palette_mappings)POL.plane_usage_palette_mappings={};
  L.innerHTML='';const c=LA.counts;
  // PROMPT-ID-0091 §28: palette-line ownership panel — the four Genesis CRAM lines for THIS scene with
  // owner / editable|protected|conditional / backdrop role / animated indices (scene-aware from the server).
- const lo=LA.line_owners||{};const op=el('div','lineown');
+ const lo=LA.line_owners||{};const op=el('div','lineown tech');
  op.appendChild(el('div','lohdr','CRAM line ownership · '+(ACTIVE_SCENE||'R1/P1')));
  for(let ln=0;ln<4;ln++){const o=lo[ln+'']||{};
   const cond=o.scene_local_status==='CONDITIONAL';const prot=o.editable===false;
@@ -711,21 +761,22 @@ async function renderLayerA(L){
  const _m=(ACTIVE_SCENE||'').match(/^PAL-R(\d+)-/);
  if(_m&&(+_m[1])>=2){
   if(PR_EV===undefined){PR_EV=null;try{PR_EV=await j('/api/per_round_evidence');}catch(e){PR_EV=null;}}
-  const nb=el('div','warn');nb.style.cssText='border:1px solid #a86;background:#1c1710;color:#d9c9a0;padding:6px 8px;margin:4px 0;font-size:12px;border-radius:4px;';
-  nb.textContent='Round '+_m[1]+': arcade colors are derived from the PROVEN round-independent base (0x4EAF6). '
-   +'A genuine Round-2+ live capture could not be reproduced, so a per-round reload of these banks is '
-   +'UNCONFIRMED — colors are not fabricated and not claimed verified. See per_round_palette_evidence.json.';
+  const nb=el('div','note');nb.appendChild(el('span',null,'Round '+_m[1]+' arcade colors come from the shared base palette; a per-round reload is not confirmed. '));
+  nb.appendChild(el('span','tech','Derived from the PROVEN round-independent base (0x4EAF6). A genuine Round-2+ live capture could not be reproduced — colors are not fabricated and not claimed verified. See per_round_palette_evidence.json.'));
   L.appendChild(nb);
  }
  // Segment Map | Tile Library view toggle; auto-open the scope's segment on entry
  const seg=scopeSegment();if(seg!=null&&LAMAPSEG==null){LAMAPSEG=seg;LAVIEW='map';}
- const vt=el('div','groupbar');['map','library'].forEach(v=>{const b=el('button','mini'+(LAVIEW===v?' on':''),v==='map'?'Segment Map':'Tile Library');b.onclick=()=>{LAVIEW=v;renderLayerA($('#list'));};vt.appendChild(b);});L.appendChild(vt);
- if(LAVIEW==='map'){const ms=el('div','line');ms.appendChild(el('span','lbl','Segment'));const s=el('select');{const _r=SCENE_RECORDS||[0,15];for(let i=_r[0];i<=_r[1];i++)s.appendChild(new Option((ACTIVE_SCENE?'record ':'segment ')+i,i));}s.value=(LAMAPSEG!=null?LAMAPSEG:(SCENE_RECORDS?SCENE_RECORDS[0]:(seg!=null?seg:0)));s.onchange=()=>{LAMAPSEG=+s.value;LAMAP=null;renderSegMap();};ms.appendChild(s);L.appendChild(ms);
-  const mv=el('div','zoombar');['arcade','genesis'].forEach(m=>{const b=el('button','mini'+(LAMAPMODE===m?' on':''),m==='arcade'?'Arcade':'Genesis');b.onclick=()=>{LAMAPMODE=m;renderSegMap();};mv.appendChild(b);});L.appendChild(mv);
-  const zz=el('div','zoombar');zz.appendChild(el('span','dim','map zoom '));[1,2,4].forEach(z=>{const b=el('button','mini'+(LAMAPZOOM===z?' on':''),z+'×');b.onclick=()=>{LAMAPZOOM=z;renderSegMap();};zz.appendChild(b);});
+ const vt=el('div','groupbar');['map','library'].forEach(v=>{const b=el('button','mini'+(LAVIEW===v?' on':''),v==='map'?'Stage Map':'Tile Library');b.onclick=()=>{LAVIEW=v;renderLayerA($('#list'));};vt.appendChild(b);});L.appendChild(vt);
+ if(LAVIEW==='map'){const ms=el('div','fline');ms.appendChild(el('span','lbl',ACTIVE_SCENE?'Record':'Segment'));const s=el('select');{const _r=SCENE_RECORDS||[0,15];for(let i=_r[0];i<=_r[1];i++)s.appendChild(new Option((ACTIVE_SCENE?'record ':'segment ')+i,i));}s.value=(LAMAPSEG!=null?LAMAPSEG:(SCENE_RECORDS?SCENE_RECORDS[0]:(seg!=null?seg:0)));s.id='larecsel';s.onchange=()=>{if(ACTIVE_SCENE&&window.WS){window.WS.setRecord(+s.value);return;}LAMAPSEG=+s.value;LAMAP=null;renderSegMap();};ms.appendChild(s);
+  // PROMT-ID-0317: stage scenes browse by the header Position control (one record selector, palette follows).
+  if(ACTIVE_SCENE&&window.WS)L.appendChild(el('div','dim listhint','Record '+LAMAPSEG+' — change it with Position at the top.'));else L.appendChild(ms);
+  const mv=el('div','zoombar');['arcade','genesis'].forEach(m=>{const b=el('button','mini'+(LAMAPMODE===m?' on':''),m==='arcade'?'Arcade':'Genesis');b.onclick=()=>{LAMAPMODE=m;renderLayerA($('#list'));};mv.appendChild(b);});L.appendChild(mv);
+  const zz=el('div','zoombar');zz.appendChild(el('span','dim','Zoom'));[[null,'Fit'],[1,'1×'],[2,'2×'],[3,'3×'],[4,'4×']].forEach(([z,t])=>{const b=el('button','mini'+(LAMAPZOOM===z?' on':''),t);b.onclick=()=>{LAMAPZOOM=z;renderLayerA($('#list'));};zz.appendChild(b);});
    const gl=el('label','dim');const gk=el('input');gk.type='checkbox';gk.checked=LAMAPGRID;gk.onchange=()=>{LAMAPGRID=gk.checked;renderSegMap();};gl.appendChild(gk);gl.appendChild(el('span',null,' tile boundaries'));zz.appendChild(gl);L.appendChild(zz);}
- L.appendChild(txt(`LAYER A CORPUS\nphysical patterns: ${c.physical_patterns}\nlogical usages: ${c.logical_usages}\npalette banks: ${c.palette_banks}\nmulti-palette: ${c.multi_palette_patterns}`));
+ L.appendChild(txt(`LAYER A CORPUS\nphysical patterns: ${c.physical_patterns}\nlogical usages: ${c.logical_usages}\npalette banks: ${c.palette_banks}\nmulti-palette: ${c.multi_palette_patterns}`)).classList.add('tech');
  // scene/phase auto-map to the active editable line (existing colors only) — PROMPT-ID-0009
+ if(!WSP()){
  const ph=automapContext();const canPhase=ph&&!isProtected(ACTIVE)&&editableLines().includes(ACTIVE);
  const isScene=ph&&ph.kind==='scene';const amName=ph?ctxName(ph.id):'';
  const pbar=el('div','groupbar');
@@ -763,30 +814,32 @@ async function renderLayerA(L){
   bbar.appendChild(el('div','dim','moves bank '+LAFILT.bank+' → Line '+ACTIVE+' · overrides its current line · one Undo'));
   L.appendChild(bbar);
  }
- const q=el('input');q.placeholder='search id / code / hash / usage';q.value=LAFILT.q;q.style.width='96%';q.oninput=()=>{LAFILT.q=q.value;LAPAGE=0;renderLAGrid();};L.appendChild(q);
- const mk=(lbl,key,opts)=>{const w=el('div','line');w.appendChild(el('span','lbl',lbl));const s=el('select');s.appendChild(new Option('(all)',''));opts.forEach(o=>s.appendChild(new Option(o[1],o[0])));s.value=LAFILT[key];s.onchange=()=>{LAFILT[key]=s.value;LAPAGE=0;renderLAGrid();};w.appendChild(s);L.appendChild(w);};
+ }else window.WS.layerAHead(L);
+ const q=el('input');q.placeholder='Search tiles (id, code, bank)';q.value=LAFILT.q;q.oninput=()=>{LAFILT.q=q.value;LAPAGE=0;renderLAGrid();};L.appendChild(q);
+ const mk=(lbl,key,opts)=>{const w=el('div','fline');w.appendChild(el('span','lbl',lbl));const s=el('select');s.appendChild(new Option('(all)',''));opts.forEach(o=>s.appendChild(new Option(o[1],o[0])));s.value=LAFILT[key];s.onchange=()=>{LAFILT[key]=s.value;LAPAGE=0;renderLAGrid();};w.appendChild(s);L.appendChild(w);};
  mk('Segment','seg',(()=>{const _r=SCENE_RECORDS||[0,15],o=[];for(let i=_r[0];i<=_r[1];i++)o.push([''+i,(ACTIVE_SCENE?'rec ':'seg ')+i]);return o;})());
  mk('Bank','bank',LA.bank_ids.map(b=>[b,b]));
  mk('Pal use','pal',[['single','single-palette'],['multi','multi-palette']]);
  mk('Mapping','map',[['unmapped','unmapped'],['partial','partial'],['mapped','mapped']]);
  mk('Variation','anim',[['STATIC','static'],['MULTI-PALETTE','multi-palette'],['UNKNOWN','unknown']]);
- const gb=el('div','groupbar');gb.appendChild(el('span','dim','Layer-A group: '+LAP.size+' '));
- if(LAP.size>=1){mkbtn(gb,'Derive Shared Palette',()=>solveLA('delta_e'));mkbtn(gb,'Derive Luminance/Hue',()=>solveLA('luminance_hue'));mkbtn(gb,'Clear',()=>{LAP.clear();renderLayerA($('#list'));});}
- L.appendChild(gb);
- const zb=el('div','zoombar');zb.appendChild(el('span','dim','tile zoom '));[4,8,16,32].forEach(z=>{const b=el('button','mini'+(z===LAZOOM?' on':''),z+'×');b.onclick=()=>{LAZOOM=z;renderLAGrid();};zb.appendChild(b);});L.appendChild(zb);
+ if(LAP.size>=1&&!WSP()){const gb=el('div','groupbar');gb.appendChild(el('span','dim',LAP.size+' tile use'+(LAP.size===1?'':'s')+' ticked for a shared palette'));
+  mkbtn(gb,'Derive Shared Palette',()=>solveLA('delta_e'));mkbtn(gb,'Derive Luminance/Hue',()=>solveLA('luminance_hue'));mkbtn(gb,'Clear',()=>{LAP.clear();renderLayerA($('#list'));});
+  L.appendChild(gb);}
+ const zb=el('div','zoombar');zb.appendChild(el('span','dim','Tile size'));[4,6,8,12,16].forEach(z=>{const b=el('button','mini'+(z===LAZOOM?' on':''),z+'×');b.onclick=()=>{LAZOOM=z;renderLAGrid();};zb.appendChild(b);});L.appendChild(zb);
  renderTarget();
  if(LAVIEW==='map')renderSegMap();
  else if(LADET)renderLADetail();else renderLAGrid();
 }
 async function renderSegMap(){const seg=(LAMAPSEG!=null?LAMAPSEG:scopeSegment()||0);const C=$('#center');
  if(!LAMAP||LAMAP.seg!==seg||LAMAP._scene!==ACTIVE_SCENE){C.innerHTML='<div class="dim">Assembling record '+seg+' map from arcade data…</div>';LAMAP=await j('/api/layera_map?seg='+seg+sceneQS('&'));LAMAP._scene=ACTIVE_SCENE;}
- C.innerHTML='';const head=el('div','labar');head.appendChild(el('b',null,`${ACTIVE_SCENE?ACTIVE_SCENE+' ':'R1/P1 '}record ${seg} — ${LAMAPMODE} map`));
- head.appendChild(el('span','dim',`  complete ${LAMAP.cols}×${LAMAP.rows} backing tilemap · nonblank ${LAMAP.nonblank_cells} · resolved ${LAMAP.resolved} · blank ${LAMAP.blank_cells} · unresolved ${LAMAP.unresolved}`));C.appendChild(head);
- const Z=LAMAPZOOM,W=LAMAP.cols*8*Z,H=LAMAP.nrows*8*Z;const cv=el('canvas');cv.width=W;cv.height=H;cv.className='segcanvas';C.appendChild(cv);
+ C.innerHTML='';const head=el('div','labar');head.appendChild(el('b',null,`Stage map — record ${seg} (${LAMAPMODE==='genesis'?'Genesis colors':'arcade colors'})`));
+ if(LAMAPMODE==='genesis'&&WSP()&&!window.WS.ready())head.appendChild(el('span','palnote',' — the palette for this record has not resolved; tiles stay grey until it does'));
+ head.appendChild(el('span','dim tech',`  ${ACTIVE_SCENE||'R1/P1'} · complete ${LAMAP.cols}×${LAMAP.rows} backing tilemap · nonblank ${LAMAP.nonblank_cells} · resolved ${LAMAP.resolved} · blank ${LAMAP.blank_cells} · unresolved ${LAMAP.unresolved}`));C.appendChild(head);
+ const Z=LAMAPZOOM||Math.max(1,Math.min(4,Math.floor((C.clientWidth-40)/(LAMAP.cols*8)))),W=LAMAP.cols*8*Z,H=LAMAP.nrows*8*Z;const cv=el('canvas');cv.width=W;cv.height=H;cv.className='segcanvas';C.appendChild(cv);
  const ctx=cv.getContext('2d');const img=ctx.createImageData(LAMAP.cols*8,LAMAP.nrows*8);const D=img.data;
  const put=(x,y,rgb)=>{const o=(y*LAMAP.cols*8+x)*4;D[o]=rgb[0];D[o+1]=rgb[1];D[o+2]=rgb[2];D[o+3]=255;};
  LAMAP.cells.forEach(cell=>{const px=LAMAP.tiles[cell.code+'']||LAMAP.tiles[String(cell.code)];if(!px)return;
-  const bankcols=LA.banks[cell.bank];const gen=(LAMAPMODE==='genesis'&&cell.uid)?laGenPalByUsage(cell.uid,cell.bank):null;
+  const bankcols=LA.banks[cell.bank];const gen=(LAMAPMODE==='genesis'&&cell.uid)?(WSP()?window.WS.tilePal(cell.code,cell.bank):laGenPalByUsage(cell.uid,cell.bank)):null;
   for(let ty=0;ty<8;ty++)for(let tx=0;tx<8;tx++){const sx=cell.hf?7-tx:tx,sy=cell.vf?7-ty:ty;const v=px[sy*8+sx];
    let rgb;if(v===0)rgb=[24,24,30];else if(gen)rgb=gen[v]||[60,60,72];else rgb=(bankcols&&bankcols[v])||[255,0,255];
    put(cell.c*8+tx,cell.r*8+ty,rgb);}});
@@ -800,11 +853,11 @@ async function renderSegMap(){const seg=(LAMAPSEG!=null?LAMAPSEG:scopeSegment()|
  cv.onmousemove=e=>{const k=cellAt(e);const t=$('#status');if(k)t.textContent=`seg ${seg} cell X${k.c} Y${k.r} · ${k.pid||'?'} · ${k.uid||'UNMAPPED'} · code 0x${k.code.toString(16).toUpperCase()} · bank ${k.bank} · flip ${k.hf}${k.vf}`;};
  cv.onclick=e=>{const k=cellAt(e);if(!k)return;LAMAPSEL=k;mapInspect(k,seg);if(!k.uid)return;
   // pixel-pick in genesis mode: resolve clicked pixel -> source index -> target entry
-  if(LAMAPMODE==='genesis'){const rc=cv.getBoundingClientRect();const lx=Math.floor(((e.clientX-rc.left)/(Z))-k.c*8),ly=Math.floor(((e.clientY-rc.top)/(Z))-k.r*8);const px=LAMAP.tiles[k.code+''];const sx=k.hf?7-lx:lx,sy=k.vf?7-ly:ly;const vi=px?px[sy*8+sx]:0;if(vi){pickLayerTarget(k.uid,vi);}}
+  if(LAMAPMODE==='genesis'){const rc=cv.getBoundingClientRect();const lx=Math.floor(((e.clientX-rc.left)/(Z))-k.c*8),ly=Math.floor(((e.clientY-rc.top)/(Z))-k.r*8);const px=LAMAP.tiles[k.code+''];const sx=k.hf?7-lx:lx,sy=k.vf?7-ly:ly;const vi=px?px[sy*8+sx]:0;if(vi){if(WSP())window.WS.pickTile(k.code,k.bank,vi);else pickLayerTarget(k.uid,vi);}}
   openLAPatternUsage(k.pid,k.uid);};
  // occurrence count for the selected physical pattern
- if(LAMAPSEL){const occ=LAMAP.cells.filter(k=>k.pid===LAMAPSEL.pid).length;const info=el('div','vitem PASS',`Selected ${LAMAPSEL.pid} · this physical pattern occurs ${occ} time(s) in segment ${seg}.`);C.appendChild(info);}
- C.appendChild(el('div','dim','Click a tile: opens its exact logical usage + palette variant. In Genesis mode, clicking a pixel also selects its target CRAM entry. Line 2 stays protected.'));}
+ if(LAMAPSEL){const occ=LAMAP.cells.filter(k=>k.pid===LAMAPSEL.pid).length;const info=el('div','vitem PASS',`Selected tile appears ${occ} time(s) in this record.`);info.appendChild(el('span','tech',` (${LAMAPSEL.pid})`));C.appendChild(info);}
+ C.appendChild(el('div','hint','Click a tile to edit its colors. In Genesis colors, clicking a pixel also selects its palette entry.'));}
 async function phaseAutoMap(ph,line){if(v2AutoBlocked())return;
  if(!ph)return alert('No safe auto-map scope is active for this selection. Open a subround scene or a phase context first.');
  if(POL.immutable)return alert('Create an editable profile first.');if(guardProtected(line))return;
@@ -909,7 +962,7 @@ async function deriveScenePalette(line,onlyBank){if(v2AutoBlocked())return;
 // the line reads blank HERE without ever clearing the shared base (which other subrounds inherit — the
 // base-clear was what wiped R1-S1 when clearing R1-S2). Removes only THIS scope's own plane mappings on
 // the line; the shared base and other scopes are never touched. Line 2 protected.
-function clearLine(line){
+function clearLine(line){if(progStageBlocked())return;
  if(POL.immutable)return alert('Create an editable profile first.');
  if(guardProtected(line))return;
  const cp=ctxPolicies();
@@ -937,8 +990,9 @@ function renderPhaseResult(){const R=PHASE_RESULT;if(!R)return;const P=$('#props
  P.appendChild(el('div','vitem PASS','Target palette unchanged. Mappings stored ONLY at '+R.ph+'; other scenes untouched.'));
  const wb=el('button','act','Show worst matches ('+R.res.worst.length+')');wb.onclick=()=>{const box=el('div');R.res.worst.forEach(w=>{const r=el('div','maprow');r.style.cursor='pointer';r.appendChild(el('span',null,w.usage_id));r.appendChild(el('span',null,w.pattern_id));r.appendChild(el('span',null,'worst ΔE '+w.worst_de));r.appendChild(el('span','dim','mean '+w.mean_de));r.onclick=()=>openLAPatternUsage(w.pattern_id,w.usage_id);box.appendChild(r);});P.appendChild(box);};P.appendChild(wb);}
 function mapInspect(k,seg){const P=$('#props');P.innerHTML='';const occ=LAMAP.cells.filter(c=>c.pid===k.pid).length;
- P.appendChild(txt(`MAP TILE INSPECTOR\nsegment: ${seg} (record ${seg})\nmap x/y: ${k.c} / ${k.r}\ntile code: 0x${k.code.toString(16).toUpperCase()}\nphysical pattern: ${k.pid||'—'}\nlogical usage: ${k.uid||'UNRESOLVED'}\nraw attr word: ${k.attr}\npalette selector: attr & 0x1ff = ${k.bank}\neffective palette bank: ${k.bank}\ndescriptor entry addr: ${k.entry}\ntile-word addr: ${k.descr}\nflip: h${k.hf} v${k.vf}\noccurrences in segment: ${occ}\npalette authority: ORIGINAL ARCADE palette RAM 0x200000 (KF-788 validated)`));
- if(k.uid)mkbtn(P,'Open usage '+k.uid,()=>openLAPatternUsage(k.pid,k.uid));}
+ P.appendChild(el('div','hint',`Tile at column ${k.c}, row ${k.r} · palette bank ${k.bank} · used ${occ}× in this record`));
+ P.appendChild(txt(`MAP TILE INSPECTOR\nsegment: ${seg} (record ${seg})\nmap x/y: ${k.c} / ${k.r}\ntile code: 0x${k.code.toString(16).toUpperCase()}\nphysical pattern: ${k.pid||'—'}\nlogical usage: ${k.uid||'UNRESOLVED'}\nraw attr word: ${k.attr}\npalette selector: attr & 0x1ff = ${k.bank}\neffective palette bank: ${k.bank}\ndescriptor entry addr: ${k.entry}\ntile-word addr: ${k.descr}\nflip: h${k.hf} v${k.vf}\noccurrences in segment: ${occ}\npalette authority: ORIGINAL ARCADE palette RAM 0x200000 (KF-788 validated)`)).classList.add('tech');
+ if(k.uid)mkbtn(P,'Edit this tile',()=>openLAPatternUsage(k.pid,k.uid));}
 function laGenPalByUsage(uid,bankId){const mm=planeMap(uid);if(!mm)return null;const bank=LA.banks[bankId];if(!bank)return null;
  const pal=bank.map(x=>x.slice());   // start from arcade bank; overlay this usage's context-effective mapping
  Object.entries(mm.index_map||{}).forEach(([si,ti])=>{const g=cramToRGB(effCramAt(mm.line,ti));if(g)pal[+si]=g;});return pal;}
@@ -957,50 +1011,52 @@ function laFiltered(){return LA.patterns.filter(p=>{
  const s=LAFILT.q.trim().toLowerCase();
  if(s){const hay=(p.pattern_id+' '+p.rep_tile_code+' 0x'+p.rep_tile_code.toString(16)+' '+p.pattern_hash+' '+p.usage_ids.join(' ')+' '+p.palette_banks.join(' ')).toLowerCase();if(!hay.includes(s))return false;}
  return true;});}
-function laMapStatus(p){const mapped=p.usage_ids.filter(u=>{const m=planeMap(u);return m&&Object.keys(m.index_map||{}).length;}).length;return mapped===0?'unmapped':mapped===p.usage_ids.length?'mapped':'partial';}
+function laMapStatus(p){if(WSP())return window.WS.tileStatus(p);const mapped=p.usage_ids.filter(u=>{const m=planeMap(u);return m&&Object.keys(m.index_map||{}).length;}).length;return mapped===0?'unmapped':mapped===p.usage_ids.length?'mapped':'partial';}
 function renderLAGrid(){LADET=null;const C=$('#center');C.innerHTML='';
  const all=laFiltered();const pages=Math.max(1,Math.ceil(all.length/LAPP));LAPAGE=Math.min(LAPAGE,pages-1);
- const head=el('div','labar');head.appendChild(el('b',null,`Layer A — ${all.length} patterns`));head.appendChild(el('span','dim',`  (of ${LA.counts.physical_patterns}) · page ${LAPAGE+1}/${pages}`));
- const prev=el('button','mini','‹ prev');prev.onclick=()=>{if(LAPAGE>0){LAPAGE--;renderLAGrid();}};const next=el('button','mini','next ›');next.onclick=()=>{if(LAPAGE<pages-1){LAPAGE++;renderLAGrid();}};
+ const head=el('div','labar');head.appendChild(el('b',null,`${all.length} tiles`));head.appendChild(el('span','dim',`page ${LAPAGE+1} of ${pages}`));head.appendChild(el('span','dim tech',`(of ${LA.counts.physical_patterns} physical patterns)`));
+ const prev=el('button','mini','‹ Prev');prev.disabled=LAPAGE<=0;prev.onclick=()=>{if(LAPAGE>0){LAPAGE--;renderLAGrid();}};const next=el('button','mini','Next ›');next.disabled=LAPAGE>=pages-1;next.onclick=()=>{if(LAPAGE<pages-1){LAPAGE++;renderLAGrid();}};
  head.appendChild(prev);head.appendChild(next);C.appendChild(head);
- const grid=el('div','laGrid');
- all.slice(LAPAGE*LAPP,(LAPAGE+1)*LAPP).forEach(p=>{const card=el('div','laCard');
+ const grid=el('div','laGrid');grid.style.setProperty('--tile',(8*LAZOOM+10)+'px');
+ all.slice(LAPAGE*LAPP,(LAPAGE+1)*LAPP).forEach(p=>{const card=el('div','laCard');card.title=p.pattern_id+' · used '+p.n_uses+'× · '+p.n_palettes+' palette(s)';
   const im=new Image();im.className='pimg';im.loading='lazy';im.width=8*LAZOOM;im.height=8*LAZOOM;im.src=`/api/render_tile?code=${p.rep_tile_code}&bank=${p.palette_banks[0]}&z=${LAZOOM}`+sceneQS('&');card.appendChild(im);
-  card.appendChild(el('div','laId',p.pattern_id));card.appendChild(el('div','dim',p.n_uses+'u · '+p.n_palettes+'p'+(p.multi_palette?' ✳':'')));
+  card.appendChild(el('div','laId tech',p.pattern_id));card.appendChild(el('div','dim tech',p.n_uses+'u · '+p.n_palettes+'p'+(p.multi_palette?' ✳':'')));
   card.onclick=()=>openLAPattern(p.pattern_id);grid.appendChild(card);});
  C.appendChild(grid);}
 async function openLAPattern(pid){LADET=await j('/api/layera_pattern?pid='+pid+sceneQS('&'));LAUSAGE=LADET.usages[0]||null;LASRC=null;renderLADetail();}
 function renderLADetail(){const C=$('#center');C.innerHTML='';const p=LADET.pattern;
- const back=el('button','mini','‹ back to grid');back.onclick=()=>renderLAGrid();C.appendChild(back);
- C.appendChild(txt(`PHYSICAL PATTERN ${p.pattern_id}${p.multi_palette?'   [MULTI-PALETTE]':''}\ntile code(s): ${p.tile_codes.map(x=>'0x'+x.toString(16).toUpperCase()).join(', ')}\ncontent hash: ${p.pattern_hash.slice(0,24)}…\nused indices: ${p.used_indices.join(', ')} (${p.n_colors} colors)\nsegments: ${p.segments.join(', ')}\nbanks: ${p.palette_banks.join(', ')} · uses: ${p.n_uses} · status: ${p.animation_status}`));
+ const back=el('button','mini','‹ Back to tiles');back.onclick=()=>renderLAGrid();C.appendChild(back);
+ C.appendChild(txt(`PHYSICAL PATTERN ${p.pattern_id}${p.multi_palette?'   [MULTI-PALETTE]':''}\ntile code(s): ${p.tile_codes.map(x=>'0x'+x.toString(16).toUpperCase()).join(', ')}\ncontent hash: ${p.pattern_hash.slice(0,24)}…\nused indices: ${p.used_indices.join(', ')} (${p.n_colors} colors)\nsegments: ${p.segments.join(', ')}\nbanks: ${p.palette_banks.join(', ')} · uses: ${p.n_uses} · status: ${p.animation_status}`)).classList.add('tech');
  // palette variants side by side (same geometry, different colors)
- const vh=el('h3',null,'PALETTE VARIANTS — same physical tile, different source palettes');C.appendChild(vh);
+ const vh=el('h3',null,'Arcade palette variants of this tile');C.appendChild(vh);
  const vwrap=el('div','laVariants');
  p.palette_banks.forEach(b=>{const box=el('div','pv');box.appendChild(el('div','pvh','Palette '+b));
   const pal=JSON.stringify(LA.banks[b]);const im=new Image();im.className='pimg';im.width=8*16;im.height=8*16;im.src=`/api/render_tile?code=${p.rep_tile_code}&pal=${encodeURIComponent(pal)}&z=16`;box.appendChild(im);vwrap.appendChild(box);});
  C.appendChild(vwrap);
  // logical usages
- C.appendChild(el('h3',null,'LOGICAL USAGES ('+LADET.usages.length+')'));
+ C.appendChild(el('h3',null,'Uses of this tile ('+LADET.usages.length+') — pick one to edit'));
  const ut=el('div');LADET.usages.forEach(u=>{const r=el('div','row'+(LAUSAGE&&LAUSAGE.usage_id===u.usage_id?' sel':''));
   const ck=el('input');ck.type='checkbox';ck.checked=LAP.has(u.usage_id);ck.onclick=e=>{e.stopPropagation();if(ck.checked)LAP.add(u.usage_id);else LAP.delete(u.usage_id);renderLayerA($('#list'));};
-  r.appendChild(ck);r.appendChild(el('span',null,` ${u.usage_id} · bank ${u.palette_bank} · seg ${u.segments.join('/')} · ${u.n_colors}c · flip ${u.flip}`));
+  r.appendChild(ck);{const ti=new Image();ti.className='pimg';ti.width=ti.height=32;ti.src=`/api/render_tile?code=${u.tile_code}&bank=${u.palette_bank}&z=4`+sceneQS('&');r.appendChild(ti);}
+  r.appendChild(el('span',null,`Palette ${u.palette_bank} · records ${u.segments.join(', ')} · ${u.n_colors} colors`));r.appendChild(el('span','dim tech',`${u.usage_id} · flip ${u.flip}`));
   r.onclick=()=>{LAUSAGE=u;LASRC=null;renderLADetail();};ut.appendChild(r);});
  C.appendChild(ut);
  if(LAUSAGE)renderLAUsage();}
-function laGenPal(u){const pal=[[0,0,0]];for(let i=1;i<16;i++)pal[i]=[60,60,72];const mm=planeMap(u.usage_id);
+function laGenPal(u){if(WSP())return window.WS.tilePal(u.tile_code,u.palette_bank);const pal=[[0,0,0]];for(let i=1;i<16;i++)pal[i]=[60,60,72];const mm=planeMap(u.usage_id);
  u.used_colors.forEach(c=>{let rgb=c.genesis_rgb8;if(mm&&mm.index_map[c.src_index]!=null){const g=cramToRGB(effCramAt(mm.line,mm.index_map[c.src_index]));if(g)rgb=g;}pal[c.src_index]=rgb;});return pal;}
 function renderLAUsage(){const C=$('#center');const u=LAUSAGE;
- C.appendChild(el('h3',null,'SELECTED USAGE '+u.usage_id+' — Arcade source vs Genesis target'));
+ {const h=el('h3',null,'Arcade vs Genesis ');h.appendChild(el('span','dim tech',u.usage_id));C.appendChild(h);}
  const pv=el('div','laVariants');
- const a=el('div','pv');a.appendChild(el('div','pvh','ARCADE SOURCE (bank '+u.palette_bank+')'));const ia=new Image();ia.className='pimg';ia.width=ia.height=8*20;ia.src=`/api/render_tile?code=${u.tile_code}&bank=${u.palette_bank}&z=20`+sceneQS('&');a.appendChild(ia);pv.appendChild(a);
- const g=el('div','pv');g.appendChild(el('div','pvh','GENESIS TARGET (mapped colors) — click a pixel to pick its CRAM entry'));const ig=new Image();ig.className='pimg pickable';ig.width=ig.height=8*20;ig.src=`/api/render_tile?code=${u.tile_code}&pal=${encodeURIComponent(JSON.stringify(laGenPal(u)))}&z=20`;
- ig.onclick=e=>{const rc=ig.getBoundingClientRect();const nx=Math.floor((e.clientX-rc.left)/rc.width*8),ny=Math.floor((e.clientY-rc.top)/rc.height*8);const px=(LADET&&LADET.pixels)||[];const vi=px[ny*8+nx];if(!vi){$('#status').textContent='Transparent pixel — no palette entry';return;}const mm=planeMap(u.usage_id);const c=u.used_colors.find(x=>x.src_index===vi);if(c){LASRC=c;renderLADetail();laFindMatch(c);}if(mm&&mm.index_map[vi]!=null){TGT={line:mm.line,index:mm.index_map[vi]};ACTIVE=mm.line;renderTarget();showTarget();$('#status').textContent=`picked src i${vi} → L${mm.line}:${mm.index_map[vi]}`;}else $('#status').textContent=`clicked src i${vi} (unmapped) — selected as source`;};g.appendChild(ig);pv.appendChild(g);
+ const a=el('div','pv');a.appendChild(el('div','pvh','Arcade (palette '+u.palette_bank+')'));const ia=new Image();ia.className='pimg';ia.width=ia.height=8*24;ia.src=`/api/render_tile?code=${u.tile_code}&bank=${u.palette_bank}&z=24`+sceneQS('&');a.appendChild(ia);pv.appendChild(a);
+ const g=el('div','pv');{const h=el('div','pvh','Genesis ');h.appendChild(el('span','dim','— click a pixel to select its color'));g.appendChild(h);}const ig=new Image();ig.className='pimg pickable';ig.width=ig.height=8*24;ig.src=`/api/render_tile?code=${u.tile_code}&pal=${encodeURIComponent(JSON.stringify(laGenPal(u)))}&z=24`;
+ ig.onclick=e=>{const rc=ig.getBoundingClientRect();const nx=Math.floor((e.clientX-rc.left)/rc.width*8),ny=Math.floor((e.clientY-rc.top)/rc.height*8);const px=(LADET&&LADET.pixels)||[];const vi=px[ny*8+nx];if(!vi){$('#status').textContent='Transparent pixel — no palette entry';return;}if(WSP()){window.WS.pickTile(u.tile_code,u.palette_bank,vi);return;}const mm=planeMap(u.usage_id);const c=u.used_colors.find(x=>x.src_index===vi);if(c){LASRC=c;renderLADetail();laFindMatch(c);}if(mm&&mm.index_map[vi]!=null){TGT={line:mm.line,index:mm.index_map[vi]};ACTIVE=mm.line;renderTarget();showTarget();$('#status').textContent=`picked src i${vi} → L${mm.line}:${mm.index_map[vi]}`;}else $('#status').textContent=`clicked src i${vi} (unmapped) — selected as source`;};g.appendChild(ig);pv.appendChild(g);
  C.appendChild(pv);
+ if(WSP()){window.WS.tilePanel(C,u);return;}
  // used-color chips (click to select, then click an editable target entry to map)
  const bar=el('div','actbar');mkbtn(bar,'Auto-fill Tile',()=>autoFillTile());
  editableLines().forEach(l=>mkbtn(bar,'Copy Used Colors → L'+l,()=>copyUsedColors(l)));
  mkbtn(bar,'Reset Mapping',()=>{pushUndo();delPlaneMapping(u.usage_id);afterChange();renderLADetail();});
- C.appendChild(bar);C.appendChild(el('div','dim','Click a used color, then click an entry on an editable line (0/1/3) to map it. Line 2 is protected.'));
+ C.appendChild(el('h3',null,'Source colors'));C.appendChild(bar);C.appendChild(el('div','hint','Click a color, then a Genesis palette entry at right to map it. Line 2 colors can be reused but not changed.'));
  const grid=el('div','apal');const mm=planeMap(u.usage_id)||{};
  u.used_colors.forEach(c=>{const cell=el('div','ccell');const sw=swBox(c.arcade_rgb8);if(LASRC&&LASRC.src_index===c.src_index)sw.classList.add('picked');
   sw.title=`src i${c.src_index} ${c.hex} · Genesis ${c.genesis_cram}`;sw.onclick=()=>{LASRC=c;window._laMode=true;$('#status').textContent='pick an editable Genesis entry (Line 0/1/3) to map i'+c.src_index;renderLADetail();laFindMatch(c);};
@@ -1012,15 +1068,16 @@ function renderLAUsage(){const C=$('#center');const u=LAUSAGE;
   C.appendChild(el('div','vitem '+(em.owner==='global'?'PASS':em.local?'PASS':'WARN'),'MAPPING: '+prov+' → Line '+em.m.line));}
  else C.appendChild(el('div','vitem WARN','MAPPING: none yet (map manually, or run Auto-map Phase).'));
  // MRD reminder
- C.appendChild(el('div','vitem WARN','TILE MRD: '+u.mrd_pairs.length+' distinct-color pairs must stay distinct (never merge two used colors to one target).'));}
-function laFindMatch(c){const P=$('#props');P.innerHTML='';P.appendChild(txt('LAYER-A COLOR i'+c.src_index+' '+c.hex+'\nnatural Genesis '+c.genesis_cram));
+ C.appendChild(el('div','vitem WARN tech','TILE MRD: '+u.mrd_pairs.length+' distinct-color pairs must stay distinct (never merge two used colors to one target).'));}
+function laFindMatch(c){const P=$('#props');P.innerHTML='';{const h=el('div','fline');h.appendChild(swBox(c.arcade_rgb8));h.appendChild(el('span',null,'Tile color i'+c.src_index+' · '+c.hex+' · nearest Genesis '+c.genesis_cram));P.appendChild(h);}
+ P.appendChild(el('div','hint','Now click a Genesis palette entry above to map this color. Similar colors elsewhere:'));
  // cross-reference across Layer A (same segment coexistence) + sprites
  const rows=[];(O.usages||[]).forEach(su=>su.used_colors.forEach(o=>{const de=deltaE00(c.arcade_rgb8,o.arcade_rgb8);rows.push({src:'sprite',nm:su.display_name,i:o.src_index,de,rgb:o.arcade_rgb8,nat:o.genesis_cram===c.genesis_cram});}));
  (LADET.usages||[]).forEach(pu=>pu.used_colors.forEach(o=>{if(pu.usage_id===LAUSAGE.usage_id&&o.src_index===c.src_index)return;const de=deltaE00(c.arcade_rgb8,o.arcade_rgb8);rows.push({src:'layerA',nm:pu.usage_id,i:o.src_index,de,rgb:o.arcade_rgb8,nat:o.genesis_cram===c.genesis_cram});}));
  rows.sort((a,b)=>a.de-b.de);const T=el('div','simtab');
  rows.slice(0,12).forEach(r=>{const dL=Math.abs(oklab(c.arcade_rgb8)[0]-oklab(r.rgb)[0]);const row=el('div','maprow');const sw=swBox(r.rgb);sw.style.display='inline-block';row.appendChild(sw);row.appendChild(el('span',null,r.src+' '+r.nm+' i'+r.i));row.appendChild(el('span',null,'ΔE '+r.de.toFixed(2)));row.appendChild(el('span',null,'ΔL '+dL.toFixed(3)+(r.nat?' =nat':'')));T.appendChild(row);});
- P.appendChild(el('div','vitem PASS','CROSS-REFERENCE (Layer A + sprites) — Layer B is informational only; protected Line 2 is never a target.'));P.appendChild(T);}
-function laMapColor(line,index){const u=LAUSAGE,c=LASRC;if(!u||!c)return;if(POL.immutable)return alert('Create an editable profile first.');
+ P.appendChild(el('div','vitem PASS tech','CROSS-REFERENCE (Layer A + sprites) — Layer B is informational only; protected Line 2 is never a target.'));P.appendChild(T);}
+function laMapColor(line,index){if(progStageBlocked())return;const u=LAUSAGE,c=LASRC;if(!u||!c)return;if(POL.immutable)return alert('Create an editable profile first.');
  // Line 2 (Layer B, protected): colors are arcade-controlled and NOT editable, but an EXISTING Line-2
  // color may be REUSED by a Plane-A tile (map onto an occupied index; never create/overwrite a color).
  const prot=isProtected(line);

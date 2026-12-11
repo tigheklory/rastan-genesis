@@ -9,13 +9,13 @@
     "symbols_path": "/home/tighe/projects/rastan-genesis/apps/rastan-direct/out/symbol.txt",
     "maincpu_path": "/home/tighe/projects/rastan-genesis/build/regions/maincpu.bin"
   },
-  "genesis_rom_size_bytes": 3886776,
+  "genesis_rom_size_bytes": 3919544,
   "relocation_delta": "0x000200",
   "arcade_source_start": "0x000000",
   "arcade_source_end_exclusive": "0x060000",
   "wrapper_region": {
     "genesis_start": "0x070000",
-    "genesis_end_exclusive": "0x3B4EB8"
+    "genesis_end_exclusive": "0x3BCEB8"
   },
   "segments": [
     {
@@ -264,7 +264,7 @@
       "arcade_end_exclusive": "0x03A37A",
       "origin": "shift_replacement",
       "original_bytes": "3b7c00080004",
-      "replacement_bytes": "3b7c000800044eb9000771d4",
+      "replacement_bytes": "3b7c000800044eb9000772b0",
       "note": "RG-016 retained Continue presentation completion boundary. Preserve the original transition to subphase 8 only after 0x03A31C..0x03A36E has selected the Continue panel, emitted all retained text groups, initialized countdown state and established its dwell. Then allow this complete frontend owner to override a gameplay HOLD, with visibility deferred until the next fixed-order VBlank publication. Proper 6-to-12-byte shift replacement; Continue state, input, countdown and content remain arcade-owned.",
       "shift_delta": 6
     },
@@ -287,7 +287,7 @@
       "arcade_end_exclusive": "0x03A44E",
       "origin": "shift_replacement",
       "original_bytes": "3b7c00060004",
-      "replacement_bytes": "3b7c000600044eb9000771d4",
+      "replacement_bytes": "3b7c000600044eb9000772b0",
       "note": "RG-016 retained terminal GAME OVER presentation completion boundary. Preserve the original transition to subphase 6 after 0x03A420 has installed the retained presentation block, emitted both text groups, reset terminal selection state and initialized its 160-tick dwell. Then release any gameplay-origin HOLD after the next complete VBlank publication. Proper 6-to-12-byte shift replacement; terminal control flow and content remain arcade-owned.",
       "shift_delta": 6
     },
@@ -474,7 +474,7 @@
       "arcade_end_exclusive": "0x03A754",
       "origin": "shift_replacement",
       "original_bytes": "3b7c00070004",
-      "replacement_bytes": "3b7c000700044eb9000771d4",
+      "replacement_bytes": "3b7c000700044eb9000772b0",
       "note": "RG-016 human-session READY completion boundary. Preserve the retained transition to subphase 7 only after 0x03A6E8..0x03A748 has authored PLAYER/READY, ROUND/digit, palette and the 112-tick dwell. Then allow READY presentation ownership to override the earlier gameplay HOLD after the next complete VBlank publication. Proper 6-to-12-byte shift replacement; READY timing/content remain arcade-owned.",
       "shift_delta": 6
     },
@@ -497,7 +497,7 @@
       "arcade_end_exclusive": "0x03A762",
       "origin": "shift_replacement",
       "original_bytes": "3b7c00040004",
-      "replacement_bytes": "3b7c000400044eb9000771b0",
+      "replacement_bytes": "3b7c000400044eb90007728c",
       "note": "RG-016 human-session READY exit boundary. Preserve the retained transition from the completed 112-tick READY dwell to subphase 4, then mark the forthcoming gameplay-native turnover unsafe before reset/body/resource work can be scanned out. The established 0x050482 producer completion and fixed-order VBlank publication remain the sole coherent gameplay reveal. Proper 6-to-12-byte shift replacement; no wait, poll or gameplay-state ownership is added.",
       "shift_delta": 6
     },
@@ -950,7 +950,7 @@
       "arcade_end_exclusive": "0x03AD50",
       "origin": "shift_replacement",
       "original_bytes": "323c0008",
-      "replacement_bytes": "4eb90007711a4e75",
+      "replacement_bytes": "4eb9000771f64e75",
       "note": "RG-003 frontend presentation ownership cut, completed by RG-004 lifecycle cleanup. The retained eight callers invoke 0x03AD4C only after arcade control flow has selected a terminal/frontend reset event. Retire the complete PC090OJ object-RAM parking tail (both D00000/D00170 fill loops and their 0x03AD44 chip writer), restore the generated scene-0 PC080SN pattern/base-palette owner, clear both final Genesis staged name tables, and rebuild both native SAT staging banks with the clean FRONTEND_FULL package so VBlank publishes the transition. Retained Continue/GAME OVER/story/BEST 5 text and block producers remain arcade-owned and repopulate the cleared planes. Proper 4-to-8-byte shift replacement; no NOP, RTS bypass, chip shadow, route special case, pattern-VRAM clear, or Genesis-owned state machine.",
       "shift_delta": 4
     },
@@ -2101,7 +2101,7 @@
       "arcade_end_exclusive": "0x03F09C",
       "origin": "shift_replacement",
       "original_bytes": "13fc0000003e000113c0003e0003e80813c0003e00034e75",
-      "replacement_bytes": "4eb9000772de4e75",
+      "replacement_bytes": "4eb9000773ba4e75",
       "note": "AUDIO-015 permanent Genesis sound publication cut. Retain every original 68000 sound-event producer, the six-slot gameplay queue, dispatcher 0x03A126, command ordering and timing above this boundary; replace the complete PC060HA nibble-send hardware tail with one bounded Genesis Z80 command-ring publication and return. The native bridge preserves the original sound-driver distinction for shared command 0x25: the proven outer/phase/player death form 2/4/8 is consumed without resetting music, while initial appearance and post-READY reappearance remain published start/restart requests. The bridge drops the newest command when its 16-slot ring is full, matching the retained arcade queue's bounded non-overwrite policy. Proper 24-to-8-byte shift replacement; no NOP, mailbox poll, fake arcade board, runtime conversion, timer, or scene-specific trigger.",
       "shift_delta": -16
     },
@@ -3319,7 +3319,7 @@
       "arcade_end_exclusive": "0x05199C",
       "origin": "shift_replacement",
       "original_bytes": "426d0004",
-      "replacement_bytes": "426d00044eb9000771b0",
+      "replacement_bytes": "426d00044eb90007728c",
       "note": "RG-015 final-visible-death presentation boundary. Preserve the retained arcade subphase clear after death step 0x38 has selected terminal phase 4, then mark the Genesis display unsafe before the following retained player-reset/body path can stage a death-location reconstruction. This adds no death-state test or gameplay authority; it is a proper 4-to-10-byte shift replacement at the proven lifecycle event.",
       "shift_delta": 6
     },
@@ -6176,7 +6176,7 @@
       "arcade_end_exclusive": "0x055F5C",
       "origin": "shift_replacement",
       "original_bytes": "302d013e",
-      "replacement_bytes": "4eb90007716e302d013e",
+      "replacement_bytes": "4eb90007724a302d013e",
       "note": "PROMT-ID-0106 non-final-round Stage Clear owner boundary. The retained round!=6 branch has selected the per-round congratulatory sequence but has not yet loaded its palette, cleared the planes, sent sound command 0x27, or produced the figure/text. Select the generated Stage-Clear pattern residency and hold visibility, then preserve the displaced current-record load. Proper 4-to-10-byte shift replacement; no PC080SN shadow, recreated controller, timeout, or progression bypass.",
       "shift_delta": 6
     },
@@ -6199,7 +6199,7 @@
       "arcade_end_exclusive": "0x055F90",
       "origin": "shift_replacement",
       "original_bytes": "61000248",
-      "replacement_bytes": "4eb9000562764eb9000771d4",
+      "replacement_bytes": "4eb9000562764eb9000772b0",
       "note": "PROMT-ID-0106 Stage Clear coherent-publication boundary. Preserve the retained per-round congratulatory text producer 0x0561D6, then mark the completed figure/text generation ready for the next fixed-order VBlank before visibility. Proper 4-to-12-byte shift replacement; timing and state progression remain arcade-owned.",
       "shift_delta": 8
     },
@@ -6429,7 +6429,7 @@
       "arcade_end_exclusive": "0x05727E",
       "origin": "shift_replacement",
       "original_bytes": "6100058c",
-      "replacement_bytes": "4eb9000771564eb9000578ba",
+      "replacement_bytes": "4eb9000772324eb9000578ba",
       "note": "PROMT-ID-0104 End-Round semantic owner cut. State 2 has been selected by the retained 0x057272 controller and reaches this call immediately before the original palette loads, plane clear/block producers, actor-32 spawn, timing, text and progression machine. Select generated scene-2 pattern residency and hold display publication, then call the same original 0x057808 palette routine through a post-reflow absolute operand. Proper 4-to-12-byte shift replacement; no chip shadow, recreated screen, timeout, or direct Round-2 jump.",
       "shift_delta": 8
     },
@@ -6452,7 +6452,7 @@
       "arcade_end_exclusive": "0x0574A4",
       "origin": "shift_replacement",
       "original_bytes": "4e75",
-      "replacement_bytes": "4eb9000771d44e75",
+      "replacement_bytes": "4eb9000772b04e75",
       "note": "PROMT-ID-0104 End-Round initial-presentation completion boundary. The retained 0x05744E routine has now authored all four initial Plane-B blocks after the original palette load and full clear. Mark that coherent native generation ready for visibility only after the next fixed-order VBlank publication, then preserve RTS. Proper 2-to-8-byte shift replacement; all content and timing remain arcade-owned.",
       "shift_delta": 6
     },
@@ -7222,14 +7222,14 @@
     },
     {
       "genesis_start": "0x070000",
-      "genesis_end_exclusive": "0x3B4EB8",
-      "size_bytes": 3428024,
+      "genesis_end_exclusive": "0x3BCEB8",
+      "size_bytes": 3460792,
       "kind": "genesis_only",
       "tag": "wrapper"
     }
   ],
   "segment_coverage": {
-    "total_genesis_bytes_covered": 3886776,
+    "total_genesis_bytes_covered": 3919544,
     "gaps": [],
     "overlaps": []
   },

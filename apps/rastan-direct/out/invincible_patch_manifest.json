@@ -2745,7 +2745,7 @@
       "shift_before_target": -352,
       "final_operand": "0x056276",
       "genesis_callsite": "0x05601E",
-      "rom_bytes_written": "4EB9000562764EB9000771D4"
+      "rom_bytes_written": "4EB9000562764EB9000772B0"
     },
     {
       "kind": "relocate_after_shift_operand",
@@ -2754,7 +2754,7 @@
       "shift_before_target": -334,
       "final_operand": "0x0578BA",
       "genesis_callsite": "0x05731A",
-      "rom_bytes_written": "4EB9000771564EB9000578BA"
+      "rom_bytes_written": "4EB9000772324EB9000578BA"
     },
     {
       "kind": "relocate_after_shift_operand",
@@ -2802,7 +2802,7 @@
       "rom_bytes_written": "207C0005DAC6C0FC0018D0C04EB9000762504E75"
     }
   ],
-  "checksum": "0x1A37",
+  "checksum": "0x4EF5",
   "relocation_map": "/home/tighe/projects/rastan-genesis/apps/rastan-direct/out/startup_common_relocations.json",
   "goal": "Apply rastan-direct spec-driven ROM relocation and opcode patching using the existing postpatch pipeline.",
   "expectations": {
@@ -2812,10 +2812,10 @@
     "opcode_replace_and_rom_opcode_replace": 235
   },
   "build_context": "canonical",
-  "genesis_coverage_delta": "0x3B000",
+  "genesis_coverage_delta": "0x43000",
   "invincible_variant": true,
   "postpatch_expected_opcode_replace_sites": 235,
-  "postpatch_expected_total_genesis_bytes_covered": "0x3B4EB8",
+  "postpatch_expected_total_genesis_bytes_covered": "0x3BCEB8",
   "bookmarks_v2_count": 0,
   "bookmarks_v2_applied": [],
   "direct_execution": {

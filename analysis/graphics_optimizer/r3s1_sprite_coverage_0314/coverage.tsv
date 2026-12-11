@@ -1,0 +1,44 @@
+entity	frames	banks	identities	same_entity_authored	overlay_keys	inherited_legacy_usage_hits
+effect.bat_death	1	30	1	1	1	
+effect.family1.attack_child	9	34	6	6	6	
+effect.family3.attack_child	11	34,3A	11	0	3	
+effect.field_attack_contact	3	30	3	3	3	
+effect.generic_burst	4	30	33	0	0	usage:burst:bank0x30/L0=27
+effect.ordinary_death	8	30	48	48	48	
+effect.player_fire_shots	3	30	3	3	3	
+effect.player_hit_aux	8	33	23	23	23	
+effect.special019d	6	34	6	0	6	
+enemy.field.family0	13	36	76	76	33	usage:lizardman:bank0x36/L1=43
+enemy.field.family1	18	34	133	133	96	usage:chimera:bank0x34/L0=100
+enemy.field.family11	9	3E	51	0	0	
+enemy.field.family3	24	3A	91	0	0	usage:four_armed_insect:bank0x3A/L1=58
+enemy.field.family4	11	37	57	0	0	
+enemy.field.family6	22	38	88	0	0	
+enemy.field.family8	22	32	70	0	0	usage:valkyrie:bank0x32/L0=18
+enemy.flying_demon	8	35	79	0	0	usage:flying_demon:bank0x35/L1=79
+enemy.flying_demon.type9	8	39	57	0	0	
+enemy.large_bat	3	3E	10	10	10	usage:large_bat:bank0x3E/L2=10
+enemy.small_bat	3	3E	3	3	3	usage:small_bat:bank0x3E/L2=3
+hazard.r3.00f4	49	30,3C	27	0	0	
+hazard.r3.01fc	25	3F	40	0	0	
+hazard.r3.0224	20	30,3F	39	0	0	
+hazard.r3.0266	70	33,3C,3D	20	0	0	
+hazard.r3.09ea	51	3C,3D	12	0	0	
+hazard.r3.0d06	1	30	1	0	0	
+hazard.r3.fire_child	3	30	3	0	0	
+player.rastan	60	33	274	274	0	
+reward.kind02	1	30	1	0	0	
+reward.kind03	1	30	1	0	0	
+reward.kind06	1	30	1	0	0	
+reward.kind07	1	30	1	0	0	
+reward.kind10	1	30	1	0	0	
+reward.kind11	1	30	1	1	1	
+reward.kind12	1	30	1	0	0	
+reward.kind14	1	33	1	0	0	
+reward.kind16	1	33	1	0	0	
+scripted.bat_leader	9	33	14	5	5	
+scripted.type13	1	3C	4	4	4	
+weapon.axe	42	33	12	12	1	
+weapon.fire_sword	105	33	22	22	3	
+weapon.hammer	42	33	17	17	0	
+weapon.sword	42	33	10	10	0	

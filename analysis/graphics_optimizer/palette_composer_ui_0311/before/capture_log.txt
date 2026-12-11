@@ -1,0 +1,15 @@
+1920x1080 sprite: Lizardman 0x004BAPPEARSauth L1*0573 ✓12cid:provenshared2 fra
+note: sprite previews not complete after 90s (captured anyway)
+note: tile thumbnails not complete after 90s (captured anyway)
+note: tile detail images not complete after 90s (captured anyway)
+1920x1080 ok
+1600x900 sprite: Lizardman 0x004BAPPEARSauth L1*0573 ✓12cid:provenshared2 fra
+note: sprite previews not complete after 90s (captured anyway)
+note: tile thumbnails not complete after 90s (captured anyway)
+note: tile detail images not complete after 90s (captured anyway)
+1600x900 ok
+1280x720 sprite: Lizardman 0x004BAPPEARSauth L1*0573 ✓12cid:provenshared2 fra
+note: sprite previews not complete after 90s (captured anyway)
+note: tile thumbnails not complete after 90s (captured anyway)
+note: tile detail images not complete after 90s (captured anyway)
+1280x720 ok

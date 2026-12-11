@@ -72,9 +72,9 @@ def main() -> int:
        and all(u.get("human_identity_status") == "partial" for u in rope))
 
     # ---------- Rewards ----------
-    rw = by_obj.get("object:item.gameplay_rewards", [])
+    rw = [u for oid, lst in by_obj.items() if oid.startswith("object:item.reward.kind") for u in lst]   # PROMT-ID-0321
     rm = [u.get("reward_meta", {}) for u in rw]
-    ck("RW1. exactly 17 reward children under one parent", len(rw) == 17, len(rw))
+    ck("RW1. exactly 17 individual reward objects (one usage each)", len(rw) == 17 and len({u.get("object_id") for u in rw}) == 17, len(rw))
     ck("RW2. all reward children compositor 2", bool(rm) and all(m.get("compositor") == 2 for m in rm))
     ck("RW3. kinds 1-13 embedded line 0; kinds 14-17 line 3",
        bool(rm) and all(m.get("embedded_line") == (0 if m.get("kind") <= 13 else 3) for m in rm))

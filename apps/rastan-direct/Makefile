@@ -106,8 +106,9 @@ ifeq ($(RASTAN_PALETTE_TEST_PROFILE),1)
 ifeq ($(EDITOR_PALETTE_PROFILE_ID),Test_3_0)
 # Separate cave upload storage extends the ROM across two 0x8000 link
 # boundaries relative to the inherited Test 2.0 asset layout.
-GENESIS_COVERAGE_DELTA := 0x3B000
-FULL_HUD_GENESIS_COVERAGE_DELTA := 0x3B000
+# Scoped PC090OJ payloads advance the aligned audio/crash layout by 0x8000.
+GENESIS_COVERAGE_DELTA := 0x43000
+FULL_HUD_GENESIS_COVERAGE_DELTA := 0x43000
 else
 GENESIS_COVERAGE_DELTA := -0x5000
 FULL_HUD_GENESIS_COVERAGE_DELTA := -0x5000
@@ -587,7 +588,7 @@ $(PC090OJ_PRECONV): $(PC090OJ_REGION) $(ROOT)/tools/translation/preconvert_pc090
 	$(PYTHON) "$(ROOT)/tools/translation/preconvert_pc090oj_tiles.py" \
 		--input "$<" --output "$@"
 
-$(PC090OJ_EDITOR): $(PC090OJ_PRECONV) $(EDITOR_PALETTE_PROFILE) $(R1P1_ENEMY_CORPUS) $(H24_WEAPON_CELLS) $(H24_PLAYER_CELLS) $(H24_LEG_CELLS) $(ROOT)/tools/graphics_editor/gen_reindexed_pc090oj.py | $(OUT_DIR)
+$(PC090OJ_EDITOR): $(PC090OJ_PRECONV) $(EDITOR_PALETTE_PROFILE) $(R1P1_ENEMY_CORPUS) $(H24_WEAPON_CELLS) $(H24_PLAYER_CELLS) $(H24_LEG_CELLS) $(ROOT)/tools/graphics_editor/gen_reindexed_pc090oj.py $(ROOT)/tools/graphics_editor/profile_resolution.py $(PC090OJ_PALSEL_LUT_GEN) $(SRC_DIR)/palette_hooks.s | $(OUT_DIR)
 	$(PYTHON) "$(ROOT)/tools/graphics_editor/gen_reindexed_pc090oj.py" \
 		--profile "$(EDITOR_PALETTE_PROFILE)" --pc090oj "$(PC090OJ_PRECONV)" \
 		--corpus "$(R1P1_ENEMY_CORPUS)" --out "$(PC090OJ_EDITOR)" \

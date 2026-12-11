@@ -1,0 +1,59 @@
+player.rastan: 60/60 decoded frames, 15 CLCS entries
+weapon.axe: 42/42 decoded frames, 9 CLCS entries
+weapon.fire_sword: 105/105 decoded frames, 7 CLCS entries
+weapon.hammer: 42/42 decoded frames, 6 CLCS entries
+weapon.sword: 42/42 decoded frames, 5 CLCS entries
+effect.player_fire_shots: 3/3 decoded frames, 5 CLCS entries
+effect.player_hit_aux: 8/8 decoded frames, 3 CLCS entries
+enemy.field.family0: 13/13 decoded frames, 12 CLCS entries
+enemy.field.family1: 18/18 decoded frames, 14 CLCS entries
+enemy.field.family3: 24/24 decoded frames, 10 CLCS entries
+enemy.field.family4: 11/11 decoded frames, 14 CLCS entries
+enemy.field.family6: 22/22 decoded frames, 12 CLCS entries
+enemy.field.family8: 22/22 decoded frames, 15 CLCS entries
+enemy.field.family11: 9/9 decoded frames, 10 CLCS entries
+reward.kind02: 1/1 decoded frames, 4 CLCS entries
+reward.kind03: 1/1 decoded frames, 5 CLCS entries
+reward.kind06: 1/1 decoded frames, 5 CLCS entries
+reward.kind07: 1/1 decoded frames, 5 CLCS entries
+reward.kind10: 1/1 decoded frames, 12 CLCS entries
+reward.kind11: 1/1 decoded frames, 5 CLCS entries
+reward.kind12: 1/1 decoded frames, 6 CLCS entries
+reward.kind14: 1/1 decoded frames, 4 CLCS entries
+reward.kind16: 1/1 decoded frames, 4 CLCS entries
+enemy.flying_demon: 8/8 decoded frames, 14 CLCS entries
+enemy.flying_demon.type9: 8/8 decoded frames, 13 CLCS entries
+enemy.large_bat: 3/3 decoded frames, 7 CLCS entries
+enemy.small_bat: 3/3 decoded frames, 6 CLCS entries
+scripted.bat_leader: 9/9 decoded frames, 11 CLCS entries
+scripted.type13: 1/1 decoded frames, 6 CLCS entries
+effect.ordinary_death: 8/8 decoded frames, 6 CLCS entries
+effect.bat_death: 1/1 decoded frames, 3 CLCS entries
+effect.generic_burst: 4/4 decoded frames, 3 CLCS entries
+effect.special019d: 6/6 decoded frames, 5 CLCS entries
+effect.family1.attack_child: 9/9 decoded frames, 5 CLCS entries
+effect.family3.attack_child: 11/11 decoded frames, 9 CLCS entries
+effect.field_attack_contact: 3/3 decoded frames, 3 CLCS entries
+hazard.r3.01fc: 23/25 decoded frames, 8 CLCS entries
+hazard.r3.0224: 20/20 decoded frames, 20 CLCS entries
+hazard.r3.09ea: 50/51 decoded frames, 14 CLCS entries
+hazard.r3.0266: 70/70 decoded frames, 28 CLCS entries
+hazard.r3.00f4: 49/49 decoded frames, 16 CLCS entries
+hazard.r3.fire_child: 3/3 decoded frames, 5 CLCS entries
+hazard.r3.0d06: 1/1 decoded frames, 5 CLCS entries
+record 46: 2 scheduled families, 1 options for drops
+record 47: 2 scheduled families, 1 options for drops
+record 48: 2 scheduled families, 1 options for drops
+record 49: 2 scheduled families, 1 options for drops
+record 50: 4 scheduled families, 1 options for drops
+record 51: 4 scheduled families, 1 options for drops
+record 52: 4 scheduled families, 1 options for drops
+record 53: 4 scheduled families, 1 options for drops
+record 54: 3 scheduled families, 2 options for drops
+record 55: 3 scheduled families, 2 options for drops
+record 56: 5 scheduled families, 2 options for drops
+record 57: 5 scheduled families, 2 options for drops
+record 58: 3 scheduled families, 2 options for drops
+record 59: 3 scheduled families, 2 options for drops
+record 60: 3 scheduled families, 1 options for drops
+record 61: 3 scheduled families, 1 options for drops

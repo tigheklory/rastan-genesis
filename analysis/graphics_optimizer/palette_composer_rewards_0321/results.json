@@ -1,0 +1,334 @@
+{
+ "checks": [
+  {
+   "check": "model: 17 reward kinds are 17 individual objects (object_id == mapping key, one usage each), codes $A5A–$A71",
+   "pass": true,
+   "detail": [
+    [
+     "kind01",
+     "0xA5A",
+     1
+    ],
+    [
+     "kind02",
+     "0xA5B",
+     1
+    ],
+    [
+     "kind03",
+     "0xA5C",
+     1
+    ],
+    [
+     "kind04",
+     "0xA5D",
+     1
+    ],
+    [
+     "kind05",
+     "0xA5E",
+     1
+    ],
+    "…"
+   ]
+  },
+  {
+   "check": "legacy list (All sprites): 17 separate reward rows, Gameplay Reward Kind 01…17, each with its own thumbnail",
+   "pass": true,
+   "detail": [
+    "Gameplay Reward Kind 01",
+    "Gameplay Reward Kind 02",
+    "Gameplay Reward Kind 03",
+    "…"
+   ]
+  },
+  {
+   "check": "established names shown with their kind: Kind 01 “Blue Crystal”, Kind 03 “Orange Crystal”; other kinds keep only their number",
+   "pass": true,
+   "detail": [
+    "“Blue Crystal” · 5 colors · Line 1",
+    "4 colors · Line 0",
+    "“Orange Crystal” · 5 colors · Line 0",
+    "5 colors · Line 0"
+   ]
+  },
+  {
+   "check": "each reward row's thumbnail is that kind's own decoded artwork (17 distinct images)",
+   "pass": true,
+   "detail": 17
+  },
+  {
+   "check": "Kind 01 selected: its own object, header names Blue Crystal, own source colours and preview, NO frame dropdown",
+   "pass": true,
+   "detail": {
+    "o": "object:item.reward.kind01",
+    "hdr": "Gameplay Reward Kind 01 “Blue Crystal” 5 colors · bank 0x30 · usage:reward_kind01:anim0x13",
+    "fb": false,
+    "src": 5,
+    "code": "0xA5A",
+    "prev": "http://localhost:41399/api/render?usage=usage%3Areward_kind01%3Aanim0x13"
+   }
+  },
+  {
+   "check": "Kind 03 (Orange Crystal, $A5C) is a separate selectable object — not 'frame 3 of 17' of Kind 01",
+   "pass": true,
+   "detail": {
+    "o": "object:item.reward.kind03",
+    "hdr": "Gameplay Reward Kind 03 “Orange Crystal” 5 colors · bank 0x30 · usage:reward_kind03:anim0x15",
+    "fb": false,
+    "src": [
+     "i2→L0:6",
+     "i3→L0:7",
+     "i4→L0:11",
+     "i5→L0:12",
+     "i7→L0:4"
+    ],
+    "code": "0xA5C",
+    "prev": "http://localhost:41399/api/render?usage=usage%3Areward_kind03%3Aanim0x15"
+   }
+  },
+  {
+   "check": "no reward row offers a frame/variant dropdown that switches identities",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "each row shows that kind's own mapping status (Line n / not mapped) from its own profile key",
+   "pass": true,
+   "detail": [
+    [
+     "kind01",
+     "Line 1"
+    ],
+    [
+     "kind02",
+     "Line 0"
+    ],
+    [
+     "kind03",
+     "Line 0"
+    ],
+    [
+     "kind04",
+     "Line 0"
+    ],
+    [
+     "kind05",
+     "Line 0"
+    ],
+    [
+     "kind06",
+     "Line 2"
+    ],
+    [
+     "kind07",
+     "Line 2"
+    ],
+    [
+     "kind08",
+     "Line 0"
+    ],
+    [
+     "kind09",
+     "Line 0"
+    ],
+    [
+     "kind10",
+     "Line 2"
+    ],
+    [
+     "kind11",
+     "Line 1"
+    ],
+    [
+     "kind12",
+     "not mapped"
+    ],
+    [
+     "kind13",
+     "not mapped"
+    ],
+    [
+     "kind14",
+     "not mapped"
+    ],
+    [
+     "kind15",
+     "not mapped"
+    ],
+    [
+     "kind16",
+     "not mapped"
+    ],
+    [
+     "kind17",
+     "not mapped"
+    ]
+   ]
+  },
+  {
+   "check": "authoring Kind 03 (pen 2 → Line 0 entry 15) changes only Kind 03's mapping; all other kinds unchanged",
+   "pass": true,
+   "detail": {
+    "kind03_after": {
+     "index_map": {
+      "2": 15,
+      "3": 7,
+      "4": 11,
+      "5": 12,
+      "7": 4
+     },
+     "line": 0
+    }
+   }
+  },
+  {
+   "check": "Undo restores Kind 03's previous mapping",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "R1-S1 authoring view lists the rewards that appear there as individual kinds (no merged 'Gameplay Rewards' row)",
+   "pass": true,
+   "detail": [
+    "Gameplay Reward Kind 01",
+    "Gameplay Reward Kind 02",
+    "Gameplay Reward Kind 03",
+    "Gameplay Reward Kind 06",
+    "Gameplay Reward Kind 07",
+    "Gameplay Reward Kind 08",
+    "Gameplay Reward Kind 09",
+    "Gameplay Reward Kind 11",
+    "Gameplay Reward Kind 12",
+    "Gameplay Reward Kind 14",
+    "Gameplay Reward Kind 15",
+    "Gameplay Reward Kind 17"
+   ]
+  },
+  {
+   "check": "R3-S1 lists rewards with the same identities and names (Gameplay Reward Kind NN, alias where established); Kind 03 has no multi-frame selector",
+   "pass": true,
+   "detail": {
+    "rows": [
+     [
+      "reward.kind11",
+      "Gameplay Reward Kind 11",
+      "1 frame · Line 1"
+     ],
+     [
+      "reward.kind02",
+      "Gameplay Reward Kind 02",
+      "1 frame · arcade bank 0x30 · not mapped"
+     ],
+     [
+      "reward.kind03",
+      "Gameplay Reward Kind 03",
+      "“Orange Crystal” · 1 frame · arcade bank 0x30 · not mapped"
+     ],
+     [
+      "reward.kind06",
+      "Gameplay Reward Kind 06",
+      "1 frame · arcade bank 0x30 · not mapped"
+     ],
+     [
+      "reward.kind07",
+      "Gameplay Reward Kind 07",
+      "1 frame · arcade bank 0x30 · not mapped"
+     ],
+     [
+      "reward.kind10",
+      "Gameplay Reward Kind 10",
+      "1 frame · arcade bank 0x30 · not mapped"
+     ],
+     [
+      "reward.kind12",
+      "Gameplay Reward Kind 12",
+      "1 frame · arcade bank 0x30 · not mapped"
+     ],
+     [
+      "reward.kind14",
+      "Gameplay Reward Kind 14",
+      "1 frame · arcade bank 0x33 · not mapped"
+     ],
+     [
+      "reward.kind16",
+      "Gameplay Reward Kind 16",
+      "1 frame · arcade bank 0x33 · not mapped"
+     ]
+    ],
+    "header": "Gameplay Reward Kind 03 “Orange Crystal” — Frame 1"
+   }
+  },
+  {
+   "check": "no JavaScript errors during the run",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "Bestiary: 17 individual reward cards (kind01…kind17), Kind 01 Blue Crystal and Kind 03 Orange Crystal, no shared parent object",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production editor profiles are byte-identical before and after the run",
+   "pass": true,
+   "detail": 13
+  }
+ ],
+ "log": [
+  "PASS model: 17 reward kinds are 17 individual objects (object_id == mapping key, one usage each), codes $A5A–$A71 — [[\"kind01\", \"0xA5A\", 1], [\"kind02\", \"0xA5B\", 1], [\"kind03\", \"0xA5C\", 1], [\"kind04\", \"0xA5D\", 1], [\"kind05\", \"0xA5E\", 1], \"…\"]",
+  "PASS legacy list (All sprites): 17 separate reward rows, Gameplay Reward Kind 01…17, each with its own thumbnail — [\"Gameplay Reward Kind 01\", \"Gameplay Reward Kind 02\", \"Gameplay Reward Kind 03\", \"…\"]",
+  "PASS established names shown with their kind: Kind 01 “Blue Crystal”, Kind 03 “Orange Crystal”; other kinds keep only their number — [\"“Blue Crystal” · 5 colors · Line 1\", \"4 colors · Line 0\", \"“Orange Crystal” · 5 colors · Line 0\", \"5 colors · Line 0\"]",
+  "PASS each reward row's thumbnail is that kind's own decoded artwork (17 distinct images) — 17",
+  "PASS Kind 01 selected: its own object, header names Blue Crystal, own source colours and preview, NO frame dropdown — {\"o\": \"object:item.reward.kind01\", \"hdr\": \"Gameplay Reward Kind 01 “Blue Crystal” 5 colors · bank 0x30 · usage:reward_kind01:anim0x13\", \"fb\": false, \"src\": 5, \"code\": \"0xA5A\", \"prev\": \"http://localhost:41399/api/render?usage=usage%3Areward_kind01%3Aanim0x13\"}",
+  "PASS Kind 03 (Orange Crystal, $A5C) is a separate selectable object — not 'frame 3 of 17' of Kind 01 — {\"o\": \"object:item.reward.kind03\", \"hdr\": \"Gameplay Reward Kind 03 “Orange Crystal” 5 colors · bank 0x30 · usage:reward_kind03:anim0x15\", \"fb\": false, \"src\": [\"i2→L0:6\", \"i3→L0:7\", \"i4→L0:11\", \"i5→L0:12\", \"i7→L0:4\"], \"code\": \"0xA5C\", \"prev\": \"http://localhost:41399/api/render?usage=usage%3Areward_kind03%3Aanim0x15\"}",
+  "PASS no reward row offers a frame/variant dropdown that switches identities",
+  "PASS each row shows that kind's own mapping status (Line n / not mapped) from its own profile key — [[\"kind01\", \"Line 1\"], [\"kind02\", \"Line 0\"], [\"kind03\", \"Line 0\"], [\"kind04\", \"Line 0\"], [\"kind05\", \"Line 0\"], [\"kind06\", \"Line 2\"], [\"kind07\", \"Line 2\"], [\"kind08\", \"Line 0\"], [\"kind09\", \"Line 0\"], [\"kind10\", \"Line 2\"], [\"kind11\", \"Line 1\"], [\"kind12\", \"not mapped\"], [\"kind13\", \"not mapped\"], [\"kind14\", \"not mapped\"], [\"kind15\", \"not mapped\"], [\"kind16\", \"not mapped\"], [\"kind17\", \"not mapped\"]]",
+  "PASS authoring Kind 03 (pen 2 → Line 0 entry 15) changes only Kind 03's mapping; all other kinds unchanged — {\"kind03_after\": {\"index_map\": {\"2\": 15, \"3\": 7, \"4\": 11, \"5\": 12, \"7\": 4}, \"line\": 0}}",
+  "PASS Undo restores Kind 03's previous mapping",
+  "PASS R1-S1 authoring view lists the rewards that appear there as individual kinds (no merged 'Gameplay Rewards' row) — [\"Gameplay Reward Kind 01\", \"Gameplay Reward Kind 02\", \"Gameplay Reward Kind 03\", \"Gameplay Reward Kind 06\", \"Gameplay Reward Kind 07\", \"Gameplay Reward Kind 08\", \"Gameplay Reward Kind 09\", \"Gameplay Reward Kind 11\", \"Gameplay Reward Kind 12\", \"Gameplay Reward Kind 14\", \"Gameplay Reward Kind 15\", \"Gameplay Reward Kind 17\"]",
+  "PASS R3-S1 lists rewards with the same identities and names (Gameplay Reward Kind NN, alias where established); Kind 03 has no multi-frame selector — {\"rows\": [[\"reward.kind11\", \"Gameplay Reward Kind 11\", \"1 frame · Line 1\"], [\"reward.kind02\", \"Gameplay Reward Kind 02\", \"1 frame · arcade bank 0x30 · not mapped\"], [\"reward.kind03\", \"Gameplay Reward Kind 03\", \"“Orange Crystal” · 1 frame · arcade bank 0x30 · not mapped\"], [\"reward.kind06\", \"Gameplay Reward Kind 06\", \"1 frame · arcade bank 0x30 · not mapped\"], [\"reward.kind07\", \"Gameplay Reward Kind 07\", \"1 frame · ar",
+  "PASS no JavaScript errors during the run — []"
+ ],
+ "facts": {
+  "thumb_hashes": [
+   "3949796696:18x18",
+   "1731955565:18x18",
+   "483822610:18x18",
+   "147071705:18x18",
+   "3326144674:18x18",
+   "2287884920:18x18",
+   "2958022066:18x18",
+   "4031442732:18x18",
+   "2119756758:18x18",
+   "4228372064:18x18",
+   "764406249:18x18",
+   "1731401085:18x18",
+   "320116233:18x18",
+   "3203559086:18x18",
+   "1390169207:18x18",
+   "3043771805:18x18",
+   "2423334966:18x18"
+  ],
+  "r1s1_reward_rows": [
+   "Gameplay Reward Kind 01",
+   "Gameplay Reward Kind 02",
+   "Gameplay Reward Kind 03",
+   "Gameplay Reward Kind 06",
+   "Gameplay Reward Kind 07",
+   "Gameplay Reward Kind 08",
+   "Gameplay Reward Kind 09",
+   "Gameplay Reward Kind 11",
+   "Gameplay Reward Kind 12",
+   "Gameplay Reward Kind 14",
+   "Gameplay Reward Kind 15",
+   "Gameplay Reward Kind 17"
+  ],
+  "js_errors": []
+ },
+ "tool": "verify_reward_identities.py",
+ "promt": "PROMT-ID-0321",
+ "profile": "Test_3_0",
+ "policy": "disposable copy of analysis/graphics_optimizer/editor_policy (deleted after the run)",
+ "summary": "15/15 checks pass"
+}

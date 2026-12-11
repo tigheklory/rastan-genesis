@@ -223,7 +223,7 @@ def driver(args):
                   const main=document.querySelector('#main'), center=document.querySelector('#center');
                   return getComputedStyle(main).flexDirection==='column' &&
                     center.scrollHeight>center.clientHeight && palette.scrollLeft>0 &&
-                    last.getBoundingClientRect().width===30 &&
+                    last.getBoundingClientRect().width===parseFloat(getComputedStyle(last).width) && last.getBoundingClientRect().width>=30 &&
                     last.getBoundingClientRect().right<=palette.getBoundingClientRect().right;
               })()"""))
         c.call("Emulation.clearDeviceMetricsOverride")

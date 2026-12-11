@@ -6,7 +6,15 @@
 (function () {
   'use strict';
   const S = {scene: null, geo: null, row: null, state: 'initializer', slot: null, binding: null,
-             summary: null, res: null, plan: null, zoom: 4};
+             summary: null, res: null, plan: null, zoom: 4, resKey: null, err: null};
+  // PROMT-ID-0312: the unified workspace (workspace.js) consumes the same resolution; a result is only
+  // valid for the exact scene/geography/row/state it was requested for (resMatches), never a stale one.
+  // PROMT-ID-0317: ...and for the exact working profile object (Undo/Redo/edits replace POL), so a palette
+  // resolved before an edit is never shown after it; ensureFresh() re-requests a dropped/stale resolution.
+  const keyOf = () => JSON.stringify(params());
+  const resMatches = () => !!(S.res && S.resKey === keyOf() && S.resPol === POL);
+  const inflight = () => !!(S.inflight && S.inflight.key === keyOf() && S.inflight.pol === POL);
+  const notify = () => { if (window.WS && window.WS.onResolved) window.WS.onResolved(); };
   const LVL = [0, 36, 73, 109, 146, 182, 219, 255];
   const hex4 = w => '0x' + (w >>> 0).toString(16).toUpperCase().padStart(4, '0');
   const rgbOf = w => { const n = parseInt(w, 16); return [LVL[(n >> 1) & 7], LVL[(n >> 5) & 7], LVL[(n >> 9) & 7]]; };
@@ -54,21 +62,24 @@
       catch (e) { L.appendChild(el('div', 'dim', 'progressive scenes unavailable: ' + e.message)); return; }
     }
     const scenes = Object.keys(S.summary.scenes).sort();
+    // PROMT-ID-0312: one selection model - a progressive Stage chosen in the Stage bar owns this panel too.
+    if (typeof ACTIVE_SCENE !== 'undefined' && ACTIVE_SCENE && scenes.includes(ACTIVE_SCENE) && S.scene !== ACTIVE_SCENE) { S.scene = ACTIVE_SCENE; S.geo = null; }
     if (!S.scene || !scenes.includes(S.scene)) S.scene = scenes[0] || null;
     const ss = el('select'); scenes.forEach(s => { const o = el('option', null, s); o.value = s; ss.appendChild(o); });
-    ss.value = S.scene; ss.onchange = () => { S.scene = ss.value; S.geo = null; L.innerHTML = ''; renderList(L); };
-    L.appendChild(el('div', 'dim', 'Progressive scene (purpose ' + S.summary.purpose + ')')); L.appendChild(ss);
+    ss.value = S.scene; ss.onchange = () => { S.scene = ss.value; S.geo = null; if (window.WS) window.WS.stageForScene(S.scene); L.innerHTML = ''; renderList(L); };
+    const sh = el('div', 'fline'); sh.appendChild(el('span', 'lbl', 'Scene')); sh.appendChild(ss); L.appendChild(sh);
+    L.appendChild(el('div', 'dim tech', 'profile purpose: ' + S.summary.purpose)).style.margin = '0 10px';
     if (!S.scene) return;
     const sc = S.summary.scenes[S.scene];
-    L.appendChild(el('div', 'dim', 'Geographies — original semantic owner configurations'));
+    L.appendChild(el('div', 'grouphdr', 'Areas (geographies)'));
     Object.entries(sc.geographies).forEach(([gid, g]) => {
       const r = el('div', 'row' + (gid === S.geo ? ' sel' : ''));
       r.appendChild(el('span', null, gid));
       if (g.sunset_rows.length) r.appendChild(el('span', 'badge OTHER', 'sunset ' + g.sunset_rows.join('/')));
       const owners = [...new Set(Object.values(g.leases).filter(o => o !== 'sunset'))];
-      owners.forEach(o => r.appendChild(el('span', 'badge PARTIAL', o)));
-      r.appendChild(el('span', 'badge ' + (g.activation.status === 'proved' ? 'PROVEN' : 'UNKNOWN'), g.activation.status));
-      r.onclick = () => { selectGeo(gid); [...L.querySelectorAll('.row')].forEach(x => x.classList.toggle('sel', x === r)); };
+      owners.forEach(o => r.appendChild(el('span', 'badge PARTIAL tech', o)));
+      r.appendChild(el('span', 'badge tech ' + (g.activation.status === 'proved' ? 'PROVEN' : 'UNKNOWN'), g.activation.status));
+      r.onclick = () => { selectGeo(gid); [...L.querySelectorAll('.row')].forEach(x => x.classList.toggle('sel', x === r)); if (window.WS) window.WS.renderAreaBar(); };
       L.appendChild(r);
     });
     if (S.geo && sc.geographies[S.geo]) refresh();
@@ -87,7 +98,7 @@
 
   function renderScope(bar) {
     const context = [S.scene, S.geo].filter(Boolean).join(' · ');
-    bar.textContent = 'EDITING SCOPE · ' + (context || 'Progressive palette');
+    bar.textContent = 'Editing · ' + (context || 'Progressive palette');
     bar.title = 'Palette and mapping edits apply to the progressive scope selected here.';
   }
 
@@ -95,21 +106,30 @@
   async function refresh() {
     if (!S.scene || !S.geo) return;
     renderScopeBar();
-    const C = $('#center'); window._layerActive = true;
+    const diag = () => TAB === 'progressive';
     const profile = POL;
-    const requested = params();
-    const current = () => TAB === 'progressive' && POL === profile &&
-      Object.entries(requested).every(([key, value]) => params()[key] === value);
+    const requested = params(), key = JSON.stringify(requested);
+    const current = () => POL === profile && keyOf() === key;
     Q.gen++; Q.jobs = [];                                  // drop previews of the previous selection
-    C.innerHTML = '<div class="dim">resolving ' + esc(S.geo) + '…</div>';
+    S.inflight = {key, pol: profile}; S.err = null;
+    if (diag()) { window._layerActive = true; $('#center').innerHTML = '<div class="dim">resolving ' + esc(S.geo) + '…</div>'; }
+    notify();                                              // consumers show "resolving", never the old palette
     let resolved;
     try { resolved = await call('/api/progressive/resolve', requested); }
     catch (e) {
-      if (current()) C.replaceChildren(el('div', 'mono', 'RESOLUTION FAILED: ' + e.message));
+      if (S.inflight && S.inflight.key === key && S.inflight.pol === profile) S.inflight = null;
+      if (current()) { S.err = e.message; if (diag()) $('#center').replaceChildren(el('div', 'mono', 'RESOLUTION FAILED: ' + e.message)); notify(); }
       return;
     }
-    if (!current()) return;
-    S.res = resolved;
+    if (S.inflight && S.inflight.key === key && S.inflight.pol === profile) S.inflight = null;
+    if (!current()) { ensureFresh(); return; }
+    S.res = resolved; S.resKey = key; S.resPol = profile; S.err = null;
+    if (diag()) renderDiag();
+    notify();
+  }
+
+  function renderDiag() {
+    const C = $('#center'); window._layerActive = true;
     C.innerHTML = '';
     const sc = S.summary.scenes[S.scene], g = sc.geographies[S.geo];
     const bar = el('div', 'scopebar');
@@ -121,9 +141,9 @@
     bar.appendChild(el('span', null, '  Original animation state: '));
     const st = el('select'); g.states.forEach(x => { const o = el('option', null, x); o.value = x; st.appendChild(o); });
     st.value = S.state; st.onchange = () => { S.state = st.value; refresh(); }; bar.appendChild(st);
-    bar.appendChild(el('span', 'dim', '  (authoring preview of original events — not a gameplay timer)'));
+    bar.appendChild(el('span', 'dim', '  (preview of original events — not a gameplay timer)'));
     C.appendChild(bar);
-    C.appendChild(el('div', 'dim', 'Activation: ' + g.activation.event + ' ' + JSON.stringify(g.activation.match) + ' — ' +
+    C.appendChild(el('div', 'dim tech', 'Activation: ' + g.activation.event + ' ' + JSON.stringify(g.activation.match) + ' — ' +
       g.activation.status + ' · rows SHA ' + S.res.cram_sha256.slice(0, 12)));
     renderPalette(C);
     renderWarnings(C, sc);
@@ -134,7 +154,7 @@
   }
 
   function renderPalette(C) {
-    C.appendChild(el('h3', null, 'Effective L0–L3 (resolved for this geography / row / state)'));
+    C.appendChild(el('h3', null, 'Effective L0–L3 palette for this area, row and state'));
     const sc = S.summary.scenes[S.scene];
     const palette = el('div', 'progressive-palette');
     for (let line = 0; line < 4; line++) {
@@ -156,12 +176,15 @@
       palette.appendChild(row);
     }
     C.appendChild(palette);
-    C.appendChild(el('div', 'dim', 'Badges (hover/select): shared @id · static local · donor (linked R1 context) · writer:<original owner> · ⟳ = runtime-owned slot · ? = provisional/unknown consumer.'));
+    C.appendChild(el('div', 'dim tech', 'Badges (hover/select): shared @id · static local · donor (linked R1 context) · writer:<original owner> · ⟳ = runtime-owned slot · ? = provisional/unknown consumer.'));
   }
 
   function renderWarnings(C, sc) {
+    if ((S.res.notes || []).length) {          // actionable notes stay visible
+      C.appendChild(el('h3', null, 'Notes'));
+      (S.res.notes || []).forEach(n => C.appendChild(el('div', 'vitem WARN', n)));
+    }
     const box = el('div', 'mono'); const lines = [];
-    (S.res.notes || []).forEach(n => lines.push('⚠ ' + n));
     (S.res.visible_duplicates || []).forEach(d => lines.push('visible CRAM convergence ' + d.word + ' at ' + d.slots.join(', ') +
       ' — distinct destination indices retained (no merge)'));
     sc.coverage.forEach(c => lines.push('coverage ' + c.status.toUpperCase() + ' ' + c.id + ': ' + c.detail));
@@ -170,7 +193,7 @@
     Object.entries(sc.provisional_bindings).forEach(([u, b]) => lines.push('provisional binding ' + u + ' → ' + b));
     if (S.summary.purpose !== 'production') lines.push('profile purpose = ' + S.summary.purpose + ' (cannot run production export)');
     box.textContent = lines.join('\n') || 'no warnings';
-    C.appendChild(el('h3', null, 'Coverage, ownership and provisional-decision warnings')); C.appendChild(box);
+    const tw = el('div', 'tech'); tw.appendChild(el('h3', null, 'Coverage, ownership and provisional-decision details')); tw.appendChild(box); C.appendChild(tw);
   }
 
   // Preview render queue: bounded concurrency, and requests belonging to a superseded selection
@@ -195,16 +218,16 @@
   }
 
   function renderBindings(C) {
-    C.appendChild(el('h3', null, 'Source → native mappings in this configuration (effective palette previews)'));
+    C.appendChild(el('h3', null, 'Tile and sprite mappings in this area'));
     const wrap = el('div');
     Object.entries(S.res.assignments).sort().forEach(([use, bid]) => {
       const b = S.res.bindings[bid];
       const r = el('div', 'row' + (bid === S.binding ? ' sel' : ''));
-      r.appendChild(imgFor('binding', bid, 3));
+      r.appendChild(imgFor('binding', bid, 4));
       r.appendChild(el('span', null, ' ' + use + ' → L' + b.line + ' '));
       r.appendChild(el('span', 'badge ' + (b.status === 'decided' || b.status === 'proven' ? 'PROVEN' : 'UNKNOWN'), b.status));
       if (b.exception) r.appendChild(el('span', 'badge PARTIAL', 'exception ' + b.exception));
-      if (b.equivalence) r.appendChild(el('span', 'badge OTHER', 'equivalence ' + JSON.stringify(b.equivalence.pairs) + ' ' + b.equivalence.confidence));
+      if (b.equivalence) r.appendChild(el('span', 'badge OTHER tech', 'equivalence ' + JSON.stringify(b.equivalence.pairs) + ' ' + b.equivalence.confidence));
       r.onclick = () => { S.binding = bid; S.slot = null; S.plan = null; showBinding(); };
       wrap.appendChild(r);
     });
@@ -213,9 +236,10 @@
 
   function renderSprites(C, sc) {
     if (!sc.sprite_usages.length) return;
-    C.appendChild(el('h3', null, 'Sprite usages (' + sc.sprite_usage_kind + ') rendered with this configuration'));
-    const w = el('div'); w.style.display = 'flex'; w.style.flexWrap = 'wrap';
-    sc.sprite_usages.forEach(u => { const f = el('div'); f.style.margin = '4px'; f.appendChild(imgFor('usage', u, 3)); f.appendChild(el('div', 'dim', u)); w.appendChild(f); });
+    C.appendChild(el('h3', null, 'Sprites in this area (' + sc.sprite_usage_kind + ')'));
+    const w = el('div', 'prog-sprites');
+    const pretty = u => { const p = String(u).split(':'); return (p.length > 1 ? p[1] : u).replace(/[._]/g, ' ') + (p.length > 2 && p[2] !== '0' ? ' #' + p[2] : ''); };
+    sc.sprite_usages.forEach(u => { const f = el('div'); f.appendChild(imgFor('usage', u, 3)); f.appendChild(el('div', 'dim', pretty(u))); f.appendChild(el('div', 'dim tech', u)); w.appendChild(f); });
     C.appendChild(w);
   }
 
@@ -241,7 +265,15 @@
     const P = $('#props'); P.innerHTML = '';
     const sd = S.res.slots[S.slot], line = +S.slot.split('/')[0];
     const sc = S.summary.scenes[S.scene];
-    P.appendChild(el('div', 'mono', 'SLOT ' + S.slot + '  ' + sd.word + '\nlayer ' + sd.layer + '\nowner ' + sd.owner +
+    {  // PROMT-ID-0312: plain summary first; the engineering record stays under Technical details
+      const h = el('div', 'fline'); h.appendChild(swBox(sd.rgb8));
+      const own = sd.owner && sd.owner !== 'static' ? 'changes during play (' + sd.owner + ')' :
+        sc.inherit_lines[String(line)] ? 'linked to Round 1 — editing it changes every linked stage' : sd.shared ? 'shared color' : 'local to this area';
+      h.appendChild(el('span', null, 'Line ' + line + ' entry ' + S.slot.split('/')[1] + ' · ' + sd.word + ' · ' + own +
+        ' · ' + (sd.consumers.length ? 'used by ' + sd.consumers.length + ' tile/sprite mapping(s) here' : 'no tile mapping in this area uses it')));
+      P.appendChild(h);
+    }
+    P.appendChild(el('div', 'mono tech', 'SLOT ' + S.slot + '  ' + sd.word + '\nlayer ' + sd.layer + '\nowner ' + sd.owner +
       (sd.shared ? '\nshared @' + sd.shared : '') + '\nauto-protected ' + sd.auto_protected + ' · manual-editable ' + sd.manual_editable +
       '\nconsumers: ' + (sd.consumers.map(c => c.use + ' pen ' + c.pen + ' (' + c.family + ')').join(', ') || 'none in this configuration')));
     let sub = null;
@@ -252,7 +284,7 @@
         sub.subscribers.map(s => s.geography + '/' + s.layer + '/' + s.slot).join(', '));
       if (sub.donor_chain) t.push('linked donor chain: ' + sub.donor_chain.join(' → ') + '\nlinked scopes: ' +
         sub.donor_subscribers.map(s => s.scene).join(', '));
-      P.appendChild(el('div', 'mono', t.join('\n') || 'no shared/donor subscribers'));
+      P.appendChild(el('div', 'mono tech', t.join('\n') || 'no shared/donor subscribers'));
     }
     if (S.slot === '0/0') { P.appendChild(el('div', 'dim', 'L0:0 is fixed black (backdrop invariant).')); return; }
     const targets = [];
@@ -263,10 +295,10 @@
       if ((L.startsWith('sunset:') && S.row != null) || (L.startsWith('animation:') && S.state !== 'initializer'))
         targets.push(['event', 'Original event colour (' + sd.owner + ', ' + (L.startsWith('sunset:') ? 'row ' + S.row : S.state) + ')']);
     } else if (inherited) {
-      targets.push(['donor', 'Linked donor context ' + sc.inherit_lines[String(line)].slice(-1)[0] + ' (propagates to linked scopes)']);
+      targets.push(['donor', 'Round 1 linked palette (' + sc.inherit_lines[String(line)].slice(-1)[0].replace('context:gameplay.', '') + ') — also changes every linked stage']);
     } else {
-      if (sd.shared) targets.push(['shared', 'Shared colour @' + sd.shared + ' (all subscribers)']);
-      targets.push(['local', 'This geography only (local static override)']);
+      if (sd.shared) targets.push(['shared', 'Shared color — every area that uses it']);
+      targets.push(['local', 'This area only']);
     }
     if (!targets.length) { P.appendChild(el('div', 'dim', 'This slot is owned by an original runtime writer; select the writing sunset row or animation state to edit its authored event colour.')); return; }
     const tsel = el('select'); targets.forEach(([k, label]) => { const o = el('option', null, label); o.value = k; tsel.appendChild(o); });
@@ -322,7 +354,8 @@
   function showBinding() {
     const P = $('#props'); P.innerHTML = '';
     const bid = S.binding, b = S.res.bindings[bid];
-    P.appendChild(el('div', 'mono', 'BINDING ' + bid + '\nuse ' + b.use + ' · ' + b.family + ' · code ' + b.source_code +
+    P.appendChild(el('div', 'hint', b.use + ' · Line ' + b.line + ' · ' + b.status));
+    P.appendChild(el('div', 'mono tech', 'BINDING ' + bid + '\nuse ' + b.use + ' · ' + b.family + ' · code ' + b.source_code +
       ' bank ' + b.source_bank + ' · status ' + b.status + '\npayload ' + b.payload.slice(0, 16) + '…' +
       (b.exception ? '\nexception ' + b.exception : '') + (b.source_decision ? '\nprovisional reuse of ' + b.source_decision : '')));
     P.appendChild(imgFor('binding', bid, 8));
@@ -343,6 +376,10 @@
     P.appendChild(tbl);
     const tgt = el('select'); [['local', 'This geography only (new binding, others unchanged)'], ['shared', 'Shared binding (every geography using it)']]
       .forEach(([k, t]) => { const o = el('option', null, t); o.value = k; tgt.appendChild(o); });
+    if (b.family === 'sprite') {   // PROMT-ID-0312: sprite pieces are shared by every frame/area of the scene
+      tgt.value = 'shared'; tgt.options[0].disabled = true;
+      tgt.options[1].textContent = 'This piece in every frame and area that uses it';
+    }
     P.appendChild(el('div', 'dim', 'Mapping edit target')); P.appendChild(tgt);
     const out = el('div', 'mono'); out.textContent = 'Mapping edits regenerate the indexed payload offline; colour edits never touch pen indices.';
     const edit = () => { const m = {}; pens.forEach(p => m[p] = +sels[p].value);
@@ -359,11 +396,52 @@
     P.appendChild(out);
   }
 
+  async function ensureSummary() {
+    if (!S.summary) S.summary = await call('/api/progressive/scenes', {});
+    return S.summary;
+  }
+  // Enter a progressive stage from the unified Stage bar: scene + area (geography) + default row/state.
+  async function enter(scene, geo, pref) {
+    const sum = await ensureSummary();
+    if (pref && pref.isCurrent && !pref.isCurrent()) return false;   // a newer selection superseded this one
+    const sc = sum.scenes[scene];
+    if (!sc) { S.scene = null; S.geo = null; S.res = null; S.resKey = null; notify(); return false; }
+    if (S.scene !== scene) { S.scene = scene; S.geo = null; S.slot = null; S.binding = null; S.plan = null; }
+    const geos = Object.keys(sc.geographies);
+    const g = geo && sc.geographies[geo] ? geo : (S.geo && sc.geographies[S.geo] ? S.geo : (geos.find(x => /^entry/.test(x)) || (sc.geographies.exterior ? 'exterior' : geos[0])));
+    if (g !== S.geo) { S.geo = g; S.slot = null; S.binding = null; S.plan = null; }
+    const gg = sc.geographies[S.geo];
+    // PROMT-ID-0317: the position bar passes the sunset row the arcade shows at the selected record.
+    if (pref && pref.row != null && gg.sunset_rows.includes(String(pref.row))) S.row = String(pref.row);
+    if (!gg.sunset_rows.includes(S.row)) S.row = gg.sunset_rows.length ? gg.sunset_rows[0] : null;
+    if (pref && pref.state && gg.states.includes(pref.state)) S.state = pref.state;
+    if (!gg.states.includes(S.state)) S.state = 'initializer';
+    await refresh();
+    return true;
+  }
+  function ensureFresh() {
+    if (!S.scene || !POL) return;
+    if (!S.summary) { if (!S.summaryP) S.summaryP = ensureSummary().then(notify, e => { S.err = e.message; notify(); }).finally(() => { S.summaryP = null; }); return; }
+    if (S.geo && !resMatches() && !inflight()) refresh();
+  }
+  function leave() { S.scene = null; S.geo = null; S.row = null; S.state = 'initializer'; S.res = null; S.resKey = null; S.resPol = null; S.inflight = null; S.err = null;
+    S.slot = null; S.binding = null; S.plan = null; Q.gen++; Q.jobs = []; }
+
   window.PROG = {
     renderList,
     renderScope,
-    onProfile(pol, keepSel) { S.summary = null; if (!keepSel) { S.scene = null; S.geo = null; S.res = null; } if (typeof TAB !== 'undefined' && TAB === 'progressive') {
-      renderList(Object.assign($('#list'), {innerHTML: ''})); } },
+    enter, leave, refresh, ensureSummary, resMatches, call, ensureFresh, inflight,
+    setRow(r) { S.row = r; S.slot = null; return refresh(); },
+    setState(st) { S.state = st; S.slot = null; return refresh(); },
+    selectSlot(slot) { if (!resMatches()) return; S.slot = slot; S.binding = null; S.plan = null; showSlot(); },
+    editBinding(bid) {
+      if (!resMatches()) return false;
+      // Sprite bindings are scene-level (sprite_assignments), not part of a geography's resolved set.
+      if (!S.res.bindings[bid] && POL.progressive && POL.progressive.bindings[bid]) S.res.bindings[bid] = POL.progressive.bindings[bid];
+      if (!S.res.bindings[bid]) return false; S.binding = bid; S.slot = null; S.plan = null; showBinding(); return true; },
+    imgFor,
+    onProfile(pol, keepSel) { S.summary = null; if (!keepSel) { S.scene = null; S.geo = null; S.res = null; S.resKey = null; } if (typeof TAB !== 'undefined' && TAB === 'progressive') {
+      renderList(Object.assign($('#list'), {innerHTML: ''})); } if (window.WS && window.WS.onProfile) window.WS.onProfile(keepSel); },
     onSaved() { S.summary = null; },
     state: S,
   };

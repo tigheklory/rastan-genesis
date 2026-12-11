@@ -1,0 +1,330 @@
+{
+ "checks": [
+  {
+   "check": "R3-S1 stage cell is marked as a Test 3.0 stage, R1-S1 is not",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "R1-S1: stage uses the legacy context path (no Test 3.0 resolution held)",
+   "pass": true,
+   "detail": {
+    "sprite": "Lizardman"
+   }
+  },
+  {
+   "check": "R1-S1: palette panel paints the effective r01.p01 colours (effEntry), not a progressive palette",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "compared": 45,
+    "bad": [],
+    "scope": "context:gameplay.r01.p01",
+    "palhead": false
+   }
+  },
+  {
+   "check": "R1-S1: four palette lines, 16 entries each, on one row",
+   "pass": true,
+   "detail": {
+    "n": 4,
+    "per": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "oneRow": true,
+    "minW": 32.546875,
+    "hscroll": false
+   }
+  },
+  {
+   "check": "R1-S1: selected sprite shows arcade + Genesis previews",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "legacy list: Green Sword Knight variants are grouped into one family row with a variant selector",
+   "pass": true,
+   "detail": {
+    "rows": 1,
+    "variants": [
+     6
+    ]
+   }
+  },
+  {
+   "check": "R1-S1 -> R3-S1: previous sprite selection and legacy scope are cleared",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "R3-S1: palette panel paints the resolved Test 3.0 words for the selected area",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "bad": [],
+    "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "geo": "entry-46"
+   }
+  },
+  {
+   "check": "R3-S1 opens at its entry area and the Layer-A map record follows the area",
+   "pass": true,
+   "detail": [
+    "entry-46",
+    46
+   ]
+  },
+  {
+   "check": "R3-S1: displayed resolution equals an independent server resolve of the same area/row/state",
+   "pass": true,
+   "detail": {
+    "same": true,
+    "geo": "entry-46",
+    "row": null
+   }
+  },
+  {
+   "check": "R3-S1 Lines 0\u20131 (linked) equal the R1-S1 (r01.p01) palette they inherit",
+   "pass": true,
+   "detail": {
+    "same": 30,
+    "n": 30
+   }
+  },
+  {
+   "check": "R3-S1 'This stage': one family row per Test 3.0 sprite use (no duplicate rows)",
+   "pass": true,
+   "detail": {
+    "rows": 18,
+    "uses": 18
+   }
+  },
+  {
+   "check": "R3-S1 list distinguishes Test 3.0 sprites from confirmed/possible/unconfirmed inventory sprites",
+   "pass": true,
+   "detail": [
+    "In R3-S1 \u2014 mapped in Test 3.0",
+    "Also confirmed in R3-S1 \u2014 not in Test 3.0 yet (10)",
+    "Possibly in R3-S1 \u2014 appears only under some conditions (17)",
+    "Unconfirmed for R3-S1 \u2014 appearance not yet proven either way (11)"
+   ]
+  },
+  {
+   "check": "R3-S1 sprite: Genesis canvas == server effective render of the same facing (pixel-exact)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 938,
+    "key": "entry:enemy.field.family1:0:decoded"
+   }
+  },
+  {
+   "check": "R3-S1 sprite: arcade view uses the decoded arcade bank colours with identical geometry",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "colors": 15,
+    "w": 64,
+    "h": 48,
+    "sameGeom": true
+   }
+  },
+  {
+   "check": "R3-S1 family shows all of its frames in the variant browser",
+   "pass": true,
+   "detail": {
+    "opts": 18,
+    "strip": 18
+   }
+  },
+  {
+   "check": "R3-S1 next frame: preview follows the variant and stays pixel-exact",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 925,
+    "key": "entry:enemy.field.family1:1:decoded"
+   }
+  },
+  {
+   "check": "R3-S1 pixel pick selects the exact Test 3.0 palette entry painted at that pixel",
+   "pass": true,
+   "detail": {
+    "slot": "0/15",
+    "picked": true,
+    "sameColour": true,
+    "src": {
+     "bank": 52,
+     "pen": 12
+    }
+   }
+  },
+  {
+   "check": "R3-S1: four palette lines, 16 entries each, on one row, no horizontal scroll",
+   "pass": true,
+   "detail": {
+    "n": 4,
+    "per": [
+     16,
+     16,
+     16,
+     16
+    ],
+    "oneRow": true,
+    "minW": 32.546875,
+    "hscroll": false
+   }
+  },
+  {
+   "check": "R3-S1: legacy palette write is refused in a Test 3.0 stage (would not reach the progressive palette)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Area switch (Exterior -> Records 46\u201347): palette + scope follow the new area",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "bad": [],
+    "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "geo": "46-47"
+   }
+  },
+  {
+   "check": "Area switch: selected sprite repaints with the new area's palette (pixel-exact)",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "diff": 0,
+    "opaque": 701,
+    "key": "entry:player.rastan:0:decoded"
+   }
+  },
+  {
+   "check": "Area switch (Records 53\u201354) moves the Layer-A map to record 53",
+   "pass": true,
+   "detail": 53
+  },
+  {
+   "check": "R3-S1 -> R1-S1: Test 3.0 palette, sprite and scope are dropped immediately",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "compared": 45,
+    "bad": [],
+    "scope": "context:gameplay.r01.p01",
+    "palhead": false
+   }
+  },
+  {
+   "check": "race (R3-S1 then R1-S1 before resolve): late Test 3.0 result never paints the R1-S1 panel",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "compared": 45,
+    "bad": [],
+    "scope": "context:gameplay.r01.p01",
+    "palhead": false
+   }
+  },
+  {
+   "check": "Layer A tab: same palette panel location shows the same Test 3.0 palette",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "bad": [],
+    "scene": "PAL-R3-S1-PLANEA-OUTDOOR",
+    "geo": "entry-46"
+   }
+  },
+  {
+   "check": "Layer A Genesis map colours a tile through its Test 3.0 binding + resolved words",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "cell": [
+     0,
+     0
+    ],
+    "pen": "8"
+   }
+  },
+  {
+   "check": "Layer A tile detail shows its Test 3.0 mapping (or says plainly that it is not used in this area)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "click-to-map (source pen -> palette entry) edits the Test 3.0 binding and the preview follows (pixel-exact vs server working-copy render)",
+   "pass": true,
+   "detail": {
+    "edit": {
+     "bid": "enemy.small_bat/3E/0268/L0/f0fe24efedf6",
+     "pen": 3,
+     "cur": 11,
+     "t": 1,
+     "line": 0
+    },
+    "render": {
+     "ok": true,
+     "diff": 0,
+     "opaque": 159,
+     "key": "mid48:enemy.small_bat:0:decoded"
+    }
+   }
+  },
+  {
+   "check": "undo restores the mapping",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "palette entry click opens the Test 3.0 colour editor (preview + apply through the server planner)",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "log": [
+  "PASS R3-S1 stage cell is marked as a Test 3.0 stage, R1-S1 is not",
+  "PASS R1-S1: stage uses the legacy context path (no Test 3.0 resolution held) \u2014 {\"sprite\": \"Lizardman\"}",
+  "PASS R1-S1: palette panel paints the effective r01.p01 colours (effEntry), not a progressive palette \u2014 {\"ok\": true, \"compared\": 45, \"bad\": [], \"scope\": \"context:gameplay.r01.p01\", \"palhead\": false}",
+  "PASS R1-S1: four palette lines, 16 entries each, on one row \u2014 {\"n\": 4, \"per\": [16, 16, 16, 16], \"oneRow\": true, \"minW\": 32.546875, \"hscroll\": false}",
+  "PASS R1-S1: selected sprite shows arcade + Genesis previews",
+  "PASS legacy list: Green Sword Knight variants are grouped into one family row with a variant selector \u2014 {\"rows\": 1, \"variants\": [6]}",
+  "PASS R1-S1 -> R3-S1: previous sprite selection and legacy scope are cleared",
+  "PASS R3-S1: palette panel paints the resolved Test 3.0 words for the selected area \u2014 {\"ok\": true, \"bad\": [], \"scene\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"geo\": \"entry-46\"}",
+  "PASS R3-S1 opens at its entry area and the Layer-A map record follows the area \u2014 [\"entry-46\", 46]",
+  "PASS R3-S1: displayed resolution equals an independent server resolve of the same area/row/state \u2014 {\"same\": true, \"geo\": \"entry-46\", \"row\": null}",
+  "PASS R3-S1 Lines 0\u20131 (linked) equal the R1-S1 (r01.p01) palette they inherit \u2014 {\"same\": 30, \"n\": 30}",
+  "PASS R3-S1 'This stage': one family row per Test 3.0 sprite use (no duplicate rows) \u2014 {\"rows\": 18, \"uses\": 18}",
+  "PASS R3-S1 list distinguishes Test 3.0 sprites from confirmed/possible/unconfirmed inventory sprites \u2014 [\"In R3-S1 \\u2014 mapped in Test 3.0\", \"Also confirmed in R3-S1 \\u2014 not in Test 3.0 yet (10)\", \"Possibly in R3-S1 \\u2014 appears only under some conditions (17)\", \"Unconfirmed for R3-S1 \\u2014 appearance not yet proven either way (11)\"]",
+  "PASS R3-S1 sprite: Genesis canvas == server effective render of the same facing (pixel-exact) \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 938, \"key\": \"entry:enemy.field.family1:0:decoded\"}",
+  "PASS R3-S1 sprite: arcade view uses the decoded arcade bank colours with identical geometry \u2014 {\"ok\": true, \"colors\": 15, \"w\": 64, \"h\": 48, \"sameGeom\": true}",
+  "PASS R3-S1 family shows all of its frames in the variant browser \u2014 {\"opts\": 18, \"strip\": 18}",
+  "PASS R3-S1 next frame: preview follows the variant and stays pixel-exact \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 925, \"key\": \"entry:enemy.field.family1:1:decoded\"}",
+  "PASS R3-S1 pixel pick selects the exact Test 3.0 palette entry painted at that pixel \u2014 {\"slot\": \"0/15\", \"picked\": true, \"sameColour\": true, \"src\": {\"bank\": 52, \"pen\": 12}}",
+  "PASS R3-S1: four palette lines, 16 entries each, on one row, no horizontal scroll \u2014 {\"n\": 4, \"per\": [16, 16, 16, 16], \"oneRow\": true, \"minW\": 32.546875, \"hscroll\": false}",
+  "PASS R3-S1: legacy palette write is refused in a Test 3.0 stage (would not reach the progressive palette)",
+  "PASS Area switch (Exterior -> Records 46\u201347): palette + scope follow the new area \u2014 {\"ok\": true, \"bad\": [], \"scene\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"geo\": \"46-47\"}",
+  "PASS Area switch: selected sprite repaints with the new area's palette (pixel-exact) \u2014 {\"ok\": true, \"diff\": 0, \"opaque\": 701, \"key\": \"entry:player.rastan:0:decoded\"}",
+  "PASS Area switch (Records 53\u201354) moves the Layer-A map to record 53 \u2014 53",
+  "PASS R3-S1 -> R1-S1: Test 3.0 palette, sprite and scope are dropped immediately \u2014 {\"ok\": true, \"compared\": 45, \"bad\": [], \"scope\": \"context:gameplay.r01.p01\", \"palhead\": false}",
+  "PASS race (R3-S1 then R1-S1 before resolve): late Test 3.0 result never paints the R1-S1 panel \u2014 {\"ok\": true, \"compared\": 45, \"bad\": [], \"scope\": \"context:gameplay.r01.p01\", \"palhead\": false}",
+  "PASS Layer A tab: same palette panel location shows the same Test 3.0 palette \u2014 {\"ok\": true, \"bad\": [], \"scene\": \"PAL-R3-S1-PLANEA-OUTDOOR\", \"geo\": \"entry-46\"}",
+  "PASS Layer A Genesis map colours a tile through its Test 3.0 binding + resolved words \u2014 {\"ok\": true, \"cell\": [0, 0], \"pen\": \"8\"}",
+  "PASS Layer A tile detail shows its Test 3.0 mapping (or says plainly that it is not used in this area)",
+  "PASS click-to-map (source pen -> palette entry) edits the Test 3.0 binding and the preview follows (pixel-exact vs server working-copy render) \u2014 {\"edit\": {\"bid\": \"enemy.small_bat/3E/0268/L0/f0fe24efedf6\", \"pen\": 3, \"cur\": 11, \"t\": 1, \"line\": 0}, \"render\": {\"ok\": true, \"diff\": 0, \"opaque\": 159, \"key\": \"mid48:enemy.small_bat:0:decoded\"}}",
+  "PASS undo restores the mapping",
+  "PASS palette entry click opens the Test 3.0 colour editor (preview + apply through the server planner)"
+ ],
+ "tool": "verify_unified_workspace.py",
+ "promt": "PROMT-ID-0312",
+ "profile": "Test_3_0",
+ "policy": "disposable copy of analysis/graphics_optimizer/editor_policy (deleted after the run)",
+ "summary": "31/31 checks pass"
+}

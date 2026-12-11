@@ -49,12 +49,14 @@ except Exception as exc:  # pragma: no cover
 # embedded line 0 (kinds 1-13) / line 3 (kinds 14-17). The registry decision + H25 family row (base 0x0A5A)
 # are UNCHANGED (palette_decisions.json is not edited by this task).
 idd_reg = "PAL-PC090OJ-ENEMY-ITEM-DROP-DEATH-001" in reg
-rewards = [u for u in comp_list if (u.get("object_id") or "") == "object:item.gameplay_rewards"]
-reward_parent_ok = len(rewards) == 17
+# PROMT-ID-0321: the 17 kinds are 17 individual objects (object_id == map_key == object:item.reward.kindNN).
+rewards = [u for u in comp_list if (u.get("object_id") or "").startswith("object:item.reward.kind")]
+reward_parent_ok = len(rewards) == 17 and all(u["object_id"] == u["map_key"] for u in rewards) and \
+    len({u["object_id"] for u in rewards}) == 17
 idd = reg.get("PAL-PC090OJ-ENEMY-ITEM-DROP-DEATH-001", {})
 distinct_text = json.dumps(idd).lower()
-check("gameplay rewards: one parent + 17 children (registry row preserved)", idd_reg and reward_parent_ok,
-      "registry=%s reward_children=%d" % (idd_reg, len(rewards)))
+check("gameplay rewards: 17 individual reward objects (registry row preserved)", idd_reg and reward_parent_ok,
+      "registry=%s reward_objects=%d" % (idd_reg, len(rewards)))
 # The reward presentation (0x0A5A) is the visible collectible (same mechanism), distinct from the generic
 # burst (0x0275) and ordinary death (0x0A73).
 check("reward family base 0x0A5A (registry row), distinct from burst/ordinary death", idd_reg and
@@ -96,8 +98,8 @@ check("no unexpected duplicate composer object_ids", not unexpected, "dups=%s" %
 # 8 bestiary
 bhtml = BESTIARY.read_text() if BESTIARY.exists() else ""
 best_ok = "Enemy Death / Effect" in bhtml and "object:effect.bat_death" in bhtml and \
-          "object:item.gameplay_rewards" in bhtml and "object:item.reward.kind01" in bhtml
-check("Bestiary exposes death-families section + 17-child reward family", best_ok)
+          "object:item.reward.kind01" in bhtml and "object:item.reward.kind17" in bhtml
+check("Bestiary exposes death-families section + 17 individual reward kinds", best_ok)
 
 # 9 h25 TSV
 rows = list(csv.DictReader(open(H25), delimiter="\t")) if H25.exists() else []

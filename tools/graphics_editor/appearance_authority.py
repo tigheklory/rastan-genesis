@@ -60,6 +60,10 @@ HUMAN_ALIASES = {
     "reward.kind01": {"alias": "Blue Crystal",
                       "provenance": "TIGHE_VISUAL_IDENTIFICATION",
                       "technical_id": "reward.kind01"},
+    # PROMT-ID-0321: Tighe identified Kind 03 (graphics code $A5C) as the Orange Crystal.
+    "reward.kind03": {"alias": "Orange Crystal",
+                      "provenance": "TIGHE_VISUAL_IDENTIFICATION",
+                      "technical_id": "reward.kind03"},
 }
 
 # ---- resolver aliases: live Composer key -> manifest stable_id -------------------------------

@@ -57578,3 +57578,98 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181
 
 - Existing Genesis NTSC MAME route ran three trials on all 27 missing invincible ROMs. Retested 0578 as reference and reused the prior 0606 run. 0578–0580 and 0582–0596 took 785 frames. 0597–0606 took 786 frames (+16.688 ms, +0.127%). Every measured build gave the same result across its three trials. 0581 never armed the benchmark and reached the 12,000-frame budget on all three attempts.
 - No production edits, builds, or issue closures. [Report and per-build evidence](docs/design/Cody_0578_0606_invincible_rope_race.md).
+
+### MAME Exit Summary (2026-12-09 10:12:12)
+- Final PC: 0x3BC254
+- Stack Pointer (SP): 0x00FFF000
+- Unique Unmapped Memory Addresses: none
+
+
+## [Cody — Native R3-S1 sprite mappings] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0310 — Build 0607
+
+- Test 3.0 compiles 666 sprite binding records into 222 unique pen mappings. The R3-S1 overlay uses 252 differing code/bank keys and adds 249 indexed cells (31,872 bytes). All 276 authored Rastan records match the inherited path. Existing sprite stages and the authored profile format are retained.
+- Genesis NTSC verified authored bats and family-1 SAT/VRAM/CRAM, rope geometry and rising/falling platforms. The measured terrain boundaries made zero sprite pattern uploads. Full CRAM transfer behavior matched 0606, with 64 unchanged L0/L1 bytes per transfer. The R1 invincible rope race measured 785/785/785 frames.
+- Counter 607. Canonical `dist/rastan-direct/rastan_direct_video_test_build_0607.bin`, 3,919,544 bytes, SHA-256 `beaf0a9ec24c12009d8cd12f15f4a46b998509b13e727b6f19ecad6da2e8f3aa`. Gates passed. OPEN-006 remains open. No push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0310_build0607_r3s1_native_sprite_mappings.md).
+
+## [Andy — Palette Composer backup + UI pass] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0311
+
+- Backup first: `/home/tighe/rastan-backups/palette_composer_0311_20261209_130411/` (54 MB tar.gz, 1,018 files: editor, server, resolvers, all profiles, specs, corpora, regions; per-file SHA-256, worktree diff, `RESTORE.md`). Extracted copy passed every checksum and served the editor. No 0308/0309 Composer work exists in the repo or worktree; 0309 family-level scope authoring is not implemented.
+- UI pass (display only; no server, profile, production palette or ROM change): one-row toolbar with Read-only/Editable chip, compact Stage + Area bar replacing the 18-cell grid and environment table, resizable three-pane layout with pinned Genesis palette, 14 px text, 36 px controls, 32–36 px swatches, ROM-decoded sprite thumbnails with readable names, side-by-side fitted Arcade/Genesis previews, denser tile gallery, keyboard focus. IDs, hashes, addresses, provenance, coverage and ownership panels moved behind a Technical details toggle; real conflicts stay visible in plain language.
+- Verification: `verify_progressive_browser.py` 15/15 (one size check generalized from exactly 30 px to not-shrunk); `verify_r2s3_mapping.js` 9/9; `verify_progressive_editor_roundtrip.py` 24/25 — check 17 fails in the exporter on a stale `specs/palette_decisions.json` provenance fingerprint (not touched here). Before/after screenshots at 1920×1080, 1600×900, 1280×720 in `analysis/graphics_optimizer/palette_composer_ui_0311/`; new reusable `tools/graphics_editor/capture_composer_ui.py`.
+- OPEN-006 remains open. KNOWN_FINDINGS: no entry (tooling only). No build, counter unchanged, no commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0311_palette_composer_ui_redesign.md)
+
+## [Andy — Palette Composer unified workspace] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0312
+
+- New backup of the v0.6.0 editor and profiles: `/home/tighe/rastan-backups/palette_composer_0312_pre_20261209_154231/` (checksummed, extract-compared, `RESTORE.md`). The 0311 backup is untouched.
+- v0.7.0: one Stage/Area selection model drives every tab. A stage with a Test 3.0 progressive scene (R3-S1, marked ●) resolves automatically through the shared resolver for the palette panel, sprites, Layer-A tile colours and checks. Other stages keep the legacy path. The palette is always four lines of 16 on one row. The R3-S1 sprite browser has 18 Test 3.0 families with a frame-variant browser and arcade/Genesis canvases. It also lists confirmed, possible and unconfirmed inventory sprites as preview-only. Legacy variants such as the six Green Sword Knights are grouped into one row. Stale-scope guards are in place, and legacy writes are refused in Test 3.0 stages. The diagnostic Progressive view is kept behind Technical details.
+- Verification: new `verify_unified_workspace.py` 31/31, with pixel-exact Genesis sprite checks against the server render and R1-S1↔R3-S1 switching including a race. Existing verifiers: progressive browser 15/15, R2-S3 9/9, R3 rosters 25/25, round-trip 24/25 (the pre-existing exporter fingerprint failure). Screenshots are in `analysis/graphics_optimizer/palette_composer_ui_0312/`. Production `Test_3_0.json` is unchanged (SHA `72a32b06…`).
+- Not connected yet: adding new sprites to Test 3.0 and the 0309 family scopes. Saved Test 3.0 edits feed the next numbered build. OPEN-006 remains open. KNOWN_FINDINGS: no entry (tooling only). No build, commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0312_palette_composer_unified_workspace.md)
+
+
+## [Cody — R3-S1 sprite mapping coverage] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0314
+
+- Joined Test 3.0 scene bindings to the 0607 compiler and audited source poses. Bats and the scripted axe are scoped. Missing and partially inherited families have source-key handoffs. Paired Original Arcade and Genesis NTSC MAME show that the falling-water mismatch occurs on unbound L3 fallback with the correct pieces.
+- Added base-$01FC bank-$3F water poses and pens to the existing sprite audit. Reused the matched hardware fixtures and generated a side-by-side comparison. Fresh 0607 invincible rope race returned 785/785/785 frames.
+- No production correction or numbered build. Counter 607. OPEN-006 remains open. KF-107 records the original water actor. No push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0314_r3s1_sprite_mapping_coverage.md).
+
+
+## [Andy — Family-level sprite palette authoring] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0313
+
+- Backed up v0.7.0 to `/home/tighe/rastan-backups/palette_composer_0313_pre_20261210_174309/` (SHA-256 verified, `RESTORE.md`). The 0311 and 0312 backups are untouched.
+- v0.8.0: sprite mappings are authored per family and arcade bank at a chosen scope. Supported scopes are Entire game, R3-S1 and piece/frame exception, each with revert to the inherited mapping. Round and Area are shown unavailable with the exact producer reason. Inheritance resolves offline into the existing legacy game maps and the R3-S1 bindings (new `sprite_family_authoring.py`). There is no format change, no runtime inheritance and no duplicate payloads. The panel keeps ΔE00/ΔL, closest perceptual/lightness, RGB/hex and source→destination indices, and includes an in-panel run of the real `gen_reindexed_pc090oj.py`. The save guard carries legacy-panel game edits into inheriting Test 3.0 pieces.
+- Verification: `verify_family_authoring.py` 26/26 in a real browser on a disposable copy, and `test_sprite_family_authoring.py` 8/8. Regressions: 0312 workspace 31/31 (scratch output), R3 rosters 25/25. The stale `palette_decisions.json` fingerprint failures are unchanged. Production `Test_3_0.json` is unchanged (`72a32b06…`). Screenshots are in `analysis/graphics_optimizer/palette_composer_family_0313/`.
+- Per-round and per-area sprite scopes need a Cody producer contract. OPEN-006 remains open. No build, commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0313_family_sprite_palette_authoring.md)
+
+
+## [Cody — Game-wide actor route census] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0316
+
+- Accounted for 330 original field rows, 35 state slots, 28 marker classifier routes, 22 record-type rows, six bosses, 17 reward kinds and 138 backing records across all 18 subrounds. The 207 observed direct transfer edges and 61 immediate-store candidates retain explicit unresolved states.
+- Expanded the one joined workload to 84 identities and regenerated its Bestiary view. Added or reconciled scripted types $12/$1C/$1D, marker $0D06, two projectile/effect identities, R6 structural resources and existing R3-S1 audit references. Compatibility and deterministic generation checks passed.
+- No runtime, profile, ROM or counter changes. OPEN-006 remains open. KF-108 records the scripted template evidence. No push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0316_gamewide_actor_route_census.md).
+
+
+## [Andy — Unmapped sprite family authoring] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0315
+
+- Backed up v0.8.0 to `/home/tighe/rastan-backups/palette_composer_0315_pre_20261211_095309/` (SHA-256 verified, `RESTORE.md`). Earlier backups are untouched.
+- v0.9.0: the 25 confirmed-but-unmapped R3-S1 families from Cody's 0314 source inventory appear in the normal sprite list and family editor. Tighe chooses a start explicitly: either inherit a compatible existing mapping (decided) or a closest-colour proposal (provisional until Approve). Tighe can adjust pens, then one Add creates every frame, facing and piece through the existing Test 3.0 schema. The black guard covers sprite families.
+- Verification: `verify_unmapped_authoring.py` 27/27 (Falling water, Skeleton, and an inherited Four-armed insect). The real generator emits every new piece with matching bytes and line, keeps all 252 production overlay lines, and leaves R1/R2 decisions identical. `test_sprite_family_authoring.py` 13/13 adds all 25 families and the producer accepts them. Regressions: 0313 26/26, 0312 31/31, R3 rosters 25/25. Production `Test_3_0.json` is unchanged.
+- Limitation: R3-S1 sprites only have the inherited Round 1 Lines 0/1, so families such as Falling water need a Cody L2/L3 sprite-ownership contract or new L0/L1 colours. OPEN-006 remains open. No build, commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0315_unmapped_sprite_family_authoring.md)
+
+
+## [Cody — Scripted actor route resolution] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0318
+
+- Reconciled 17 prior creator edges, joined 11 marker/checkpoint contexts and decoded arguments for 62 more direct edges. Qualified six inline transformations. Confirmed three original R6 type-$09 Flying Demon calls.
+- Added 23 source pose references for four existing identities, rendered the arcade palette sheet, and regenerated the shared Bestiary. Joined, Bestiary and deterministic generation checks passed.
+- No runtime, profile, counter or ROM changes. OPEN-006 stays open. KF-109 records the corrected wrapper and marker behavior. No push. [Report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0318_scripted_actor_route_resolution.md).
+
+
+## [Andy — Palette Composer stage and palette navigation] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0317
+
+- Backed up v0.9.0 to `/home/tighe/rastan-backups/palette_composer_0317_pre_20261211_121148/` (SHA-256 verified, `RESTORE.md` with editor-only restore). Earlier backups are untouched.
+- v0.10.0: browsing is now Stage → Position (record). R3-S1 resolves the configuration from the original seed-46 scroll progression plus the consolidated terrain bounds (`stage_positions.py`, `/api/progressive/positions`; no name-range guessing). Where a record legitimately passes through several configurations, a labelled state list appears; sky rows and animation phases appear only where they apply. The manual override is under Technical details. Legacy R1/R2 use the same Position control on their single palette context, and the R1-S1 cave buttons are gone from normal browsing.
+- Fixed:
+  - the record no longer leaves the palette behind (this caused the grey terrain);
+  - palettes are never stale after Undo or edits, and "Resolving…" no longer hangs (failures now offer Retry);
+  - checks re-run on stage change and never claim "no conflicts" before resolution;
+  - stage switches clear Layer-A filters and the map selection;
+  - area names use one vocabulary.
+- Verification: `verify_stage_navigation.py` 24/24 in a real browser on a disposable copy, with 13 screenshots in `analysis/graphics_optimizer/palette_composer_navigation_0317/`. Regressions: 0312 31/31 (now driven through Position), 0313 26/26, 0315 27/27, R3 rosters 25/25, unit tests 13/13. Production `Test_3_0.json` is unchanged.
+- Limitation: automatic record resolution exists only for R3-S1, the only progressive scene; other stages say so. OPEN-006 remains open. No build, commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0317_stage_palette_navigation.md)
+
+
+## [Andy — Gameplay reward identities] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0321
+
+- Backed up v0.10.0 to `/home/tighe/rastan-backups/palette_composer_0321_pre_20261211_124243/` (SHA-256 verified, `RESTORE.md`). Earlier backups are untouched.
+- v0.11.0: the 17 gameplay reward kinds are now 17 individual sprite objects (`object_id = map_key = object:item.reward.kindNN`). The former shared `object:item.gameplay_rewards` parent made the legacy list show them as 17 "frames" of one item.
+  - Each kind has its own row, thumbnail, colours, previews, mapping status and authoring.
+  - There is no frame selector: the source data has one tile per kind and no animation alternatives.
+  - Per-kind mapping keys are unchanged, so no authored decision moved.
+- Names: "Gameplay Reward Kind NN" everywhere. Tighe aliases: Kind 01 Blue Crystal (existing) and Kind 03 Orange Crystal (from this prompt, `appearance_authority.HUMAN_ALIASES`). R3-S1 uses the same names.
+- Bestiary rebuilt: 17 cards, both aliases, no parent. It now also shows the committed coverage census (28.0%). Cody's 0320 inventory and the workload manifest were not read or modified.
+- Verification: `verify_reward_identities.py` 15/15 in a real browser on a disposable copy. Regressions: 0312 31/31, 0313 26/26, 0315 27/27, 0317 24/24, R3 rosters 25/25, joined model 19/19, appearance authority, unit tests 13/13, death/item families 15/15. The `verify_0091_handoff` HZ1 (R1-S2 $09EA spikes) failure is pre-existing; v0.10.0 fails it identically.
+- OPEN-006 remains open. No build, commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0321_gameplay_reward_identities.md)
+
+## Cody — Independent PC090OJ actor census — PROMT-ID-0320
+
+- Published a standalone, partial original arcade census with 75 graphical rows and an 18-subround matrix. Accounted for all 330 field schedule slots and 22 record-type rows, indexed 964 compositor selector rows, and captured original arcade MAME evidence in all 18 contexts. The inventory tracks 162 program addresses without an actor join.
+- Recorded Cody-only ownership and data restrictions in AGENTS.md. Generator reads did not include Andy's Bestiary or shared workload. [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0320_independent_pc090oj_census.md). OPEN-006 remains open. No production changes, ROM build, counter change or push.

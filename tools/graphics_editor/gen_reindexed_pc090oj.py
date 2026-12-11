@@ -282,6 +282,116 @@ def build_layout(profile, raw, corpus_tsv):
     return base, variants, var_ordinal, group_base, cursor, cb_map, code_banks
 
 
+def append_scoped_sprites(profile, out, raw, variants, legacy_count, ncodes, profile_path):
+    """Compile the native R3-S1 overlay from its existing assembled assignments."""
+    ext = profile.get("progressive", {})
+    scene = ext.get("scenes", {}).get("PAL-R3-S1-PLANEA-OUTDOOR", {})
+    assigned = scene.get("sprite_assignments", {})
+    if not assigned:
+        return {}, [], [], {}
+    from collections import Counter
+    from profile_resolution import SourceGraphics, verify_binding_payload
+
+    gfx = SourceGraphics()
+    binding_ids = sorted({piece["binding"] for pieces in assigned.values() for piece in pieces})
+    rows = {}
+    maps = set()
+    for binding_id in binding_ids:
+        b = ext["bindings"][binding_id]
+        code, bank, line = (b[k] for k in ("source_code", "source_bank", "line"))
+        if b["family"] != "sprite" or not 0 < code < ncodes or not 0 <= bank < 128:
+            raise SystemExit(f"invalid scoped sprite binding {binding_id}")
+        if line not in (0, 1):
+            raise SystemExit(f"{binding_id}: terrain-line sprite needs qualified CRAM ownership")
+        blob = verify_binding_payload(b, gfx)
+        if blob != transform(raw, code, {int(k): v for k, v in b["index_map"].items()}):
+            raise SystemExit(f"{binding_id}: native source and arcade decode disagree")
+        old = rows.setdefault((bank, code), (blob, line))
+        if old != (blob, line):
+            raise SystemExit(f"{binding_id}: distinct mappings share native identity {code:X}/{bank:X}")
+        maps.add(tuple(sorted(b["index_map"].items())))
+
+    # Use the same legacy line oracle as gen_pc090oj_palsel_lut. An exact
+    # base-cell/line match already has the correct native and resident identity.
+    sys.path.insert(0, os.path.join(ROOT, "tools/translation"))
+    from gen_pc090oj_palsel_lut import BANK_WIDTH, build_lut, parse_editor_profile, parse_route_table
+
+    route, _, _ = parse_route_table(os.path.join(ROOT, "apps/rastan-direct/src/palette_hooks.s"))
+    fallback_lines = build_lut(route, parse_editor_profile(profile_path)[0])
+    divergent_codes = {v["code"] for v in variants}
+    resident_cells = {}
+    for code in range(ncodes + legacy_count):
+        blob = bytes(out[code*CELL:(code+1)*CELL])
+        resident_cells.setdefault(blob, code)
+    # Reuse an existing cache key wherever the compiled bytes are already
+    # represented by a legacy variant, and reuse existing ROM bytes even when
+    # its code-indexed identity needs a scoped palette override.
+    variant_by_blob = {
+        bytes(out[(ncodes+v["vi"])*CELL:(ncodes+v["vi"]+1)*CELL]): v["vi"]
+        for v in variants
+    }
+    source_codes, source_cells, entries = [], [], {}
+    new_payloads = 0
+    for (bank, code), (blob, line) in sorted(rows.items()):
+        if (code not in divergent_codes and line == fallback_lines[BANK_WIDTH + bank]
+                and blob == out[code*CELL:(code+1)*CELL]):
+            continue
+        vi = variant_by_blob.get(blob)
+        if vi is None:
+            vi = legacy_count + len(source_codes)
+            variant_by_blob[blob] = vi
+            region_cell = resident_cells.get(blob)
+            if region_cell is None:
+                region_cell = len(out) // CELL
+                resident_cells[blob] = region_cell
+                out.extend(blob)
+                new_payloads += 1
+            source_codes.append(code)
+            source_cells.append(region_cell)
+        entries[bank, code] = (line << 14) | (vi + 1)  # zero = inherited route
+    if legacy_count + len(source_codes) + 0x1080 > 0x2000:
+        raise SystemExit("scoped sprite variants exceed native reverse-index key space")
+    metrics = {
+        "bindings": len(binding_ids), "facings": len(assigned), "lookup_entries": len(entries),
+        "inherited_exact_matches": len(rows) - len(entries), "unique_pen_maps": len(maps), "unique_payloads": len({b for b, _ in rows.values()}),
+        "new_rom_payloads": new_payloads, "new_rom_bytes": new_payloads * CELL,
+        "row_lines": dict(Counter(line for _, line in rows.values())),
+    }
+    return entries, source_codes, source_cells, metrics
+
+
+def emit_scoped_lookup(lines, entries, source_cells):
+    """Emit a sparse bank/page directory and densely indexed 32-code leaves."""
+    if not entries:
+        return 0
+    banks = sorted({bank for bank, _ in entries})
+    pages = {}
+    dirs = {}
+    for bank in banks:
+        directory = []
+        for page in range(TILE_MAX // 32):
+            leaf = tuple(entries.get((bank, 32 * page + i), 0) for i in range(32))
+            directory.append(pages.setdefault(leaf, len(pages)) if any(leaf) else 255)
+        dirs[bank] = directory
+    if len(pages) > 255:
+        raise SystemExit("scoped sprite page directory exceeds byte index")
+    lines += ["    .align 2", "pc090oj_r3s1_banks:"]
+    for bank in range(128):
+        lines.append(f"    .word pc090oj_r3s1_bank_{bank:X}-pc090oj_r3s1_banks" if bank in dirs else "    .word 0")
+    for bank, directory in dirs.items():
+        lines.append(f"pc090oj_r3s1_bank_{bank:X}:")
+        for start in range(0, len(directory), 16):
+            lines.append("    .byte " + ", ".join(map(str, directory[start:start+16])))
+    lines += ["    .align 2", "pc090oj_r3s1_pages:"]
+    for page in pages:
+        for i in range(0, len(page), 8):
+            lines.append("    .word " + ", ".join(f"0x{x:04X}" for x in page[i:i+8]))
+    lines.append("pc090oj_r3s1_variant_cells:")
+    for i in range(0, len(source_cells), 16):
+        lines.append("    .word " + ", ".join(map(str, source_cells[i:i+16])))
+    return 256 + 128*len(dirs) + 64*len(pages) + 2*len(source_cells)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default=os.path.join(ROOT, "build/rastan-direct/build0384/Test.snapshot.json"))
@@ -331,8 +441,10 @@ def main():
                                     "code": v["code"], "bank": "0x%02X" % v["bank"], "usage": v["uid"],
                                     "line": v["line"], "cell_sha256": hashlib.sha256(cell).hexdigest()})
     out += variant_region
+    scoped, scoped_codes, scoped_cells, scoped_metrics = append_scoped_sprites(
+        profile, out, raw, variants, n_variant_cells, ncodes, a.profile)
     manifest["variant_cells"] = n_variant_cells
-    manifest["region_cells_total"] = ncodes + n_variant_cells
+    manifest["region_cells_total"] = len(out) // CELL
     # summarize divergent blocks (contiguous runs) for the report
     div = sorted(group_base)
     if div:
@@ -347,9 +459,7 @@ def main():
                                                  "base_bank": "0x%02X" % base[lo][2],
                                                  "banks": ["0x%02X" % b for b in sorted(code_banks[lo])]})
 
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    open(a.out, "wb").write(bytes(out))
-    json.dump(manifest, open(a.manifest, "w"), indent=1)
+
 
     # ---- runtime O(1) variant index (.inc) ----
     grp = [0xFFFF] * TILE_MAX
@@ -364,13 +474,16 @@ def main():
     vi_source = [0xFFFF] * n_variant_cells
     for v in variants:
         vi_source[v["vi"]] = v["code"]
+    vi_source.extend(scoped_codes)
     lines = ["/* GENERATED by tools/graphics_editor/gen_reindexed_pc090oj.py -- do not hand-edit. */",
              "/* Complete (code,bank) sprite variant index. profile_sha256=%s */" % profile_sha,
              ".equ SPRITE_VARIANT_REGION_CELL, %d" % ncodes,
              ".equ SPRITE_VARIANT_REGION_OFF, %d   /* ncodes*128 bytes */" % (ncodes * CELL),
              ".equ SPRITE_VARIANT_KEY_MARK, 0x2000",
              ".equ SPRITE_VARIANT_KEY_NORM, 0x1080",
-             ".equ SPRITE_VARIANT_CELLS, %d" % n_variant_cells,
+             ".equ SPRITE_VARIANT_CELLS, %d" % len(vi_source),
+             ".equ SPRITE_LEGACY_VARIANT_CELLS, %d" % n_variant_cells,
+             ".equ SPRITE_R3S1_OVERLAY, %d" % bool(scoped),
              "    .section .rodata", "    .align 2",
              "    .global pc090oj_variant_group_base",
              "pc090oj_variant_group_base:   /* u16 per code: 0xFFFF = not divergent, else variant-region group base */"]
@@ -382,8 +495,9 @@ def main():
         lines.append("    .byte " + ", ".join("0x%02X" % b for b in bslot[i:i + 16]))
     lines += ["    .align 2", "    .global pc090oj_variant_source_code",
               "pc090oj_variant_source_code: /* u16 source code per finalized vi; bbox provenance only */"]
-    for i in range(0, n_variant_cells, 16):
+    for i in range(0, len(vi_source), 16):
         lines.append("    .word " + ", ".join("0x%04X" % c for c in vi_source[i:i + 16]))
+    lookup_bytes = emit_scoped_lookup(lines, scoped, scoped_cells)
     lines.append("    .section .text,\"ax\"")
     os.makedirs(os.path.dirname(a.variants_inc), exist_ok=True)
     open(a.variants_inc, "w").write("\n".join(lines) + "\n")
@@ -394,12 +508,24 @@ def main():
            "variants": [{"code": "0x%03X" % v["code"], "bank": "0x%02X" % v["bank"], "vi": v["vi"],
                          "region_cell": ncodes + v["vi"]} for v in sorted(variants, key=lambda v: v["vi"])]}
     json.dump(idx, open(a.variants_index, "w"), indent=1)
+    if scoped:
+        scoped_metrics["lookup_bytes"] = lookup_bytes
+        scoped_metrics["keys"] = [
+            {"bank": bank, "code": code, "line": val >> 14, "vi": (val & 0x3FFF) - 1,
+             "region_cell": ncodes + (val & 0x3FFF) - 1 if (val & 0x3FFF) - 1 < n_variant_cells
+                            else scoped_cells[(val & 0x3FFF) - 1 - n_variant_cells]}
+            for (bank, code), val in sorted(scoped.items())
+        ]
+        manifest["r3s1"] = scoped_metrics
+    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    open(a.out, "wb").write(out)
+    json.dump(manifest, open(a.manifest, "w"), indent=1)
 
     asset_sha = hashlib.sha256(bytes(out)).hexdigest()
     print("pc090oj_editor.bin: base %d codes, %d variant cells, %d divergent codes in %d block(s); region %d "
           "cells; profile_sha=%s asset_sha=%s"
           % (len(base), n_variant_cells, len(group_base), len(manifest["divergent_blocks"]),
-             ncodes + n_variant_cells, profile_sha[:16], asset_sha[:16]))
+             len(out) // CELL, profile_sha[:16], asset_sha[:16]))
 
 
 if __name__ == "__main__":
