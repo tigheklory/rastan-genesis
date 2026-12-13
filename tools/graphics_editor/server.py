@@ -33,6 +33,9 @@ os.makedirs(POLICY_DIR, exist_ok=True)
 import threading as _threading
 import profile_resolution as _pr     # PROMT-ID-0287: the ONE shared palette-profile/v2 resolver
 import sprite_family_authoring as _sfa   # PROMT-ID-0313: family-level sprite authoring + inheritance
+import scene_line_authoring as _sla      # PROMT-ID-0326: line-level scene palette authoring (offline)
+import local_sprite_population as _lsp   # PROMT-ID-0338: stage-local sprite family colour population (offline)
+import r3s2_consumer_evidence as _r3ev   # PROMT-ID-0341: original-arcade evidence for R3-S2 consumer accounting
 import stage_positions as _stage_positions   # PROMT-ID-0317: record -> palette configuration
 _SAVE_LOCK = _threading.Lock()
 _COLORS = _pr.ArcadeColorSource()
@@ -3071,6 +3074,10 @@ class Hd(BaseHTTPRequestHandler):
             return self._s(200, open(os.path.join(HERE, "progressive.js"), "rb").read(), "application/javascript")
         if u.path == "/workspace.js":   # PROMT-ID-0312 unified Stage/Area workspace
             return self._s(200, open(os.path.join(HERE, "workspace.js"), "rb").read(), "application/javascript")
+        if u.path == "/line_authoring.js":   # PROMT-ID-0326 palette line authoring bar
+            return self._s(200, open(os.path.join(HERE, "line_authoring.js"), "rb").read(), "application/javascript")
+        if u.path == "/local_population.js":   # PROMT-ID-0338 stage-local sprite Derive / Auto-fill
+            return self._s(200, open(os.path.join(HERE, "local_population.js"), "rb").read(), "application/javascript")
         if u.path.endswith(".js"):
             return self._s(200, open(os.path.join(HERE, "app.js"), "rb").read(), "application/javascript")
         if u.path.startswith("/api/progressive/"):
@@ -3310,8 +3317,15 @@ class Hd(BaseHTTPRequestHandler):
         if u.path == "/api/progressive/edit":
             return self._progressive_edit(body)
         if u.path in ("/api/sprite_family/model", "/api/sprite_family/plan", "/api/sprite_family/producer",
-                      "/api/sprite_family/unmapped", "/api/sprite_family/start", "/api/sprite_family/add"):
+                      "/api/sprite_family/unmapped", "/api/sprite_family/start", "/api/sprite_family/add",
+                      "/api/sprite_family/closest"):
             return self._sprite_family(u.path, body)
+        if u.path == "/api/scene_line/plan":          # PROMT-ID-0326: line-level scene palette authoring
+            return self._scene_line_plan(body)
+        if u.path == "/api/local_sprite/plan":        # PROMT-ID-0338: stage-local sprite Derive / Auto-fill
+            return self._local_sprite_plan(body)
+        if u.path == "/api/local_sprite/accounting":  # PROMT-ID-0341: per-line consumer accounting for a stage
+            return self._local_sprite_accounting(body)
         if u.path == "/api/profile/branch":
             return self._branch_v2(body)
         if u.path == "/api/phase_automap":
@@ -3522,6 +3536,8 @@ class Hd(BaseHTTPRequestHandler):
                 return self._s(200, json.dumps({"scene": sid, "families": _sfa.unmapped_families(prof, sid)}).encode())
             if path == "/api/sprite_family/start":
                 return self._s(200, json.dumps(_sfa.start_options(prof, sid, body.get("use"), _COLORS)).encode())
+            if path == "/api/sprite_family/closest":     # PROMT-ID-0326: whole-family line mapping proposal
+                return self._s(200, json.dumps(_sfa.closest_family_map(prof, sid, body.get("use"), body.get("line"), _COLORS)).encode())
             if path == "/api/sprite_family/add":
                 if lp.read_only:
                     raise _pr.ProfileError("profile %s is read-only" % pid)
@@ -3542,6 +3558,182 @@ class Hd(BaseHTTPRequestHandler):
             return self._s(200, json.dumps({"ok": True, "profile": plan["profile"], "summary": plan["summary"],
                                             "model": _sfa.family_model(plan["profile"], sid, edit.get("use"), pal)}).encode())
         except _pr.ProfileError as e:
+            return self._err(422, str(e), errors=getattr(e, "errors", None))
+        except (KeyError, ValueError, TypeError) as e:
+            return self._err(400, "bad request: %s" % e)
+
+    def _scene_line_plan(self, body):
+        """PROMT-ID-0326: plan Derive Scene Palette / Auto-map Current Scene / Move Arcade Bank -> Line N.
+        Returns ONE proposal (with the resulting working profile) validated like a save and checked with the
+        production PC080SN consumer.  Never writes a profile; the editor applies it as one Undo step."""
+        pid = body.get("profile_id")
+        try:
+            lp = self._load_v2_for(pid)
+            prof = lp.profile
+            working = body.get("working")
+            if working is not None:
+                prof = _pr.strip_decoration(working)
+                if prof.get("profile_id") != pid or prof.get("schema") != _pr.SCHEMA_V2:
+                    raise _pr.ProfileError("working copy does not match profile %s" % pid)
+                _pr.validate_v2(prof, purpose="authoring", colors=_COLORS)
+            if lp.read_only:
+                raise _pr.ProfileError("profile %s is read-only" % pid)
+            line, op = int(body.get("line")), body.get("op")
+            if line not in (0, 1, 2, 3):
+                raise _sla.LineError("line must be 0-3")
+            bank = body.get("bank") or None
+            if body.get("model") == "progressive":
+                pg = body.get("progressive") or {}
+                out = _sla.plan_progressive(prof, body.get("scene"), pg.get("configuration"), pg.get("sunset"),
+                                            pg.get("state") or "initializer", line, op, bank=bank,
+                                            replace=bool(body.get("replace")), existing_only=bool(body.get("existing_only")),
+                                            colors=_COLORS, gfx=_GFX)
+            else:
+                lg = body.get("legacy") or {}
+                scene = body.get("scene") or None
+                if scene is not None and (not isinstance(scene, str) or not scene.startswith("PAL-")):
+                    raise _sla.LineError("invalid scene key %r" % scene)
+                if scene is not None and scene in ((prof.get("progressive") or {}).get("scenes") or {}):
+                    raise _sla.LineError("%s uses its Test 3.0 configuration palette; plan it as a progressive stage" % scene)
+                if scene is not None and _scene_corpus_dir(scene) is None:
+                    raise _sla.LineError("no Layer-A corpus for %s (R1/P1 is NOT substituted)" % scene)
+                dest = lg.get("dest")
+                if not dest:
+                    raise _sla.LineError("no destination stage context")
+                out = _sla.plan_legacy(prof, build_layera(scene), tile_indices8, dest=dest, scene=scene, line=line, op=op,
+                                       bank=bank, replace=bool(body.get("replace")),
+                                       existing_only=bool(body.get("existing_only")), words=lg.get("words") or [],
+                                       effective_maps=lg.get("effective_maps") or {},
+                                       sprite_entries=lg.get("sprite_entries") or [], forbid=lg.get("forbid") or [],
+                                       reuse_only=bool(lg.get("reuse_only")),
+                                       consumed=dest in _sla.producer_layera_scenes(),
+                                       validate=lambda p: _pr.validate_v2(p, purpose="authoring", colors=_COLORS))
+            return self._s(200, json.dumps(out).encode())
+        except (_pr.ProfileError, _sla.LineError) as e:
+            return self._err(422, str(e), errors=getattr(e, "errors", None))
+        except (KeyError, ValueError, TypeError) as e:
+            return self._err(400, "bad request: %s" % e)
+
+    @staticmethod
+    def _stage_terrain(ctx):
+        """PROMT-ID-0341: (runtime_terrain, terrain_requirement) for a stage context.  A stage whose Layer A no build
+        producer reads is drawn by the current runtime with raw arcade pens on Line 3 (compile_pc080sn_genesis
+        record_map / AuthoredLayerA.resolve default), so those entries are occupied whatever the profile says."""
+        sub = _lsp.subround_of(ctx)
+        if not sub or _scene_corpus_dir(ctx) is None:
+            return None, None
+        la = build_layera(ctx)
+        consumed = ctx in _sla.producer_layera_scenes()
+        pens, banks, cells, colours = {}, {}, 0, set()
+        for u in la["usages"]:
+            n = int(u.get("map_cell_count") or 0)
+            cells += n
+            bk = u["palette_bank"]
+            banks.setdefault(bk, {"usages": 0, "cells": 0})
+            banks[bk]["usages"] += 1
+            banks[bk]["cells"] += n
+            pal = la["banks"].get(bk) or []
+            for p in u["used_indices"]:
+                if p:
+                    d = pens.setdefault(p, {"cells": 0, "banks": []})
+                    d["cells"] += n
+                    if bk not in d["banks"]:
+                        d["banks"].append(bk)
+                    if p < len(pal):
+                        colours.add((bk, p, tuple(pal[p])))
+        req = {"stage": ctx, "usages": len(la["usages"]), "cells": cells, "banks": banks,
+               "distinct_bank_colours": len(colours), "distinct_rgb": len({c[2] for c in colours}),
+               "producer_consumes_authoring": consumed,
+               "runtime_assignment": ("authored Layer-A mappings (producer scene)" if consumed else
+                                      "unauthored: every terrain cell on Line 3 with its raw arcade pen (compile_pc080sn_genesis default)"),
+               "status": "authored palette consumed by the producer" if consumed else
+                         "UNASSIGNED: no authored terrain palette is consumed for this stage yet"}
+        return ({} if consumed else {3: pens}), req
+
+    def _local_sprite_ctx_inputs(self, ctx):
+        sub = _lsp.subround_of(ctx)
+        ev = _r3ev.evidence()
+        evidence = ev.get("identities") if sub == ev.get("subround") else None
+        rt, req = self._stage_terrain(ctx)
+        return evidence, rt, req
+
+    def _local_sprite_accounting(self, body):
+        """PROMT-ID-0341: per-line consumer accounting of a stage (Lines 0-3), corrected and as 0338 counted it."""
+        pid = body.get("profile_id")
+        try:
+            lp = self._load_v2_for(pid)
+            prof = lp.profile
+            if body.get("working") is not None:
+                prof = _pr.strip_decoration(body["working"])
+            ctx = body.get("ctx")
+            if not ctx or not str(ctx).startswith("PAL-R"):
+                raise _lsp.PopulationError("choose a stage")
+            names = {}
+            for x in _normalize_usages(build_usages(sprite_bank_colors())):
+                names.setdefault(x.get("map_key") or x.get("usage_id"), x.get("display_name"))
+            model = _jm.get_model()
+            evidence, rt, req = self._local_sprite_ctx_inputs(ctx)
+            lines = {}
+            for ln in (0, 1, 2, 3):
+                cur = _lsp.consumer_accounting(prof, ctx, ln, model=model, names=names, evidence=evidence,
+                                               runtime_terrain=rt, terrain_requirement=req)
+                old = _lsp.consumer_accounting(prof, ctx, ln, model=model, names=names)
+                cur["accounting_0338_available"] = old["available"]
+                lines[str(ln)] = cur
+            ev = _r3ev.evidence()
+            return self._s(200, json.dumps({"ctx": ctx, "subround": _lsp.subround_of(ctx), "lines": lines,
+                                            "terrain_requirement": req,
+                                            "evidence": ev if ev.get("subround") == _lsp.subround_of(ctx) else None}).encode())
+        except (_pr.ProfileError, _lsp.PopulationError) as e:
+            return self._err(422, str(e))
+        except (KeyError, ValueError, TypeError) as e:
+            return self._err(400, "bad request: %s" % e)
+
+    def _local_sprite_plan(self, body):
+        """PROMT-ID-0338: plan Derive family palette -> Line N / Auto-fill for ONE sprite family at a stage-local
+        scope (PROMT-ID-0333 mapping).  The family's colours are the union over EVERY frame of the family (one
+        map key), the consumer accounting is local_sprite_population.consumer_accounting (joined-model appearance
+        legality for the stage's subround).  Returns ONE proposal validated like a save and checked with the
+        production PC080SN consumer; never writes a profile (the editor applies it as one Undo step)."""
+        pid = body.get("profile_id")
+        try:
+            lp = self._load_v2_for(pid)
+            prof = lp.profile
+            working = body.get("working")
+            if working is not None:
+                prof = _pr.strip_decoration(working)
+                if prof.get("profile_id") != pid or prof.get("schema") != _pr.SCHEMA_V2:
+                    raise _pr.ProfileError("working copy does not match profile %s" % pid)
+                _pr.validate_v2(prof, purpose="authoring", colors=_COLORS)
+            if lp.read_only:
+                raise _pr.ProfileError("profile %s is read-only" % pid)
+            ctx, key, line = body.get("ctx"), body.get("key"), body.get("line")
+            if line != "auto":
+                line = int(line)
+            us = [x for x in _normalize_usages(build_usages(sprite_bank_colors())) if (x.get("map_key") or x.get("usage_id")) == key]
+            if not us:
+                raise _lsp.PopulationError("no sprite family %r" % key)
+            if any(x.get("authorable") is False for x in us):
+                raise _lsp.PopulationError("this family is not authorable yet (palette or source pending)")
+            pens = {}
+            for x in us:
+                for c in x.get("used_colors") or []:
+                    p = pens.setdefault(int(c["src_index"]), {"src_index": int(c["src_index"]), "rgb": list(c["arcade_rgb8"]), "pixels": 0})
+                    if list(c["arcade_rgb8"]) != p["rgb"]:
+                        raise _lsp.PopulationError("pen %d has different arcade colours in different frames; "
+                                                   "one family mapping cannot serve both" % p["src_index"])
+                    p["pixels"] += int(c.get("pixel_count") or 0)
+            names = {}
+            for x in _normalize_usages(build_usages(sprite_bank_colors())):
+                names.setdefault(x.get("map_key") or x.get("usage_id"), x.get("display_name"))
+            evidence, rt, req = self._local_sprite_ctx_inputs(ctx)
+            out = _lsp.plan(prof, ctx, key, list(pens.values()), line, model=_jm.get_model(), names=names,
+                            validate=lambda p: _pr.validate_v2(p, purpose="authoring", colors=_COLORS),
+                            producer=_sla.producer_check, evidence=evidence, runtime_terrain=rt, terrain_requirement=req)
+            out["frames"] = len(us)
+            out["family"] = us[0].get("display_name")
+            return self._s(200, json.dumps(out).encode())
+        except (_pr.ProfileError, _lsp.PopulationError, _sla.LineError) as e:
             return self._err(422, str(e), errors=getattr(e, "errors", None))
         except (KeyError, ValueError, TypeError) as e:
             return self._err(400, "bad request: %s" % e)

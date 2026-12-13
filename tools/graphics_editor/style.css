@@ -343,3 +343,38 @@ body:not(.tech-on) .tech{display:none!important}
 .palnote.override{font-weight:600}
 .posadv{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding-left:8px;border-left:1px solid var(--line2)}
 .palwait.bad{color:var(--err)}
+
+/* PROMT-ID-0326: palette line authoring bar + proposal */
+.labar2{border:1px solid var(--line,#3a3a48);border-radius:6px;padding:8px 10px;margin:6px 0;display:flex;flex-direction:column;gap:6px}
+.labar2 .groupbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.labar2 select{max-width:220px}
+.lascope{font-size:12px}
+.laprop h3{margin:4px 0 6px}
+.laprop .lalines{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.laprop .laline .sw.lanew{outline:2px solid #ffcf6b;outline-offset:-2px}
+.laprop .lafacts{display:grid;grid-template-columns:1fr;gap:2px;margin:6px 0}
+.laprop .lafacts .lbl{min-width:290px;display:inline-block}
+.laprop .labanks{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:12px}
+.laprop .labank{display:grid;grid-template-columns:56px 88px 64px 56px 52px 1fr;gap:6px;align-items:center}
+.laprop .labank.labh{font-weight:600;opacity:.8}
+.laprop .labank.blocked{color:#e0a080}
+.laprop .labank.partial{color:#e0d080}
+.labar2 .fline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.labar2 #lalinesel{min-width:150px}
+/* PROMT-ID-0333: stage-local (subround) sprite mapping scope */
+.uscope{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px;padding:6px 8px;border:1px solid #3a3f52;border-radius:4px;background:#171a24}
+.uscope .mini.on{outline:1px solid #8fb4ff}
+.uscopenote{flex-basis:100%;font-size:12px;color:#b9c2d6}
+.uscopenote.local{color:#e8d49a}
+.uscopeacts{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+/* PROMT-ID-0338 stage-local Derive / Auto-fill proposal */
+.lpprop .laline .sw.lpprot{opacity:.45}
+.lpprop .lprow{grid-template-columns:40px 30px 110px 56px 130px 1fr}
+.lpprop .lpacc{margin:6px 0;font-size:12px}
+.lpprop .lpent.protected b{color:#e0a080}
+.lpprop .lpent.empty b,.lpprop .lpent.unused b,.lpprop .lpent.reclaimable b{color:#9fd39f}
+.lpprop .lppv{margin:6px 0}
+.lpprop .lppimg{image-rendering:pixelated;border:1px solid #333}
+/* PROMT-ID-0341 consumer accounting panel */
+.lpprop .lpline{margin:8px 0;padding-top:4px;border-top:1px solid #333}
+.lpprop .lpline h4{margin:2px 0 4px;font-size:13px}

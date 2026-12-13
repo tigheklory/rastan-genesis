@@ -159,3 +159,112 @@ void boss_r6_create_42340(ActorRecord records[4])
     for (unsigned i=1;i<4;++i) records[i]=records[0];
     boss_r6_components(records);
 }
+
+/* 0322. $046AB4–$046B2E walk: this is a redirect of existing actors,
+ * with base, activation and mode preserved. Always advance both the slot
+ * and the descriptor pointer, including when the slot is skipped. */
+void arcade_0322_redirect_five_boss_slots(uint8_t *a5, const uint8_t *rom, uint16_t player_x)
+{
+    unsigned row = player_x < 72 ? 2 : player_x < 248 ? 1 : 0;
+    const uint8_t *descriptor = rom + 0x46b30 + row * 30;
+    uint8_t *slot = a5 + 0x748;
+    for (unsigned i = 0; i < 5; i++, slot += 0x40, descriptor += 6) {
+        if (slot[5] == 3 || slot[5] == 11 || slot[5] == 15 || !slot[7])
+            continue;
+        slot[0x14] = descriptor[0];
+        slot[0x15] = descriptor[1];
+        slot[0x18] = descriptor[2];
+        slot[0x19] = descriptor[3];
+        slot[1] = descriptor[5];
+        slot[5] = 11;
+        slot[7] = slot[9] = 1;
+        slot[0x12] = 0;
+    }
+}
+
+/* $046BC4–$046BDE. Return the word written to A5+$0274. */
+uint16_t arcade_0322_boss_quadrant(uint16_t player_y, uint16_t boss_y)
+{
+    return (player_y >= 160) + 2 * (boss_y >= 160);
+}
+
+/* $04E94E–$04E974 writes A5+$0F4C/$0F4E and actor +1 in this order. */
+void arcade_0322_r6_part19_cycle(uint16_t *timer, uint16_t *step, uint8_t *actor)
+{
+    if (!--*timer) {
+        *timer = 6;
+        if (++*step >= 6)
+            *step = 0;
+    }
+    actor[1] = (uint8_t)(0x7c + *step);
+}
+
+/* $04CC6E shared boss animation helper. The carry-set BCC on the bounded
+ * phase returns D7=1 and leaves the old selector and phase word intact. */
+unsigned arcade_0322_boss_timed_selector(uint16_t reload, uint16_t limit,
+                                        uint16_t bias, uint16_t *step,
+                                        uint16_t *timer, uint8_t *actor)
+{
+    uint16_t phase = *step;
+    if (!--*timer) {
+        *timer = reload;
+        if (phase >= limit)
+            return 1;
+        phase++;
+    }
+    *step = phase;
+    actor[1] = (uint8_t)(bias + phase);
+    return 0;
+}
+
+/* $046EAC-$046F1C, entrance state. The next $041F46 service consumes
+ * the phase produced here. $047004 writes phase seven before disarming. */
+void boss_entrance_tick_46eac(uint8_t round, uint8_t type, uint8_t *facing,
+                              uint8_t *subticks, uint16_t *phase,
+                              uint16_t *dispatch_state, uint16_t *live_dispatch,
+                              uint16_t work[4], void (*r1_spawn)(void))
+{
+    work[0] = work[1] = work[2] = 0;
+    work[3] = 0xffff;
+    *facing = type != 0x10;
+    if (++*subticks < 8)
+        return;
+    *subticks = 0;
+    if (++*phase < 7)
+        return;
+    if (round == 1) {
+        *dispatch_state = 4;
+        r1_spawn();
+    } else if (round == 5) {
+        *dispatch_state = 2;
+    } else {
+        *live_dispatch = 1;
+    }
+}
+
+/* $04E4F2-$04E524. The same selected word drives the head graphics
+ * and the shared component phase. ROM table end marker is $FFFF. */
+void boss_r6_head_tick_4e4f2(const uint16_t *cycle, const uint16_t **row,
+                            uint16_t *timer, uint16_t *phase, uint8_t *selector)
+{
+    if (--*timer == 0) {
+        *timer = 10;
+        ++*row;
+        if (**row == 0xffff)
+            *row = cycle;
+    }
+    *phase = **row;
+    *selector = (uint8_t)(0x66 + *phase);
+}
+
+/* $0452DA-$04530C. Record modulo 23 determines the high sprite bank. */
+uint16_t boss_sprite_control_452da(uint16_t record, uint16_t prior_control,
+                                   uint16_t *boss_mode)
+{
+    uint16_t control = 0x60;
+    if (record % 23 >= 16) {
+        control = 0xff80;
+        *boss_mode = 1;
+    }
+    return control | (prior_control & 15);
+}

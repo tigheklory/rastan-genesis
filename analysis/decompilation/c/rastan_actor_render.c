@@ -49,3 +49,86 @@ void render_actor_sprite(ActorRecord *a){
     unsigned program = table + rom_word(table + (a->anim & 0xFF) * 2);
     run_compositor(a, program);             /* 0x3C902 general interpreter (all selectors) */
 }
+
+/* 0322. $04770E/$03FFDC/$03FFF0 keep the word-indexed pointer in A0.
+ * $03FFDC and $03FFF0 use a signed ADDA.W both for the indexed word
+ * address and the relative program pointer. $04770E's indexed LEA is
+ * equivalent for the zero-extended selector shifted by $03D054. */
+uint32_t arcade_0322_compositor_thunk(const uint8_t *rom, unsigned mode, uint16_t index)
+{
+    uint32_t table = mode == 1 ? 0x4771c : mode == 3 ? 0x40004 : 0x4002c;
+    uint32_t address = table + (int16_t)index;
+    int16_t displacement = (int16_t)((rom[address] << 8) | rom[address+1]);
+    return table + displacement;
+}
+
+/* Mode 0 floor spear part of $03C830-$03C89C. The cap branch always
+ * writes X/Y, changes the tile in Round 3, and leaves attributes resident.
+ * A parked subordinate slot only receives Y=$0180 for that update. */
+void arcade_floor_spear_positions_3c830(uint16_t sat[10][4],
+                                        const int8_t offsets[4],
+                                        uint16_t x, uint16_t y,
+                                        uint8_t round, uint16_t cursor)
+{
+    for (unsigned column = 0; column < 2; ++column) {
+        const unsigned first = column * 5;
+        const uint16_t column_x = (uint16_t)((x - 8 - 16 * column) & 0x1ff);
+        sat[first][1] = y;
+        sat[first][3] = column_x;
+        if (round == 3)
+            sat[first][2] = (uint16_t)(0x0a0d + column + (cursor >= 63 ? 7 : 0));
+        for (unsigned row = 0; row < 4; ++row) {
+            uint16_t *piece = sat[first + row + 1];
+            piece[1] = offsets[row] ? (uint16_t)(y + offsets[row]) : 0x180;
+            if (offsets[row])
+                piece[3] = column_x;
+        }
+    }
+}
+
+/* $03C550-$03C584. Only the four resident X/Y words change. The
+ * compositing caller advances through the rest of the ten-entry span. */
+void arcade_sliding_hazard_publish_3c550(uint16_t sat[10][4],
+                                         const int8_t *offset_table,
+                                         uint8_t row, uint16_t x, uint16_t y)
+{
+    uint16_t position = (uint16_t)(x + offset_table[row]);
+    for (unsigned i = 0; i < 4; ++i) {
+        sat[i][1] = y;
+        sat[i][3] = position;
+        position += 16;
+    }
+}
+
+/* Shared $03C7D2-$03C802 per-piece position helper. X is written even
+ * when -1 parks Y. The source keeps both tile and attribute resident. */
+static void arcade_environment_position_slot(uint16_t entry[4], int8_t dy,
+                                               int16_t dx, uint16_t x, uint16_t y)
+{
+    entry[1] = dy == -1 ? 0x180 : (uint16_t)(y + dy);
+    entry[3] = (uint16_t)((x + dx) & 0x1ff);
+}
+
+/* $03C7A4-$03C7D0. Four stationary sleeve pieces followed by six
+ * table-driven positions, all using the preceding selector's graphics. */
+void arcade_ceiling_press_publish_3c7a4(uint16_t sat[10][4],
+                                         const int8_t row[6], uint16_t x, uint16_t y)
+{
+    for (unsigned i = 0; i < 4; ++i)
+        arcade_environment_position_slot(sat[i], (i & 1) ? -48 : -32,
+                                          i < 2 ? 0 : -16, x, y);
+    for (unsigned i = 0; i < 6; ++i)
+        arcade_environment_position_slot(sat[i + 4], row[i], -8, x, y);
+}
+
+/* $03C75C-$03C7A2. Eight updated entries and a two-entry advance.
+ * Slot zero uses $03C742 and masks its Y to nine bits. */
+void arcade_spike_plate_publish_3c75c(uint16_t sat[10][4],
+                                       const int8_t row[7], uint16_t x, uint16_t y)
+{
+    static const int8_t offsets[7] = {-8, 0, -16, -8, -8, -8, -8};
+    sat[0][1] = (uint16_t)((y - 16) & 0x1ff);
+    sat[0][3] = (uint16_t)((x - 8) & 0x1ff);
+    for (unsigned i = 0; i < 7; ++i)
+        arcade_environment_position_slot(sat[i + 1], row[i], offsets[i], x, y);
+}

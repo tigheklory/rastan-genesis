@@ -1,0 +1,284 @@
+{
+ "checks": [
+  {
+   "check": "editor is v0.15.0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "R3-S2 availability before → after: Line 0 0 → 0 (Rastan), Line 1 1 → 15 (all readers proven absent), Line 3 15 → 0 (current runtime terrain)",
+   "pass": true,
+   "detail": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     15,
+     1
+    ],
+    "3": [
+     0,
+     15
+    ]
+   }
+  },
+  {
+   "check": "Flying Demon in R3-S2: PROVEN_ABSENT from the original arcade program (manifest UNRESOLVED) — the panel shows the creator / record-route / boundary-clear evidence, and its Line-1 entries no longer reserve",
+   "pass": true,
+   "detail": {
+    "status": "PROVEN_ABSENT",
+    "evidence": [
+     "17 static call sites of the only creator 0x45342; R3 gate 0x4AB54 reaches it only from records [47, 51, 59] (R3-S1)",
+     "record 65 handler 0x4ABFA sets latch A5+0x266 only; records 62-67 reach no creator",
+     "R3-S1 exit 0x3A7DA -> 0x3A17C[2]=0x3A5BC -> 0x3A5D2[2]=0x3A67A zero-fills A5+0x2C8..0xF07 (demon slots 0x508/0x548) before R3-S2",
+     "corrects the 0188 route row {3,0x4ABDA,0x4ABEC,65}: that route is record 47 (via 0x4AE28/0x4AE2E)"
+    ]
+   }
+  },
+  {
+   "check": "bats re-qualified from source: large and small bat CONDITIONAL_PROVEN in R3-S2 (record 64 → 0x45B18)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Line 0 explanation: persistent player/weapon, persistent presentation (HUD), confirmed actor, conditional actors, proven-absent and unresolved actors (kept protected) — every entry protected",
+   "pass": true,
+   "detail": {
+    "classes": [
+     "absent",
+     "conditional",
+     "player",
+     "present",
+     "presentation",
+     "unresolved"
+    ],
+    "unresolved": [
+     "object:item.reward.kind08",
+     "object:item.reward.kind09"
+    ]
+   }
+  },
+  {
+   "check": "Line 1 explanation: every reader proven absent from R3-S2 (none reserves) — entries 1-15 available",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Line 3 explanation: the CURRENT runtime draws R3-S2's unauthored terrain on Line 3 (raw arcade pens 1-15) → protected; the terrain requirement is reported as UNASSIGNED (no authored palette consumed)",
+   "pass": true,
+   "detail": {
+    "usages": 249,
+    "distinct_rgb": 54,
+    "status": "UNASSIGNED: no authored terrain palette is consumed for this stage yet",
+    "runtime_assignment": "unauthored: every terrain cell on Line 3 with its raw arcade pen (compile_pc080sn_genesis default)"
+   }
+  },
+  {
+   "check": "Green Sword Knight Derive → Line 1 now fits: 1 reused + 14 new, only available entries written, producer accepts",
+   "pass": true,
+   "detail": {
+    "pens": 15,
+    "reused": 1,
+    "added": 14,
+    "kept_index": 13,
+    "mean_de": 3.91,
+    "worst_de": 11.1
+   }
+  },
+  {
+   "check": "Derive → Line 3 is refused by the terrain accounting: 0 available, every protected entry names the runtime terrain; nothing changes",
+   "pass": true,
+   "detail": "Green Sword Knight needs 15 new entries on Line 3 in R3-S2; only 0 are available (protected entries are never overwritten)"
+  },
+  {
+   "check": "Auto-fill uses the corrected accounting: picks Line 1; Line 0 (Rastan) and Line 3 (runtime terrain) do not fit",
+   "pass": true,
+   "detail": [
+    {
+     "line": 0,
+     "fits": false,
+     "added": 0,
+     "reused": 0,
+     "mean_de": null,
+     "reason": "Green Sword Knight needs 3 new entries on Line 0 in R3-S2; only 0 are available (protected entries are never overwritten)"
+    },
+    {
+     "line": 1,
+     "fits": true,
+     "added": 14,
+     "reused": 1,
+     "mean_de": 3.91,
+     "reason": null
+    },
+    {
+     "line": 3,
+     "fits": false,
+     "added": 0,
+     "reused": 0,
+     "mean_de": null,
+     "reason": "Green Sword Knight needs 15 new entries on Line 3 in R3-S2; only 0 are available (protected entries are never overwritten)"
+    }
+   ]
+  },
+  {
+   "check": "Apply: one R3-S2-only knight mapping on Line 1 (authored_pending_native_producer), preview matches; R3-S2 Lines 0/3 words unchanged",
+   "pass": true,
+   "detail": {
+    "line": 1,
+    "index_map": {
+     "1": 1,
+     "2": 9,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 2,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15
+    },
+    "status": "authored_pending_native_producer"
+   }
+  },
+  {
+   "check": "Undo removes colours + mapping in one step; Redo restores",
+   "pass": true,
+   "detail": "null"
+  },
+  {
+   "check": "Save → Reload persists the R3-S2 mapping and colours",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "after the knight is authored, its 15 Line-1 entries are protected as a confirmed R3-S2 actor (stage scope); the other 0 stay available",
+   "pass": true,
+   "detail": {
+    "knight_entries": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "available": []
+   }
+  },
+  {
+   "check": "other stages unchanged: R1 phase, R2-S2, R3-S3 effective palettes identical; other contexts and game mappings / root lines / R3-S1 bindings byte-identical",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "R2-S2 (a Layer-A producer stage): the R3-S2 source evidence is not applied and no runtime-terrain substitution is made (its authored terrain is what the producer reads) — accounting equals the 0338 rules",
+   "pass": true,
+   "detail": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "check": "no JavaScript errors or alerts",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "alerts": []
+   }
+  },
+  {
+   "check": "offline: all 13 source-evidence checks re-derived from the original arcade program pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "offline: saved profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline producer: production sprite generator output byte-identical (stage-local mapping authored, pending native producer)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production editor profiles, specs/palette_decisions.json and the workload manifest are byte-identical before and after the run",
+   "pass": true,
+   "detail": 15
+  }
+ ],
+ "log": [
+  "PASS editor is v0.15.0",
+  "PASS R3-S2 availability before → after: Line 0 0 → 0 (Rastan), Line 1 1 → 15 (all readers proven absent), Line 3 15 → 0 (current runtime terrain) — {\"0\": [0, 0], \"1\": [15, 1], \"3\": [0, 15]}",
+  "PASS Flying Demon in R3-S2: PROVEN_ABSENT from the original arcade program (manifest UNRESOLVED) — the panel shows the creator / record-route / boundary-clear evidence, and its Line-1 entries no longer reserve — {\"status\": \"PROVEN_ABSENT\", \"evidence\": [\"17 static call sites of the only creator 0x45342; R3 gate 0x4AB54 reaches it only from records [47, 51, 59] (R3-S1)\", \"record 65 handler 0x4ABFA sets latch A5+0x266 only; records 62-67 reach no creator\", \"R3-S1 exit 0x3A7DA -> 0x3A17C[2]=0x3A5BC -> 0x3A5D2[2]=0x3A67A zero-fills A5+0x2C8..0xF07 (demon slots 0x508/0x548) before R3-S2\", \"corrects the 0188 route row {3,0x4ABDA,0x4ABEC,65}: that route is record 47 (via 0x4AE28/0x4AE2E)\"]}",
+  "PASS bats re-qualified from source: large and small bat CONDITIONAL_PROVEN in R3-S2 (record 64 → 0x45B18)",
+  "PASS Line 0 explanation: persistent player/weapon, persistent presentation (HUD), confirmed actor, conditional actors, proven-absent and unresolved actors (kept protected) — every entry protected — {\"classes\": [\"absent\", \"conditional\", \"player\", \"present\", \"presentation\", \"unresolved\"], \"unresolved\": [\"object:item.reward.kind08\", \"object:item.reward.kind09\"]}",
+  "PASS Line 1 explanation: every reader proven absent from R3-S2 (none reserves) — entries 1-15 available",
+  "PASS Line 3 explanation: the CURRENT runtime draws R3-S2's unauthored terrain on Line 3 (raw arcade pens 1-15) → protected; the terrain requirement is reported as UNASSIGNED (no authored palette consumed) — {\"usages\": 249, \"distinct_rgb\": 54, \"status\": \"UNASSIGNED: no authored terrain palette is consumed for this stage yet\", \"runtime_assignment\": \"unauthored: every terrain cell on Line 3 with its raw arcade pen (compile_pc080sn_genesis default)\"}",
+  "PASS Green Sword Knight Derive → Line 1 now fits: 1 reused + 14 new, only available entries written, producer accepts — {\"pens\": 15, \"reused\": 1, \"added\": 14, \"kept_index\": 13, \"mean_de\": 3.91, \"worst_de\": 11.1}",
+  "PASS Derive → Line 3 is refused by the terrain accounting: 0 available, every protected entry names the runtime terrain; nothing changes — \"Green Sword Knight needs 15 new entries on Line 3 in R3-S2; only 0 are available (protected entries are never overwritten)\"",
+  "PASS Auto-fill uses the corrected accounting: picks Line 1; Line 0 (Rastan) and Line 3 (runtime terrain) do not fit — [{\"line\": 0, \"fits\": false, \"added\": 0, \"reused\": 0, \"mean_de\": null, \"reason\": \"Green Sword Knight needs 3 new entries on Line 0 in R3-S2; only 0 are available (protected entries are never overwritten)\"}, {\"line\": 1, \"fits\": true, \"added\": 14, \"reused\": 1, \"mean_de\": 3.91, \"reason\": null}, {\"line\": 3, \"fits\": false, \"added\": 0, \"reused\": 0, \"mean_de\": null, \"reason\": \"Green Sword Knight needs 15 new entries on Line 3 in R3-S2; only 0 are available (protected entries are never overwritten)\"}]",
+  "PASS Apply: one R3-S2-only knight mapping on Line 1 (authored_pending_native_producer), preview matches; R3-S2 Lines 0/3 words unchanged — {\"line\": 1, \"index_map\": {\"1\": 1, \"2\": 9, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 6, \"7\": 7, \"8\": 8, \"9\": 2, \"10\": 10, \"11\": 11, \"12\": 12, \"13\": 13, \"14\": 14, \"15\": 15}, \"status\": \"authored_pending_native_producer\"}",
+  "PASS Undo removes colours + mapping in one step; Redo restores — \"null\"",
+  "PASS Save → Reload persists the R3-S2 mapping and colours",
+  "PASS after the knight is authored, its 15 Line-1 entries are protected as a confirmed R3-S2 actor (stage scope); the other 0 stay available — {\"knight_entries\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"available\": []}",
+  "PASS other stages unchanged: R1 phase, R2-S2, R3-S3 effective palettes identical; other contexts and game mappings / root lines / R3-S1 bindings byte-identical",
+  "PASS R2-S2 (a Layer-A producer stage): the R3-S2 source evidence is not applied and no runtime-terrain substitution is made (its authored terrain is what the producer reads) — accounting equals the 0338 rules — {\"0\": [0, 0], \"1\": [0, 0], \"3\": [0, 0]}",
+  "PASS no JavaScript errors or alerts — {\"errors\": [], \"alerts\": []}"
+ ],
+ "facts": {
+  "availability_now_vs_0338": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    15,
+    1
+   ],
+   "3": [
+    0,
+    15
+   ]
+  },
+  "js_errors": [],
+  "alerts": [],
+  "server_errors": [
+   "Traceback (most recent call last):",
+   "Traceback (most recent call last):",
+   "Traceback (most recent call last):",
+   "Traceback (most recent call last):",
+   "Traceback (most recent call last):",
+   "Traceback (most recent call last):"
+  ]
+ },
+ "tool": "verify_r3s2_consumer_accounting.py",
+ "promt": "PROMT-ID-0341",
+ "profile": "Test_3_0",
+ "summary": "21/21 checks pass"
+}

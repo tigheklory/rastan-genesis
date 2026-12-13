@@ -891,9 +891,18 @@
     lineSel.disabled = FAM.use.startsWith('player.') || FAM.use.startsWith('weapon.');
     lineSel.onchange = () => familyEdit({action: 'set', line: +lineSel.value, map: {}}, 'Moved ' + famLabel(FAM.use) + ' to Line ' + lineSel.value);
     acts.appendChild(el('span', 'dim', 'Line ')); acts.appendChild(lineSel);
+    // PROMT-ID-0326: whole-family line mapping — every pen of every bank, all frames/facings/pieces, at the chosen scope
+    const fl = el('select', 'famautoline'); fl.id = 'famautoline'; [0, 1].forEach(l => { const o = el('option', null, 'Line ' + l); o.value = l; if (l === b.line) o.selected = true; fl.appendChild(o); });
+    fl.disabled = FAM.use.startsWith('player.') || FAM.use.startsWith('weapon.');
+    const fb = mkb('Map family → closest colours', () => familyLineMap(+fl.value),
+      'Proposes the closest distinct existing colour on the chosen line for every pen of every arcade bank of ' + famLabel(FAM.use) +
+      ', then applies it to all frames, facings and pieces at the chosen scope (one Undo). Line colours do not change: in ' + sub +
+      ' the sprite lines are linked to Round 1, so populating them is not offered.');
+    fb.dataset.act = 'famlinemap'; acts.appendChild(fl);
     const pc = el('div', 'vitem'); pc.style.display = 'none';
     mkb('Check with build producer', () => { pc.style.display = ''; producerCheck(pc); }, 'Runs gen_reindexed_pc090oj.py (the Makefile sprite generator) on this working copy in a temporary folder');
     box.appendChild(acts); box.appendChild(pc);
+    if (FLM && FLM.use === FAM.use && FLM.box) box.appendChild(FLM.box);
     }
     // Per-pen table with the colour-authoring metrics
     const tbl = el('div', 'famtbl');
@@ -957,6 +966,52 @@
       det.appendChild(row);
     });
     T.appendChild(det);
+  }
+  // PROMT-ID-0326: Map family -> Line N.  One proposal (closest_family_map), then one atomic application: every bank is
+  // planned in sequence on a private working copy and adopted only if all succeed (one Undo step).
+  let FLM = null;
+  async function familyLineMap(line) {
+    if (readOnly()) return;
+    const use = FAM.use, scope = FSCOPE, box = el('div', 'vitem famlinebox'); box.id = 'famlinebox';
+    $('#status').textContent = 'Planning ' + famLabel(use) + ' → Line ' + line + '…';
+    const tok = POL.profile_id + '|' + use + '|' + scope + '|' + line + '|' + (window.LAUTH ? window.LAUTH.rev : 0);
+    let d; try { d = await famCall('/api/sprite_family/closest', {use, line}); }
+    catch (e) { box.className = 'vitem ERROR'; box.textContent = 'Map family → Line ' + line + ' is not possible: ' + e.message; FLM = {tok: null, use, box}; renderProgMapTable(); return; }
+    if (tok !== POL.profile_id + '|' + FAM.use + '|' + FSCOPE + '|' + line + '|' + (window.LAUTH ? window.LAUTH.rev : 0)) { $('#status').textContent = 'Family proposal discarded — the selection changed'; return; }
+    FLM = {tok, d, use, scope, line, box}; box.appendChild(el('b', null, 'Map ' + famLabel(use) + ' → Line ' + line + ' (closest existing colours) · scope: ' + scopeAffects(famBank(), scope)));
+    d.banks.forEach(b => box.appendChild(el('div', b.map ? 'dim' : 'vitem WARN', 'bank ' + hex2(b.bank) + ': ' + (b.map ? b.pens.length + ' pens, ' + b.changes + ' change(s), mean ΔE00 ' + b.mean_de + ', worst ' + b.worst_de +
+      (b.black_pens.length ? ' · opaque black pens ' + b.black_pens.join(', ') + ' stay black' : '') : 'not possible — ' + b.reason))));
+    const ok = d.banks.filter(b => b.map && b.changes);
+    const ap = el('button', 'act', 'Apply to ' + famLabel(use)); ap.dataset.act = 'famlineapply'; ap.disabled = !ok.length;
+    ap.onclick = () => applyFamilyLineMap(); box.appendChild(ap);
+    const cn = el('button', 'mini', 'Cancel'); cn.onclick = () => { FLM = null; box.remove(); $('#status').textContent = 'Family proposal cancelled (no changes)'; }; box.appendChild(cn);
+    renderProgMapTable(); $('#status').textContent = 'Review the ' + famLabel(use) + ' → Line ' + line + ' proposal, then Apply';
+  }
+  async function applyFamilyLineMap() {
+    if (!FLM) return;
+    const {d, use, scope, line} = FLM;
+    if (FLM.tok !== POL.profile_id + '|' + FAM.use + '|' + FSCOPE + '|' + line + '|' + (window.LAUTH ? window.LAUTH.rev : 0)) { FLM = null; $('#status').textContent = 'Family proposal discarded — the selection or profile changed'; return; }
+    let work = POL, summary = [];
+    try {
+      for (const b of d.banks.filter(x => x.map && x.changes)) {
+        const body = {profile_id: POL.profile_id, scene: sceneId(), working: work, edit: {use, bank: b.bank, scope, action: 'set', line, map: b.map}};
+        const r = await fetch('/api/sprite_family/plan', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+        const x = await r.json(); if (!r.ok) throw new Error('bank ' + hex2(b.bank) + ': ' + (x.error || r.status));
+        work = x.profile; summary.push(x.summary);
+        if (scope === 'game' && x.summary.game_key_changed) GAME_KEYS_DONE.add(x.summary.game_key_changed);
+      }
+    } catch (e) { FLM = null; $('#status').textContent = 'Map family rejected (nothing changed): ' + e.message; alert('Map family rejected — nothing was changed:\n' + e.message); return; }
+    pushUndo();
+    const keep = POL._v2; POL = work; POL._v2 = keep; DIRTY = true; FLM = null;
+    FAM = {use, pol: POL, model: null, bank: FAM.bank};
+    const pieces = summary.reduce((n, s) => n + s.pieces_changed, 0), frames = Math.max(0, ...summary.map(s => s.frames_affected));
+    FLAST = {label: 'Mapped ' + famLabel(use) + ' → Line ' + line + ' (closest colours)', scope, pieces_changed: pieces, frames_affected: frames,
+      other_families: [...new Set(summary.flatMap(s => s.other_families))]};
+    afterChange(true);
+    $('#status').textContent = 'Mapped ' + famLabel(use) + ' → Line ' + line + ': ' + pieces + ' piece(s) in ' + frames + ' frame(s) — Save to keep it';
+    P().refresh();
+    Object.keys(FRAMES).forEach(k => { if (k !== '_last') delete FRAMES[k]; });
+    await loadFamily(true); renderProgSprite();
   }
   function readOnly() { if (POL._v2 && POL._v2.read_only) { alert('This profile is read-only. Use "Create editable copy" first.'); return true; } return false; }
   async function applyMappingEdits(edits, label) {
@@ -1115,7 +1170,7 @@
     get record() { return NAV.record; }, get override() { return NAV.override; }, get positions() { return NAV.pos; },
     setOverride(g) { NAV.override = g || null; applyRecord(); }, setChoice(g) { NAV.choice[NAV.record] = g; applyRecord(); },
     get family() { return FAM; }, get scope() { return FSCOPE; }, setScope(s) { FSCOPE = s; renderProgMapTable(); },
-    quickMapFamily, familyEdit, loadFamily,
+    quickMapFamily, familyEdit, loadFamily, familyLineMap, applyFamilyLineMap,
     get selected() { return PU; }, get inventory() { return LU; }, get source() { return PSRC; },
   };
 })();

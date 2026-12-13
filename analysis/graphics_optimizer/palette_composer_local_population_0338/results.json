@@ -1,0 +1,583 @@
+{
+ "checks": [
+  {
+   "check": "editor is v0.14.0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "R3-S2 knight at 'R3-S2 only': Auto-fill / Recommend / Derive are enabled again at the stage scope, plus Derive family colours → Line 0/1/3 and Auto-fill (best line)",
+   "pass": true,
+   "detail": {
+    "bar": [
+     [
+      "Auto-fill Object",
+      false
+     ],
+     [
+      "Recommend Line",
+      false
+     ],
+     [
+      "Derive Palette → Line 0",
+      false
+     ]
+    ],
+    "derive": [
+     [
+      "0",
+      false
+     ],
+     [
+      "1",
+      false
+     ],
+     [
+      "3",
+      false
+     ]
+    ],
+    "auto": true
+   }
+  },
+  {
+   "check": "Auto-fill previews ONE proposal before changing anything: compares Lines 0/1/3 (0 and 1 do not fit in R3-S2, 3 fits), shows colours, mapping table, consumer accounting and a proposed Genesis preview; the profile is still unchanged",
+   "pass": true,
+   "detail": {
+    "candidates": [
+     {
+      "line": 0,
+      "fits": false,
+      "added": 0,
+      "reused": 0,
+      "mean_de": null,
+      "reason": "Green Sword Knight needs 3 new entries on Line 0 in R3-S2; only 0 are available (protected entries are never overwritten)"
+     },
+     {
+      "line": 1,
+      "fits": false,
+      "added": 0,
+      "reused": 0,
+      "mean_de": null,
+      "reason": "Green Sword Knight needs 14 new entries on Line 1 in R3-S2; only 1 is available (protected entries are never overwritten)"
+     },
+     {
+      "line": 3,
+      "fits": true,
+      "added": 15,
+      "reused": 0,
+      "mean_de": 3.91,
+      "reason": null
+     }
+    ],
+    "summary": {
+     "pens": 15,
+     "reused": 0,
+     "added": 15,
+     "kept_index": 15,
+     "mean_de": 3.91,
+     "worst_de": 11.1
+    }
+   }
+  },
+  {
+   "check": "proposal: all 15 opaque pens (union over 23 frames) get distinct legal colours with shade order preserved; every added colour goes to an entry the R3-S2 accounting proves available; arcade pen indexes kept (15/15); producer accepts",
+   "pass": true,
+   "detail": {
+    "written": {
+     "1": "0x0000",
+     "2": "0x0CCC",
+     "3": "0x08AE",
+     "4": "0x046A",
+     "5": "0x0246",
+     "6": "0x0008",
+     "7": "0x0006",
+     "8": "0x00EE",
+     "9": "0x006E",
+     "10": "0x0286",
+     "11": "0x0060",
+     "12": "0x0888",
+     "13": "0x0666",
+     "14": "0x0040",
+     "15": "0x002E"
+    },
+    "available": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "shade": {
+     "preserved": true,
+     "inversions": [],
+     "fallback_pens": []
+    }
+   }
+  },
+  {
+   "check": "Apply writes the colours to R3-S2's own context (tpl Line 3) and ONE R3-S2-only knight mapping on Line 3 stamped authored_pending_native_producer; game mappings and root palette lines untouched",
+   "pass": true,
+   "detail": {
+    "mapping": {
+     "line": 3,
+     "index_map": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12,
+      "13": 13,
+      "14": 14,
+      "15": 15
+     },
+     "status": "authored_pending_native_producer"
+    },
+    "tpl3": {
+     "1": "0x0000",
+     "2": "0x0CCC",
+     "3": "0x08AE",
+     "4": "0x046A",
+     "5": "0x0246",
+     "6": "0x0008",
+     "7": "0x0006",
+     "8": "0x00EE",
+     "9": "0x006E",
+     "10": "0x0286",
+     "11": "0x0060",
+     "12": "0x0888",
+     "13": "0x0666",
+     "14": "0x0040",
+     "15": "0x002E"
+    }
+   }
+  },
+  {
+   "check": "every browsed frame (4 checked of 23, 1 categories) resolves the R3-S2 mapping and its Genesis preview shows exactly the derived colours",
+   "pass": true,
+   "detail": {
+    "frames": [
+     "usage:knight_r3_v0_n3:anim0x93",
+     "usage:knight_r3_v0_n3:anim0x94",
+     "usage:knight_r3_v0_n3:anim0x98",
+     "usage:knight_r3_v0_n3:anim0x73"
+    ]
+   }
+  },
+  {
+   "check": "in R3-S2 only the written Line-3 entries changed; Lines 0/1 (Rastan, weapons, flying demon, rewards) and Line 2 are identical",
+   "pass": true,
+   "detail": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     3,
+     15
+    ]
+   ]
+  },
+  {
+   "check": "other stages unchanged: R1 (phase context), R2-S2 and R3-S3 effective palettes are identical; other contexts byte-identical; R3-S1 Test 3.0 bindings identical",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Rastan in R3-S2 still previews his game mapping (Line 0) and cannot take a stage-only mapping",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "R2-S2 Kind 04 still previews the game mapping, no override",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "capacity conflict: Derive knight → Line 1 in R3-S2 does not fit; the proposal names the protected entries (flying demon: unresolved consumer) and lists the 14 remaining colours; Apply is disabled and the profile is unchanged",
+   "pass": true,
+   "detail": {
+    "reason": "Green Sword Knight needs 14 new entries on Line 1 in R3-S2; only 1 is available (protected entries are never overwritten)",
+    "available": [
+     9
+    ]
+   }
+  },
+  {
+   "check": "Reward Kind 14 Auto-fill in R3-S2 reuses identical existing colours (4 reused, 0 new) on Line 0 — Rastan's shared entries keep their words, no protected entry is written",
+   "pass": true,
+   "detail": {
+    "line": 0,
+    "summary": {
+     "pens": 4,
+     "reused": 4,
+     "added": 0,
+     "kept_index": 1,
+     "mean_de": 2.46,
+     "worst_de": 3.79
+    },
+    "candidates": [
+     {
+      "line": 0,
+      "fits": true,
+      "added": 0,
+      "reused": 4,
+      "mean_de": 2.46,
+      "reason": null
+     },
+     {
+      "line": 1,
+      "fits": false,
+      "added": 0,
+      "reused": 0,
+      "mean_de": null,
+      "reason": "Gameplay Reward Kind 14 needs 3 new entries on Line 1 in R3-S2; only 1 is available (protected entries are never overwritten)"
+     },
+     {
+      "line": 3,
+      "fits": true,
+      "added": 0,
+      "reused": 4,
+      "mean_de": 2.46,
+      "reason": null
+     }
+    ]
+   }
+  },
+  {
+   "check": "Kind 14's stage-local mapping applied (status pending native producer); R3-S2 Line 0 words unchanged",
+   "pass": true,
+   "detail": {
+    "line": 0,
+    "index_map": {
+     "1": 1,
+     "2": 4,
+     "12": 3,
+     "13": 2
+    },
+    "status": "authored_pending_native_producer"
+   }
+  },
+  {
+   "check": "the knight's new R3-S2 entries are protected from another family: Kind 04 → Line 3 never writes them (does not fit)",
+   "pass": true,
+   "detail": {
+    "protected": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "written": {}
+   }
+  },
+  {
+   "check": "the 0326 Layer-A Derive Scene Palette → Line 3 in R3-S2 counts the knight's stage-local entries as sprite readers and never writes them",
+   "pass": true,
+   "detail": {
+    "sprite": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "written": {}
+   }
+  },
+  {
+   "check": "Undo removes Kind 14's Auto-fill as ONE step (mapping gone, knight colours + mapping intact); Redo restores it exactly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "a second Undo removes the knight's colours AND mapping together (one atomic step) — R3-S2 is back to inheriting",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "Redo twice restores both",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Save then Reload: R3-S2 colours and both stage-local mappings persist exactly (canonical comparison after the server round trip)",
+   "pass": true,
+   "detail": {
+    "tpl": {
+     "3": {
+      "1": "0x0000",
+      "2": "0x0CCC",
+      "3": "0x08AE",
+      "4": "0x046A",
+      "5": "0x0246",
+      "6": "0x0008",
+      "7": "0x0006",
+      "8": "0x00EE",
+      "9": "0x006E",
+      "10": "0x0286",
+      "11": "0x0060",
+      "12": "0x0888",
+      "13": "0x0666",
+      "14": "0x0040",
+      "15": "0x002E"
+     }
+    },
+    "usage_palette_mappings": {
+     "object:castle.green_sword_knight.r3.n3": {
+      "index_map": {
+       "1": 1,
+       "2": 2,
+       "3": 3,
+       "4": 4,
+       "5": 5,
+       "6": 6,
+       "7": 7,
+       "8": 8,
+       "9": 9,
+       "10": 10,
+       "11": 11,
+       "12": 12,
+       "13": 13,
+       "14": 14,
+       "15": 15
+      },
+      "line": 3,
+      "status": "authored_pending_native_producer"
+     },
+     "object:item.reward.kind14": {
+      "index_map": {
+       "1": 1,
+       "2": 4,
+       "12": 3,
+       "13": 2
+      },
+      "line": 0,
+      "status": "authored_pending_native_producer"
+     }
+    }
+   }
+  },
+  {
+   "check": "after Reload the knight (R3-S2 only) previews the derived Line-3 colours and is labelled pending native producer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no JavaScript errors or alerts during the run",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "alerts": []
+   }
+  },
+  {
+   "check": "offline: saved profile passes the shared v2 validation (stage-local maps target colours that exist in R3-S2)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline resolver: R3-S2 resolves the knight on Line 3 with the derived words; R2-S2 resolves exactly its production Line 3 and no knight mapping",
+   "pass": true,
+   "detail": {
+    "index_map": {
+     "1": 1,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 9
+    },
+    "line": 3,
+    "status": "authored_pending_native_producer"
+   }
+  },
+  {
+   "check": "offline producer: the production sprite generator (gen_reindexed_pc090oj.py) accepts the saved profile and its output is byte-identical to the production profile's (apart from the input-SHA comment) — the current ROM does not consume the stage-local population (authored, pending native producer support)",
+   "pass": true,
+   "detail": {
+    "region": [
+     "21c5d509b6bb87a92bbb7aada7a8b1a9ddba8705fda60e446e4580264aa1613f",
+     "21c5d509b6bb87a92bbb7aada7a8b1a9ddba8705fda60e446e4580264aa1613f"
+    ],
+    "err": ""
+   }
+  },
+  {
+   "check": "production editor profiles and specs/palette_decisions.json are byte-identical before and after the run",
+   "pass": true,
+   "detail": 13
+  }
+ ],
+ "log": [
+  "PASS editor is v0.14.0",
+  "PASS R3-S2 knight at 'R3-S2 only': Auto-fill / Recommend / Derive are enabled again at the stage scope, plus Derive family colours → Line 0/1/3 and Auto-fill (best line) — {\"bar\": [[\"Auto-fill Object\", false], [\"Recommend Line\", false], [\"Derive Palette → Line 0\", false]], \"derive\": [[\"0\", false], [\"1\", false], [\"3\", false]], \"auto\": true}",
+  "PASS Auto-fill previews ONE proposal before changing anything: compares Lines 0/1/3 (0 and 1 do not fit in R3-S2, 3 fits), shows colours, mapping table, consumer accounting and a proposed Genesis preview; the profile is still unchanged — {\"candidates\": [{\"line\": 0, \"fits\": false, \"added\": 0, \"reused\": 0, \"mean_de\": null, \"reason\": \"Green Sword Knight needs 3 new entries on Line 0 in R3-S2; only 0 are available (protected entries are never overwritten)\"}, {\"line\": 1, \"fits\": false, \"added\": 0, \"reused\": 0, \"mean_de\": null, \"reason\": \"Green Sword Knight needs 14 new entries on Line 1 in R3-S2; only 1 is available (protected entries are never overwritten)\"}, {\"line\": 3, \"fits\": true, \"added\": 15, \"reused\": 0, \"mean_de\": 3.91, \"reason\": null}], \"summary\": {\"pens\": 15, \"reused\": 0, \"added\": 15, \"kept_index\": 15, \"mean_de\": 3.91, \"worst_de\": 11.1}}",
+  "PASS proposal: all 15 opaque pens (union over 23 frames) get distinct legal colours with shade order preserved; every added colour goes to an entry the R3-S2 accounting proves available; arcade pen indexes kept (15/15); producer accepts — {\"written\": {\"1\": \"0x0000\", \"2\": \"0x0CCC\", \"3\": \"0x08AE\", \"4\": \"0x046A\", \"5\": \"0x0246\", \"6\": \"0x0008\", \"7\": \"0x0006\", \"8\": \"0x00EE\", \"9\": \"0x006E\", \"10\": \"0x0286\", \"11\": \"0x0060\", \"12\": \"0x0888\", \"13\": \"0x0666\", \"14\": \"0x0040\", \"15\": \"0x002E\"}, \"available\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"shade\": {\"preserved\": true, \"inversions\": [], \"fallback_pens\": []}}",
+  "PASS Apply writes the colours to R3-S2's own context (tpl Line 3) and ONE R3-S2-only knight mapping on Line 3 stamped authored_pending_native_producer; game mappings and root palette lines untouched — {\"mapping\": {\"line\": 3, \"index_map\": {\"1\": 1, \"2\": 2, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 6, \"7\": 7, \"8\": 8, \"9\": 9, \"10\": 10, \"11\": 11, \"12\": 12, \"13\": 13, \"14\": 14, \"15\": 15}, \"status\": \"authored_pending_native_producer\"}, \"tpl3\": {\"1\": \"0x0000\", \"2\": \"0x0CCC\", \"3\": \"0x08AE\", \"4\": \"0x046A\", \"5\": \"0x0246\", \"6\": \"0x0008\", \"7\": \"0x0006\", \"8\": \"0x00EE\", \"9\": \"0x006E\", \"10\": \"0x0286\", \"11\": \"0x0060\", \"12\": \"0x0888\", \"13\": \"0x0666\", \"14\": \"0x0040\", \"15\": \"0x002E\"}}",
+  "PASS every browsed frame (4 checked of 23, 1 categories) resolves the R3-S2 mapping and its Genesis preview shows exactly the derived colours — {\"frames\": [\"usage:knight_r3_v0_n3:anim0x93\", \"usage:knight_r3_v0_n3:anim0x94\", \"usage:knight_r3_v0_n3:anim0x98\", \"usage:knight_r3_v0_n3:anim0x73\"]}",
+  "PASS in R3-S2 only the written Line-3 entries changed; Lines 0/1 (Rastan, weapons, flying demon, rewards) and Line 2 are identical — [[3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14], [3, 15]]",
+  "PASS other stages unchanged: R1 (phase context), R2-S2 and R3-S3 effective palettes are identical; other contexts byte-identical; R3-S1 Test 3.0 bindings identical",
+  "PASS Rastan in R3-S2 still previews his game mapping (Line 0) and cannot take a stage-only mapping",
+  "PASS R2-S2 Kind 04 still previews the game mapping, no override",
+  "PASS capacity conflict: Derive knight → Line 1 in R3-S2 does not fit; the proposal names the protected entries (flying demon: unresolved consumer) and lists the 14 remaining colours; Apply is disabled and the profile is unchanged — {\"reason\": \"Green Sword Knight needs 14 new entries on Line 1 in R3-S2; only 1 is available (protected entries are never overwritten)\", \"available\": [9]}",
+  "PASS Reward Kind 14 Auto-fill in R3-S2 reuses identical existing colours (4 reused, 0 new) on Line 0 — Rastan's shared entries keep their words, no protected entry is written — {\"line\": 0, \"summary\": {\"pens\": 4, \"reused\": 4, \"added\": 0, \"kept_index\": 1, \"mean_de\": 2.46, \"worst_de\": 3.79}, \"candidates\": [{\"line\": 0, \"fits\": true, \"added\": 0, \"reused\": 4, \"mean_de\": 2.46, \"reason\": null}, {\"line\": 1, \"fits\": false, \"added\": 0, \"reused\": 0, \"mean_de\": null, \"reason\": \"Gameplay Reward Kind 14 needs 3 new entries on Line 1 in R3-S2; only 1 is available (protected entries are never overwritten)\"}, {\"line\": 3, \"fits\": true, \"added\": 0, \"reused\": 4, \"mean_de\": 2.46, \"reason\": null}]}",
+  "PASS Kind 14's stage-local mapping applied (status pending native producer); R3-S2 Line 0 words unchanged — {\"line\": 0, \"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"status\": \"authored_pending_native_producer\"}",
+  "PASS the knight's new R3-S2 entries are protected from another family: Kind 04 → Line 3 never writes them (does not fit) — {\"protected\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"written\": {}}",
+  "PASS the 0326 Layer-A Derive Scene Palette → Line 3 in R3-S2 counts the knight's stage-local entries as sprite readers and never writes them — {\"sprite\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"written\": {}}",
+  "PASS Undo removes Kind 14's Auto-fill as ONE step (mapping gone, knight colours + mapping intact); Redo restores it exactly",
+  "PASS a second Undo removes the knight's colours AND mapping together (one atomic step) — R3-S2 is back to inheriting — null",
+  "PASS Redo twice restores both",
+  "PASS Save then Reload: R3-S2 colours and both stage-local mappings persist exactly (canonical comparison after the server round trip) — {\"tpl\": {\"3\": {\"1\": \"0x0000\", \"2\": \"0x0CCC\", \"3\": \"0x08AE\", \"4\": \"0x046A\", \"5\": \"0x0246\", \"6\": \"0x0008\", \"7\": \"0x0006\", \"8\": \"0x00EE\", \"9\": \"0x006E\", \"10\": \"0x0286\", \"11\": \"0x0060\", \"12\": \"0x0888\", \"13\": \"0x0666\", \"14\": \"0x0040\", \"15\": \"0x002E\"}}, \"usage_palette_mappings\": {\"object:castle.green_sword_knight.r3.n3\": {\"index_map\": {\"1\": 1, \"2\": 2, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 6, \"7\": 7, \"8\": 8, \"9\": 9, \"10\": 10, \"11\": 11, \"12\": 12, \"13\": 13, \"14\": 14, \"15\": 15}, \"line\": 3, \"status\": \"authored_pending_native_producer\"}, \"object:item.reward.kind14\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0, \"status\": \"authored_pending_native_producer\"}}}",
+  "PASS after Reload the knight (R3-S2 only) previews the derived Line-3 colours and is labelled pending native producer",
+  "PASS no JavaScript errors or alerts during the run — {\"errors\": [], \"alerts\": []}"
+ ],
+ "facts": {
+  "knight_mapping": {
+   "line": 3,
+   "index_map": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13,
+    "14": 14,
+    "15": 15
+   },
+   "status": "authored_pending_native_producer"
+  },
+  "knight_written": {
+   "1": "0x0000",
+   "2": "0x0CCC",
+   "3": "0x08AE",
+   "4": "0x046A",
+   "5": "0x0246",
+   "6": "0x0008",
+   "7": "0x0006",
+   "8": "0x00EE",
+   "9": "0x006E",
+   "10": "0x0286",
+   "11": "0x0060",
+   "12": "0x0888",
+   "13": "0x0666",
+   "14": "0x0040",
+   "15": "0x002E"
+  },
+  "js_errors": [],
+  "alerts": [],
+  "server_errors": []
+ },
+ "tool": "verify_local_sprite_population.py",
+ "promt": "PROMT-ID-0338",
+ "profile": "Test_3_0",
+ "policy": "disposable copy of analysis/graphics_optimizer/editor_policy (deleted after the run)",
+ "summary": "25/25 checks pass"
+}

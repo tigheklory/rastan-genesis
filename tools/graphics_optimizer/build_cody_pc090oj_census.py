@@ -3,14 +3,15 @@
 from collections import Counter, defaultdict
 from csv import DictReader
 from functools import cache
-from pathlib import Path
 from hashlib import sha256
 import json
-import os
 import re
-from struct import unpack_from, iter_unpack
+from struct import unpack_from
 
 import compositor_vm as vm
+import cody_pc090oj_0322_source as source
+import cody_pc090oj_0325_publication as publication
+import cody_pc090oj_0328_environment as environment
 import audit_r3s1_pc090oj as cody
 from build_cody_actor_previews import source_records
 from render_cody_pc090oj_census import render
@@ -56,7 +57,8 @@ def field_slot(address, rnd):
                 override_sources=bank_addrs, override_nibbles=sorted({ROM[a] & 15 for a in bank_addrs}))
 
 
-def backing_markers(record):
+def backing_markers(record, *, marker_offset=0x20):
+    # $0559CE/$055A44 encode indexed displacement $20.
     for y in range(16):
         for x in range(16):
             descriptor = 0x1691C + y*0x22C0 + record*0x40 + x*4
@@ -65,12 +67,13 @@ def backing_markers(record):
             uniform = word(source+0x20) == 0xFF
             for sx in range(4):
                 for sy in range(4):
-                    cell = source + (0x22 if uniform else 20+sx*2+sy*8)
+                    cell = source + (0x22 if uniform else marker_offset + sx*2 + sy*8)
                     yield ROM[cell], [4*x+sx, 4*y+sy], descriptor, cell, uniform
 
 
 def stage_inventory():
     sections, schedules = {}, {}
+    comparison = {}
     for section in ALL:
         rnd, sub = int(section[1]), int(section[4])
         start, end = ((0, 16), (16, 22), (22, 23))[sub-1]
@@ -84,18 +87,38 @@ def stage_inventory():
             # Original backing words, including collision/control values whose
             # actor consumer has not yet been resolved.
             markers[record] = []
-            for value, xy, descriptor, address, uniform in backing_markers(record):
+            corrected = list(backing_markers(record))
+            # Replay the historical census only for the migration comparison.
+            previous = list(backing_markers(record, marker_offset=0x20 if record in (20, 21) else 20))
+            old_cells = defaultdict(list)
+            new_cells = defaultdict(list)
+            for value, xy, _, _, _ in previous:
+                if 0x31 <= value <= 0x7B:
+                    old_cells[value].append(xy)
+            for value, xy, descriptor, address, uniform in corrected:
                 marker_counts[value] += 1
                 if 0x31 <= value <= 0x7B:
+                    new_cells[value].append(xy)
                     markers[record].append(dict(marker=value, source_tile_xy=xy,
                         descriptor_rom_address=descriptor, marker_rom_address=address, uniform=uniform))
+            comparison[record] = dict(
+                stage=section,
+                changed_backing_values=sum(old[0] != new[0] for old, new in zip(previous, corrected)),
+                previous_candidate_cells=sum(map(len, old_cells.values())),
+                corrected_candidate_cells=len(markers[record]),
+                changed_marker_coordinates={
+                    value: dict(previous=old_cells.get(value, []), corrected=new_cells.get(value, []))
+                    for value in sorted(old_cells.keys() | new_cells.keys())
+                    if old_cells.get(value) != new_cells.get(value)
+                },
+            )
         for block in blocks:
             schedules[f"{rnd}:{block}"] = [
                 field_slot(0x4A104 + block*40 + i*8, rnd) for i in range(5)]
         sections[section] = dict(records=list(records), marker_counts=dict(marker_counts),
                                  marker_cells=markers, field_blocks=dict(blocks))
     assert {int(key.split(":")[1]) for key in schedules} == set(range(66))
-    return sections, schedules
+    return sections, schedules, comparison
 
 
 def decode_program(address):
@@ -243,13 +266,14 @@ def unpack_pieces(parts):
             for p in parts]
 
 
-def program(base, mode, selector, override=None, budget=20, facing=1):
+def program(base, mode, selector, override=None, budget=20, facing=1, mirror_control=0):
     if mode not in vm.COMPOSITOR_TABLES or not 0 <= selector < LIMITS[mode]:
         raise ValueError("selector outside populated table")
     address = vm.COMPOSITOR_TABLES[mode]
     if not signed_word(address+2*selector):
         raise ValueError("zero displacement points back into the selector table")
     state = vm.ActorRenderState(base, selector, mode, facing_02=facing, piece_budget=budget,
+                                mirror_control_20=mirror_control,
                                 palette_attr_27=0 if override is None else 0x40 | override)
     pieces = vm.visible_pieces(state)
     if any(p.tile & 0x1FFF >= len(vm.PC090OJ)//128 for p in pieces):
@@ -271,6 +295,8 @@ class Census:
                                                frames={}, unresolved=[], **data))
 
     def frame(self, actor, parts, selection, rounds, status="source composition", palette_reader=field_palette):
+        if "publication" not in selection:
+            selection = {**selection, "publication": {"kind": "unresolved"}}
         if not parts or not any(pens(part[0]) for part in parts):
             item = dict(selection=selection, reason="empty or parked source composition")
             if item not in actor["unresolved"]:
@@ -312,10 +338,13 @@ class Census:
         palette_reader = options.pop("palette_reader", field_palette)
         source = options.pop("source", "")
         sections = options.pop("sections", [])
+        visibility = options.pop("publication", {"kind": "unresolved"})
         for selector in selectors:
             for facing in (1, 0):
                 selection = dict(base=base, mode=mode, selector=selector, facing=facing, source=source,
-                                 sections=sections)
+                                 piece_budget=options.get("budget",20),
+                                 mirror_control=options.get("mirror_control",0), sections=sections,
+                                 publication=visibility)
                 try:
                     address, parts = program(base, mode, selector, facing=facing, **options)
                 except (vm.SpecialCompositorProgram, ValueError, IndexError) as exc:
@@ -327,7 +356,6 @@ class Census:
 
 def field_actors(census, sections, schedules):
     made = set()
-    names = {0:"Lizardman", 1:"Chimera", 3:"Four-Armed Swordsman", 8:"Valkyrie", 11:"Serpent (provisional)"}
     # Remaining ground/airborne branches read directly from $047140/$0473B8.
     other = {
         2: [(0x471C2, (0x93, 0x94, 0x96)), (0x4757E, (0x93, 0x94, 0x95)),
@@ -348,7 +376,7 @@ def field_actors(census, sections, schedules):
         for block, records in row["field_blocks"].items():
             for slot in schedules[f"{rnd}:{block}"]:
                 family, mode, t = slot["family"], slot["mode"], slot["template"]
-                actor = census.actor(f"field-{family:02x}", names.get(family, f"Field enemy family ${family:02X}"),
+                actor = census.actor(f"field-{family:02x}", f"Field enemy family ${family:02X}",
                                      "Field enemies", technical_family=family,
                                      evidence="$04A086 schedule installer and $04544E/$045684")
                 actor["appearances"].setdefault(section, []).append(
@@ -394,89 +422,6 @@ def field_actors(census, sections, schedules):
                         census.poses(actor, frame["base"], frame["compositor"], [frame["animation"]], [rnd],
                                      override=nibble, budget=10, source=frame["source_routes_by_state"],
                                      palette_reader=palette_reader, sections=[section])
-
-
-def local_bank_palette(palette_bytes, bank, capture):
-    words = list(unpack_from(">16H", palette_bytes, bank*32))
-    return dict(bank=bank, words=words, encoding="live_xbgr555", rgb=[rgb(w, "live") for w in words],
-                transparent_pen=0, state="captured arcade MAME", capture=capture)
-
-
-def recorded_mame(census):
-    specs = (
-        ("r3-01fc", "arcade-0607-50-16-0314-water", 0x01FC, 50, 10),
-        ("r3-00f4", "arcade-0607-55-27-0314-rope", 0x00F4, 55, 10),
-        ("r3-09ea", "arcade-0607-57-8-0314-rock", 0x09EA, 57, 10),
-    )
-    results = []
-    for key, folder, base, cursor, budget in specs:
-        capture_root = os.environ.get("CODY_CENSUS_ARCADE_CAPTURES")
-        root = (ROOT / "states/traces/build0314_sprite_coverage" / folder if not capture_root else
-                Path(capture_root) / folder.replace("-0314-"+folder.rsplit("-",1)[1], "-census"))
-        required = [root / f"arcade_{name}.bin" for name in ("actors", "sat", "palette", "sprite_ctrl")]
-        if not all(p.exists() for p in required):
-            continue
-        actors, sat, palette, ctrl = [p.read_bytes() for p in required]
-        bank_base = (int.from_bytes(ctrl, "big") & 0xE0) >> 1
-        capture = str(root.relative_to(ROOT)) if root.is_relative_to(ROOT) else str(root)
-        if cursor in (50,55):
-            for player_key, start, stop in (("player-rastan",124,132),("held-1",120,124)):
-                raw = [w for w in iter_unpack(">HHHH", sat[start*8:stop*8]) if w[2] and w[1] != 0x180]
-                if not raw:
-                    continue
-                parts = relative_sat(raw)
-                actor = census.actors[player_key]
-                matches = []
-                for variant, frame in actor["frames"].items():
-                    if 3 not in frame["rounds"]:
-                        continue
-                    v = census.variants[variant]
-                    g = census.graphics[v["graphics"]]
-                    x0, y0 = [g["components"][0][axis] for axis in ("x","y")]
-                    candidate = [[p["code"],p["x"]-x0,p["y"]-y0,p["hflip"],p["vflip"],n]
-                                 for p,n in zip(g["components"],v["component_color_nibbles"])]
-                    if candidate == parts:
-                        matches.append(variant)
-                results.append(dict(actor=player_key,cursor=cursor,first_sat_entry=start,
-                                    matching_tile_count=len(raw),source_graphics_matches=matches,
-                                    capture=capture,captured_banks=sorted({bank_base|p[5] for p in parts})))
-                census.frame(actor,parts,dict(source=capture,cursor=cursor,sections=["R3-S1"]),[3],
-                            "original arcade MAME player SAT lane",lambda rnd,n:local_bank_palette(palette,bank_base|n,capture))
-        for offset in range(0x18, len(actors)-63, 64):
-            if unpack_from(">H", actors, offset+0x1E)[0] != base:
-                continue
-            selector, mode = actors[offset+1], actors[offset+0x38]
-            try:
-                _, parts = program(base, mode, selector, budget=budget)
-            except (ValueError, vm.SpecialCompositorProgram):
-                continue
-            for index in range(0, min(512, len(sat)//8)-len(parts)+1):
-                if not parts:
-                    break
-                entries = list(iter_unpack(">HHHH", sat[index*8:(index+len(parts))*8]))
-                if [e[2] & 0x1FFF for e in entries] != [p[0] for p in parts] or any(e[1] == 0x180 for e in entries):
-                    continue
-                signed = lambda v: ((v+256)&511)-256
-                observed = [[e[2]&0x1FFF, signed(e[3]-entries[0][3]), signed(e[1]-entries[0][1]),
-                             bool(e[0]&0x4000), bool(e[0]&0x8000), e[0]&15] for e in entries]
-                def normalized(items):
-                    return sorted((p[0], p[1]-min(i[1] for i in items), p[2]-min(i[2] for i in items),
-                                   p[3], p[4], p[5]) for p in items)
-                geometry = []
-                for facing in (0, 1):
-                    _, candidate = program(base, mode, selector, budget=budget, facing=facing)
-                    if normalized(observed) == normalized(candidate):
-                        geometry.append(facing)
-                capture = str(root.relative_to(ROOT)) if root.is_relative_to(ROOT) else str(root)
-                results.append(dict(actor=key, cursor=cursor, selector=selector, sprite_control_bank_base=bank_base,
-                                    mode=mode, actor_snapshot_offset=offset, first_sat_entry=index,
-                                    matching_facings=geometry, matching_tile_count=len(parts), capture=capture,
-                                    captured_banks=sorted({bank_base | p[5] for p in observed})))
-                census.frame(census.actors[key], observed, dict(selector=selector, mode=mode, base=base,
-                             cursor=cursor, source=capture, sections=["R3-S1"]), [3], "original arcade MAME SAT capture",
-                             lambda rnd, n: local_bank_palette(palette, bank_base | n, capture))
-                break
-    return results
 
 
 def original_sat_record(address, facing):
@@ -554,6 +499,149 @@ def boss_palette(rnd, nibble):
     return data
 
 
+def boss_scene_palette(rnd, nibble, step=7):
+    initializer = boss_palette(rnd, nibble)
+    if nibble != 15:
+        return initializer
+    pen_zero = initializer["words"][0]
+    red, green, blue = (2*((pen_zero>>shift)&15) for shift in (8,4,0))
+    words = [red | green<<5 | blue<<10, *source.boss_fade_words(rnd, step)]
+    return dict(bank=0x4F, words=words, encoding="writer_xbgr555", rgb=[rgb(w,"live") for w in words],
+                state=f"bank $4F original writer phase {step}", transparent_pen=0, writer=0x47004,
+                input_row=0x4708C+30*(rnd-1), valuation_lut=0x46F84, step=step)
+
+
+def add_boss_source_sequences(census):
+    for rnd in range(1,7):
+        key = f"boss-{rnd}"
+        boss = census.actors[key]
+        stage = f"R{rnd}-S3"
+        for label, writer, selectors in source.boss_sequences(rnd):
+            census.poses(boss, boss["template"]["base"], boss["compositor"], sorted(set(selectors)), [rnd],
+                         budget=10 if rnd == 6 else 20, source=writer, status=label, sections=[stage],
+                         palette_reader=boss_scene_palette,
+                         publication=dict(kind="normal", writer=writer, publisher=0x45DFA,
+                                          assembled=(rnd in (1,2,3,4)), palette_phase=7))
+        if rnd == 6:
+            # The phase-0 initializer is parked before placement. Visible
+            # attack poses of the four components are retained independently.
+            boss["unresolved"].append(dict(reason="Synchronized live assembly still needs joint coordinate/state proof."))
+    for rnd, typ, mode in ((1,0x0F,1),(5,0x11,1),(6,0x18,2),(6,0x19,2),(6,0x1A,2)):
+        aux = census.actors[f"boss-aux-{typ:02x}"]
+        # R1 uses the first five six-piece effect slots. The five R5 structural
+        # slots span the ten- and twenty-piece ranges of the same publisher.
+        budgets = {1:(6,), 5:(10,20), 6:(20,)}[rnd]
+        for label, writer, selectors in source.auxiliary_sequences(typ):
+            for budget in budgets:
+                census.poses(aux,aux["template"]["base"],mode,sorted(set(selectors)),[rnd],
+                             budget=budget,source=writer,status=label,sections=[f"R{rnd}-S3"],
+                             palette_reader=boss_scene_palette,
+                             publication=dict(kind="conditional", writer=writer, publisher=0x45DFA,
+                                              palette_phase=7))
+
+    # The entrance retains the primary selector in the ordinary phase-zero
+    # path. R6 is kept as component evidence until the synchronized witness.
+    for rnd in range(1, 5):
+        actor = census.actors[f"boss-{rnd}"]
+        seed = actor["template"]["selector"]
+        for step in range(8):
+            facing = int(step != 0)
+            pc, parts = program(actor["template"]["base"], 1, seed, facing=facing)
+            census.frame(actor, parts,
+                         dict(selector=seed, mode=1, program=pc, facing=facing, source=0x42332,
+                              sections=[f"R{rnd}-S3"], publication=dict(
+                                  kind="transient", publisher=0x45DFA, palette_phase=step,
+                                  writer=0x47004, assembled=True, sequence_step=step)),
+                         [rnd], "entrance fade after placement",
+                         lambda r, n: boss_scene_palette(r, n, step))
+
+    # At this exact constructor boundary $42380 has placed all five R5
+    # structural slots. Publish their own ordered component lists plus BODY.
+    actor = census.actors["boss-5"]
+    # After fade the first state-2 update calls $046E80. The five children
+    # retain $89 before the $04DFF8 counters can rewrite their selectors.
+    entries = [(0x82, step) for step in range(8)]
+    entries.extend((0x82 + delta, None) for delta in dict.fromkeys(ROM[0x46E9C:0x46EAC]))
+    for body_selector, step in entries:
+        facing = 0
+        combined, owners = [], []
+        for slot, addr, dx, dy, budget in source.r5_entry_slots(facing):
+            t = template(addr)
+            selector = body_selector if slot == 0x708 else t["selector"]
+            pc, parts = program(t["base"],1,selector,budget=budget,facing=facing)
+            owners.append(dict(arcade_slot=slot,template=addr,program=pc,selector=selector,
+                               offset=[dx,dy],slots=budget))
+            combined.extend([code,x+dx,y+dy,h,v,n] for code,x,y,h,v,n in parts)
+        if step is None:
+            witness = dict(kind="normal", publisher=0x45DFA, writer=0x46E80,
+                           palette_phase=7, assembled=True, clock_rows=[
+                               position for position, delta in enumerate(ROM[0x46E9C:0x46EAC])
+                               if 0x82 + delta == body_selector])
+        else:
+            witness = dict(kind="transient", publisher=0x45DFA, writer=0x47004,
+                           palette_phase=step, assembled=True, sequence_step=step)
+        census.frame(actor, combined, dict(source=0x4236A if step is not None else 0x46E80,
+                     placement=0x42380, offset_table=0x43484, component_owners=owners,
+                     facing=facing, sections=["R5-S3"], publication=witness), [5],
+                     "state-2 body clock with five retained structural selectors" if step is None else
+                     "placed entrance structure while phase zero inhibits component updates",
+                     lambda r, n: boss_scene_palette(r, n, step if step is not None else 7))
+
+    actor = census.actors["boss-6"]
+    for facing in (0, 1):
+        parts, owners = [], []
+        for slot, addr, selector, (dx, dy), budget, part_facing in publication.dragon_slots(facing):
+            t = template(addr)
+            pc, components = program(t["base"], 2, selector, budget=budget, facing=part_facing)
+            owners.append(dict(arcade_slot=slot, template=addr, program=pc, selector=selector,
+                               offset=[dx,dy], slots=budget, facing=part_facing))
+            parts.extend([code,x+dx,y+dy,h,v,n] for code,x,y,h,v,n in components)
+        census.frame(actor, parts, dict(source=0x4E29C, placement=[0x4E7C6,0x4E69C],
+                     component_owners=owners, facing=facing, sections=["R6-S3"],
+                     publication=dict(kind="normal", publisher=0x45DFA, writer=0x4E37E,
+                                      palette_phase=7, assembled=True, sequence_step=0)),
+                     [6], "joint state 2 after the first active update of all four slots", boss_scene_palette)
+
+
+def add_scripted_source_sequences(census):
+    actor = census.actors["type-12"]
+    census.poses(actor,0x0400,1,source.r2_insect_selectors(),[2],
+                 source=0x42A96,budget=4,sections=["R2-S1"],
+                 status="original clock table; high-bank variants require a separate spawn")
+    actor["unresolved"] = [
+        row for row in actor["unresolved"] if "Complete live and checkpoint" not in row["reason"]]
+    actor["unresolved"].append(dict(reason="Full R2 schedule and alternate palette-writer coverage remain open."))
+
+
+def add_boss_attack_actors(census):
+    batch = census.actor("boss-projectile-16", "Boss projectile · type $16",
+                         "Projectiles", type=0x16, base=0x0D56, constructor=0x4CD42)
+    for rnd, route in source.batch_attack_routes().items():
+        stage = f"R{rnd}-S3"
+        batch["appearances"][stage] = [dict(kind="conditional boss attack", **route)]
+        for budget in (6, 4):
+            census.poses(batch, 0x0D56, 1, (0xED, 0xEE, 0xEF), [rnd],
+                         budget=budget, source=0x421D8, sections=[stage],
+                         status="boss attack projectile; shared clock selector",
+                         palette_reader=boss_scene_palette)
+    child = census.actor("boss-projectile-05", "Round 5 boss projectile · type $05",
+                         "Projectiles", type=5, base=0x09DC, constructor=0x434EA)
+    stage = "R5-S3"
+    child["appearances"][stage] = [dict(kind="conditional structural attack",
+                                      caller=0x4E11C, writer=0x4E0F2, offset_table=0x4E134)]
+    for budget in (6, 4):
+        census.poses(child, 0x09DC, 1, (0xBF, 0xC0, 0xC1), [5],
+                     budget=budget, source=0x42D02, sections=[stage], mirror_control=1,
+                     status="live projectile cycle", palette_reader=boss_scene_palette,
+                     publication=dict(kind="conditional", publisher=0x45DFA, writer=0x42D02, palette_phase=7))
+        for step, selector in enumerate(publication.r5_projectile_retirement()):
+            census.poses(child, 0x09DC, 1, [selector], [5], budget=budget, source=0x42B7C,
+                         sections=[stage], mirror_control=1, palette_reader=boss_scene_palette,
+                         status="high-bit expiry retirement; six ticks per table row",
+                         publication=dict(kind="transient", publisher=0x45DFA, writer=0x42B7C,
+                                          palette_phase=7, sequence_step=step))
+
+
 def boss_actors(census):
     bosses = []
     for rnd in range(1, 7):
@@ -564,8 +652,9 @@ def boss_actors(census):
         boss = census.actor(f"boss-{rnd}", f"Round {rnd} boss", "Bosses", type=typ,
                             template=t, constructor=0x4449E, compositor=mode)
         boss["appearances"][f"R{rnd}-S3"] = [dict(kind="boss constructor", record=23*rnd-1, table_byte=address)]
-        census.poses(boss, t["base"], mode, [t["selector"]], [rnd], budget=20,
-                     status="constructor seed; visible live selector path pending", palette_reader=boss_palette)
+        census.poses(boss, t["base"], mode, [t["selector"]], [rnd], budget=10 if rnd == 6 else 20,
+                     status="constructor seed at parked Y $0180", palette_reader=boss_palette,
+                     publication=dict(kind="initializer", constructor=0x453A8, parked_y=0x180))
         boss["unresolved"].append(dict(reason="Live boss state graph, auxiliary composition and palette timeline partial."))
         # Complete per-round ROM source and eight writer valuations. Applicability
         # needs the boss-specific $026E/$0270 state owner.
@@ -587,9 +676,10 @@ def boss_actors(census):
         actor = census.actor(f"boss-aux-{typ:02x}", f"Round {rnd} boss component · type ${typ:02X}",
                              "Bosses", type=typ, template=t, constructor=initializer)
         actor["appearances"][f"R{rnd}-S3"] = [dict(kind="boss auxiliary slot initialized")]
-        census.poses(actor, t["base"], mode, [t["selector"]], [rnd], budget=10,
+        census.poses(actor, t["base"], mode, [t["selector"]], [rnd], budget=6 if rnd == 1 else 20,
                      status="constructor resource; stage publication guards pending",
-                     palette_reader=boss_palette)
+                     palette_reader=boss_palette,
+                     publication=dict(kind="initializer", constructor=initializer))
     return bosses
 
 
@@ -618,211 +708,9 @@ def marker_dispatch():
     return rows
 
 
-def relative_sat(words):
-    def s9(value):
-        return ((value + 256) & 511) - 256
-
-    y0, x0 = words[0][1], words[0][3]
-    return [[code & 0x1FFF, s9(x-x0), s9(y-y0), bool(attr&0x4000), bool(attr&0x8000), attr&15]
-            for attr, y, code, x in words]
-
-
-def reduce_arcade_traces(root, output, *, boss):
-    """Keep original SAT, actor fields and effective hardware palettes for exact matches."""
-    verified, rejected = {}, Counter()
-    multi_piece = defaultdict(list)
-    for folder in sorted(root.glob("r[1-6]" if boss else "r[1-6]s[1-2]")):
-        rnd = int(folder.name[1])
-        with (folder / "palettes.csv").open() as stream:
-            colors = {row["frame"]: row for row in DictReader(stream)}
-        with (folder / "actors.csv").open() as stream:
-            for row in DictReader(stream):
-                render_mode = int(row["renderer_mode"],16)
-                cursor = int(row["progression_13e"],16)
-                sub = 3 if render_mode == 2 else (2 if render_mode == 1 else 1)
-                if (boss != (render_mode == 2) or int(row["round"]) != rnd
-                        or not 0 <= cursor-1-23*(rnd-1) < 23):
-                    continue
-                raw = bytes.fromhex(row["raw_00_3f"])
-                observations = [tuple(int(v, 16) for v in w.split(":")[1:])
-                                for w in row["sat_records"].split("|") if w]
-                drawn = [w for w in observations if w[1] != 0x180 and (w[0] or w[2])]
-                base, selector, mode, typ = (int(row[k], 16) for k in
-                              ("base_1e","anim_01","compositor_38","record_type_06"))
-                color = colors.get(row["frame"])
-                if not drawn or not color:
-                    continue
-                if mode not in vm.COMPOSITOR_TABLES or selector >= LIMITS[mode]:
-                    rejected[rnd, typ, base, mode, selector] += 1
-                    continue
-                state = vm.ActorRenderState(base, selector, mode, facing_02=raw[2], mirror_control_20=raw[0x20],
-                       state_03=raw[3], palette_attr_27=raw[0x27], y_adjust_18=unpack_from(">h", raw, 0x18)[0],
-                       piece_budget=len(observations))
-                try:
-                    expected = [(p.word0, p.y, p.tile, p.x) for p in vm.visible_pieces(state)]
-                except (ValueError, vm.SpecialCompositorProgram, IndexError):
-                    expected = []
-                if not expected or relative_sat(expected) != relative_sat(drawn):
-                    rejected[rnd, typ, base, mode, selector] += 1
-                    continue
-                parts = relative_sat(drawn)
-                control = int(color["control"], 16)
-                bank_base = (control & 0xE0) >> 1
-                if bank_base != (0x30 if sub == 1 else 0x40):
-                    continue
-                words = [int(v, 16) for v in color["words"].split("|")]
-                palettes = {str(n): words[n*16:n*16+16] for n in sorted({p[5] for p in parts})}
-                family = int(row["family_3e"],16)
-                actor_block = row["block"]
-                if boss and actor_block == "actor_5c8" and rnd in (5,6):
-                    structural = {5: {0x10,0x11}, 6: {0x17,0x18,0x19,0x1A}}[rnd]
-                    if typ in structural:
-                        sat_start = int(row["sat_records"].split(":",1)[0])
-                        multi_piece[rnd, int(row["frame"])].append(
-                            dict(slot=sat_start, type=typ, base=base, selector=selector, mode=mode,
-                                 sat=drawn, palettes=palettes, cursor=cursor))
-                key = digest([rnd, sub, typ, base, mode, selector, family, actor_block, parts, palettes])
-                if key not in verified:
-                    verified[key] = dict(round=rnd, subround=sub, record_type=typ, base=base, mode=mode,
-                        selector=selector, family=family, actor_block=actor_block, cursors=[],
-                        first_frame=int(row["frame"]), cursor=cursor,
-                        actor_address=int(row["actor_address"],16), actor_record=raw.hex(),
-                        sat_words=drawn, parts=parts, palettes=palettes, control=control,
-                        palette_step=int(color["step"]), palette_writer_active=int(color["writer_active"]),
-                        obs_count=0)
-                verified[key]["obs_count"] += 1
-                if cursor not in verified[key]["cursors"]:
-                    verified[key]["cursors"].append(cursor)
-    assemblies = {}
-    for (rnd, frame), components in sorted(multi_piece.items()):
-        wanted_count = 6 if rnd == 5 else 4
-        if len(components) != wanted_count:
-            continue
-        components.sort(key=lambda c:c["slot"])
-        combined = relative_sat([w for c in components for w in c["sat"]])
-        pal = {n:w for c in components for n,w in c["palettes"].items()}
-        key = digest([rnd, combined, pal])
-        if key not in assemblies:
-            assemblies[key] = dict(round=rnd, frame=frame, cursor=components[0]["cursor"],
-                                    parts=combined, palettes=pal, assembled_slots=components)
-    payload = dict(source="Original arcade MAME, level-selector-assisted, even frame sampling since frame 200",
-                   matched=list(verified.values()), multi_slot_boss_assemblies=list(assemblies.values()),
-                   unresolved=[
-                       dict(round=rnd, record_type=typ, base=base, mode=mode, selector=sel, count=n)
-                       for (rnd,typ,base,mode,sel), n in sorted(rejected.items())])
-    output.write_text(json.dumps(payload,separators=(",",":"))+"\n")
-
-
-def add_boss_traces(census, path):
-    if not path.exists():
-        return {}
-    evidence = json.loads(path.read_text())
-    for row in evidence["matched"]:
-        rnd, typ, base = row["round"], row["record_type"], row["base"]
-        primary = census.actors[f"boss-{rnd}"]
-        aux_key = f"boss-aux-{typ:02x}"
-        if typ == primary["type"] and base == primary["template"]["base"]:
-            actor = primary
-        elif aux_key in census.actors and base == census.actors[aux_key]["template"]["base"]:
-            actor = census.actors[aux_key]
-        else:
-            key = f"boss-spawn-{typ:02x}-{base:04x}"
-            actor = census.actor(key, f"Boss-scene spawn · type ${typ:02X}, base ${base:04X}",
-                                 "Boss attacks and effects", type=typ, base=base,
-                                 evidence="Live auxiliary SAT lane. Source constructor and attack identity pending.")
-        actor["appearances"].setdefault(f"R{rnd}-S3", []).append(
-            dict(kind="original arcade MAME observation", cursor=row["cursor"]))
-        def live_palette(round_no, nibble):
-            words = row["palettes"][str(nibble)]
-            return dict(bank=0x40 | nibble, words=words, encoding="live_xbgr555",
-                        rgb=[rgb(w,"live") for w in words], transparent_pen=0,
-                        state="captured boss scene; original arcade MAME")
-        selection = {k: row[k] for k in ("base","mode","selector","round","record_type",
-                                          "palette_step","palette_writer_active","cursor")}
-        selection["sections"] = [f"R{rnd}-S3"]
-        selection["program"] = vm.COMPOSITOR_TABLES[row["mode"]] + signed_word(
-            vm.COMPOSITOR_TABLES[row["mode"]] + 2*row["selector"])
-        census.frame(actor,row["parts"],selection,[rnd],"source VM matched original arcade SAT",live_palette)
-    for row in evidence.get("multi_slot_boss_assemblies",[]):
-        rnd = row["round"]
-        actor = census.actors[f"boss-{rnd}"]
-        def live_component_palette(round_no,nibble):
-            words = row["palettes"][str(nibble)]
-            return dict(bank=0x40|nibble,words=words,encoding="live_xbgr555",
-                        rgb=[rgb(w,"live") for w in words],transparent_pen=0,
-                        state="captured boss scene; original arcade MAME")
-        census.frame(actor,row["parts"],
-                     dict(source="Original arcade MAME simultaneous structural slots",round=rnd,
-                          cursor=row["cursor"], selectors=[a["selector"] for a in row["assembled_slots"]],
-                          sections=[f"R{rnd}-S3"]),
-                     [rnd],"all structural slots composed from same original arcade MAME frame",live_component_palette)
-    return evidence
-
-
-def add_field_traces(census, path, schedules):
-    if not path.exists():
-        return {}
-    evidence = json.loads(path.read_text())
-    templates = defaultdict(set)
-    for key, slots in schedules.items():
-        rnd = int(key.split(":")[0])
-        for slot in slots:
-            templates[rnd, slot["family"]].add((slot["template"]["base"],slot["mode"]))
-    known_bases = {0x01FC:"r3-01fc", 0x0224:"r3-0224", 0x09EA:"r3-09ea", 0x0266:"r3-0266",
-                   0x00F4:"r3-00f4",0x0D06:"r3-0d06",0x0D5C:"r3-0d5c",0x0A73:"enemy-death"}
-    proven_types = {typ: f"type-{typ:02x}" for typ in (8,9,10,11,12,13,0x12,0x1C,0x1D)}
-    for row in evidence["matched"]:
-        rnd, sub, typ, base, mode, family = [row[key] for key in
-                           ("round","subround","record_type","base","mode","family")]
-        section = f"R{rnd}-S{sub}"
-        raw = bytes.fromhex(row["actor_record"])
-        if (row["actor_block"] == "actor_2c8" and (base,mode) in templates[rnd,family]
-                and base not in (0x0A5A,0x0A73,0x0275)):
-            key = f"field-{family:02x}"
-        elif (typ in proven_types and base == word(0x45592+(typ-8)*8)
-              and row["actor_block"] != "actor_2c8"):
-            key = proven_types[typ]
-        elif typ == 3 and base in (0x02E8,0x019D) and row["actor_block"]=="actor_748":
-            key = "child-3"
-        elif typ == 0 and base==0x019D and row["actor_block"]=="actor_748":
-            key = "child-1"
-        elif typ==4 and base==0x01CB and row["actor_block"]=="actor_748":
-            key = "child-5"
-        elif base == 0x0A5A and 1 <= raw[0x36] <= 17:
-            key = f"reward-{raw[0x36]:02d}"
-        elif base in known_bases and known_bases[base] in census.actors:
-            key = known_bases[base]
-        else:
-            key = f"live-{typ:02x}-{base:04x}"
-        if key not in census.actors:
-            census.actor(key, f"Observed type ${typ:02X}, graphics base ${base:04X}",
-                         "Observed gameplay sprites", type=typ, base=base,
-                         evidence="Original arcade MAME actor slot and SAT match. Constructor and semantic name pending.")
-        actor = census.actors[key]
-        appearances = actor["appearances"].setdefault(section,[])
-        observed = next((x for x in appearances if x["kind"]=="original arcade MAME observation"),None)
-        if observed is None:
-            observed = dict(kind="original arcade MAME observation", cursors=[])
-            appearances.append(observed)
-        observed["cursors"] = sorted(set(observed["cursors"]+row["cursors"]))
-        bank_base = (row["control"] & 0xE0) >> 1
-        def live_palette(round_no,nibble):
-            words = row["palettes"][str(nibble)]
-            return dict(bank=bank_base|nibble,words=words,encoding="live_xbgr555",
-                        rgb=[rgb(w,"live") for w in words],transparent_pen=0,
-                        state="captured original arcade MAME")
-        selection = {k:row[k] for k in ("base","mode","selector","round","record_type")}
-        selection["source"] = "MAME actor slot and SAT"
-        selection["sections"] = [section]
-        selection["program"] = vm.COMPOSITOR_TABLES[mode] + signed_word(
-             vm.COMPOSITOR_TABLES[mode]+2*row["selector"])
-        census.frame(actor,row["parts"],selection,[rnd],"source VM matched original arcade SAT",live_palette)
-    return evidence
-
-
 def reward_actors(census, sections, schedules):
     for kind in range(1, 18):
-        title = "Blue Crystal" if kind == 1 else f"Reward kind ${kind:02X}"
+        title = f"Reward kind ${kind:02X}"
         actor = census.actor(f"reward-{kind:02}", title, "Pickups",
                              type=kind, base=0x0A5A, constructor=0x40D32,
                              secondary_value=ROM[0x40C2D+kind], parameter_word=word(0x40C3E+2*kind))
@@ -847,7 +735,7 @@ def reward_actors(census, sections, schedules):
 def r3_actors(census):
     names = {
         0x01FC: "Falling water", 0x0224: "Pit flame", 0x09EA: "Moving shaft / rock and rising spike",
-        0x0266: "Floor spears and marker $6C slot", 0x00F4: "Swinging rope",
+        0x0266: "Floor spears · marker $46", 0x00F4: "Swinging rope",
         0x0D06: "Blue wave hazard (provisional)",
     }
     for row in cody.scripted_hazard_entities():
@@ -859,20 +747,56 @@ def r3_actors(census):
                              evidence=row.get("origin", "$04AFAE / $04AF1A"))
         for f in row["frames"]:
             qualifier = f.get("visual_qualification")
+            if base == 0x0266 and f.get("animation") in (0x75, 0x76):
+                continue
             if qualifier in {"conditional_generic_retirement", "visual_identity_unresolved"}:
-                actor["unresolved"].append(dict(selector=f.get("animation"), program=f.get("program_rom_address"),
-                                                reason=qualifier, geometry=f.get("pieces", []),
-                                                step=f.get("position_step"), seed=f.get("seed_selector")))
+                owner = actor
+                if base == 0x0266:
+                    owner = census.actor("r3-0266-marker6c", "Base $0266 · marker $6C/$6D",
+                                         "Unresolved resources", base=0x0266,
+                                         evidence="$043C6A/$043C82 change the prior slot's marker and base")
+                owner["unresolved"].append(dict(selector=f.get("animation"), program=f.get("program_rom_address"),
+                                                 reason=qualifier, geometry=f.get("pieces", []),
+                                                 step=f.get("position_step"), seed=f.get("seed_selector")))
                 continue
             selector = {k: f[k] for k in ("animation", "compositor", "program_rom_address", "seed_selector",
                                           "position_step", "hazard_sequence", "evidence") if k in f}
             selector["sections"] = ["R3-S1"]
+            anim = f.get("animation")
+            # Reuse the independently established update/seed pairs. Other
+            # compositions stay unresolved until their publication is joined.
+            qualified = ((base == 0x01FC and anim in (0x89,0x8A,0x8B,0x8C))
+                         or (base == 0x09EA and anim in (0xF6,0xF7))
+                         or (base == 0x00F4 and qualifier == "recognizable_gameplay"))
+            if qualified:
+                selector["publication"] = dict(kind="conditional", publisher=0x41E48,
+                                                marker_guard=True, retained_seed=f.get("seed_selector"))
             census.frame(actor, unpack_pieces(f.get("pieces", [])), selector, [3],
                          "position update using resident graphics" if "position_step" in f else "source composition")
             appearance = dict(kind="conditional scripted marker", cursor=f.get("candidate_live_cursors", []))
             appearances = actor["appearances"].setdefault("R3-S1", [])
             if appearance not in appearances:
                 appearances.append(appearance)
+    spears = census.actors["r3-0266"]
+    spears["appearances"]["R3-S1"] = [
+        dict(kind="conditional scripted marker", constructor_call=0x4B0E0,
+             marker=0x46, slot=0x448, marker_address=0x10FB70),
+    ]
+    for step, (selector, row, phase, pieces) in enumerate(publication.floor_spear_sequence()):
+        record = dict(animation=selector, compositor=0, program_rom_address=vm.program_address(selector, 0),
+                      hazard_sequence="Marker $46 extension and retraction",
+                      position_step=row, sections=["R3-S1"], seed_selector=0x75,
+                      publication=dict(kind="conditional", publisher=0x41E48, writer=0x4B106 if row is None else 0x442BA,
+                                       sequence_step=step, geometry_phase=phase, table_row=row,
+                                       palette_banks=[0x3C,0x3D]))
+        if row is None:
+            del record["position_step"]
+        def signed_position(value):
+            return ((value + 256) & 511) - 256
+        census.frame(spears, [[p.tile,signed_position(p.x),signed_position(p.y),p.hflip,p.vflip,p.palette]
+                              for p in pieces], record, [3],
+                     "full seed before position loop" if row is None else
+                     "position update retains attributes and rewrites two cap tiles")
     scripted = {
         8: ("Flying Demon · type $08", cody.demon_frames, [51]),
         9: ("Flying Demon · type $09", cody.demon_frames, [59]),
@@ -891,6 +815,79 @@ def r3_actors(census):
             census.frame(actor, unpack_pieces(f["opposite_facing_pieces"]),
                          {**data, "facing":0, "sections":["R3-S1"]}, [3])
         actor["unresolved"].append(dict(reason="Non-R3 composer and palette applicability pending caller qualification."))
+
+
+def environmental_actors(census, subrounds, marker_comparison, live_joins):
+    index = []
+    for family in environment.FAMILIES:
+        actor = census.actor(f"environment-{family['key']}", family["title"],
+                             "Hazards and environmental actors", evidence=family["lifecycle"],
+                             constructor=family["marker_entry"], state=family["state"], compositor=0)
+        actor["appearances"], routes = environment.marker_appearances(
+            family, subrounds, marker_comparison, live_joins)
+        actor["unresolved"].append(dict(reason=family["unresolved"]))
+        index.append(dict(key=family["key"], **{
+            k: v for k, v in family.items() if k not in {"routes", "key", "title", "unresolved"}},
+            source_routes=routes))
+        by_base = defaultdict(list)
+        for stage, arrivals in actor["appearances"].items():
+            for base in {arrival["base"] for arrival in arrivals}:
+                by_base[base].append(stage)
+        for base, stages in by_base.items():
+            for selection, parts in environment.pieces_for(family, base):
+                selector = selection["selector"]
+                selector_pc = vm.program_address(selector, 0)
+                for stage in stages:
+                    rnd = int(stage[1])
+                    phase = selection["phase"]
+                    initializer = family["marker_entry"]
+                    if family.get("dynamic_routes") and stage == "R2-S2":
+                        initializer = 0x461CE
+                    evidence = dict(kind="transient" if phase == "breakup" else "conditional",
+                                    publisher=0x41DBC if "fixed_slot" in family else 0x41E48,
+                                    compositor_entry=0x3D054,
+                                    writer=0x40E0E if phase == "breakup" else
+                                    initializer if phase == "seed" else
+                                    family.get("phase_clock", {}).get("selector_writer", family["handler"]),
+                                    geometry_phase=phase, sequence_step=selection["step"],
+                                    marker_guard=True)
+                    arrivals = [route for route in actor["appearances"][stage] if route["base"] == base]
+                    if all(route.get("placement_status") == "needs_requalification" for route in arrivals):
+                        evidence.update(kind="unresolved", stage_placement="needs_requalification")
+                    if family["state"] == 0x17:
+                        evidence["additional_field_publication_guard"] = (
+                            "$03EFC8: bit 7 of actor+$34 is set or (actor X & $01FF) < $0180")
+                    placement = dict(selection, mode=0, base=base, program=selector_pc,
+                                     source=evidence["writer"], sections=[stage], publication=evidence)
+                    if "row" in selection:
+                        placement["position_step"] = selection["row"]
+                    census.frame(actor, parts, placement, [rnd],
+                                 "retained tile and attribute words" if "row" in selection else
+                                 "shared retirement" if phase == "breakup" else "full seed composition",
+                                 field_palette if stage.endswith("1") else boss_palette)
+    return index
+
+
+def add_record21_relationship(census, sections):
+    join = environment.record21_live_join(sections)
+    actor = census.actors["r3-01fc"]
+    actor["appearances"]["R1-S2"] = [dict(
+        kind="conditional source-qualified predecessor", marker=water["marker"],
+        constructor_operand=water["seed_operand"], backing_records=[20], slot=water["slot"],
+        alternate_slot=water["carried_slot"], alternate_installer=water["carried_installer"],
+        guard="Checkpoint seed 19 advances to cursor 20 during initial fill, or state $1A hands off the live slot. $0418A2 requires the record-20 marker.",
+    ) for water in join["waters"]]
+    for selector, seed, row, pieces in environment.record20_water_pieces():
+        witness = dict(mode=0, base=0x01FC, selector=selector,
+                       program=vm.program_address(selector,0), sections=["R1-S2"],
+                       source=0x439CC, per_actor_y_adjustment=True,
+                       publication=dict(kind="conditional", publisher=0x41E48,
+                                        marker_guard=True, retained_seed=seed))
+        if row is not None:
+            witness.update(seed_selector=seed, position_step=row)
+        census.frame(actor, pieces, witness, [1],
+                     "R1 falling water relative to the stream head", boss_palette)
+    return join
 
 
 def effects(census):
@@ -933,7 +930,9 @@ def prior_scripted(census):
     keys = ("r3-0d06", "type-12", "type-1c", "type-1d")
     for key, record in zip(keys, source_records(), strict=True):
         prior = record["source_preview"]
-        actor = census.actor(key, record["canonical_name"], "Scripted and conditional",
+        title = {"r3-0d06": "Scripted marker actor · base $0D06", "type-12": "Round 2 flying actor · type $12",
+                 "type-1c": "Scripted actor · type $1C", "type-1d": "Scripted actor · type $1D"}[key]
+        actor = census.actor(key, title, "Scripted and conditional",
                              evidence=prior["scope"])
         for f in prior["frames"] if key != "r3-0d06" else ():
             parts = [[p["source_code"], p["x"], p["y"], p["flip_x"], p["flip_y"], p["palette_nibble"]]
@@ -996,18 +995,21 @@ def prior_scripted(census):
 
 
 def main():
-    sections, schedules = stage_inventory()
+    sections, schedules, marker_comparison = stage_inventory()
     census = Census()
     field_actors(census, sections, schedules)
     player_actors(census)
     bosses = boss_actors(census)
-    boss_evidence = add_boss_traces(census, OUT / "boss_arcade_mame.json")
     reward_actors(census, sections, schedules)
     r3_actors(census)
+    live_joins = environment.r1s1_live_joins(sections)
+    environmental = environmental_actors(census, sections, marker_comparison, live_joins)
+    record21_join = add_record21_relationship(census, sections)
     effects(census)
     prior_scripted(census)
-    mame = recorded_mame(census)
-    field_evidence = add_field_traces(census, OUT / "field_arcade_mame.json", schedules)
+    add_scripted_source_sequences(census)
+    add_boss_source_sequences(census)
+    add_boss_attack_actors(census)
 
     typedefs = []
     for typ, addr in enumerate(range(0x45592, 0x45642, 8), 8):
@@ -1029,16 +1031,24 @@ def main():
                          template=template(addr))["unresolved"].append(dict(reason=reason))
     programs = compositor_inventory()
     classifier = marker_dispatch()
+    with (EXPORT / "linear_disassembly.tsv").open() as f:
+        listing = [(int(row["arcade_pc"],16), row["text"]) for row in DictReader(f,delimiter="\t")]
+    environmental_candidates = environment.discover_installers(listing, classifier)
     decoded_programs = {p["program"]: decode_program(p["program"]) for p in programs}
     joins = defaultdict(set)
     for key, actor in census.actors.items():
         for gallery in actor["frames"].values():
-            for source in gallery["selectors"]:
-                address = source.get("program", source.get("program_rom_address"))
-                if address in decoded_programs:
-                    joins[address].add(key)
+            for selection in gallery["selectors"]:
+                owners = selection.get("component_owners", ())
+                addresses = [selection.get("program", selection.get("program_rom_address")),
+                             *(owner["program"] for owner in owners)]
+                for address in addresses:
+                    if address in decoded_programs:
+                        joins[address].add(key)
     for address, value in decoded_programs.items():
         value["linked_actor_rows"] = sorted(joins.get(address,()))
+        value["association"] = ("source actor/component association" if address in joins else
+            "unresolved: no qualified consumer connecting this selector to a live actor base and publishing slot")
     writers = inline_writers()
     seed_domains = scripted_seed_calls()
     direct, hardware = xrefs_inventory()
@@ -1071,14 +1081,7 @@ def main():
                    compositor_mode_selector_pairs_in_actor_gallery=sum(m is not None and v is not None
                                                                       for m,v in selected_programs),
                    graphics_assemblies=len(census.graphics), palette_assignments=len(census.palettes),
-                   graphics_palette_bindings=len(census.variants),
-                   arcade_mame_slot_matches=sum(bool(x.get("matching_facings") or x.get("source_graphics_matches")) for x in mame),
-                   arcade_mame_boss_frame_variants=len(boss_evidence.get("matched",[])),
-                   arcade_mame_boss_rounds=len({x["round"] for x in boss_evidence.get("matched",[])}),
-                   arcade_mame_multi_slot_boss_assemblies=len(boss_evidence.get("multi_slot_boss_assemblies",[])),
-                   arcade_mame_field_frame_variants=len(field_evidence.get("matched",[])),
-                   arcade_mame_field_subrounds=len({(x["round"], x["subround"])
-                                                  for x in field_evidence.get("matched",[])}))
+                   graphics_palette_bindings=len(census.variants))
     data = dict(status="partial", original_roms=dict(maincpu=sha256(ROM).hexdigest(), pc090oj=sha256(vm.PC090OJ).hexdigest()),
                 metrics=metrics, subrounds=sections, field_schedules=schedules,
                 family_templates=[template(start+8*i) for start, count in
@@ -1086,11 +1089,15 @@ def main():
                 record_types=typedefs, states=states, compositor_programs=programs, boss_primary=bosses,
                 marker_dispatch=classifier, decoded_compositor_resources=decoded_programs,
                 candidate_actor_graphics_writes=writers, scripted_marker_seeds=seed_domains,
-                boss_arcade_mame_evidence="boss_arcade_mame.json" if boss_evidence else None,
-                field_arcade_mame_evidence="field_arcade_mame.json" if field_evidence else None,
                 direct_control_flow_refs=direct, literal_sprite_hardware_refs=hardware,
-                arcade_mame=mame, actors=census.actors, graphics=census.graphics, palettes=census.palettes,
-                variants=census.variants)
+                direct_presentation_rows=source.direct_presentation_rows(),
+                environmental_routes=environmental,
+                backing_marker_correction=marker_comparison,
+                r1s1_environmental_live_joins=live_joins,
+                record21_environmental_join=record21_join,
+                environmental_installer_candidates=environmental_candidates,
+                boss_palette_publication=publication.BOSS_PALETTE_PATH,
+                actors=census.actors, graphics=census.graphics, palettes=census.palettes, variants=census.variants)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "census.json").write_text(json.dumps(data, separators=(",", ":"))+"\n")
     print(json.dumps(metrics, indent=2), flush=True)
@@ -1098,16 +1105,4 @@ def main():
 
 
 if __name__ == "__main__":
-    import argparse
-
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reduce-boss-traces", type=Path, help="directory containing r1–r6 raw MAME captures")
-    parser.add_argument("--reduce-field-traces", type=Path, help="directory containing r1s1–r6s2 raw MAME captures")
-    args = parser.parse_args()
-    if args.reduce_boss_traces or args.reduce_field_traces:
-        OUT.mkdir(parents=True, exist_ok=True)
-    if args.reduce_boss_traces:
-        reduce_arcade_traces(args.reduce_boss_traces, OUT / "boss_arcade_mame.json", boss=True)
-    if args.reduce_field_traces:
-        reduce_arcade_traces(args.reduce_field_traces, OUT / "field_arcade_mame.json", boss=False)
     main()

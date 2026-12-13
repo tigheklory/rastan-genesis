@@ -1,0 +1,323 @@
+{
+  "ENEMY_AI_BEHAVIORS": {
+    "ghidra_classified_unique_bytes": 370,
+    "additional_code_bytes": 2242,
+    "identified_total_bytes": 2612,
+    "reconstructed_or_legacy_complete_bytes": 1136,
+    "raw_examined_only_bytes": 960,
+    "other_identified_unresolved_bytes": 516,
+    "total_subsystem_coverage": null,
+    "reviewed_intervals": [
+      {
+        "start": "0x41362",
+        "end_exclusive": "0x41414",
+        "status": "identified",
+        "evidence": "marker classification dispatch"
+      },
+      {
+        "start": "0x41a48",
+        "end_exclusive": "0x41b32",
+        "status": "raw",
+        "evidence": "floor spear match and initial placement"
+      },
+      {
+        "start": "0x42abc",
+        "end_exclusive": "0x42ae2",
+        "status": "identified",
+        "evidence": "retirement type dispatch, wider cases open"
+      },
+      {
+        "start": "0x42b7c",
+        "end_exclusive": "0x42bb8",
+        "status": "behavior",
+        "evidence": "type 05 retirement phase and selector"
+      },
+      {
+        "start": "0x42ce8",
+        "end_exclusive": "0x42d02",
+        "status": "behavior",
+        "evidence": "three-pose projectile clock"
+      },
+      {
+        "start": "0x42d02",
+        "end_exclusive": "0x42d20",
+        "status": "raw",
+        "evidence": "type 05 expiry and retirement flag"
+      },
+      {
+        "start": "0x4415a",
+        "end_exclusive": "0x442ba",
+        "status": "raw",
+        "evidence": "state 1D marker loss and replacement"
+      },
+      {
+        "start": "0x442ba",
+        "end_exclusive": "0x443d4",
+        "status": "behavior",
+        "evidence": "spear countdown and geometry row"
+      },
+      {
+        "start": "0x448b2",
+        "end_exclusive": "0x448d8",
+        "status": "raw",
+        "evidence": "common retirement initialization"
+      },
+      {
+        "start": "0x4afae",
+        "end_exclusive": "0x4b014",
+        "status": "identified",
+        "evidence": "scripted encounter dispatch and entry guard"
+      },
+      {
+        "start": "0x4b0b4",
+        "end_exclusive": "0x4b118",
+        "status": "identified",
+        "evidence": "encounter floor spear installation"
+      },
+      {
+        "start": "0x40e0e",
+        "end_exclusive": "0x40e48",
+        "status": "behavior",
+        "evidence": "environmental retirement clock and selector"
+      },
+      {
+        "start": "0x40e88",
+        "end_exclusive": "0x40eaa",
+        "status": "raw",
+        "evidence": "marker recheck and early replacement"
+      },
+      {
+        "start": "0x41792",
+        "end_exclusive": "0x417d2",
+        "status": "raw",
+        "evidence": "pulsing column activation"
+      },
+      {
+        "start": "0x417d2",
+        "end_exclusive": "0x41834",
+        "status": "raw",
+        "evidence": "sliding hazard activation"
+      },
+      {
+        "start": "0x41834",
+        "end_exclusive": "0x418a2",
+        "status": "raw",
+        "evidence": "spike plate activation and round-dependent anchor"
+      },
+      {
+        "start": "0x41a14",
+        "end_exclusive": "0x41a48",
+        "status": "behavior",
+        "evidence": "ceiling press activation"
+      },
+      {
+        "start": "0x41b32",
+        "end_exclusive": "0x41b6c",
+        "status": "behavior",
+        "evidence": "brick overlay fixed-slot transfer"
+      },
+      {
+        "start": "0x41b6c",
+        "end_exclusive": "0x41bca",
+        "status": "behavior",
+        "evidence": "breakable rock activation and round-dependent anchor"
+      },
+      {
+        "start": "0x44018",
+        "end_exclusive": "0x44082",
+        "status": "behavior",
+        "evidence": "sliding hazard position clock"
+      },
+      {
+        "start": "0x43b14",
+        "end_exclusive": "0x43b32",
+        "status": "behavior",
+        "evidence": "pulsing column live selector"
+      },
+      {
+        "start": "0x440f8",
+        "end_exclusive": "0x4415a",
+        "status": "identified",
+        "evidence": "spike plate and ceiling press position clock"
+      }
+    ],
+    "preceding_identified_bytes": 1810,
+    "preceding_reconstructed_bytes": 738
+  },
+  "BOSS_LOGIC": {
+    "ghidra_classified_unique_bytes": 614,
+    "additional_code_bytes": 1848,
+    "identified_total_bytes": 2462,
+    "reconstructed_or_legacy_complete_bytes": 1154,
+    "raw_examined_only_bytes": 50,
+    "other_identified_unresolved_bytes": 1258,
+    "total_subsystem_coverage": null,
+    "reviewed_intervals": [
+      {
+        "start": "0x422de",
+        "end_exclusive": "0x42380",
+        "status": "identified",
+        "evidence": "placement and fade arming"
+      },
+      {
+        "start": "0x42380",
+        "end_exclusive": "0x42422",
+        "status": "behavior",
+        "evidence": "R5 and R6 component initialization"
+      },
+      {
+        "start": "0x46be0",
+        "end_exclusive": "0x46c1c",
+        "status": "identified",
+        "evidence": "phase and live dispatch"
+      },
+      {
+        "start": "0x46eac",
+        "end_exclusive": "0x46f1e",
+        "status": "behavior",
+        "evidence": "entry phase cadence"
+      },
+      {
+        "start": "0x47004",
+        "end_exclusive": "0x4708c",
+        "status": "behavior",
+        "evidence": "boss palette writer and component lookup"
+      },
+      {
+        "start": "0x4e29c",
+        "end_exclusive": "0x4e2b4",
+        "status": "raw",
+        "evidence": "R6 dispatch head"
+      },
+      {
+        "start": "0x4e2bc",
+        "end_exclusive": "0x4e36a",
+        "status": "identified",
+        "evidence": "R6 wrappers, motion and state dispatch"
+      },
+      {
+        "start": "0x4e37e",
+        "end_exclusive": "0x4e4de",
+        "status": "identified",
+        "evidence": "R6 state handlers, action eligibility"
+      },
+      {
+        "start": "0x4e4f2",
+        "end_exclusive": "0x4e526",
+        "status": "behavior",
+        "evidence": "head program table advance and shared phase"
+      },
+      {
+        "start": "0x4e526",
+        "end_exclusive": "0x4e5c8",
+        "status": "identified",
+        "evidence": "alternate head timing and body dispatcher"
+      },
+      {
+        "start": "0x4e5dc",
+        "end_exclusive": "0x4e65c",
+        "status": "identified",
+        "evidence": "body phase branches"
+      },
+      {
+        "start": "0x4e65c",
+        "end_exclusive": "0x4e676",
+        "status": "raw",
+        "evidence": "wing phase dispatch"
+      },
+      {
+        "start": "0x4e68a",
+        "end_exclusive": "0x4e69c",
+        "status": "identified",
+        "evidence": "additional wing cycle guards"
+      },
+      {
+        "start": "0x4e69c",
+        "end_exclusive": "0x4e6ec",
+        "status": "behavior",
+        "evidence": "tail anchor and phase selection"
+      },
+      {
+        "start": "0x4e6ec",
+        "end_exclusive": "0x4e7b6",
+        "status": "identified",
+        "evidence": "tail attack and palette override path"
+      },
+      {
+        "start": "0x4e7b6",
+        "end_exclusive": "0x4e7e0",
+        "status": "behavior",
+        "evidence": "head table reset and child anchor copy"
+      },
+      {
+        "start": "0x4e94e",
+        "end_exclusive": "0x4e9a2",
+        "status": "behavior",
+        "evidence": "wing clock and shared phase bucket"
+      }
+    ],
+    "preceding_identified_bytes": 2462,
+    "preceding_reconstructed_bytes": 1154
+  },
+  "PC090OJ_SPRITE_COMPOSITOR": {
+    "ghidra_classified_unique_bytes": 5376,
+    "additional_code_bytes": 296,
+    "identified_total_bytes": 5672,
+    "reconstructed_or_legacy_complete_bytes": 960,
+    "raw_examined_only_bytes": 0,
+    "other_identified_unresolved_bytes": 4712,
+    "total_subsystem_coverage": null,
+    "reviewed_intervals": [
+      {
+        "start": "0x3c830",
+        "end_exclusive": "0x3c89a",
+        "status": "identified",
+        "evidence": "position publication, common and mode-specific"
+      },
+      {
+        "start": "0x3c89a",
+        "end_exclusive": "0x3c8be",
+        "status": "behavior",
+        "evidence": "Round 3 cap writes before position update"
+      },
+      {
+        "start": "0x41e30",
+        "end_exclusive": "0x41e74",
+        "status": "identified",
+        "evidence": "field slot dispatch and piece budgets"
+      },
+      {
+        "start": "0x45dfa",
+        "end_exclusive": "0x45efa",
+        "status": "identified",
+        "evidence": "boss slot publication and parked-Y tails"
+      },
+      {
+        "start": "0x3c550",
+        "end_exclusive": "0x3c586",
+        "status": "behavior",
+        "evidence": "sliding hazard positions and slot advance"
+      },
+      {
+        "start": "0x3c742",
+        "end_exclusive": "0x3c830",
+        "status": "behavior",
+        "evidence": "spike plate and ceiling press positions and helpers"
+      },
+      {
+        "start": "0x41dbc",
+        "end_exclusive": "0x41de8",
+        "status": "identified",
+        "evidence": "fixed-slot publisher and 13-piece budget"
+      },
+      {
+        "start": "0x3efbe",
+        "end_exclusive": "0x3efe6",
+        "status": "identified",
+        "evidence": "field sliding hazard publication gate"
+      }
+    ],
+    "preceding_identified_bytes": 5632,
+    "preceding_reconstructed_bytes": 668
+  }
+}

@@ -1,0 +1,576 @@
+{
+ "checks": [
+  {
+   "check": "editor is v0.12.0 and loads the line-authoring module",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Test A proposal: Derive Scene Palette → Line 3 on R3-S2 proposes new Genesis colours and mappings, lists banks that do not fit, and the build producer accepts it",
+   "pass": true,
+   "detail": {
+    "summary": {
+     "tiles_considered": 249,
+     "tiles_planned": 249,
+     "tiles_mapped": 144,
+     "new_mappings": 144,
+     "replaced": 0,
+     "unchanged": 0,
+     "tiles_unmapped": 105,
+     "colours_written": 14,
+     "already_mapped_skipped": 0
+    },
+    "written": {
+     "1": "0x0000",
+     "2": "0x0420",
+     "3": "0x0642",
+     "4": "0x0640",
+     "5": "0x0444",
+     "6": "0x0864",
+     "7": "0x0666",
+     "8": "0x0A86",
+     "9": "0x0CA8",
+     "10": "0x0A66",
+     "11": "0x0866",
+     "12": "0x0644",
+     "13": "0x0A88",
+     "14": "0x0022"
+    },
+    "banks": [
+     [
+      "0x00E",
+      "placed",
+      143,
+      143,
+      null
+     ],
+     [
+      "0x00D",
+      "blocked",
+      0,
+      21,
+      "needs 5 new entries, 2 available on this line"
+     ],
+     [
+      "0x00F",
+      "blocked",
+      0,
+      20,
+      "needs 4 new entries, 2 available on this line"
+     ],
+     [
+      "0x010",
+      "blocked",
+      0,
+      16,
+      "needs 5 new entries, 2 available on this line"
+     ],
+     [
+      "0x011",
+      "blocked",
+      0,
+      16,
+      "needs 5 new entries, 2 available on this line"
+     ],
+     [
+      "0x016",
+      "blocked",
+      0,
+      16,
+      "needs 15 new entries, 2 available on this line"
+     ],
+     [
+      "0x014",
+      "placed",
+      1,
+      1,
+      null
+     ],
+     [
+      "0x012",
+      "blocked",
+      0,
+      16,
+      "needs 7 new entries, 1 available on this line"
+     ]
+    ],
+    "producer": {
+     "ok": true,
+     "consumer": "compile_pc080sn_genesis.AuthoredLayerA",
+     "mapped_legacy_uses": 3535,
+     "unmapped_legacy_uses": 16,
+     "authored_patterns": 4056,
+     "progressive_cave_bindings": 746,
+     "progressive_checked": true
+    }
+   }
+  },
+  {
+   "check": "Test A cancel leaves the profile unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Test A applied: Line 3 colours written to R3-S2's own context only, tiles mapped, the Genesis-colour stage map repaints, blocked banks left unmapped",
+   "pass": true,
+   "detail": {
+    "mapped": 144,
+    "unmapped": 105,
+    "map_hash_before": 1431619534,
+    "map_hash_after": 3869758652
+   }
+  },
+  {
+   "check": "Test B (protection): Derive → Line 1 writes no colour — every Line 1 entry is read by game-wide sprite mappings (enemies/bosses), so they are kept and Apply is disabled",
+   "pass": true,
+   "detail": {
+    "kept_entries": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "banks": [
+     [
+      "0x00D",
+      "blocked",
+      0,
+      21,
+      "needs 6 new entries, 0 available on this line"
+     ],
+     [
+      "0x00F",
+      "blocked",
+      0,
+      20,
+      "needs 10 new entries, 0 available on this line"
+     ],
+     [
+      "0x010",
+      "blocked",
+      0,
+      16,
+      "needs 6 new entries, 0 available on this line"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "Test B: continuing on Line 1 (its existing colours) maps the remaining tiles; every Line 3 colour and mapping from Test A is preserved; Line 1 words unchanged",
+   "pass": true,
+   "detail": {
+    "line1_mapped": 105,
+    "still_unmapped": 0
+   }
+  },
+  {
+   "check": "Test C: Auto-map Current Scene → populated Line 3 (Replace ticked) re-maps tiles onto Line 3's existing colours — new and replaced mappings are reported separately, palette words unchanged",
+   "pass": true,
+   "detail": {
+    "changed": 229,
+    "new": 0,
+    "replaced": 229,
+    "unchanged": 20,
+    "blocked": 0
+   }
+  },
+  {
+   "check": "Test D: Move bank 0x014 → Line 1 changes only that bank's tiles (now all on Line 1); every other bank's mappings are unchanged; producer accepts",
+   "pass": true,
+   "detail": {
+    "bank": "0x014",
+    "moved": 1,
+    "summary": {
+     "tiles_considered": 1,
+     "tiles_planned": 1,
+     "tiles_mapped": 1,
+     "new_mappings": 0,
+     "replaced": 1,
+     "unchanged": 0,
+     "tiles_unmapped": 0,
+     "colours_written": 0,
+     "already_mapped_skipped": 0
+    },
+    "banks": [
+     [
+      "0x014",
+      "placed",
+      1,
+      1,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "check": "Clear Line 1 (existing behaviour) empties Line 1 colours + mappings at R3-S2 only, and Undo restores them",
+   "pass": true,
+   "detail": {
+    "cleared": true,
+    "l1_maps_after_clear": 0,
+    "tpl1_after_clear": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null,
+     "6": null,
+     "7": null,
+     "8": null,
+     "9": null,
+     "10": null,
+     "11": null,
+     "12": null,
+     "13": null,
+     "14": null,
+     "15": null
+    },
+    "undo_equal": true,
+    "scope": "PAL-R3-S2-PLANEA-CASTLE",
+    "status": "cleared Line 1 at R3-S2 CASTLE (Plane A) (base + other subrounds untouched)",
+    "alerts": []
+   }
+  },
+  {
+   "check": "Test E: Map family → Line 0 (closest existing colours) applies to every piece of enemy.field.family1 in every frame/facing consistently (one line, one entry per pen)",
+   "pass": true,
+   "detail": {
+    "n": 133,
+    "lines": [
+     0
+    ],
+    "inconsistent": []
+   }
+  },
+  {
+   "check": "Test E producer: the production sprite generator (gen_reindexed_pc090oj.py) accepts the family line mapping",
+   "pass": true,
+   "detail": {
+    "ok": true,
+    "error": null,
+    "summary": "pc090oj_editor.bin: base 904 codes, 123 variant cells, 75 divergent codes in 2 block(s); region 4502 cells; profile_sha=7f2e97fee57fc16b asset_sha=1e0addd31b1e5bf8"
+   }
+  },
+  {
+   "check": "Test F: R3-S1 Lines 0/1 (Round-1 linked, Rastan) are not offered; Move bank 006 → Line 3 in the waterfall configuration keeps the animated entries 14/15 protected, changes no palette words, and the production compiler accepts it",
+   "pass": true,
+   "detail": {
+    "summary": {
+     "tiles_considered": 79,
+     "tiles_planned": 62,
+     "tiles_mapped": 62,
+     "tiles_changed": 62,
+     "replaced": 62,
+     "tiles_unmapped": 0,
+     "already_on_line": 17,
+     "protected_line_tiles": 0,
+     "colours_written": 0,
+     "configurations_recoloured": 0,
+     "kept_elsewhere": 0,
+     "encoding_blocked": 0
+    },
+    "protected": [
+     14,
+     15
+    ],
+    "per_configuration": {
+     "46-47": {
+      "l2": 25,
+      "l3": 32,
+      "anim": 0
+     },
+     "47-48": {
+      "l2": 16,
+      "l3": 62,
+      "anim": 0
+     },
+     "48-49": {
+      "l2": 16,
+      "l3": 76,
+      "anim": 0
+     },
+     "49-50": {
+      "l2": 7,
+      "l3": 79,
+      "anim": 0
+     },
+     "51_52": {
+      "l2": 25,
+      "l3": 37,
+      "anim": 0
+     },
+     "52_53_qualified": {
+      "l2": 25,
+      "l3": 32,
+      "anim": 0
+     },
+     "56_57": {
+      "l2": 0,
+      "l3": 1,
+      "anim": 0
+     },
+     "57_58": {
+      "l2": 0,
+      "l3": 1,
+      "anim": 0
+     },
+     "58_59-joint": {
+      "l2": 0,
+      "l3": 1,
+      "anim": 0
+     },
+     "58_59-prefix": {
+      "l2": 0,
+      "l3": 1,
+      "anim": 0
+     },
+     "59_60": {
+      "l2": 0,
+      "l3": 1,
+      "anim": 0
+     },
+     "60_61": {
+      "l2": 0,
+      "l3": 1,
+      "anim": 0
+     },
+     "61_exit": {
+      "l2": 0,
+      "l3": 1,
+      "anim": 0
+     },
+     "entry-46": {
+      "l2": 25,
+      "l3": 32,
+      "anim": 0
+     },
+     "waterfall": {
+      "l2": 0,
+      "l3": 79,
+      "anim": 0
+     }
+    },
+    "colour_configurations": [
+     "46-47",
+     "47-48",
+     "48-49",
+     "49-50",
+     "51_52",
+     "52_53_qualified",
+     "entry-46",
+     "waterfall"
+    ]
+   }
+  },
+  {
+   "check": "Test F shared encoding: every configuration that drew a moved waterfall tile with the same old encoding now uses the new one (no split encodings)",
+   "pass": true,
+   "detail": {
+    "tiles": 62,
+    "configurations": [
+     "46-47",
+     "47-48",
+     "48-49",
+     "49-50",
+     "51_52",
+     "52_53_qualified",
+     "entry-46",
+     "waterfall"
+    ],
+    "split": []
+   }
+  },
+  {
+   "check": "Test G: the progressive operation is ONE Undo step (Undo restores the exact previous profile, Redo the result), and Save + Reload persist it",
+   "pass": true,
+   "detail": {
+    "undo": true,
+    "redo": true,
+    "reload": true
+   }
+  },
+  {
+   "check": "stale proposal guard: changing the position before Apply discards the proposal and changes nothing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Test F masonry: Derive → Line 2 (replace) adds colours to free Line-2 entries in every configuration that shares Line 2 (4), maps the fitting banks, keeps shared-encoding tiles, and the production compiler accepts it",
+   "pass": true,
+   "detail": {
+    "written": {
+     "4": "0x0444",
+     "5": "0x0864",
+     "6": "0x08A8",
+     "8": "0x0886",
+     "12": "0x00A0",
+     "13": "0x0646",
+     "14": "0x0686",
+     "15": "0x0060"
+    },
+    "configurations": {
+     "53_54": true,
+     "54_55": true,
+     "55_56-handoff": true,
+     "55_56_opaque_prefix": true
+    },
+    "summary": {
+     "tiles_considered": 166,
+     "tiles_planned": 166,
+     "tiles_mapped": 48,
+     "tiles_changed": 48,
+     "replaced": 48,
+     "tiles_unmapped": 118,
+     "already_on_line": 16,
+     "protected_line_tiles": 0,
+     "colours_written": 8,
+     "configurations_recoloured": 4,
+     "kept_elsewhere": 0,
+     "encoding_blocked": 96
+    },
+    "banks": [
+     [
+      "003",
+      "placed",
+      32,
+      32,
+      null
+     ],
+     [
+      "002",
+      "placed",
+      16,
+      16,
+      null
+     ],
+     [
+      "001",
+      "blocked",
+      0,
+      12,
+      "needs 4 new entries, 0 available on this line"
+     ],
+     [
+      "004",
+      "blocked",
+      0,
+      10,
+      "needs 4 new entries, 0 available on this line"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "Test H: R1-S1 (legacy, consumed by the build) shows the line bar with Line 2 as reuse-only Layer B; the 17 individual reward objects are still listed",
+   "pass": true,
+   "detail": {
+    "rewards": 17,
+    "lines": [
+     "Line 0",
+     "Line 1",
+     "Line 2 (reuse only)",
+     "Line 3"
+    ]
+   }
+  },
+  {
+   "check": "no JavaScript errors during the run",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "offline producer: compile_pc080sn_genesis.py --boundary-experiment (the Makefile Layer-A compile) accepts the saved authored profile in a scratch folder (exit 0) and regenerates the native terrain outputs — the R3 cave CRAM and packages differ from the production-profile compile",
+   "pass": true,
+   "detail": {
+    "exit": {
+     "production": 0,
+     "authored": 0
+    },
+    "changed_outputs": [
+     "boundary_constants.inc",
+     "boundary_packages.bin",
+     "boundary_report.json",
+     "native_pattern_region.bin",
+     "pan_row_maps.bin",
+     "r3_cave_cram.bin",
+     "record_native_maps.bin",
+     "record_native_row_maps.bin",
+     "scene_fill_maps.bin",
+     "selector0_native_strip_report.json",
+     "selector0_native_visual_column_ids.bin",
+     "selector0_native_visual_column_pool.bin",
+     "selector12_native_row_report.json",
+     "selector12_native_visual_row_pool.bin",
+     "slot_patterns_debug.json"
+    ],
+    "tail": ""
+   }
+  },
+  {
+   "check": "offline: saved profile passes the shared v2 resolver validation (profile_resolution.validate_v2)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production editor profiles and specs/palette_decisions.json are byte-identical before and after the run",
+   "pass": true,
+   "detail": 13
+  }
+ ],
+ "log": [
+  "PASS editor is v0.12.0 and loads the line-authoring module",
+  "PASS Test A proposal: Derive Scene Palette → Line 3 on R3-S2 proposes new Genesis colours and mappings, lists banks that do not fit, and the build producer accepts it — {\"summary\": {\"tiles_considered\": 249, \"tiles_planned\": 249, \"tiles_mapped\": 144, \"new_mappings\": 144, \"replaced\": 0, \"unchanged\": 0, \"tiles_unmapped\": 105, \"colours_written\": 14, \"already_mapped_skipped\": 0}, \"written\": {\"1\": \"0x0000\", \"2\": \"0x0420\", \"3\": \"0x0642\", \"4\": \"0x0640\", \"5\": \"0x0444\", \"6\": \"0x0864\", \"7\": \"0x0666\", \"8\": \"0x0A86\", \"9\": \"0x0CA8\", \"10\": \"0x0A66\", \"11\": \"0x0866\", \"12\": \"0x0644\", \"13\": \"0x0A88\", \"14\": \"0x0022\"}, \"banks\": [[\"0x00E\", \"placed\", 143, 143, null], [\"0x00D\", \"blocked\", 0, 21, \"needs 5 new entries, 2 available on this line\"], [\"0x00F\", \"blocked\", 0, 20, \"needs 4 n",
+  "PASS Test A cancel leaves the profile unchanged",
+  "PASS Test A applied: Line 3 colours written to R3-S2's own context only, tiles mapped, the Genesis-colour stage map repaints, blocked banks left unmapped — {\"mapped\": 144, \"unmapped\": 105, \"map_hash_before\": 1431619534, \"map_hash_after\": 3869758652}",
+  "PASS Test B (protection): Derive → Line 1 writes no colour — every Line 1 entry is read by game-wide sprite mappings (enemies/bosses), so they are kept and Apply is disabled — {\"kept_entries\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"banks\": [[\"0x00D\", \"blocked\", 0, 21, \"needs 6 new entries, 0 available on this line\"], [\"0x00F\", \"blocked\", 0, 20, \"needs 10 new entries, 0 available on this line\"], [\"0x010\", \"blocked\", 0, 16, \"needs 6 new entries, 0 available on this line\"]]}",
+  "PASS Test B: continuing on Line 1 (its existing colours) maps the remaining tiles; every Line 3 colour and mapping from Test A is preserved; Line 1 words unchanged — {\"line1_mapped\": 105, \"still_unmapped\": 0}",
+  "PASS Test C: Auto-map Current Scene → populated Line 3 (Replace ticked) re-maps tiles onto Line 3's existing colours — new and replaced mappings are reported separately, palette words unchanged — {\"changed\": 229, \"new\": 0, \"replaced\": 229, \"unchanged\": 20, \"blocked\": 0}",
+  "PASS Test D: Move bank 0x014 → Line 1 changes only that bank's tiles (now all on Line 1); every other bank's mappings are unchanged; producer accepts — {\"bank\": \"0x014\", \"moved\": 1, \"summary\": {\"tiles_considered\": 1, \"tiles_planned\": 1, \"tiles_mapped\": 1, \"new_mappings\": 0, \"replaced\": 1, \"unchanged\": 0, \"tiles_unmapped\": 0, \"colours_written\": 0, \"already_mapped_skipped\": 0}, \"banks\": [[\"0x014\", \"placed\", 1, 1, null]]}",
+  "PASS Clear Line 1 (existing behaviour) empties Line 1 colours + mappings at R3-S2 only, and Undo restores them — {\"cleared\": true, \"l1_maps_after_clear\": 0, \"tpl1_after_clear\": {\"1\": null, \"2\": null, \"3\": null, \"4\": null, \"5\": null, \"6\": null, \"7\": null, \"8\": null, \"9\": null, \"10\": null, \"11\": null, \"12\": null, \"13\": null, \"14\": null, \"15\": null}, \"undo_equal\": true, \"scope\": \"PAL-R3-S2-PLANEA-CASTLE\", \"status\": \"cleared Line 1 at R3-S2 CASTLE (Plane A) (base + other subrounds untouched)\", \"alerts\": []}",
+  "PASS Test E: Map family → Line 0 (closest existing colours) applies to every piece of enemy.field.family1 in every frame/facing consistently (one line, one entry per pen) — {\"n\": 133, \"lines\": [0], \"inconsistent\": []}",
+  "PASS Test E producer: the production sprite generator (gen_reindexed_pc090oj.py) accepts the family line mapping — {\"ok\": true, \"error\": null, \"summary\": \"pc090oj_editor.bin: base 904 codes, 123 variant cells, 75 divergent codes in 2 block(s); region 4502 cells; profile_sha=7f2e97fee57fc16b asset_sha=1e0addd31b1e5bf8\"}",
+  "PASS Test F: R3-S1 Lines 0/1 (Round-1 linked, Rastan) are not offered; Move bank 006 → Line 3 in the waterfall configuration keeps the animated entries 14/15 protected, changes no palette words, and the production compiler accepts it — {\"summary\": {\"tiles_considered\": 79, \"tiles_planned\": 62, \"tiles_mapped\": 62, \"tiles_changed\": 62, \"replaced\": 62, \"tiles_unmapped\": 0, \"already_on_line\": 17, \"protected_line_tiles\": 0, \"colours_written\": 0, \"configurations_recoloured\": 0, \"kept_elsewhere\": 0, \"encoding_blocked\": 0}, \"protected\": [14, 15], \"per_configuration\": {\"46-47\": {\"l2\": 25, \"l3\": 32, \"anim\": 0}, \"47-48\": {\"l2\": 16, \"l3\": 62, \"anim\": 0}, \"48-49\": {\"l2\": 16, \"l3\": 76, \"anim\": 0}, \"49-50\": {\"l2\": 7, \"l3\": 79, \"anim\": 0}, \"51_52\": {\"l2\": 25, \"l3\": 37, \"anim\": 0}, \"52_53_qualified\": {\"l2\": 25, \"l3\": 32, \"anim\": 0}, \"56_57\": ",
+  "PASS Test F shared encoding: every configuration that drew a moved waterfall tile with the same old encoding now uses the new one (no split encodings) — {\"tiles\": 62, \"configurations\": [\"46-47\", \"47-48\", \"48-49\", \"49-50\", \"51_52\", \"52_53_qualified\", \"entry-46\", \"waterfall\"], \"split\": []}",
+  "PASS Test G: the progressive operation is ONE Undo step (Undo restores the exact previous profile, Redo the result), and Save + Reload persist it — {\"undo\": true, \"redo\": true, \"reload\": true}",
+  "PASS stale proposal guard: changing the position before Apply discards the proposal and changes nothing",
+  "PASS Test F masonry: Derive → Line 2 (replace) adds colours to free Line-2 entries in every configuration that shares Line 2 (4), maps the fitting banks, keeps shared-encoding tiles, and the production compiler accepts it — {\"written\": {\"4\": \"0x0444\", \"5\": \"0x0864\", \"6\": \"0x08A8\", \"8\": \"0x0886\", \"12\": \"0x00A0\", \"13\": \"0x0646\", \"14\": \"0x0686\", \"15\": \"0x0060\"}, \"configurations\": {\"53_54\": true, \"54_55\": true, \"55_56-handoff\": true, \"55_56_opaque_prefix\": true}, \"summary\": {\"tiles_considered\": 166, \"tiles_planned\": 166, \"tiles_mapped\": 48, \"tiles_changed\": 48, \"replaced\": 48, \"tiles_unmapped\": 118, \"already_on_line\": 16, \"protected_line_tiles\": 0, \"colours_written\": 8, \"configurations_recoloured\": 4, \"kept_elsewhere\": 0, \"encoding_blocked\": 96}, \"banks\": [[\"003\", \"placed\", 32, 32, null], [\"002\", \"placed\", 16, 16, nu",
+  "PASS Test H: R1-S1 (legacy, consumed by the build) shows the line bar with Line 2 as reuse-only Layer B; the 17 individual reward objects are still listed — {\"rewards\": 17, \"lines\": [\"Line 0\", \"Line 1\", \"Line 2 (reuse only)\", \"Line 3\"]}",
+  "PASS no JavaScript errors during the run — []"
+ ],
+ "facts": {
+  "positions_sample": "{\"supported\": true, \"records\": [{\"record\": 46, \"default\": \"entry-46\", \"default_row\": null, \"publications\": [0, 44], \"sky_rows\": [\"0\"], \"options\": [{\"geo\": \"entry-46\", \"label\": \"Cave entrance \\u00b7 record 46\", \"why\": \"arcade preset position of this record\", \"rows\": [], \"states\": [\"initializer\"], \"default\": true}, {\"geo\": \"46-47\", \"label\": \"Cave \\u00b7 records 46\\u201347\", \"why\": \"configuration scope starts in this record\", \"rows\": [], \"states\": [\"initializer\"], \"default\": false}]}, {\"record\": 47, \"default\": \"47-48\", \"default_row\": null, \"publications\": [45, 108], \"sky_rows\": [\"0\"], \"options\": ",
+  "saved_profile": "la0326_disposable",
+  "js_errors": [],
+  "alerts": [],
+  "server_errors": [
+   "    return self._s(500, json.dumps({\"error\": str(e)}).encode())",
+   "BrokenPipeError: [Errno 32] Broken pipe",
+   "Traceback (most recent call last):",
+   "Traceback (most recent call last):",
+   "BrokenPipeError: [Errno 32] Broken pipe",
+   "BrokenPipeError: [Errno 32] Broken pipe",
+   "Traceback (most recent call last):",
+   "Traceback (most recent call last):",
+   "    return self._s(500, json.dumps({\"error\": str(e)}).encode())",
+   "BrokenPipeError: [Errno 32] Broken pipe",
+   "    return self._s(500, json.dumps({\"error\": str(e)}).encode())",
+   "BrokenPipeError: [Errno 32] Broken pipe"
+  ]
+ },
+ "tool": "verify_scene_line_authoring.py",
+ "promt": "PROMT-ID-0326",
+ "profile": "Test_3_0",
+ "policy": "disposable copy of analysis/graphics_optimizer/editor_policy (deleted after the run)",
+ "summary": "21/21 checks pass"
+}

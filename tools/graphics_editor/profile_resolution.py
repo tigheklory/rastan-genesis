@@ -333,6 +333,7 @@ def validate_legacy_root(profile: dict, err: _Errors, *, production: bool) -> No
                         parse_cram(v, f"context_policies[{cid}].tpl[{ln}][{i}]")
                     except ProfileError as exc:
                         err.extend(exc.errors)
+    validate_local_sprite_maps(profile, err)
     # Rastan and his carried equipment stay on L0 in the retained legacy maps too.
     for group in ("usage_palette_mappings",):
         for key, m in (profile.get(group) or {}).items():
@@ -341,6 +342,59 @@ def validate_legacy_root(profile: dict, err: _Errors, *, production: bool) -> No
     unknown = sorted(set(profile) - LEGACY_ROOT_KEYS - {"progressive"} - DECORATION_KEYS)
     if unknown and production:
         err.append(f"unknown root field(s) {unknown} (production export rejects unfamiliar metadata)")
+
+
+LOCAL_SPRITE_STATUS = "authored_pending_native_producer"
+
+
+def validate_local_sprite_maps(profile: dict, err: _Errors) -> None:
+    """PROMT-ID-0333: stage-local sprite mappings (context_policies[<PAL-R#-S#-...>].usage_palette_mappings).
+
+    A whole-mapping override of one family's game mapping for one static stage context, resolved by
+    legacy_effective.  Authored only: no build producer reads it yet (gen_reindexed_pc090oj reads the root
+    map), so it must carry LOCAL_SPRITE_STATUS.  It maps onto EXISTING colours of the stage's effective line,
+    keeps opaque pens off transparent entry 0 and distinct, never uses protected Line 2, and never applies to
+    Rastan or his carried equipment (they keep the game-wide mapping)."""
+    for cid, cp in (profile.get("context_policies") or {}).items():
+        maps = (cp or {}).get("usage_palette_mappings")
+        if maps is None:
+            continue
+        where0 = f"context_policies[{cid}].usage_palette_mappings"
+        if not isinstance(maps, dict):
+            err.append(f"{where0} must be an object")
+            continue
+        if not cid.startswith("PAL-R") or cid == "PAL-R1-S1-PLANEA-OUTDOOR":
+            err.append(f"{where0}: stage-local sprite mappings belong to a single stage context (PAL-R#-S#-...)")
+            continue
+        palette, _, _ = legacy_effective(profile, ["context:gameplay", cid])
+        for key, m in maps.items():
+            where = f"{where0}[{key}]"
+            if key.startswith(LEGACY_PLAYER_KEYS):
+                err.append(f"{where}: Rastan and his carried equipment keep their game-wide mapping")
+                continue
+            if not isinstance(m, dict) or not isinstance(m.get("index_map"), dict):
+                err.append(f"{where} must be {{line, index_map}}")
+                continue
+            if m.get("status") != LOCAL_SPRITE_STATUS:
+                err.append(f"{where}: status must be {LOCAL_SPRITE_STATUS!r} (no build producer reads it yet)")
+            line = m.get("line")
+            if line not in (0, 1, 3):
+                err.append(f"{where}: line {line!r} is not available to a stage-local sprite mapping (Lines 0/1/3)")
+                continue
+            seen = {}
+            for pen, ix in m["index_map"].items():
+                if not (str(pen).isdigit() and 0 <= int(pen) <= 15 and isinstance(ix, int) and 0 <= ix <= 15):
+                    err.append(f"{where}: invalid pen/index {pen!r}->{ix!r}")
+                    continue
+                if int(pen) == 0:
+                    continue
+                if ix == 0:
+                    err.append(f"{where}: opaque pen {pen} maps to transparent entry 0")
+                elif palette.get(slot_key(line, ix)) is None:
+                    err.append(f"{where}: L{line}:{ix} has no colour in {cid} (stage-local mappings reuse existing colours)")
+                if ix in seen:
+                    err.append(f"{where}: pens {seen[ix]} and {pen} share L{line}:{ix} (arcade colours stay distinct)")
+                seen.setdefault(ix, pen)
 
 
 def _validate_binding(err, bid, b, ext, colors, round_no):

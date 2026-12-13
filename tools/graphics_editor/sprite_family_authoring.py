@@ -960,3 +960,47 @@ def family_black_errors(profile, sid, use):
         except _pr.ProfileError as e:
             errs.extend(e.errors)
     return errs
+
+
+def closest_family_map(profile, sid, use, line, colors=None):
+    """PROMT-ID-0326: whole-family 'Map family -> Line N' proposal.  For every arcade bank of the family, the
+    distinct-entry closest-colour map (``propose_closest``, the same algorithm as the unmapped-family start) onto
+    the EXISTING colours of a sprite line the scene's producer supports.  Line colours never change here: the
+    R3-S1 sprite lines 0/1 are inherited from Round 1 (changing them would recolour every linked stage), so
+    populating them is not offered.  Returns {bank: {pen: index}} plus per-bank reasons; the editor applies it
+    through ``plan_family_edit`` (action set, line, map) at the chosen scope."""
+    colors = colors or _pr.ArcadeColorSource()
+    info = CONSUMED_SCENES.get(sid)
+    if info is None:
+        raise FamilyError("no build producer consumes sprite bindings of %s" % sid)
+    line = int(line)
+    if line not in info["sprite_lines"]:
+        raise FamilyError("Line %d is not available to sprites in %s (Build 0607 sprite lines: %s)"
+                          % (line, info["subround"], "/".join(map(str, info["sprite_lines"]))))
+    if use.startswith(_pr.PLAYER_PREFIXES) and line != 0:
+        raise FamilyError("Rastan and his carried equipment stay on Line 0")
+    words = scene_line_words(profile, sid).get(line)
+    if words is None:
+        raise FamilyError("Line %d's colours differ between areas of %s; map pens individually" % (line, info["subround"]))
+    B = profile["progressive"]["bindings"]
+    used = _scene_bindings(profile, sid)
+    banks = sorted({B[b]["source_bank"] for b in used if B[b]["use"] == use})
+    if not banks:
+        raise FamilyError("%s has no pieces in %s" % (use, sid))
+    out = []
+    for bank in banks:
+        bs = [B[b] for b in _family_bids(profile, sid, use, bank, used)]
+        pens = sorted({p for b in bs for p in b["opaque_pens"]})
+        rgbs = arcade_palette(bank, info["round"])
+        black = _black_pens(bank, pens, colors)
+        cons, cur_line = _consensus(bs, None)
+        try:
+            mp = propose_closest(rgbs, pens, words, black)
+            des = [round(delta_e00(rgbs[p], _cram_rgb(words[mp[p]])), 2) for p in pens]
+            out.append({"bank": bank, "pens": pens, "map": {str(p): mp[p] for p in pens}, "current_line": cur_line,
+                        "current_map": {str(p): cons.get(p) for p in pens}, "black_pens": black,
+                        "mean_de": round(sum(des) / len(des), 2) if des else 0.0, "worst_de": max(des) if des else 0.0,
+                        "changes": sum(1 for p in pens if cons.get(p) != mp[p]) + (0 if cur_line == line else len(pens))})
+        except FamilyError as e:
+            out.append({"bank": bank, "pens": pens, "map": None, "reason": str(e), "current_line": cur_line})
+    return {"scene": sid, "use": use, "line": line, "words": words, "banks": out}

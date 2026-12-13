@@ -236,3 +236,31 @@ arcade_pc,raw_file,semantic_file,status,provenance,original_export_present,confi
 00046790,raw/0004ae74.c,rastan_actor_creation.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,zero-variant constructor wrapper preserving state and selector
 00043f52,raw/00043f52.c,rastan_actor_lifecycle.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,active marker batch retirement versus latent actor clear
 00040b66,raw/00040b66.c,rastan_actor_dispatch.c,COMPLETE,RECONSTRUCTED_FROM_68000,NO,STATIC,ascending normal actor update and cooldown loop
+00042d20,raw/00042d20.c,rastan_actor_behavior.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: motion record dispatch with actor facing and $041D08 continuation
+00043394,raw/00043394.c,rastan_actor_behavior.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: first free actor slot using bounded $40 stride
+000433ac,raw/000433ac.c,rastan_actor_behavior.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: allocated $0275 contact effect and parent-dependent anchor index
+00046ab4,raw/00046ab4.c,rastan_boss_composite.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: three redirect vectors over five existing slots; preserves graphics base
+00046bc4,raw/00046bc4.c,rastan_boss_composite.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: two unsigned Y tests produce shared quadrant word
+0004770e,raw/0004770e.c,rastan_actor_render.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: mode 1 compositor address in A0 from $04771C
+0004a0d8,raw/0004a0d8.c,rastan_actor_behavior.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: schedule reload derives same slot within current original block
+0004bbca,raw/0004bbca.c,rastan_actor_behavior.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: type $1C initializer writes parallel state then activates
+0003ffdc,raw/0003ffdc.c,rastan_actor_render.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: mode 3 compositor address in A0 from $040004
+0003fff0,raw/0003fff0.c,rastan_actor_render.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0322: mode 4 compositor address in A0 from $04002C
+0004e94e,raw/0004e94e.c,rastan_boss_composite.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,NO,STATIC,0322: type $19 six selectors and clock cadence
+00042a96,raw/00042a96.c,rastan_actor_behavior.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,NO,STATIC,0322: type $12 clock selector and shared facing tail
+00046eac,raw/00046eac.c,rastan_boss_composite.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0325: entrance phase cadence and branch to each round's normal update
+0004e4f2,raw/0004e4f2.c,rastan_boss_composite.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0325: shared head selector and dragon component phase word
+000452da,raw/000452da.c,rastan_boss_composite.c,PARTIAL,GHIDRA_CROSSCHECKED_WITH_68000,NO,STATIC,0325: sprite control prefix reconstructed; following stage setup handled by separate routines
+00042b7c,raw/00042b7c.c,rastan_actor_behavior.c,COMPLETE,GHIDRA_CROSSCHECKED_WITH_68000,YES,STATIC,0325: R5 type-05 high-bit expiry and 16-entry retirement table
+00041b6c,raw/00041b6c.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0328: marker 48 placement and selector 70 including 41b90 offsets
+00044018,raw/00044018.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0328: state 17 position row advance and countdown
+0003c550,raw/0003c550.c,rastan_actor_render.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0328: four-entry retained position update and stride
+0003c7a4,raw/0003c7a4.c,rastan_actor_render.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0328: ten-entry press geometry and parked positions
+00041a14,raw/00041a14.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0328: marker 47 placement and selector 77
+00041b32,raw/00041b32.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0328: marker 49 placement and fixed-slot owner transfer
+00043b14,raw/00043b14.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0328: pulsing column live selector tail with original scroll phase and slot index
+00041792,raw/00041792.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0334: state 16 marker materialization and event parameter
+00043fa8,raw/00043fa8.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0334: qualified state 17 replacement tail
+000553ee,raw/000553ee.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0334: movement flag and contact timeout
+00043984,raw/00043984.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0336: R1 water retirement replaces the actor with state-zero spike-plate marker hunter and ordinal
+00043be6,raw/00043be6.c,rastan_actor_behavior.c,COMPLETE,RECONSTRUCTED_FROM_68000,YES,STATIC,0336: source-qualified pit flame to falling-water slot handoff below cursor 24

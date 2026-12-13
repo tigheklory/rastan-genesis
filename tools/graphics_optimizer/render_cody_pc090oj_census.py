@@ -61,6 +61,26 @@ def tile(code):
     return decode_tile(code)
 
 
+PUBLICATION_RANK = {"normal": 0, "conditional": 1, "transient": 2, "initializer": 3, "unresolved": 4}
+PUBLICATION_LABEL = {"normal": "Normal gameplay", "conditional": "Conditional appearance",
+                     "transient": "Transient published state", "initializer": "Initializer resource",
+                     "unresolved": "Publication unresolved"}
+
+
+def frame_publication(frame):
+    return min((sel["publication"] for sel in frame["selectors"]),
+               key=lambda p: (PUBLICATION_RANK[p["kind"]], not p.get("assembled",False)))
+
+
+def representative(actor, graphics, variants):
+    def rank(key):
+        proof = frame_publication(actor["frames"][key])
+        parts = graphics[variants[key]["graphics"]]["components"]
+        return (PUBLICATION_RANK[proof["kind"]], not proof.get("assembled",False), -len(parts), key)
+    eligible = [key for key in actor["frames"] if None not in variants[key]["component_palettes"]]
+    return min(eligible, key=rank) if eligible else None
+
+
 def render(data, path, review_path=None):
     actors, variants, palettes, graphics = (data[k] for k in ("actors", "variants", "palettes", "graphics"))
 
@@ -82,12 +102,14 @@ def render(data, path, review_path=None):
                         canvas.putpixel((piece["x"]-l+x, piece["y"]-t+y), (*colors[pen], 255))
         return (w, h, datauri(canvas))
 
-    def tag(key, alt=""):
+    def tag(key, alt="", preview_for=None):
         img = image(key)
         if img is None:
             return '<span class="pending">Palette unresolved</span>'
         w, h, uri = img
-        return f'<img alt="{escape(alt)}" loading="lazy" width="{w*2}" height="{h*2}" src="{uri}">'
+        preview = f' data-preview-for="{preview_for}"' if preview_for else ""
+        return (f'<img alt="{escape(alt)}" loading="lazy" width="{w*2}" height="{h*2}"{preview} '
+                f'data-variant="{key}" src="{uri}">')
 
     def palette_bar(key):
         if key is None:
@@ -111,10 +133,15 @@ def render(data, path, review_path=None):
         attributes = f'data-label="{label}" data-stages="{match_stages}"'
         def stage_mark(section):
             entries = actor["appearances"].get(section,[])
-            if any(row["kind"]=="original arcade MAME observation" for row in entries):
-                return '<td title="Original arcade MAME observation">◆</td>'
             if entries:
-                return '<td title="Source-linked applicability">●</td>'
+                if all(entry.get("placement_status") == "needs_requalification" for entry in entries):
+                    return '<td title="Backing marker coordinates changed. Live placement requires requalification.">?</td>'
+                kinds = [str(entry.get("kind","")) for entry in entries]
+                conditional = all(any(term in kind.lower() for term in
+                                      ("conditional", "guard", "checkpoint", "natural", "marker",
+                                       "equipped if", "scripted or child"))
+                                  for kind in kinds)
+                return f'<td title="{escape(" · ".join(kinds), quote=True)}">{"◐" if conditional else "●"}</td>'
             return '<td title="Unresolved or unchecked">·</td>'
         mark = "".join(stage_mark(s) for s in stages)
         title = escape(actor["name"])
@@ -122,10 +149,11 @@ def render(data, path, review_path=None):
         figures = []
         groups = defaultdict(list)
         sorted_frames = sorted(actor["frames"].items(), key=lambda item: (
-            not any("MAME" in status for status in item[1]["status"]),
-            min((sel.get("selector", sel.get("animation", 0)) for sel in item[1]["selectors"]), default=0)))
+            PUBLICATION_RANK[frame_publication(item[1])["kind"]],
+            min((sel["publication"].get("sequence_step", 999) for sel in item[1]["selectors"]), default=999),
+            item[0]))
         for key, frame in sorted_frames:
-            groups[image(key) or key].append((key, frame))
+            groups[(frame_publication(frame)["kind"], image(key) or key)].append((key, frame))
         for group in groups.values():
             key = group[0][0]
             selectors = sorted({sel.get("selector", sel.get("animation")) for _, f in group for sel in f["selectors"]
@@ -148,6 +176,7 @@ def render(data, path, review_path=None):
                                if not any(int(section[1])==r for section in f["sections"])})
             labels = " / ".join(map(hx, selectors)) or "Direct SAT"
             statuses = " · ".join(dict.fromkeys(s for _, f in group for s in f["status"]))
+            classification = PUBLICATION_LABEL[frame_publication(group[0][1])["kind"]]
             sources = []
             for variant, frame in group:
                 for sel in frame["selectors"]:
@@ -155,7 +184,11 @@ def render(data, path, review_path=None):
                     program = sel.get("program", sel.get("program_rom_address"))
                     detail = " · ".join([*( (hx(v),) if v is not None else () ),
                                           *( (f"Program {hx(program)}",) if program is not None else () ),
+                                          *( (f"Source {hx(sel['source']) if isinstance(sel['source'],int) else sel['source']}",)
+                                             if sel.get("source") else () ),
                                           *( (f"step {sel['position_step']}",) if "position_step" in sel else () ),
+                                          *( (f"{sel['publication'].get('geometry_phase','sequence')} {sel['publication']['sequence_step']}",)
+                                             if "sequence_step" in sel["publication"] else () ),
                                           *( (f"facing {sel['facing']}",) if "facing" in sel else () )])
                     if detail and detail not in sources:
                         sources.append(detail)
@@ -163,35 +196,45 @@ def render(data, path, review_path=None):
                            f'data-fallback="{" ".join(map(str,fallback))}"><div class="art">'
                            f'{tag(key, title+" "+labels)}</div><figcaption><strong>{labels}</strong> · '
                            f'{" · ".join(f"R{r}" for r in rounds)}<div>{visible_banks}</div>'
-                           f'<div class="muted">{escape(statuses)}</div><div>{escape(" · ".join(seqs))}</div>'
+                           f'<div class="muted">{classification} · {escape(statuses)}</div><div>{escape(" · ".join(seqs))}</div>'
                            f'<details><summary>Palettes and source pieces</summary>{palbars}'
-                           f'<p>{codes} · Graphics {reference[:12]}</p><p>{escape("; ".join(sources))}</p>'
+                           f'<p>{codes} · Graphics {reference[:12]}</p><p>{escape(" · ".join(sources))}</p>'
                            '</details></figcaption></figure>')
         scope = " · ".join(actor["appearances"]) or "Stage placement unresolved"
+        route_notes = []
+        if ident.startswith("environment-"):
+            for stage, routes in actor["appearances"].items():
+                for route in routes:
+                    if "marker_writer" in route:
+                        source = (f'live marker write {hx(route["marker_writer"])} '
+                                  f'to {hx(route["marker_address"])} · installer {hx(route["installer"])}')
+                    else:
+                        records = ", ".join(map(str, route["backing_records"]))
+                        source = f'backing records {records} · installer operand {hx(route["constructor_operand"])}'
+                        if route.get("live_qualified_records"):
+                            join = data["r1s1_environmental_live_joins"][route["base"]]
+                            positions = ", ".join(f"({x},{y})" for x, y in
+                                                  (cell["collision_ring_xy"] for cell in join["target_cells"]))
+                            source += f' · live scan qualified at ring cells {positions}'
+                        if route.get("requalification_records"):
+                            changed = ", ".join(map(str, route["requalification_records"]))
+                            source += f' · live placement requires requalification in records {changed}'
+                    route_notes.append(f'{stage} · marker {hx(route["marker"])} · {source} · {route["guard"]}')
+        route_details = ""
+        if route_notes:
+            items = "".join(f"<li>{escape(note)}</li>" for note in route_notes)
+            route_details = f"<details><summary>Original arcade activation routes</summary><ul>{items}</ul></details>"
         summaries = list(dict.fromkeys(p["reason"] for p in actor["unresolved"] if "reason" in p))
         unresolved = "".join(f'<li>{escape(reason)}</li>' for reason in summaries[:6])
-        preview_key = sorted_frames[0][0] if sorted_frames else None
-        if actor["category"] == "Bosses":
-            def brightness(key):
-                variant = variants[key]
-                values = [sum(palettes[pal]["rgb"][pen])
-                          for piece,pal in zip(graphics[variant["graphics"]]["components"],
-                                               variant["component_palettes"]) if pal is not None
-                          for pen in piece["opaque_pens"]]
-                return sum(values)/len(values) if values else 0
-            eligible = [key for key,f in sorted_frames if any("MAME" in x for x in f["status"])
-                        and brightness(key) >= 95]
-            if eligible:
-                preview_key = max(eligible, key=lambda k: (
-                    any("all structural slots" in x for x in actor["frames"][k]["status"]),
-                    brightness(k)))
-        preview = tag(preview_key, title) if preview_key else ""
+        preview_key = representative(actor, graphics, variants)
+        preview_label = PUBLICATION_LABEL[frame_publication(actor["frames"][preview_key])["kind"]] if preview_key else ""
+        preview = tag(preview_key, title, ident) if preview_key else ""
         if preview_key and image(preview_key):
             thumbnails[ident] = image(preview_key)[2]
         by_category.setdefault(actor["category"], []).append(
             f'<details class="actor" id="{ident}" {attributes}><summary>{preview}<strong>{title}</strong>'
-            f'<span class="muted">{ident} · {len(figures)} distinct gallery images</span></summary>'
-            f'<p>{scope}</p><p>{escape(actor.get("evidence", ""))}</p>'
+            f'<span class="muted">{ident} · {preview_label} · {len(figures)} gallery cards</span></summary>'
+            f'<p>{scope}</p><p>{escape(actor.get("evidence", ""))}</p>{route_details}'
             f'<ul class="pending">{unresolved}</ul><template><div class="gallery">{"".join(figures)}</div></template></details>')
     categories = "".join(f'<section class="category"><h2>{escape(name)}</h2>{"".join(contents)}</section>'
                          for name, contents in by_category.items())
@@ -202,7 +245,7 @@ def render(data, path, review_path=None):
 <h1>Cody’s original arcade PC090OJ actor census</h1>
 <p class="scope"><strong>Partial inventory</strong> · {m["game_index_rows"]} index rows · {m["actor_rows_with_frames"]} with decoded graphics ·
 {m["graphics_assemblies"]} assembled graphics resources · {m["compositor_selector_rows"]} ROM selector table rows indexed.</p>
-<p>Swatches use original arcade colors. Field and boss initializer colors are labeled separately from captured live colors.
+<p>Swatches use original ROM palette colors. Initializer colors and source-proven palette-writer phases are labeled separately.
 Gallery cards group pixel-identical previews and retain their original selectors and palette references.
 Mirrored facings, visible palette changes and position updates can produce separate images.
 Selector and publication coverage is still open. <a href="../../analysis/graphics_optimizer/cody_pc090oj_census/census.json">Source census JSON</a></p>
@@ -210,8 +253,9 @@ Selector and publication coverage is still open. <a href="../../analysis/graphic
 <p><label>Find an actor <input id="filter" type="search" placeholder="Name, family or ID"></label>
 <label>Subround <select id="scope"><option value="">Entire game</option>{options}</select></label></p>
 <h2 id="matrix">Subround appearance matrix</h2>
-<p>◆ Original arcade MAME observation. ● Source-linked applicability, including conditional appearances.
-· No occurrence evidence in this extraction.</p>
+<p>● Source-linked stage placement. ◐ Conditional source route.
+? Corrected backing markers require live placement requalification.
+· Stage placement remains unresolved or unchecked.</p>
 <div class="matrix"><table><thead><tr><th>Actor or resource</th>{header}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <h2 id="gallery">Actor galleries</h2>{categories}<script>{JS}</script></html>''')
 
@@ -224,8 +268,11 @@ def review_sheet(thumbnails, actors, path):
     """Lay out the exact gallery thumbnail PNGs for quick offline visual review."""
     keys = [*(f"boss-{n}" for n in range(1,7)), "player-rastan", "held-1", "field-00", "field-01",
             "field-03", "field-08", "type-0a", "type-0b", "r3-00f4", "r3-01fc", "r3-0224",
-            "r3-09ea", "type-1c", "type-1d", "reward-01", "reward-08", "reward-09", "reward-17"]
-    sheet = Image.new("RGB",(1650,900),"#11171b")
+            "r3-09ea", "type-1c", "type-1d", "reward-01", "reward-08", "reward-09", "reward-17",
+            "type-12", "boss-projectile-16", "boss-projectile-05", "boss-aux-18", "boss-aux-19", "r3-0266",
+            "environment-0179", "environment-0235", "environment-0236", "environment-0546", "environment-0dab",
+            "environment-05e9"]
+    sheet = Image.new("RGB",(1650,44+211*((len(keys)+5)//6)),"#11171b")
     draw = ImageDraw.Draw(sheet)
     draw.text((18,17),"Original arcade PC090OJ census | Gallery thumbnails",fill="white",font_size=19)
     width,height=258,173

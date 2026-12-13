@@ -57673,3 +57673,141 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181
 
 - Published a standalone, partial original arcade census with 75 graphical rows and an 18-subround matrix. Accounted for all 330 field schedule slots and 22 record-type rows, indexed 964 compositor selector rows, and captured original arcade MAME evidence in all 18 contexts. The inventory tracks 162 program addresses without an actor join.
 - Recorded Cody-only ownership and data restrictions in AGENTS.md. Generator reads did not include Andy's Bestiary or shared workload. [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0320_independent_pc090oj_census.md). OPEN-006 remains open. No production changes, ROM build, counter change or push.
+
+## Cody — ROM-only PC090OJ actor census expansion — PROMT-ID-0322
+
+- Archived the 0320 census and its runtime-derived records. Rebuilt the independent HTML and JSON using the original arcade ROM regions and Ghidra exports. No Andy, editor or production files were used or changed.
+- Linked 125 additional compositor addresses from the ROM-only baseline. The census now includes 507 associated addresses, 185 unresolved addresses, 1,379 assembled resources and all 18 subrounds. Added the R2 type-$12 cycle, separate boss projectile families, boss component and palette-valuation evidence, and 47 direct presentation rows with unresolved palette qualification.
+- Added 16 Ghidra exports and refreshed durable C and coverage metadata. Source-read and embedded-image checks passed. Browser review remains pending. OPEN-006 and OPEN-024 remain open. No ROM build, counter change, commit or push. [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0322_static_pc090oj_census_expansion.md).
+
+## Cody — Actor palette and publication qualification — PROMT-ID-0325
+
+- Preserved 0322. Qualified the shared bank-$4F entrance ordering, separated initializer data from eligible poses, and replaced color-scored thumbnails with publication-qualified representatives. Added joint Round 5 and Round 6 witnesses.
+- Corrected the marker-$46 floor-spear cap ordering and recorded the source-qualified $75/$76 sequence. Preserved $6C/$6D as separate unresolved evidence. Joined 12 type-$05 retirement programs. The census now has 519 joined and 173 unresolved compositor addresses.
+- Added source-qualified executable intervals and durable C. The offline checks passed and existing C guard diagnostics were unchanged. Browser review remains pending. Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES in the census. No unrelated changes YES. OPEN-006 and OPEN-024 remain open. No commit or push. [Design report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0325_actor_palette_publication_qualification.md).
+
+## [Andy — Palette Composer scene palette line authoring] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0326
+
+- Backed up v0.11.0 to `/home/tighe/rastan-backups/palette_composer_0326_pre_20261211_173739/` (SHA-256 verified, extract-compared, `RESTORE.md`). Earlier backups are untouched.
+- Root cause confirmed: the old Derive/Auto-map/Move Bank code was disabled for every v2 profile, both client-side (`v2AutoBlocked`) and by a server 409. It was also hidden in Test 3.0 stages. Re-enabling it as-is would have overwritten whole lines (including sprite and Rastan colours) and ignored the R3-S1 progressive model and the compiler's encoding rules.
+- Fix: v0.12.0.
+  - One Layer A "Palette line authoring" bar: Derive Scene Palette, Auto-map Current Scene, Move Arcade Bank (add colours or existing only), Replace existing mappings, and Clear Line (legacy stages).
+  - It works for legacy stages (their own context) and for R3-S1 configurations.
+  - The family editor gains "Map family → closest colours".
+  - New `scene_line_authoring.py`, `line_authoring.js` and POST `/api/scene_line/plan`.
+  - Each operation is planned on a copy, validated like a save, checked with the production `compile_pc080sn_genesis.AuthoredLayerA`, shown as one proposal, and applied as one Undo step. Stale results are discarded.
+- Protection rules:
+  - Entries read by sprites or other tiles, and animated (leased) entries, are never written.
+  - R3-S1 Lines 0/1 (Round-1 linked) are refused.
+  - Line 2 reuse is offered on Round-1 stages only.
+  - Shared-encoding tiles are kept.
+  - New bindings are marked provisional.
+- Also fixed two pre-existing UI faults: a Layer-A list race on tab change, and a `renderSource` error on Reload.
+- Verification: `verify_scene_line_authoring.py` 21/21 in a real browser on a disposable copy (Tests A–H, plus the offline compiler and `validate_v2` on the saved profile). Regressions: 0312 31/31, 0313 26/26, 0315 27/27, 0317 24/24, 0321 15/15, death/item 15/15, R3 rosters 25/25, unit tests pass. `test_progressive_profile` 37/40 is the pre-existing stale registry fingerprint.
+- Production profiles, `specs/palette_decisions.json`, the producers, Makefile, assembly, ROMs, the counter, the Bestiary and Cody's census are unchanged. Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. OPEN-006 remains open. KNOWN_FINDINGS: Option A (INFRASTRUCTURE). No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0326_scene_palette_line_authoring.md)
+
+## Cody — Environmental census completion — PROMT-ID-0332
+
+- Completed the five 0328 entries in the independent PC090OJ HTML, JSON and contact sheet. Added source-qualified activation routes, retained-position compositions and palette bindings for the breakable rock block, suspended spike plate, telescoping press, sliding hazard and fixed brick overlay. $040EC6 links the Round 2 rock retirement to the dynamic spike-plate installs. The distinct $05E9 gallery remains deferred.
+- Updated Cody's generator, renderer and verifier, and carried forward the durable C reconstructions and coverage metadata. The ROM-only verifier passed for 11 new programs and 448 position-state bindings. Existing 0325 evidence matched the archive. All three output artifacts regenerated byte for byte. Inspected the embedded imagery and contact sheet. Browser interaction remains unverified.
+- Build produced NO. ROM path N/A. Root cause confirmed YES for the census gap. Fix implemented YES in the offline census. No unrelated changes YES. OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option B proposed in the report. No commit or push. [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0332_environmental_census_completion.md).
+
+## [Andy — Palette Composer subround-specific sprite mapping] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0333
+
+- Backed up v0.12.0 to `/home/tighe/rastan-backups/palette_composer_0333_pre_20261211_231636/` (SHA-256 verified, extract-compared, `RESTORE.md`).
+- Root cause confirmed: the R3-S2 Objects panel read and wrote only the game-wide `usage_palette_mappings`, across 14 sites. The resolver already supports `context_policies[ctx].usage_palette_mappings` as a whole-mapping override (`legacy_effective`), but the editor could not author it.
+- Fix (v0.13.0):
+  - The Objects panel has a Mapping scope selector: Entire game, or R3-S2 only. Stage-only mappings use a copy-on-write view, so a family inherits the game mapping until edited.
+  - "Map family → closest colours on Line 0/1/3" maps onto existing colours only. Manual click-to-map works at stage scope, and "Revert to game mapping" removes the override. One mapping covers every frame of the family.
+  - Mappings are stamped `authored_pending_native_producer` and labelled pending native producer support.
+  - `profile_resolution.validate_local_sprite_maps` rejects:
+    - a mapping on Rastan or his weapons;
+    - one without the pending status;
+    - Line 2;
+    - an empty entry;
+    - merged pens.
+  - Also fixed a latent ordering bug in `mapSrcToTarget` (line change made before the Undo snapshot; game-palette write at stage scope), and the `sizeImg` selection race.
+- Verification: `verify_subround_sprite_mapping.py` 22/22 in a real browser on a disposable copy.
+  - R3-S2 Green Sword Knight and Reward Kind 04 checked; R1-S1, R3-S3 and R2-S2 are unchanged.
+  - Undo, Redo, Save, Reload and Revert all work.
+  - The real `gen_reindexed_pc090oj.py` output is byte-identical, so the ROM does not consume the mappings.
+- Regressions:
+  - 0313: 26/26
+  - 0315: 27/27
+  - 0326: 21/21 (version check updated)
+  - 0312: 31/31
+  - unit tests: 13/13
+  - `test_progressive_profile`: 37/40 (pre-existing registry fingerprint)
+- Producer limitation: `gen_reindexed_pc090oj` reads only the root map. A native consumer would follow the `append_scoped_sprites` R3-S1 overlay precedent.
+- Production profiles, `specs/palette_decisions.json`, producers, Makefile, assembly, ROMs, the counter, the Bestiary and Cody's census are unchanged. Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. OPEN-006 remains open. KNOWN_FINDINGS: Option A (INFRASTRUCTURE). [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0333_subround_sprite_mapping.md)
+
+## Cody — Independent $05E9 arcade resource — PROMT-ID-0334
+
+- Added the pulsing contact column to the independent PC090OJ HTML, JSON and contact sheet. Source-qualified Round 2 marker handoffs and Round 5 script installs join R2-S1 backing record 28 and R5-S1 backing record 105. State $16 selects four complete bank-$3F poses. Contact event $1E refreshes a timed player movement effect at $0553EE. Marker $60 can hand its slot to the swinging rope.
+- Added selected Ghidra exports, scoped semantic reconstructions and coverage metadata. The ROM-only verifier passed, including four new assemblies and the contact table links. All three outputs regenerated byte for byte. The 0332 associations were preserved. Inspected the embedded poses and contact sheet. Chrome interaction remains unverified.
+- Build produced NO. ROM path N/A. Root cause confirmed YES for the census gap. Fix implemented YES in the offline census. No unrelated changes YES. OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option B proposed in the report. No commit or push. [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0334_independent_05e9_discovery.md).
+
+## Cody — R1-S2 record 21 environmental installer — PROMT-ID-0336
+
+- Found the Round 1 water-to-plate handoff at $043984. The original checkpoint and carried routes supply record-20 water hunters. Record-21 publication 25 overwrites their live markers, and publication 29 writes three $45 runs on ring row 34. The original same-row scanner and the retained ordinals select the plates when the row aligns.
+- Corrected the two scoped backing-map marker arrays using the actual indexed displacement $20. Added the R1-S2 water and plate bindings to the independent census, focused Ghidra exports, durable handoff C and function coverage. ROM-only verification passed for 23 water poses and 64 added plate position-state bindings. The 0334 evidence was checked and all three regenerated artifacts matched byte for byte. Inspected the embedded R1-S2 art. Browser interaction remains unverified.
+- Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES in the offline census. No unrelated changes YES. OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option B proposed in the report. No commit or push. [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0336_record21_environmental_installer.md).
+
+## Cody — Independent census backing-marker extraction — PROMT-ID-0337
+
+- Applied the original $20 displacement at $0559CE/$055A44 to all 138 backing records. 136 records change backing values, with marker candidates changing in 130. Candidate cells rose from 4,319 to 8,495. Records 20 and 21 and their 0336 water-to-plate join match the prior census.
+- Flagged 26 placement routes across 13 actor/subround cells for live requalification while retaining original installer, compositor, graphics and palette evidence. Regenerated the independent HTML, JSON and contact sheet. The ROM-only verifier passed and all three outputs reproduced byte for byte. Chrome could not start through WSL.
+- Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES in the offline census. No unrelated changes YES. OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option A. No commit or push. [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0337_backing_marker_extraction_correction.md).
+
+## [Andy — Palette Composer stage-local sprite colour population] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0338
+
+- Backed up v0.13.0 to `/home/tighe/rastan-backups/palette_composer_0338_pre_20261212_192415/` (SHA-256 verified, extract-compared, `RESTORE.md`).
+- Prerequisite 0335 is not on disk (no doc, log entry or code). The consumer accounting therefore reuses the existing authorities: PROMT-ID-0158 joined-model appearance legality per subround, plus the 0326 rule that a stage's own Layer-A mappings are its terrain readers.
+- Root cause confirmed: 0333 disabled Derive/Auto-fill at stage scope, and the game-scope versions write root lines, have no per-stage accounting and clear the whole line.
+- Fix (v0.14.0):
+  - New `local_sprite_population.py` and `POST /api/local_sprite/plan`.
+  - Family colours are the union over every frame. They are quantized to distinct CRAM with shade order kept.
+  - Placement reuses `place_banks`: exact reuse, then the same pen index, then the lowest available entry. It writes only entries proven available in the stage (empty, or read only by PROVEN_ABSENT families). Rastan/weapons, appearing, conditional and unresolved consumers, stage terrain, animated entries, entry 0 and Line 2 are protected.
+  - Output goes to `context_policies[stage].tpl` plus one stage-local mapping (`authored_pending_native_producer`), validated with `validate_v2` and `producer_check`.
+  - `local_population.js` shows a proposal first (lines compared, before/after, pen table, accounting, preview) and applies it as one Undo. A family that does not fit changes nothing and lists the conflict and remaining colours.
+  - 0326 `line_authoring.js` now protects stage-local sprite entries.
+- Verification: `verify_local_sprite_population.py` 25/25 in a real browser on a disposable Test 3.0 copy.
+  - R3-S2 knight Auto-fill → L3: 15 new colours, 15/15 indexes kept, ΔE 3.91, 4 frames match.
+  - Conflict: knight → L1 needs 14 entries, only entry 9 is free (flying demon UNRESOLVED protects the rest).
+  - Kind 14 → L0 reuses 4/4 colours.
+  - Undo/Redo atomic; Save/Reload persist; other stages and R3-S1 unchanged.
+  - `gen_reindexed_pc090oj` output is byte-identical (pending native producer).
+- Regressions: 0333 22/22, 0326 21/21, 0313 26/26, 0315 27/27, unit tests 13/13, `test_progressive_profile` 37/40 (same 3 pre-existing registry-fingerprint failures).
+- Production profiles, `specs/palette_decisions.json`, producers, Makefile, assembly, ROMs, counter, Bestiary and Cody's census are unchanged. Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. OPEN-006 remains open. KNOWN_FINDINGS Option A. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0338_local_sprite_palette_population.md).
+
+## Cody — R1-S1 environmental placement — PROMT-ID-0339
+
+- Requalified the conditional record-1 $0179/$48 rock and record-15 $0DAB/$49 brick column using the original selector-0 writer and the ordinary live hunter scan. The rock retains the marker until replacement or breakup. The column copies to A5+$0588, where its publisher no longer requires the marker. The checkpoint installer and carried rope-retirement route are documented.
+- Updated the independent census and verified both scanner witnesses and all 138 marker inventories. The 0337 snapshot comparison preserved the 11 other pending stage associations and unaffected evidence. Browser launch failed through WSL.
+- Build produced NO. ROM path N/A. Root cause confirmed YES for the offline placement evidence. Fix implemented YES in the census. No unrelated changes YES. OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option B proposed. No commit or push. [Standalone report](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0339_r1s1_environmental_placement.md).
+
+## [Andy — Accurate R3-S2 palette consumer accounting] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0341
+
+- Backed up v0.14.0 to `/home/tighe/rastan-backups/palette_composer_0341_pre_20261212_201734/` (SHA-256 verified, extract-compared).
+- Original arcade source evidence (re-derived from ROM bytes and the Ghidra listing by `r3s2_consumer_evidence.py`; 13/13 checks pass):
+  - **Flying Demon PROVEN_ABSENT in R3-S2.** The only creator `0x45342` has 17 static call sites. The R3 gate `0x4AB54` reaches it only from records 47/51/59 (R3-S1). The R3-S1 exit `0x3A7DA` leads to `0x3A17C[2]` → `0x3A5D2[2]` = `0x3A67A`, which zero-fills A5+`0x2C8..0xF07`, including demon slots `0x508`/`0x548`.
+  - **Bats CONDITIONAL_PROVEN** at record 64 (`0x4AC14` → `0x45B18`).
+  - **Terrain:** R3-S2 is not a producer scene, so the runtime draws its terrain on Line 3 at raw pens 1–15 (compile_pc080sn default).
+  - Corrected the 0188 C route row: the R3 `0x4ABDA` route is record 47, not 65.
+- Accounting (v0.15.0):
+  - Reader classes: persistent player/weapon, presentation, confirmed, conditional, proven absent, unresolved, runtime terrain, authored terrain.
+  - Evidence replaces manifest UNRESOLVED only for R3-S2.
+  - Runtime terrain is protected for non-producer stages; the unassigned terrain requirement is reported.
+  - New Explain palette availability panel and `/api/local_sprite/accounting`.
+- R3-S2 availability:
+
+  | Line | 0338 | Now |
+  |---|---|---|
+  | L0 | 0 | 0 |
+  | L1 | 1 | 15 |
+  | L3 | 15 | 0 |
+
+  Knight Auto-fill now picks L1 (1 reused + 14 new); Derive → L3 is refused (terrain).
+- Verification: `verify_r3s2_consumer_accounting.py` 21/21 in a real browser on a disposable copy.
+- Regressions: 0338 re-baselined 25/25, 0333 22/22, 0326 21/21, 0313 26/26, 0315 27/27, unit tests 13/13, `test_progressive_profile` 37/40 (pre-existing).
+- Production profiles, registry, workload manifest, producers, Makefile, ROMs, counter, Bestiary and Cody's census are unchanged. Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. OPEN-006 remains open. KNOWN_FINDINGS Option B proposed (R3 demon routes / R3-S1 exit actor clear). No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0341_r3s2_consumer_accounting.md).

@@ -1,0 +1,395 @@
+{
+ "checks": [
+  {
+   "check": "editor is v0.13.0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "R3-S2 Green Sword Knight: the family panel offers 'Entire game' (selected) and 'R3-S2 only'",
+   "pass": true,
+   "detail": [
+    [
+     "game",
+     "Entire game",
+     false,
+     true
+    ],
+    [
+     "local",
+     "R3-S2 only",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "check": "Map family → closest colours on Line 1 creates ONE R3-S2-only mapping (context_policies[PAL-R3-S2-PLANEA-CASTLE]) on Line 1, stamped authored_pending_native_producer, covering every opaque pen with distinct EXISTING colours; the game mapping is untouched",
+   "pass": true,
+   "detail": {
+    "note_before": "Inherits the game mapping (none yet). Your next mapping edit creates a R3-S2-only override; other stages keep the game mapping.",
+    "local": {
+     "line": 1,
+     "index_map": {
+      "1": 12,
+      "2": 9,
+      "3": 8,
+      "4": 15,
+      "5": 14,
+      "6": 10,
+      "7": 6,
+      "8": 1,
+      "9": 5,
+      "10": 3,
+      "11": 4,
+      "12": 13,
+      "13": 7,
+      "14": 2,
+      "15": 11
+     },
+     "status": "authored_pending_native_producer"
+    },
+    "pens": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "check": "every browsed frame of the family (4 checked, 23 frames, 1 categories) resolves the same R3-S2 mapping and the Genesis preview requests exactly the mapped Line-1 colours; the panel labels it pending native producer support",
+   "pass": true,
+   "detail": {
+    "frames": [
+     "usage:knight_r3_v0_n3:anim0x93",
+     "usage:knight_r3_v0_n3:anim0x94",
+     "usage:knight_r3_v0_n3:anim0x98",
+     "usage:knight_r3_v0_n3:anim0x73"
+    ],
+    "match": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "note": "R3-S2 override on Line 1 — authored, pending native producer support. The current ROM still draws this family from the game mapping."
+   }
+  },
+  {
+   "check": "Reward Kind 04 in R3-S2 'R3-S2 only' inherits the game mapping (Line 0) until edited — no override is stored by selecting the scope",
+   "pass": true,
+   "detail": {
+    "note": "Inherits the game mapping (Line 0). Your next mapping edit creates a R3-S2-only override; other stages keep the game mapping."
+   }
+  },
+  {
+   "check": "one manual pen edit at the R3-S2 scope creates a copy-on-write override: pen 2 → L0:1, every other pen still equals the inherited game value; the game mapping is unchanged",
+   "pass": true,
+   "detail": {
+    "local": {
+     "index_map": {
+      "2": 1,
+      "3": 7,
+      "4": 11,
+      "6": 12,
+      "7": 4
+     },
+     "line": 0,
+     "status": "authored_pending_native_producer"
+    },
+    "game": {
+     "index_map": {
+      "2": 6,
+      "3": 7,
+      "4": 11,
+      "6": 12,
+      "7": 4
+     },
+     "line": 0
+    }
+   }
+  },
+  {
+   "check": "Map family → closest colours on Line 3 moves Kind 04's R3-S2 mapping to Line 3 existing colours; preview matches; game mapping still Line 0",
+   "pass": true,
+   "detail": {
+    "local": {
+     "line": 3,
+     "index_map": {
+      "2": 3,
+      "3": 2,
+      "4": 1,
+      "6": 15,
+      "7": 14
+     },
+     "status": "authored_pending_native_producer"
+    }
+   }
+  },
+  {
+   "check": "the sprite list row labels the override 'R3-S2 only (pending producer)'",
+   "pass": true,
+   "detail": "5 colors · Line 3 · R3-S2 only (pending producer)"
+  },
+  {
+   "check": "other subrounds keep Kind 04's game mapping (Line 0): R1-S1, R3-S3 and R2-S2 resolve and preview the game map, have no override, and start at the Entire-game scope; R1-S1 does not offer a stage-only scope (shared Round-1 phase context)",
+   "pass": true,
+   "detail": {
+    "R1-S1": {
+     "line": 0,
+     "match": true,
+     "local": false,
+     "scope_on": "game",
+     "um_is_root": true,
+     "local_btn": [
+      [
+       true,
+       "R1-S1 authors on the shared Round-1 phase context, which other Round-1 stages inherit."
+      ]
+     ]
+    },
+    "R3-S3": {
+     "line": 0,
+     "match": true,
+     "local": false,
+     "scope_on": "game",
+     "um_is_root": true
+    },
+    "R2-S2": {
+     "line": 0,
+     "match": true,
+     "local": false,
+     "scope_on": "game",
+     "um_is_root": true
+    }
+   }
+  },
+  {
+   "check": "R3-S1 (Test 3.0 sprite bindings) keeps its family editor — the legacy stage-only scope is not involved and its bindings are byte-identical",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Rastan cannot take a stage-only mapping (button disabled with the reason); his game mapping is unchanged",
+   "pass": true,
+   "detail": [
+    [
+     true,
+     "Rastan and his weapons keep their game-wide mapping."
+    ]
+   ]
+  },
+  {
+   "check": "no other stage context or game mapping changed (R1/R2 contexts byte-identical, root usage maps identical)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Undo returns Kind 04's R3-S2 override to the pen-edited Line-0 state; Redo restores Line 3",
+   "pass": true,
+   "detail": {
+    "undo": {
+     "index_map": {
+      "2": 1,
+      "3": 7,
+      "4": 11,
+      "6": 12,
+      "7": 4
+     },
+     "line": 0,
+     "status": "authored_pending_native_producer"
+    },
+    "redo": {
+     "line": 3,
+     "index_map": {
+      "2": 3,
+      "3": 2,
+      "4": 1,
+      "6": 15,
+      "7": 14
+     },
+     "status": "authored_pending_native_producer"
+    }
+   }
+  },
+  {
+   "check": "Save then Reload: both R3-S2 overrides persist exactly (context policies identical after the server round trip)",
+   "pass": true,
+   "detail": {
+    "object:castle.green_sword_knight.r3.n3": {
+     "index_map": {
+      "1": 12,
+      "2": 9,
+      "3": 8,
+      "4": 15,
+      "5": 14,
+      "6": 10,
+      "7": 6,
+      "8": 1,
+      "9": 5,
+      "10": 3,
+      "11": 4,
+      "12": 13,
+      "13": 7,
+      "14": 2,
+      "15": 11
+     },
+     "line": 1,
+     "status": "authored_pending_native_producer"
+    },
+    "object:item.reward.kind04": {
+     "index_map": {
+      "2": 3,
+      "3": 2,
+      "4": 1,
+      "6": 15,
+      "7": 14
+     },
+     "line": 3,
+     "status": "authored_pending_native_producer"
+    }
+   }
+  },
+  {
+   "check": "Revert to game mapping removes only Kind 04's R3-S2 override (it inherits Line 0 again); the knight override remains",
+   "pass": true,
+   "detail": {
+    "object:castle.green_sword_knight.r3.n3": {
+     "index_map": {
+      "1": 12,
+      "2": 9,
+      "3": 8,
+      "4": 15,
+      "5": 14,
+      "6": 10,
+      "7": 6,
+      "8": 1,
+      "9": 5,
+      "10": 3,
+      "11": 4,
+      "12": 13,
+      "13": 7,
+      "14": 2,
+      "15": 11
+     },
+     "line": 1,
+     "status": "authored_pending_native_producer"
+    }
+   }
+  },
+  {
+   "check": "Undo of the revert restores the override",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no JavaScript errors or alerts during the run",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "alerts": []
+   }
+  },
+  {
+   "check": "offline: saved profile passes the shared v2 validation, including the new stage-local sprite-map rules",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline: validation rejects a stage-local Rastan mapping and a local mapping not marked pending native producer",
+   "pass": true,
+   "detail": [
+    "context_policies[PAL-R3-S2-PLANEA-CASTLE].usage_palette_mappings[object:item.reward.kind04]: status must be 'authored_pending_native_producer' (no build producer reads it yet)",
+    "context_policies[PAL-R3-S2-PLANEA-CASTLE].usage_palette_mappings[object:player.rastan]: Rastan and his carried equipment keep their game-wide mapping"
+   ]
+  },
+  {
+   "check": "offline resolver (legacy_effective): R3-S2 resolves the local Kind 04 / knight mappings, R2-S2 resolves the game mapping",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline producer: the real production sprite generator (gen_reindexed_pc090oj.py, as the Makefile runs it) accepts the saved profile; its sprite region is byte-identical and its variant index identical (apart from the input-profile SHA comment) to the production profile's — the current ROM does not consume the local mapping (authored, pending native producer support)",
+   "pass": true,
+   "detail": {
+    "region": [
+     "21c5d509b6bb87a92bbb7aada7a8b1a9ddba8705fda60e446e4580264aa1613f",
+     "21c5d509b6bb87a92bbb7aada7a8b1a9ddba8705fda60e446e4580264aa1613f"
+    ],
+    "inc_lines": [
+     653,
+     653
+    ],
+    "err": ""
+   }
+  },
+  {
+   "check": "production editor profiles and specs/palette_decisions.json are byte-identical before and after the run",
+   "pass": true,
+   "detail": 13
+  }
+ ],
+ "log": [
+  "PASS editor is v0.13.0",
+  "PASS R3-S2 Green Sword Knight: the family panel offers 'Entire game' (selected) and 'R3-S2 only' — [[\"game\", \"Entire game\", false, true], [\"local\", \"R3-S2 only\", false, false]]",
+  "PASS Map family → closest colours on Line 1 creates ONE R3-S2-only mapping (context_policies[PAL-R3-S2-PLANEA-CASTLE]) on Line 1, stamped authored_pending_native_producer, covering every opaque pen with distinct EXISTING colours; the game mapping is untouched — {\"note_before\": \"Inherits the game mapping (none yet). Your next mapping edit creates a R3-S2-only override; other stages keep the game mapping.\", \"local\": {\"line\": 1, \"index_map\": {\"1\": 12, \"2\": 9, \"3\": 8, \"4\": 15, \"5\": 14, \"6\": 10, \"7\": 6, \"8\": 1, \"9\": 5, \"10\": 3, \"11\": 4, \"12\": 13, \"13\": 7, \"14\": 2, \"15\": 11}, \"status\": \"authored_pending_native_producer\"}, \"pens\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}",
+  "PASS every browsed frame of the family (4 checked, 23 frames, 1 categories) resolves the same R3-S2 mapping and the Genesis preview requests exactly the mapped Line-1 colours; the panel labels it pending native producer support — {\"frames\": [\"usage:knight_r3_v0_n3:anim0x93\", \"usage:knight_r3_v0_n3:anim0x94\", \"usage:knight_r3_v0_n3:anim0x98\", \"usage:knight_r3_v0_n3:anim0x73\"], \"match\": [true, true, true, true], \"note\": \"R3-S2 override on Line 1 — authored, pending native producer support. The current ROM still draws this family from the game mapping.\"}",
+  "PASS Reward Kind 04 in R3-S2 'R3-S2 only' inherits the game mapping (Line 0) until edited — no override is stored by selecting the scope — {\"note\": \"Inherits the game mapping (Line 0). Your next mapping edit creates a R3-S2-only override; other stages keep the game mapping.\"}",
+  "PASS one manual pen edit at the R3-S2 scope creates a copy-on-write override: pen 2 → L0:1, every other pen still equals the inherited game value; the game mapping is unchanged — {\"local\": {\"index_map\": {\"2\": 1, \"3\": 7, \"4\": 11, \"6\": 12, \"7\": 4}, \"line\": 0, \"status\": \"authored_pending_native_producer\"}, \"game\": {\"index_map\": {\"2\": 6, \"3\": 7, \"4\": 11, \"6\": 12, \"7\": 4}, \"line\": 0}}",
+  "PASS Map family → closest colours on Line 3 moves Kind 04's R3-S2 mapping to Line 3 existing colours; preview matches; game mapping still Line 0 — {\"local\": {\"line\": 3, \"index_map\": {\"2\": 3, \"3\": 2, \"4\": 1, \"6\": 15, \"7\": 14}, \"status\": \"authored_pending_native_producer\"}}",
+  "PASS the sprite list row labels the override 'R3-S2 only (pending producer)' — \"5 colors · Line 3 · R3-S2 only (pending producer)\"",
+  "PASS other subrounds keep Kind 04's game mapping (Line 0): R1-S1, R3-S3 and R2-S2 resolve and preview the game map, have no override, and start at the Entire-game scope; R1-S1 does not offer a stage-only scope (shared Round-1 phase context) — {\"R1-S1\": {\"line\": 0, \"match\": true, \"local\": false, \"scope_on\": \"game\", \"um_is_root\": true, \"local_btn\": [[true, \"R1-S1 authors on the shared Round-1 phase context, which other Round-1 stages inherit.\"]]}, \"R3-S3\": {\"line\": 0, \"match\": true, \"local\": false, \"scope_on\": \"game\", \"um_is_root\": true}, \"R2-S2\": {\"line\": 0, \"match\": true, \"local\": false, \"scope_on\": \"game\", \"um_is_root\": true}}",
+  "PASS R3-S1 (Test 3.0 sprite bindings) keeps its family editor — the legacy stage-only scope is not involved and its bindings are byte-identical",
+  "PASS Rastan cannot take a stage-only mapping (button disabled with the reason); his game mapping is unchanged — [[true, \"Rastan and his weapons keep their game-wide mapping.\"]]",
+  "PASS no other stage context or game mapping changed (R1/R2 contexts byte-identical, root usage maps identical)",
+  "PASS Undo returns Kind 04's R3-S2 override to the pen-edited Line-0 state; Redo restores Line 3 — {\"undo\": {\"index_map\": {\"2\": 1, \"3\": 7, \"4\": 11, \"6\": 12, \"7\": 4}, \"line\": 0, \"status\": \"authored_pending_native_producer\"}, \"redo\": {\"line\": 3, \"index_map\": {\"2\": 3, \"3\": 2, \"4\": 1, \"6\": 15, \"7\": 14}, \"status\": \"authored_pending_native_producer\"}}",
+  "PASS Save then Reload: both R3-S2 overrides persist exactly (context policies identical after the server round trip) — {\"object:castle.green_sword_knight.r3.n3\": {\"index_map\": {\"1\": 12, \"2\": 9, \"3\": 8, \"4\": 15, \"5\": 14, \"6\": 10, \"7\": 6, \"8\": 1, \"9\": 5, \"10\": 3, \"11\": 4, \"12\": 13, \"13\": 7, \"14\": 2, \"15\": 11}, \"line\": 1, \"status\": \"authored_pending_native_producer\"}, \"object:item.reward.kind04\": {\"index_map\": {\"2\": 3, \"3\": 2, \"4\": 1, \"6\": 15, \"7\": 14}, \"line\": 3, \"status\": \"authored_pending_native_producer\"}}",
+  "PASS Revert to game mapping removes only Kind 04's R3-S2 override (it inherits Line 0 again); the knight override remains — {\"object:castle.green_sword_knight.r3.n3\": {\"index_map\": {\"1\": 12, \"2\": 9, \"3\": 8, \"4\": 15, \"5\": 14, \"6\": 10, \"7\": 6, \"8\": 1, \"9\": 5, \"10\": 3, \"11\": 4, \"12\": 13, \"13\": 7, \"14\": 2, \"15\": 11}, \"line\": 1, \"status\": \"authored_pending_native_producer\"}}",
+  "PASS Undo of the revert restores the override",
+  "PASS no JavaScript errors or alerts during the run — {\"errors\": [], \"alerts\": []}"
+ ],
+ "facts": {
+  "knight_local": {
+   "line": 1,
+   "index_map": {
+    "1": 12,
+    "2": 9,
+    "3": 8,
+    "4": 15,
+    "5": 14,
+    "6": 10,
+    "7": 6,
+    "8": 1,
+    "9": 5,
+    "10": 3,
+    "11": 4,
+    "12": 13,
+    "13": 7,
+    "14": 2,
+    "15": 11
+   },
+   "status": "authored_pending_native_producer"
+  },
+  "saved_profile": "sr0333_disposable",
+  "js_errors": [],
+  "alerts": [],
+  "server_errors": []
+ },
+ "tool": "verify_subround_sprite_mapping.py",
+ "promt": "PROMT-ID-0333",
+ "profile": "Test_3_0",
+ "policy": "disposable copy of analysis/graphics_optimizer/editor_policy (deleted after the run)",
+ "summary": "22/22 checks pass"
+}

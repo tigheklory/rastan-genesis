@@ -561,3 +561,284 @@ void actor_ground_scanner_41180(ActorRecord *a4)
 {
     (void)a4; /* PARTIAL — dispatch structure proven; see raw/00041180.c + export */
 }
+
+/* 0322. $042D20–$042D3E uses the indexed $042D8A motion record. The
+ * alternate entry $042D26 starts at $042D42 and biases the selector by one.
+ * $041D08 consumes the selected original row, including direction at byte 7. */
+void arcade_0322_motion_row(uint8_t actor[64], const uint8_t *rom, uint16_t index,
+                           int alternate, void (*apply)(uint8_t *, const uint8_t *))
+{
+    uint32_t table = alternate ? 0x42d42 : 0x42d8a;
+    if (alternate)
+        index--;
+    const uint8_t *row = rom + table + (int16_t)(index * 8u);
+    if (actor[5] < 3)
+        actor[2] = row[7];
+    apply(actor, row);
+}
+
+/* $043394. D0.W bounds the scan, A6 advances by exactly one actor record.
+ * The original DB-style loop always tests the initial slot before decrement. */
+uint8_t *arcade_0322_first_free(uint8_t *slot, uint16_t slots)
+{
+    do {
+        if (!slot[0])
+            return slot;
+        slot += 0x40;
+    } while (--slots);
+    return 0;
+}
+
+/* $0433AC. A failed allocation leaves every record unchanged. $043450
+ * clears compositor mode, stores the anchor index and positions the child.
+ * +$22 is the high byte of the big-endian field at that source address. */
+void arcade_0322_contact_attack(uint8_t *a5, uint8_t *parent,
+                               void (*anchor)(uint8_t *, uint8_t *, unsigned))
+{
+    uint8_t *child = arcade_0322_first_free(a5 + 0x748, 11);
+    if (!child)
+        return;
+    child[0] = 1;
+    child[5] = 0;
+    child[0x1e] = 0x02;
+    child[0x1f] = 0x75;
+    child[1] = 0xa7;
+    child[0x20] = 1;
+    child[8] = 0xff;
+    child[9] = 1;
+    child[6] = 2;
+    unsigned index = 0;
+    switch (parent[6]) {
+    case 8: index = 1; break;
+    case 9: index = 9; break;
+    case 14: index = parent[0x22] >= 0x5b ? 10 : 11; break;
+    case 21: index = parent[0x22] >= 0x98 ? 26 : 2; break;
+    default:
+        if (parent[0x3e] == 2 || parent[0x3e] == 6 || parent[0x3e] == 8)
+            index = parent[0x37] == 0x61 ? 12 : 2;
+        break;
+    }
+    anchor(parent, child, index);
+}
+
+/* $04A0D8–$04A102. Reload preserves per-slot schedule identity. */
+uint32_t arcade_0322_reload_schedule_row(uint16_t cursor, uint8_t round, uint8_t slot)
+{
+    uint16_t index = (uint16_t)(cursor - 1u - (uint16_t)(round - 1u));
+    uint16_t block_offset = (uint16_t)((index >> 1) * 8u);
+    return 0x4a104u + (uint32_t)block_offset * 5u + 8u * slot;
+}
+
+/* $04BBCA–$04BBF0. The $0531 byte is parallel storage relative to
+ * A4, outside its 64-byte record. The constructor runs before activation. */
+void arcade_0322_fish_init(uint8_t *slot, void (*load)(uint8_t *),
+                           void (*activate)(uint8_t *))
+{
+    slot[0x16] = 1;
+    slot[0x17] = 0x40;
+    slot[0x531] = 1;
+    slot[0x1a] = 1;
+    slot[0x1b] = 0x20;
+    slot[6] = 0x1c;
+    slot[0x38] = 1;
+    load(slot);
+    activate(slot);
+}
+
+/* $042A96–$042AA8 → $042A08. Shared tail adds the byte at $042AAC to
+ * $B1, writes +1, then takes the non-$0C facing rule at $042A1A. */
+void arcade_0322_insect_pose(uint8_t *actor, uint16_t clock, const uint8_t *rom)
+{
+    actor[1] = (uint8_t)(0xb1 + rom[0x42aac + ((clock & 0x3c) >> 2)]);
+    actor[2] = (actor[0x14] & 0x80) == 0;
+}
+
+/* $042B7C-$042BB6. Earlier collision can set only bit zero of +$3D.
+ * $042D10-$042D14 sets the high bit after the normal expiry call.
+ * Entry $042ABC has advanced +$08 by one before this tail. */
+void boss_r5_projectile_retirement_42b7c(uint8_t *actor, const uint8_t *rom,
+                                         void (*clear)(uint8_t *))
+{
+    if (!(actor[0x3d] & 0x80)) {
+        clear(actor);
+        return;
+    }
+    actor[0x38] = 1;
+    actor[9] = 6;
+    actor[0x1e] = 0x09;
+    actor[0x1f] = 0xdc;
+    if (actor[8] >= 16) {
+        clear(actor);
+        return;
+    }
+    actor[1] = (uint8_t)(0xc2 + rom[0x42bb8 + actor[8]]);
+}
+
+/* $041B6C-$041BC8. The caller $041362 owns the retained marker pointer
+ * and the starting one-tick wait. This branch owns the block anchor. */
+int arcade_rock_block_materialize_41b6c(uint8_t marker, uint8_t expected,
+                                        uint8_t round, uint16_t marker_x,
+                                        uint16_t marker_y, uint8_t *state,
+                                        uint8_t *selector, uint16_t *x, uint16_t *y)
+{
+    if (marker != expected)
+        return 0;
+    unsigned dx = (round == 1 || round == 4) ? 8 : 16;
+    int dy = (round == 1 || round == 4) ? -32 : round == 6 ? -30 : -2;
+    *x = (uint16_t)(marker_x + dx);
+    *y = (uint16_t)(marker_y + dy);
+    *state = 0x1e;
+    *selector = 0x70;
+    return 1;
+}
+
+/* $040E0E-$040E46. The caller supplies a separately qualified expiry
+ * continuation at $040E8E, because the owner and cursor control reuse. */
+void arcade_environment_breakup_40e0e(uint8_t *wait, uint8_t *step,
+                                       uint8_t *selector, void (*first_sound)(void),
+                                       void (*reassign_or_clear)(void))
+{
+    if (--*wait != 0)
+        return;
+    *wait = 6;
+    unsigned phase = ++*step;
+    if (phase == 1)
+        first_sound();
+    if (phase >= 4)
+        reassign_or_clear();
+    else
+        *selector = (uint8_t)(0x70 + phase);
+}
+
+/* $044018-$044080, live marker path of the state-$17 sliding hazard. */
+void arcade_sliding_hazard_tick_44018(uint8_t *wait, uint8_t *phase,
+                                      uint8_t *row, uint8_t *selector,
+                                      uint16_t actor_slot_index)
+{
+    if (*wait) {
+        --*wait;
+        return;
+    }
+    if (*phase == 0) {
+        *selector = 0xf0;
+        *phase = *row ? 2 : 1;
+        *wait = (uint8_t)(16 + (actor_slot_index << 3));
+        return;
+    }
+    if (*phase == 1 ? *row == 23 : *row == 0) {
+        *phase = 0;
+        return;
+    }
+    if (*phase == 1)
+        ++*row;
+    else
+        --*row;
+    *wait = 2;
+}
+
+/* $041A14-$041A46. Return the marker match to the caller. It owns the
+ * shared success ($041332) and mismatch ($041458) continuations. */
+int arcade_ceiling_press_materialize_41a14(ActorRecord *actor, uint8_t marker,
+                                          uint8_t expected, uint16_t marker_x,
+                                          uint16_t marker_y)
+{
+    if (marker != expected)
+        return 0;
+    actor->state = 0x1c;
+    actor->x = (uint16_t)(marker_x - 8);
+    actor->y = (uint16_t)((marker_y - 98) & 0x1ff);
+    actor->anim = 0x77;
+    return 1;
+}
+
+/* $041B32-$041B6A. The callbacks are the original record copy and
+ * destructive clear helpers. They preserve the lifetime of the new owner. */
+int arcade_brick_overlay_materialize_41b32(uint8_t *source, uint8_t *fixed_slot,
+                                           uint8_t marker, uint16_t marker_x,
+                                           uint16_t marker_y,
+                                           void (*copy)(uint8_t *, uint8_t *, unsigned),
+                                           void (*clear)(uint8_t *))
+{
+    if (marker != source[0x0d])
+        return 0;
+    source[6] = 1;
+    uint16_t x = (uint16_t)(marker_x + 8);
+    uint16_t y = (uint16_t)(marker_y - 31);
+    source[0x16] = (uint8_t)(x >> 8);
+    source[0x17] = (uint8_t)x;
+    source[0x1a] = (uint8_t)(y >> 8);
+    source[0x1b] = (uint8_t)y;
+    copy(source, fixed_slot, 32);
+    clear(source);
+    return 1;
+}
+
+/* $043B14-$043B30. This is the live marker match tail of state $16,
+ * with complete tile and attribute refresh on each selected pose. */
+void arcade_pulsing_column_select_43b14(ActorRecord *actor, uint16_t gameplay_counter,
+                                      uint16_t slot_index)
+{
+    unsigned phase = ((gameplay_counter & 12) >> 2) + slot_index;
+    actor->anim = (uint8_t)(0xf1 + (phase & 3));
+}
+
+/* $041792-$0417CE. The shared marker hunter has already latched the
+ * marker pointer and initialized +7/+9. On success its continuation
+ * immediately calls the live state dispatch through $041332. */
+int arcade_pulsing_column_materialize_41792(ActorRecord *actor, uint8_t marker,
+                                            uint16_t marker_x, uint16_t marker_y,
+                                            uint16_t cursor)
+{
+    if (marker != actor->target_char)
+        return 0;
+    actor->state = 0x16;
+    actor->x = (uint16_t)(marker_x + 8);
+    actor->y = (uint16_t)(marker_y + (cursor == 0x69 ? 32 : 24));
+    actor->anim = 0xf1;
+    actor->cfg_28 = (uint16_t)((actor->cfg_28 & 0xff00) | 0x1e); /* $045418 */
+    return 1;
+}
+
+/* $043FA8-$043FD6. The predecessor already proved marker loss with
+ * cursor below $23 and excluded marker $5C. Reset models $04103A. */
+void arcade_sliding_marker_handoff_43fa8(ActorRecord *actor, uint8_t *saved_marker,
+                                       void (*reset)(ActorRecord *))
+{
+    *saved_marker = actor->target_char;
+    reset(actor);
+    uint8_t next_marker = (uint8_t)(*saved_marker + 4);
+    if (next_marker == 0x61)
+        --next_marker;
+    actor->target_char = next_marker;
+    actor->base = next_marker == 0x5d ? 0x0546 : 0x05e9;
+}
+
+/* $0553EE-$055402, event $1E through the table entry at $055194.
+ * $054DD2 counts down the second word and clears the first at expiry. */
+void arcade_column_contact_effect_553ee(uint16_t *movement_flag, uint16_t *timer)
+{
+    *movement_flag = 1;
+    *timer = 16;
+}
+
+/* $043984-$0439AC. The caller $04396A has found that the live water
+ * marker no longer matches, saved the marker and reset the slot at
+ * $04103A. This is the Round 1 branch after the round test. */
+void arcade_r1_water_to_spike_plate_43984(ActorRecord *actor, uint8_t saved_marker)
+{
+    actor->base = 0x0235;
+    actor->variant_2f = saved_marker == 0x4b ? 0 : (uint8_t)(saved_marker - 0x56);
+    actor->target_char = 0x45;
+    actor->field_30 = 1;
+}
+
+/* $043BE6-$043C04. This branch of $043B32 follows the shared transition
+ * below cursor $18 with saved marker at least $53. */
+void arcade_flame_to_water_43be6(ActorRecord *actor, uint8_t saved_marker,
+                                 void (*reset)(ActorRecord *))
+{
+    reset(actor);
+    actor->base = 0x01fc;
+    uint8_t next_marker = (uint8_t)(saved_marker + 3);
+    actor->target_char = next_marker == 0x56 ? 0x4b : next_marker;
+}

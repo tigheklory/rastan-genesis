@@ -76,7 +76,12 @@ void sub_4ab54(void){
         return;
     uint16_t p=W(g_a5,0x013e), s=W(g_a5,0x10cc);
     switch(p){
-    case 65: if(s<1)return; r3_demon(0x020a,0); return;                 /* 0x4ABDA -> 0x4ABEC */
+    /* PROMT-ID-0341 correction: record 65 (0x4ABD4 -> 0x4ABFA) only sets latch A5+0x266 when scroll >= 2.
+     * The 0x4ABDA demon route belongs to record 47: 0x4AB66 -> 0x4AE28, scroll < 15 -> bcs.w 0x4ABDA. */
+    case 65: if(s>=2 && !W(g_a5,0x0266)) W(g_a5,0x0266)=1; return;      /* 0x4ABFA */
+    case 47: if(s<15){ if(s<1)return; r3_demon(0x020a,0); return; }      /* 0x4AE28 -> 0x4ABDA -> 0x4ABEC */
+             if(W(g_a5,0x0250))return; W(g_a5,0x0250)=1;                 /* 0x4AE32..0x4AE5A */
+             { uint8_t*r=g_a5+0x0688; arcade_4092e(r); B(r,0x2a)=1; B(r,0x52e)=1; W(r,0x16)=96; arcade_45aa0(r);} return;
     case 59: r3_demon(0x0268,1); return;                                /* 0x4ACDA -> 0x4ACE6 */
     case 51: /* $4AB74 compares the cursor with $33, then $4ADAA checks scroll. */
         if(s<9||W(g_a5,0x0260))return;
@@ -102,7 +107,8 @@ void sub_4ab54(void){
 }
 
 /* Complete Flying Demon ($0129) SCRIPTED creation-route inventory (PROMT-ID-0188).
- * All 17 jsr 0x45342 sites. Each: one-shot latch test/set + paired-body selector A5+0x0C5A then
+ * All 17 jsr 0x45342 sites. (PROMT-ID-0341: the R3 0x4ABDA route is record 47, not 65 — derived by
+ * tools/graphics_editor/r3s2_consumer_evidence.py; no R3 route lies in R3-S2 records 62-67.) Each: one-shot latch test/set + paired-body selector A5+0x0C5A then
  * 0x45342 (inits bodies at slots A5+0x0508/0x0548, rec_type 8/9 by selector). Behavior thereafter:
  * fixed-slot dispatcher 0x42102 and motion/animation 0x42838, death 0x42ABC
  * (selectors 9D-A0), paired-body damage link 0x44804. No scripted Flying Demon route exists in Round 6. */
@@ -111,7 +117,7 @@ typedef struct{ uint8_t round; uint32_t gate_pc; uint32_t jsr_pc; uint16_t prog1
 const FlyingDemonRoute flying_demon_scripted_routes[17]={
  {1,0x458aa,0x458c8,13, 6,0x0264,0},{1,0x45960,0x45970, 9,-1,0x025a,0},
  {2,0x45f94,0x45fac,37, 8,0x020a,0},{2,0x45fca,0x45fe4,34, 6,0x025c,1},{2,0x46106,0x46124,27,-1,0x026a,0},
- {3,0x4abda,0x4abec,65, 1,0x020a,0},{3,0x4acda,0x4ace6,59,-1,0x0268,1},{3,0x4adaa,0x4adc2,51, 9,0x0260,0},
+ {3,0x4abda,0x4abec,47, 1,0x020a,0},{3,0x4acda,0x4ace6,59,-1,0x0268,1},{3,0x4adaa,0x4adc2,51, 9,0x0260,0},
  {4,0x4b1d8,0x4b1ea,88, 1,0x0208,0},{4,0x4b204,0x4b20a, 0,-1,0x0000,1},{4,0x4b314,0x4b31a,10,-1,0x0000,1},
  {4,0x4ba34,0x4ba48,113,1,0x0208,1},{4,0x4bb64,0x4bb8e, 3,-1,0x0000,1},{4,0x4bca4,0x4bca8, 0,-1,0x0000,0},
  {5,0x4c42c,0x4c440,13,-1,0x0208,1},{5,0x4c48e,0x4c4ea, 4,-1,0x0000,1},{5,0x4c5f6,0x4c610, 1,-1,0x0000,0},

@@ -1,0 +1,210 @@
+{
+ "schema": "r3s2-consumer-evidence/1",
+ "promt": "PROMT-ID-0341",
+ "subround": "R3-S2",
+ "records": [
+  62,
+  67
+ ],
+ "sources": [
+  "build/regions/maincpu.bin",
+  "analysis/ghidra/rastan_arcade/exports/linear_disassembly.tsv"
+ ],
+ "identities": {
+  "enemy.flying_demon": {
+   "status": "PROVEN_ABSENT",
+   "confidence": "STRONG (static, original arcade program)",
+   "evidence": [
+    "17 static call sites of the only creator 0x45342; R3 gate 0x4AB54 reaches it only from records [47, 51, 59] (R3-S1)",
+    "record 65 handler 0x4ABFA sets latch A5+0x266 only; records 62-67 reach no creator",
+    "R3-S1 exit 0x3A7DA -> 0x3A17C[2]=0x3A5BC -> 0x3A5D2[2]=0x3A67A zero-fills A5+0x2C8..0xF07 (demon slots 0x508/0x548) before R3-S2",
+    "corrects the 0188 route row {3,0x4ABDA,0x4ABEC,65}: that route is record 47 (via 0x4AE28/0x4AE2E)"
+   ],
+   "manifest_status": "UNRESOLVED"
+  },
+  "enemy.large_bat": {
+   "status": "CONDITIONAL_PROVEN",
+   "confidence": "STRONG (static, original arcade program)",
+   "records": [
+    64
+   ],
+   "evidence": [
+    "record 64 handler 0x4ac14 -> 0x4AC90 -> 0x45B18 creates type 0x0A"
+   ],
+   "manifest_status": "UNRESOLVED"
+  },
+  "enemy.small_bat": {
+   "status": "CONDITIONAL_PROVEN",
+   "confidence": "STRONG (static, original arcade program)",
+   "records": [
+    64
+   ],
+   "evidence": [
+    "record 64 handler 0x4ac14 -> 0x4AC90 -> 0x45B18 creates type 0x0B"
+   ],
+   "manifest_status": "UNRESOLVED"
+  }
+ },
+ "checks": [
+  {
+   "check": "0x45342 complete static call-site set = 17 jsr sites, no absolute pointer",
+   "pass": true,
+   "detail": {
+    "sites": [
+     "0x458c8",
+     "0x45970",
+     "0x45fac",
+     "0x45fe4",
+     "0x46124",
+     "0x4abec",
+     "0x4ace6",
+     "0x4adc2",
+     "0x4b1ea",
+     "0x4b20a",
+     "0x4b31a",
+     "0x4ba48",
+     "0x4bb8e",
+     "0x4bca8",
+     "0x4c440",
+     "0x4c4ea",
+     "0x4c610"
+    ],
+    "pointers": []
+   }
+  },
+  {
+   "check": "0x45342 initializes the paired demon slots A5+0x508 / A5+0x548",
+   "pass": true,
+   "detail": [
+    "tstb %a5@(1352)",
+    "lea %a5@(1288),%a4",
+    "lea %a5@(1352),%a3"
+   ]
+  },
+  {
+   "check": "R3 wrapper 0x4AE62 calls the scripted gate 0x4AB54 (and 0x4AFAE/0x4AF1A/0x4AE74)",
+   "pass": true,
+   "detail": [
+    "bsrw 0x4ab54",
+    "bsrw 0x4afae",
+    "bsrw 0x4af1a",
+    "bsrw 0x4ae74"
+   ]
+  },
+  {
+   "check": "the R3 wrapper's other callees do not call 0x45342",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "gate 0x4AB54 dispatches on the progress record (records \u2192 handlers decoded)",
+   "pass": true,
+   "detail": {
+    "47": "0x4ae28",
+    "48": "0x4addc",
+    "51": "0x4adaa",
+    "52": "0x4ad7c",
+    "54": "0x4ad5c",
+    "56": "0x4ad2e",
+    "58": "0x4acf4",
+    "59": "0x4acda",
+    "60": "0x4ac6a",
+    "61": "0x4ac4e",
+    "64": "0x4ac14",
+    "65": "0x4abfa"
+   }
+  },
+  {
+   "check": "records reaching a 0x45342 call in the R3 gate (all R3-S1); none of R3-S2 records 62-67",
+   "pass": true,
+   "detail": {
+    "demon_routes_by_record": {
+     "47": [
+      "0x4abec"
+     ],
+     "51": [
+      "0x4adc2"
+     ],
+     "59": [
+      "0x4ace6"
+     ]
+    }
+   }
+  },
+  {
+   "check": "every R3-range 0x45342 site is accounted for by a record route",
+   "pass": true,
+   "detail": [
+    "0x4abec",
+    "0x4ace6",
+    "0x4adc2"
+   ]
+  },
+  {
+   "check": "R3-S1 exit (player state 7) enters scene setup at sub-state 2",
+   "pass": true,
+   "detail": [
+    "cmpiw #7,%a5@(4328)",
+    "movew %a5@(318),%a5@(4674)",
+    "movew #2,%a5@(4)",
+    "movew #2,%a5@(2)"
+   ]
+  },
+  {
+   "check": "main state table 0x3A17C[2] = 0x3A5BC (dispatch on A5+4); sub table 0x3A5D2[2] = 0x3A67A",
+   "pass": true,
+   "detail": {
+    "main2": "0x3a5bc",
+    "sub2": "0x3a67a"
+   }
+  },
+  {
+   "check": "0x3A67A zero-fills A5+0x2C8..0xF07 (forward word copy 0x3A2D0), covering demon slots 0x508/0x548",
+   "pass": true,
+   "detail": {
+    "range": [
+     "0x2c8",
+     "0xf07"
+    ],
+    "count": 1567
+   }
+  },
+  {
+   "check": "demon types 8/9 otherwise retire only at screen X 432..447 (0x427C4) \u2014 boundary clear is required",
+   "pass": true,
+   "detail": [
+    "cmpib #8,%a4@(6)",
+    "cmpib #9,%a4@(6)",
+    "movew %a4@(22),%d3",
+    "cmpiw #448,%d3",
+    "cmpiw #432,%d3"
+   ]
+  },
+  {
+   "check": "bat creator 0x45B18: type 0x0A at A5+0x6C8 (type 0x112 only in round 2, KF-108) and type 0x0B at A5+0x9C8",
+   "pass": true,
+   "detail": [
+    "lea %a5@(1736),%a4",
+    "movew #10,%d0",
+    "moveb %d0,%a4@(6)",
+    "lea %a5@(2504),%a4",
+    "moveb #11,%a4@(6)",
+    "cmpib #2,%a5@(280)"
+   ]
+  },
+  {
+   "check": "R3-S2 record 64 handler reaches the bat creator 0x45B18 (gated: A5+0x10CC >= 6, latch A5+0x264, readiness 0x45D10)",
+   "pass": true,
+   "detail": {
+    "bat_routes_by_record": {
+     "48": "0x4addc",
+     "52": "0x4ad7c",
+     "56": "0x4ad2e",
+     "60": "0x4ac6a",
+     "64": "0x4ac14"
+    }
+   }
+  }
+ ],
+ "note": "Applied only by the R3-S2 palette consumer accounting (local_sprite_population). Supplements the PROMT-ID-0158 workload manifest where it says UNRESOLVED; never weakens a manifest PROVEN status. Promotion into the workload manifest / Bestiary is a separate task."
+}
