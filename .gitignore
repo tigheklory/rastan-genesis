@@ -75,3 +75,7 @@ docs/reference/mame/
 docs/reference/s1disasm/
 
 .worktrees/
+
+# Scripted (AI-free) decompile: Ghidra project and generated C/reports are never committed.
+.ghidra_scripted/
+artifacts/decomp-scripted/

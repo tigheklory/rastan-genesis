@@ -1,0 +1,2 @@
+# Register assumptions for the Z80 (none: no evidence-backed constant register).
+#register	value	start	end	evidence

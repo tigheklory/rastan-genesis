@@ -1,0 +1,10 @@
+# Spot-check addresses compared against an independent disassembler (MAME unidasm, m68000).
+#address	purpose
+03A000	reset vector target
+03A004	shared autovector handler (levels 1-4, 6)
+03A008	level 5 VBLANK handler
+03AE86	startup_common_body in the existing decompile (reset BRA target)
+03BB48	FUN_0003bb48 in the existing decompile (called from 0x000392 and 0x0005C0)
+03B930	pc090oj_sprite_producer_3b930 in the existing decompile
+03ACAE	title_fg_glyph_producer_3acae in the existing decompile
+051090	player_main_update_51090 in the existing decompile

@@ -1,0 +1,18 @@
+# Rastan Z80 sound CPU memory map for the scripted decompile.
+# Source: MAME rastan_state::sound_map (docs/reference/mame/rastan/src/mame/taito/rastan.cpp, lines 326-337),
+# machine_start() configure_entries(0, 4, audiocpu, 0x4000) and sound_bankswitch_w (YM2151 CT port, data & 3).
+# The 0x4000-0x7FFF window is banked. The default address space shows bank 1 (ROM 0x4000-0x7FFF,
+# the linear layout); banks 2 and 3 are Ghidra overlay blocks at 0x4000. Bank 0 maps ROM 0x0000-0x3FFF,
+# which is already ROM_FIXED, so it is not a separate block (no ROM byte is lost or double-counted).
+# kind: rom = part of the imported image (split at 4000); overlay:<file> = initialised overlay from the prepared image.
+#name	start	length	kind	perms	volatile	source
+ROM_FIXED	0000	4000	rom	rx	no	sound_map map(0x0000, 0x3fff).rom()
+ROM_BANK1_WINDOW	4000	4000	rom	rx	no	sound_map map(0x4000, 0x7fff).bankr(audiobank); entry 1 = ROM 0x4000
+ROM_BANK2	4000	4000	overlay:audiocpu_z80_bank2.bin	rx	no	audiobank entry 2 = ROM 0x8000-0xBFFF
+ROM_BANK3	4000	4000	overlay:audiocpu_z80_bank3.bin	rx	no	audiobank entry 3 = ROM 0xC000-0xFFFF
+SOUND_RAM	8000	1000	uninit	rw	no	sound_map map(0x8000, 0x8fff).ram()
+YM2151	9000	2	uninit	rw	yes	sound_map map(0x9000, 0x9001) ym2151 read/write
+PC060HA_SLAVE	A000	2	uninit	rw	yes	sound_map map(0xa000) slave_port_w, map(0xa001) slave_comm
+MSM5205_ADDR	B000	1	uninit	w	yes	sound_map map(0xb000).w(msm5205_address_w)
+MSM5205_START	C000	1	uninit	w	yes	sound_map map(0xc000).w(msm5205_start_w)
+MSM5205_STOP	D000	1	uninit	w	yes	sound_map map(0xd000).w(msm5205_stop_w)

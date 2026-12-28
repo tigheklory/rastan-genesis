@@ -1,0 +1,27 @@
+# Verified labels for the Rastan 68000 scripted decompile. Only names with a cited source are listed;
+# everything else keeps Ghidra's generic FUN_/DAT_ name. Seeding never renames a user-defined symbol
+# and never overwrites a non-empty plate comment.
+# kind: function = disassemble + create function (named only if the entry has no user-defined name);
+#       label = create a label.
+#address	kind	name	comment
+03A000	function	reset_entry	Reset vector target (vector 1 at 0x000004).
+03A004	function	autovector_shared_handler	Target of autovectors 1,2,3,4,6 (0x000064-0x000070, 0x000078).
+03A008	function	vblank_level5_handler	Level 5 autovector (0x000074); MAME set_vblank_int irq5_line_hold.
+10C000	label	work_ram_base	MAME main_map 0x10c000 RAM start.
+200000	label	palette_ram	MAME main_map palette RAM, xBGR_555 x 2048 (PALETTE format in rastan()).
+350008	label	io_350008_nopw	MAME main_map nopw "0 only (often) ?".
+380000	label	sprite_ctrl	MAME spritectrl_w: sprite palette bank, coin counters, lockout.
+390000	label	input_p1	MAME portr("P1").
+390002	label	input_p2	MAME portr("P2").
+390004	label	input_special	MAME portr("SPECIAL").
+390006	label	input_system	MAME portr("SYSTEM").
+390008	label	input_dswa	MAME portr("DSWA").
+39000A	label	input_dswb	MAME portr("DSWB").
+3C0000	label	watchdog_reset	MAME watchdog reset16_w.
+3E0001	label	pc060ha_master_port	MAME pc060ha master_port_w (byte lane 0x3e0001).
+3E0003	label	pc060ha_master_comm	MAME pc060ha master_comm_r/w (byte lane 0x3e0003).
+C00000	label	pc080sn_ram	MAME pc080sn word_r/word_w window.
+C20000	label	pc080sn_yscroll	MAME pc080sn yscroll_word_w.
+C40000	label	pc080sn_xscroll	MAME pc080sn xscroll_word_w.
+C50000	label	pc080sn_ctrl	MAME pc080sn ctrl_word_w.
+D00000	label	pc090oj_ram	MAME pc090oj word_r/word_w sprite RAM.

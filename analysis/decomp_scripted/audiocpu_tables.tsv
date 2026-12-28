@@ -1,0 +1,11 @@
+# Evidence-backed code-pointer / jump tables. Each row is byte-verified by the seed script:
+# the decoded targets must equal the listed targets exactly, or the run fails.
+# kind ptr32: big-endian absolute longwords (68000).  ptr16: little-endian words (Z80).
+# kind abs16: absolute words in CPU byte order consumed by the computed jump at <from>.
+# kind rel16: signed big-endian words added to <base> (68000 PC-relative dispatch).
+# evidence: the instruction(s) that read the table, as seen in the scripted Ghidra listing.
+# from: address of the computed JMP/JSR that consumes the table (optional for ptr32/ptr16).
+#address	kind	count	base	from	targets	evidence
+041B	abs16	15		03F6	03F7,0408,0408,0408,041A,041A,041A,041A,041A,041A,041A,041A,041A,041A,041A	LD HL,$041B at 03ED; ADD HL,DE (DE=(A-$F0)*2); LD E,(HL)/LD D,(HL); EX DE,HL; JP (HL) at 03F6; guard: sole caller 02A5 is reached only for $F0<=A<$FF (CP $F0/JR NC at 0298, CP $FF/JR NC at 02A1) so slots 0-14 are reachable
+0AEC	abs16	32		0AD2	0B44,0BD0,0BF8,0C16,0CFB,0D15,0D2F,0D49,0D63,0D6F,0D7B,0D87,0D93,0DBE,0DE9,0E14,0E60,0F41,0F74,0F7A,1065,1090,10D4,1168,11B0,11BC,120F,122A,1248,124E,12EA,12EA	LD HL,$0AEC at 0AC1; index E = ((cmd&$70)>>1) + 2*((cmd&$0F)-$0C) with cmd&$0F >= $0C (CP $0C/JR NC at 0A60, SUB $0C at 0AB4), max $3E: 32 words, ending at the $0B2C table read at 0A86; EX DE,HL; JP (HL) at 0AD2
+16F4	abs16	8		16EF	1704,1719,172E,1730,1734,173E,1748,1754	LD HL,$16F4 at 16E3; ADD HL,BC (BC=(A AND $07)*2, AND $07 at 16DD bounds the index to 0-7); LD A,(HL)/LD H,(HL)/LD L,A; JP (HL) at 16EF with return address $16F0 pushed at 16EA

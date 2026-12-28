@@ -1,0 +1,7 @@
+# Spot-check addresses compared against an independent disassembler (MAME unidasm, z80).
+#address	purpose
+0000	reset entry
+0038	IM 1 interrupt entry
+0066	NMI entry
+010B	reset jump target (IM 1 set at 010C)
+01F9	IM 1 jump target

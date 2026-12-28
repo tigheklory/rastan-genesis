@@ -1,0 +1,9 @@
+# Rastan Z80 sound CPU entry vectors. The Z80 has no pointer table: entries are fixed addresses.
+# IM 1 is selected at 0x010C (bytes ED 56), so maskable interrupts enter at 0x0038.
+# Wiring source: MAME rastan.cpp ymsnd.irq_handler() -> audiocpu input line 0 (INT);
+# pc060ha nmi_callback -> INPUT_LINE_NMI; reset_callback -> INPUT_LINE_RESET.
+# kind fixed: the seed script checks the first bytes at the address against expect_bytes.
+#address	kind	name	expect_bytes	comment
+0000	fixed	z80_reset	000000C30B01	reset entry (NOP NOP NOP JP 0x010B)
+0038	fixed	z80_int_im1	C3F901	IM 1 maskable interrupt (YM2151 timer IRQ)
+0066	fixed	z80_nmi	F5C5E5	NMI from PC060HA (master -> slave command)

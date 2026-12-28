@@ -1,0 +1,13 @@
+# Verified labels for the Rastan Z80 scripted decompile (sources: MAME rastan.cpp sound_map / rastan()).
+#address	kind	name	comment
+0000	function	z80_reset	Z80 reset entry.
+0038	function	z80_int_im1	IM 1 interrupt entry; YM2151 irq_handler drives INT.
+0066	function	z80_nmi	NMI entry; PC060HA nmi_callback.
+8000	label	sound_ram	MAME sound_map 0x8000-0x8fff RAM.
+9000	label	ym2151_address	MAME ym2151 read/write offset 0.
+9001	label	ym2151_data	MAME ym2151 read/write offset 1.
+A000	label	pc060ha_slave_port	MAME pc060ha slave_port_w.
+A001	label	pc060ha_slave_comm	MAME pc060ha slave_comm_r/w.
+B000	label	msm5205_address	MAME msm5205_address_w (sample address high byte).
+C000	label	msm5205_start	MAME msm5205_start_w.
+D000	label	msm5205_stop	MAME msm5205_stop_w.

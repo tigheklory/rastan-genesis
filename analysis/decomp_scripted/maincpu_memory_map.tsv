@@ -1,0 +1,19 @@
+# Rastan 68000 main CPU memory map for the scripted decompile.
+# Source of every row: MAME rastan_state::main_map (docs/reference/mame/rastan/src/mame/taito/rastan.cpp, lines 301-323),
+# ROM size from ROM_START( rastan ) ROM_REGION( 0x60000, "maincpu" ).
+# kind: rom = the imported image block; uninit = uninitialised block created by the seed script.
+# perms: r/w/x letters; volatile: yes marks device memory so the decompiler keeps every access.
+#name	start	length	kind	perms	volatile	source
+MAINCPU_ROM	000000	60000	rom	rx	no	main_map map(0x000000, 0x05ffff).rom()
+WORK_RAM	10C000	4000	uninit	rw	no	main_map map(0x10c000, 0x10ffff).ram()
+PALETTE_RAM	200000	1000	uninit	rw	yes	main_map map(0x200000, 0x200fff).ram().w(palette) - device-visible palette
+IO_350008_NOPW	350008	2	uninit	w	yes	main_map map(0x350008, 0x350009).nopw()
+SPRITE_CTRL	380000	2	uninit	w	yes	main_map map(0x380000, 0x380001).w(spritectrl_w)
+INPUTS	390000	C	uninit	r	yes	main_map map(0x390000-0x39000b) P1 P2 SPECIAL SYSTEM DSWA DSWB
+WATCHDOG	3C0000	2	uninit	w	yes	main_map map(0x3c0000, 0x3c0001).w(watchdog reset16_w)
+PC060HA_MASTER	3E0000	4	uninit	rw	yes	main_map map(0x3e0000-0x3e0003) pc060ha master_port_w / master_comm
+PC080SN_RAM	C00000	10000	uninit	rw	yes	main_map map(0xc00000, 0xc0ffff) pc080sn word_r/word_w
+PC080SN_YSCROLL	C20000	4	uninit	w	yes	main_map map(0xc20000, 0xc20003) pc080sn yscroll_word_w
+PC080SN_XSCROLL	C40000	4	uninit	w	yes	main_map map(0xc40000, 0xc40003) pc080sn xscroll_word_w
+PC080SN_CTRL	C50000	4	uninit	w	yes	main_map map(0xc50000, 0xc50003) pc080sn ctrl_word_w
+PC090OJ_RAM	D00000	4000	uninit	rw	yes	main_map map(0xd00000, 0xd03fff) pc090oj word_r/word_w

@@ -1,0 +1,12 @@
+# Ghidra auto-analysis options applied by SeedRastanScripted.java before every pass (both CPUs).
+# Heuristic or speculative analyzers are disabled so that code and data come only from
+# vectors, seeded entries, verified tables and references made by verified instructions.
+# An option that does not exist for a processor is reported and skipped.
+#cpu	option	value	reason
+all	Create Address Tables	false	heuristic: guesses pointer tables from runs of address-like values; created data inside real code (13 conflicts at e.g. 0x56340)
+all	Function Start Search	false	heuristic code finder: function-prologue pattern search
+all	ASCII Strings	false	speculative data typing of undefined bytes
+all	Embedded Media	false	speculative data typing (image/audio signatures)
+all	Function ID	false	library-signature matching; Rastan has no compiler runtime library
+all	Non-Returning Functions - Discovered	false	speculative: infers non-returning callees and truncates caller flow
+all	Decompiler Switch Analysis	false	speculative table bounds: on the Z80 it read the code after JP (HL) at 0x03F6 as the table (68 targets into RAM/IO); verified tables are seeded instead

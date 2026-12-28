@@ -57811,3 +57811,32 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181
 - Verification: `verify_r3s2_consumer_accounting.py` 21/21 in a real browser on a disposable copy.
 - Regressions: 0338 re-baselined 25/25, 0333 22/22, 0326 21/21, 0313 26/26, 0315 27/27, unit tests 13/13, `test_progressive_profile` 37/40 (pre-existing).
 - Production profiles, registry, workload manifest, producers, Makefile, ROMs, counter, Bestiary and Cody's census are unchanged. Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. OPEN-006 remains open. KNOWN_FINDINGS Option B proposed (R3 demon routes / R3-S1 exit actor clear). No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0341_r3s2_consumer_accounting.md).
+
+## Andy — Scripted (AI-free) Ghidra decompile of Rastan (2026-12-28, prompt carried no PROMT-ID)
+- New, separate pipeline:
+  - `make decompile-scripted` (`tools/decomp_scripted/`, seeds in `analysis/decomp_scripted/`);
+  - Ghidra project `.ghidra_scripted/`, outputs `artifacts/decomp-scripted/` (both ignored).
+  - Architecture ported from Baby Pac-Man DX `decompile-vidiot.sh` / Seed / Export. That repo
+    was only read; nothing was run there.
+  - The existing AI-assisted decompile (`analysis/ghidra`, `tools/ghidra`,
+    `analysis/decompilation`) was not modified.
+- Seeds:
+  - MAME `main_map` / `sound_map` memory maps, with volatile I/O and Z80 bank overlays.
+  - All 64 68000 vectors (byte-verified) and the Z80 reset / IM 1 / NMI entries.
+  - A5 = 0x10C000 context. Its only write is `LEA` at 0x3AF04; this fixed thousands of fake
+    `(d16,A5)` ROM references.
+  - 24 68000 and 3 Z80 byte-verified jump tables. Only one uses the WEAK bound (0x03A17C).
+  - Heuristic analyzers disabled. Create Address Tables caused 13 code/data conflicts;
+    Z80 switch analysis invented 68 RAM/IO targets.
+- Result:
+  - 68000: 697 functions, 697 decompiled, 0 failures; instruction bytes 73,284 (18.64%),
+    data 1,253, unclassified 318,679.
+  - Z80: 77 / 77, 0 failures; 6,451 instruction bytes (9.84%).
+  - All computed jumps resolved (24/24, 3/3). 0 68000 conflict bookmarks.
+  - Clean run 79.0 s (68000 stable after 3 passes, Z80 after 2); incremental run 30.6 s.
+- Comparison: existing 334 functions / 28,808 instruction bytes vs scripted 697 / 73,284.
+  - The existing seed's 0x03BD48 and 0x0565A6 are ASCII text (likely Genesis +0x200 PCs).
+  - `player_main_update_51090` plus the 0x052732 cluster have no static reference;
+    `BRA $51096` at 0x5108C skips them.
+- No ROM build, numbered build, palette registry or production code was touched.
+  [Report](docs/design/Andy_scripted_decompile_pipeline.md)

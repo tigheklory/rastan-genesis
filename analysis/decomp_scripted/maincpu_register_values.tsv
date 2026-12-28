@@ -1,0 +1,4 @@
+# Register assumptions applied as Ghidra program-context values (seed script, before analysis).
+# Evidence must show the register holds this value whenever code in the range executes.
+#register	value	start	end	evidence
+A5	0010C000	000000	05FFFF	The only A5 write in all verified code is LEA $10C000.L,A5 at 0x3AF04 (startup, reached from the reset vector via BRA 0x3AE86); no MOVEM reloads A5 anywhere in the ROM, and the reset path 0x3AE86-0x3AF03 does not read A5. MAME main_map: 0x10C000 = work RAM base.

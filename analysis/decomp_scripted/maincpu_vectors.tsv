@@ -1,0 +1,69 @@
+# Rastan 68000 exception/interrupt vector table, address 0x000000-0x0000FF of the verified image.
+# Values were read from the ROM; the seed script re-reads every longword and fails if it differs.
+# kind code: target becomes an entry point + function. kind data: pointer defined, no entry created.
+# Interrupt wiring source: MAME rastan.cpp m_maincpu->set_vblank_int("screen", irq5_line_hold).
+#address	kind	name	target	comment
+000000	data	initial_ssp	0010DE00	initial supervisor stack pointer (WORK_RAM 0x10DE00); not code
+000004	code	reset_pc	0003A000	reset initial program counter
+000008	data	bus_error	001100CC	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+00000C	data	address_error	001100E8	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+000010	data	illegal_instruction	00110108	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+000014	data	zero_divide	00110130	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+000018	data	chk	00110150	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+00001C	data	trapv	00110174	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+000020	data	privilege_violation	0011019A	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+000024	data	trace	001101C4	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+000028	data	line_1010	001101DE	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+00002C	data	line_1111	00110202	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+000030	data	vector_12	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000034	data	vector_13	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000038	data	vector_14	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+00003C	data	vector_15	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000040	data	vector_16	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000044	data	vector_17	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000048	data	vector_18	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+00004C	data	vector_19	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000050	data	vector_20	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000054	data	vector_21	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000058	data	vector_22	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+00005C	data	vector_23	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000060	data	spurious_interrupt	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000064	code	autovector_level1	0003A004	autovector shared handler (no MAME source raises this level)
+000068	code	autovector_level2	0003A004	autovector shared handler (no MAME source raises this level)
+00006C	code	autovector_level3	0003A004	autovector shared handler (no MAME source raises this level)
+000070	code	autovector_level4	0003A004	autovector shared handler (no MAME source raises this level)
+000074	code	autovector_level5	0003A008	level 5 autovector = VBLANK (MAME set_vblank_int irq5_line_hold)
+000078	code	autovector_level6	0003A004	autovector shared handler (no MAME source raises this level)
+00007C	data	autovector_level7	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+000080	data	trap_0	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+000084	data	trap_1	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+000088	data	trap_2	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+00008C	data	trap_3	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+000090	data	trap_4	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+000094	data	trap_5	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+000098	data	trap_6	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+00009C	data	trap_7	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+0000A0	data	trap_8	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+0000A4	data	trap_9	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+0000A8	data	trap_10	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+0000AC	data	trap_11	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+0000B0	data	trap_12	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+0000B4	data	trap_13	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+0000B8	data	trap_14	00000000	target 0x000000 is the vector table (initial SSP longword), not code
+0000BC	data	trap_15	001100B8	target outside MAME main_map (WORK_RAM ends 0x10FFFF); not decompiled
+0000C0	data	vector_48	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000C4	data	vector_49	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000C8	data	vector_50	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000CC	data	vector_51	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000D0	data	vector_52	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000D4	data	vector_53	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000D8	data	vector_54	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000DC	data	vector_55	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000E0	data	vector_56	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000E4	data	vector_57	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000E8	data	vector_58	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000EC	data	vector_59	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000F0	data	vector_60	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000F4	data	vector_61	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000F8	data	vector_62	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
+0000FC	data	vector_63	FFFFFFFF	erased-EPROM value 0xFFFFFFFF; outside every MAME main_map range
