@@ -170,6 +170,12 @@
       sec.appendChild(swRow(a.words, null, a.protected));
       const sum = el('div', 'dim'); sum.textContent = Object.entries(a.classes).map(([k, v]) => (CLS[k] || k) + ': entries ' + v.join(',')).join(' · ') || 'no readers'; sec.appendChild(sum);
       sec.appendChild(el('div', 'dim', 'Terrain: ' + a.terrain_note + '.'));
+      // PROMT-ID-0342: the same accounting as Layer A (terrain) operations see it
+      if (ln !== 2 && a.terrain_ops) { const t = a.terrain_ops, lo = el('div', 'dim laops'); lo.dataset.line = ln;
+        lo.textContent = 'Layer A operations on Line ' + ln + ': reserved by sprites that can appear here: ' + (t.sprite_reserved.join(',') || 'none') +
+          ' · proven-absent readers only (not reserved): ' + (t.absent_only.join(',') || 'none') + ' · authored terrain: ' + (t.authored.join(',') || 'none') +
+          (t.runtime_fallback.length ? ' · runtime fallback ' + t.runtime_fallback.join(',') + ' (replaced by Layer A authoring; protected from sprite operations)' : '');
+        sec.appendChild(lo); }
       const det = el('details'); det.appendChild(el('summary', null, 'Entry-by-entry explanation'));
       a.entries.forEach(e => { if (!e.entry) return; const r = el('div', 'fline lpent ' + e.state);
         r.appendChild(el('b', null, e.entry + ' ')); r.appendChild(el('span', null, e.state + (e.word ? ' ' + e.word : '')));

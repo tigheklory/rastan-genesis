@@ -135,7 +135,7 @@ function uscopeBar(){
  const note=el('div','uscopenote');note.id='uscopenote';
  if(uscopeCtx()){
   note.classList.add('local');
-  note.textContent=lm?(c.label+' override on Line '+lm.line+' — authored, pending native producer support. The current ROM still draws this family from the game mapping.')
+  note.textContent=lm?(c.label+' override on Line '+lm.line+' — the native build applies it in this stage (stage table, PROMT-ID-0363).')
    :('Inherits the game mapping'+(g?' (Line '+g.line+')':' (none yet)')+'. Your next mapping edit creates a '+c.label+'-only override; other stages keep the game mapping.');
   box.appendChild(note);
   const row=el('div','uscopeacts');
@@ -149,31 +149,49 @@ function uscopeBar(){
   const af=mkbtn(row2,'Auto-fill (best line)',()=>LPOP.populate('auto'));af.dataset.act='uauto';
   const ex=mkbtn(row2,'Explain palette availability',()=>LPOP.explain());ex.dataset.act='uexplain';ex.title='Who reads each entry of Lines 0/1/3 in '+c.label+' (persistent player, actors, proven absent, unresolved, terrain) — PROMT-ID-0341.';
   box.appendChild(row2);
- }else if(lm){note.textContent='This family has a '+c.label+'-only override (Line '+lm.line+', pending native producer). Game-wide edits do not change it.';box.appendChild(note);}
+ }else if(isV2()&&U){
+  // PROMT-ID-0349: game-wide scope on v2 — say what is being edited, who inherits it, and which stage overrides win.
+  note.classList.add('game');
+  note.textContent='Game-wide mapping'+(g?' (Line '+g.line+')':' (none yet)')+': stages without their own override inherit it.'
+   +(lm?' '+c.label+' has its own override (Line '+lm.line+'), which takes precedence there in the ROM; game-wide edits do not change it.':'');
+  box.appendChild(note);
+  const row=el('div','uscopeacts');
+  editableLines().forEach(l=>{const b=mkbtn(row,'Map family → closest colours on Line '+l,()=>mapClosestExisting(l));b.dataset.act='gclosest';b.dataset.line=l;
+   b.title='Game-wide: map every colour of this family (all frames) to the closest distinct EXISTING colours of Line '+l+'. No colour is changed.';});
+  box.appendChild(row);
+ }else if(lm){note.textContent='This family has a '+c.label+'-only override (Line '+lm.line+'). Game-wide edits do not change it.';box.appendChild(note);}
  return box;}
-// Whole-family closest-colour mapping onto the EXISTING colours of a line at the stage-local scope.
-function mapClosestExisting(line){
- const cid=uscopeCtx();if(!cid||!U)return;if(POL.immutable||(POL._v2&&POL._v2.read_only))return alert('Create an editable copy first.');
- if(isProtected(line))return alert('Line '+line+' is protected.');
+// Whole-family closest-colour mapping onto the EXISTING colours of a line. PROMT-ID-0349: shared by both mapping
+// scopes — stage-only (writes the stage override through UM()) and game-wide (writes the root mapping through UM()) —
+// and by v2 Auto-fill Object / Recommend Line. It only MAPS: no palette word is created, replaced or cleared.
+function closestExistingPlan(line){
+ if(!U)return {err:'Select an object first.'};if(isProtected(line))return {err:'Line '+line+' is protected.'};
  const words=[];for(let i=0;i<16;i++)words[i]=effCramAt(line,i);
- const isBlack=w=>w!=null&&parseInt(w)===0;
+ // PROMT-ID-0352: opaque black is an ordinary opaque source colour. Every opaque pen competes for every coloured entry
+ // 1..15 by ΔE00 (exact black wins at ΔE 0 when present); no exact-black entry is required. Entry 0 is never a target.
  const pens=U.used_colors.filter(c=>c.src_index>0);
- if(pens.length>15)return alert(pens.length+' colours cannot fit one 15-entry line without merging.');
+ if(pens.length>15)return {err:pens.length+' colours cannot fit one 15-entry line without merging.'};
  const free=new Set();for(let i=1;i<16;i++)if(words[i]!=null)free.add(i);
- const blackPens=pens.filter(c=>(c.arcade_rgb8||[1]).every(v=>v===0)),blackIdx=[...free].filter(i=>isBlack(words[i]));
- if(blackPens.length>blackIdx.length)return alert('Opaque black needs '+blackPens.length+' black entries on Line '+line+'; it has '+blackIdx.length+'. Choose another line.');
- const out={};blackPens.forEach((c,n)=>{out[c.src_index]=blackIdx[n];free.delete(blackIdx[n]);});
- const cand=[];pens.filter(c=>out[c.src_index]==null).forEach(c=>free.forEach(i=>{if(!isBlack(words[i]))cand.push([deltaE00(c.arcade_rgb8,cramToRGB(words[i])),c.src_index,i]);}));
+ const out={};
+ const cand=[];pens.forEach(c=>free.forEach(i=>cand.push([deltaE00(c.arcade_rgb8,cramToRGB(words[i])),c.src_index,i])));
  cand.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);
- cand.forEach(([d,p,i])=>{if(out[p]==null&&free.has(i)){out[p]=i;free.delete(i);}});
+ let cost=0;cand.forEach(([d,p,i])=>{if(out[p]==null&&free.has(i)){out[p]=i;free.delete(i);cost+=d;}});
  const miss=pens.filter(c=>out[c.src_index]==null).map(c=>c.src_index);
- if(miss.length)return alert('Line '+line+' does not have enough distinct existing colours for colours '+miss.join(', ')+'.');
+ if(miss.length)return {err:'Line '+line+' does not have enough distinct existing colours for colours '+miss.join(', ')+'.'};
  const im={};Object.keys(out).sort((a,b)=>a-b).forEach(p=>im[String(p)]=out[p]);
+ return {line,im,cost,pens:pens.length};}
+function mapClosestExisting(line){
+ if(!U)return;if(POL.immutable||(POL._v2&&POL._v2.read_only))return alert('Create an editable copy first.');
+ const cid=uscopeCtx(),lbl=cid?localSpriteCtx().label:null;
+ const pl=closestExistingPlan(line);if(pl.err)return alert(pl.err);const im=pl.im;
  const cur=UM()[MK(U)];
  if(cur&&cur.line===line&&JSON.stringify(Object.keys(im).map(p=>[p,(cur.index_map||{})[p]]))===JSON.stringify(Object.keys(im).map(p=>[p,im[p]])))
-  return void($('#status').textContent='No change: '+localSpriteCtx().label+' already maps this family that way.');
+  return void($('#status').textContent='No change: '+(lbl||'the game-wide mapping')+' already maps this family that way.');
  pushUndo();UM()[MK(U)]={line,index_map:im};ACTIVE=line;afterChange();renderPreviews();relist();
- $('#status').textContent=localSpriteCtx().label+' override: '+U.display_name+' → Line '+line+' existing colours ('+pens.length+' colours, every frame). Pending native producer support.';}
+ $('#status').textContent=(lbl?lbl+' override: ':'Game-wide mapping: ')+U.display_name+' → Line '+line+' existing colours ('+pl.pens+' colours, every frame; no colour changed)'+(lbl?'. Pending native producer support.':'.');}
+// PROMT-ID-0349: v2 Auto-fill / Recommend = the lowest-ΔE line among the editable lines that can take every pen on
+// distinct EXISTING colours (mapping only). Legacy (v1) profiles keep their original colour-creating Auto-fill.
+function v2BestExistingLine(){const ok=editableLines().map(closestExistingPlan).filter(p=>!p.err).sort((a,b)=>a.cost-b.cost||a.line-b.line);return ok[0]||null;}
 const j=async(u,o)=>(await fetch(u,o)).json();
 const LV=[0,36,73,109,146,182,219,255];
 const cramToRGB=w=>{if(w==null)return null;w=parseInt(w);const R=(w>>1)&7,G=(w>>5)&7,B=(w>>9)&7;return[LV[R],LV[G],LV[B]];};
@@ -236,6 +254,8 @@ async function maybeSwitch(pid){if(DIRTY&&!confirm('Discard unsaved changes?')){
 // PROMT-ID-0287: palette-profile/v2 (progressive) support. Automatic operations are disabled for v2
 // (server-enforced too); manual edits remain. Legacy v0.2/v0.4/v1 behavior is unchanged.
 const isV2=()=>!!(POL&&POL.schema==='palette-profile/v2');
+// PROMT-ID-0349: mapping onto an EMPTY entry would create a colour; say exactly that (manual mapping itself is allowed).
+function v2EmptyEntry(line,index){$('#status').textContent='L'+line+':'+index+' has no colour';alert('L'+line+':'+index+' has no colour yet. Mapping only uses colours already on the line. Set this entry\'s colour first (click it and use the R/G/B controls), then map onto it.');return true;}
 function v2AutoBlocked(){if(!isV2())return false;$('#status').textContent='automatic operations are disabled for palette-profile/v2 — use manual edits';alert('Automatic palette operations are disabled for palette-profile/v2 profiles (minimum release). Manual palette and mapping edits remain available.');return true;}
 async function loadProfile(pid){const r0=await fetch('/api/policy?p='+encodeURIComponent(pid));const d0=await r0.json();if(!r0.ok){alert(d0.error||('cannot load profile '+pid));return;}POL=d0;if(isV2()){loadProfileV2Tail(pid);return;}if(POL._v2&&POL._v2.read_only){DIRTY=false;$('#profile').value=pid;$('#pstatus').textContent='READ-ONLY: '+((POL._v2.notes||[]).join('; ')||'unsupported profile');$('#save').disabled=true;renderTarget();renderSource();validate();return;}if(!POL.target_palette_lines)POL.target_palette_lines=[...Array(4)].map(()=>Array(16).fill(null));if(!POL.usage_palette_mappings)POL.usage_palette_mappings={};if(!POL.plane_usage_palette_mappings)POL.plane_usage_palette_mappings={};if(!POL.context_policies)POL.context_policies={};if(!POL.reserved_lines)POL.reserved_lines=[2];DIRTY=false;renderScopeBar();$('#dirty').textContent='';$('#profile').value=pid;$('#pstatus').textContent=POL.immutable?'immutable baseline — Create editable profile to edit':('editable · parent '+(POL.parent||'—'));$('#save').disabled=!!POL.immutable;renderTarget();renderSource();validate();if(TAB==='progressive')renderList();}
 function loadProfileV2Tail(pid){DIRTY=false;UNDO=[];REDO=[];renderScopeBar();$('#dirty').textContent='';$('#profile').value=pid;const v=POL._v2||{};$('#pstatus').textContent='palette-profile/v2 ('+(v.purpose||'?')+') · parent '+(POL.parent||'—')+' · snapshot · rev '+(v.base_sha256||'').slice(0,12)+(v.read_only?' · READ-ONLY':'')+' · line authoring: Layer A palette-line bar (PROMT-ID-0326)';$('#save').disabled=!!v.read_only;renderTarget();if($('#srccolors'))renderSource();validate();if(window.PROG)window.PROG.onProfile(POL);}
@@ -266,126 +286,141 @@ function renderList(){const L=$('#list');L.innerHTML='';renderScopeBar();
     if(Array.isArray(cov.roster)&&cov.roster.length){const rl=el('div','dim tech');rl.style.cssText='margin:2px 10px 6px;font-size:12px;';rl.textContent='known for this scene: '+cov.roster.join(', ');L.appendChild(rl);}
    }
   }
-  // PROMPT-ID-0038 §10: scene-membership filter (from the corrected Bestiary). A scene-tagged usage (the
-  // marker-chain castle actors) shows only for its subround; FIELD enemies (membership=field_phase1) show
-  // only in field/S1 scenes, NOT the castle/S2 — so Lizardman/Chimera no longer appear in R1-S2 Castle;
-  // SHARED assets (player/weapons/items/effects) always show. "All Assets" reveals everything (research).
-  const isFieldScene=!ACTIVE_SCENE||/-S1-/.test(ACTIVE_SCENE)||ACTIVE_SCENE==='context:gameplay.r01.p01';
-  // PROMPT-ID-0091 §24: AUTHORING vs RESEARCH view. AUTHORING = only scene-appropriate assets Tighe can
-  // palette-author; RESEARCH reveals unresolved producers/controllers + every scene. Hazard/palette-pending
-  // groups still appear in AUTHORING but DISABLED (SOURCE SUBSET PENDING) and can never author a mapping.
+  // PROMT-ID-0355: ONE reconciled inventory.  Every usage carries appearance_by_sr (inventory_authority.py: manifest +
+  // 0341 R3-S2 source evidence + 0343/0345 census, the SAME rule as the palette consumer accounting) and an
+  // inventory classification (category / authoring|research|layer).  "This stage" = the selected subround's
+  // confirmed + conditional objects and its persistent resources; unproven placements are listed separately; proven
+  // absent objects are not listed.  "All sprites" = the complete canonical inventory, deduplicated by family.
   const research=!!window._research;
   const tb=el('div','groupbar');
   const mkmode=(lbl,on,fn)=>{const b=el('button','mini'+(on?' on':''),lbl);b.onclick=fn;return b;};
-  const m1=mkmode('This stage',!research,()=>{window._research=false;renderList();});m1.title='Sprites that appear in the selected stage (authoring view)';tb.appendChild(m1);
-  const m2=mkmode('All sprites',research,()=>{window._research=true;renderList();});m2.title='Every sprite, including unresolved producers and other stages (research view)';tb.appendChild(m2);
+  const m1=mkmode('This stage',!research,()=>{window._research=false;renderList();});m1.title='Objects that appear in the selected stage, plus its persistent player and HUD resources';tb.appendChild(m1);
+  const m2=mkmode('All sprites',research,()=>{window._research=true;renderList();});m2.title='The complete sprite inventory of every stage, one row per object';tb.appendChild(m2);
   L.appendChild(tb);
   // Legacy mapping banner (§40): preserve, don't delete, mappings whose key no longer matches any object.
   const liveKeys=new Set();O.usages.forEach(u=>{liveKeys.add(MK(u));if(u.child_id)liveKeys.add(u.child_id);if(u.object_id)liveKeys.add(u.object_id);});
   const legacy=Object.keys(POL.usage_palette_mappings||{}).filter(k=>!liveKeys.has(k));
   if(legacy.length){const lb=el('div','warn tech');lb.style.cssText='border:1px solid #a86;background:#1c1710;color:#d9c9a0;padding:6px 8px;margin:4px 0;font-size:12px;border-radius:4px;';
    lb.innerHTML='<b>LEGACY / NEEDS REVIEW:</b> '+legacy.length+' saved mapping(s) reference a disproven/renamed object — preserved, NOT applied: <span class="mono">'+legacy.join(', ')+'</span>';L.appendChild(lb);}
-  // PROMT-ID-0158: the ONE joined semantic model governs gameplay objects. `membership`/`field_phase1`
-  // are KEPT on the usage for audit but are NOT_GAMEPLAY_APPEARANCE_AUTHORITY. Each usage carries its
-  // joined block in u.appearance_authority (== u.joined_model).
-  const SR=apActiveSubround();                                // R#-S# for the active scene, or null
-  const AP=(O.appearance_authority||{});
-  const fullMap=SR?apSubroundFull(SR):{};                    // stable_id -> roster entry (ALL statuses)
-  const apStatus=u=>{const b=u.appearance_authority;if(!b)return null;
-    if(b.appearance_status)return b.appearance_status;const e=fullMap[b.stable_id];return e?e.appearance_status:'UNRESOLVED';};
-  const sceneUsages=O.usages.filter(u=>{
-    if(research)return true;
-    if(u.view==='research')return false;                     // unresolved/quarantined producers: research only
-    const st=apStatus(u);
-    if(st!==null){                                           // joined-model-governed object
-      if(!SR)return !u.scene_key;                            // no subround selected: show global/shared gameplay objects
-      if(st==='PROVEN_ABSENT')return false;                 // proven absent -> hidden in authoring
-      return true;                                           // PROVEN/CONDITIONAL/UNRESOLVED/NO_SCHEDULE shown; never silently absent
-    }
-    if(u.scene_key)return u.scene_key===ACTIVE_SCENE;        // non-gameplay scene-local actor/hazard/boss: its subround only
-    if(u.membership==='field_phase1')return isFieldScene;    // legacy field enemy (no joined id): field/S1 scenes only
-    return true;                                             // presentation/HUD/truly shared
-  });
-  // group usages by object_id -> ONE palette-domain row (preview frames are representations, not consumers)
-  const doms={};sceneUsages.forEach(u=>{(doms[u.object_id]=doms[u.object_id]||[]).push(u);});
-  let lastGroup=null;
-  // PROMT-ID-0312: related variants (e.g. the per-round castle Green Sword Knight objects) form ONE family
-  // row; the variant for the selected stage is shown, the others stay reachable through its variant selector.
-  const famName=reps=>{const a=reps[0].appearance_authority;return (a&&a.canonical_name)?a.canonical_name:reps[0].display_name.split(' (')[0];};
-  const fams=new Map();Object.entries(doms).forEach(([oid,reps])=>{const k=famName(reps);if(!fams.has(k))fams.set(k,[]);fams.get(k).push([oid,reps]);});
+  const SR=apActiveSubround();
+  const global=research||!SR;
+  if(!SR&&!research)L.appendChild(el('div','dim listhint','No stage selected — showing every object of the game. Pick a stage above to see what appears in it.'));
+  const CATS=(O.inventory&&O.inventory.categories)||[['enemy','Sprites']];
+  const catOf=u=>(u.inventory&&u.inventory.category)||'enemy';
+  const apOf=u=>SR?((u.appearance_by_sr||{})[SR]||null):null;
+  const isAttract=u=>/^object:attract\./.test(u.object_id||'');
+  // -> 'present' | 'unconfirmed' | null (not in this stage's authoring inventory)
+  const stageClass=u=>{
+   if(u.view==='layer'||u.view==='research')return null;
+   if(global)return 'present';
+   if(isAttract(u))return null;                                  // attract-mode presentation: All sprites only
+   const c=catOf(u);
+   if(c==='player'||c==='presentation')return (u.subround&&u.subround!==SR)?null:'present';  // persistent resources
+   const a=apOf(u);if(!a)return null;
+   if(a.status==='PROVEN_ABSENT')return null;
+   if(a.provisional||(a.status!=='PROVEN_APPEARS'&&a.status!=='CONDITIONAL_PROVEN'))return 'unconfirmed';
+   return 'present';};
+  const famName=u=>{if(u.env0345&&u.env0345.name&&!u.env0345.existing_entry)return u.env0345.name;const a=u.appearance_authority;return (a&&a.canonical_name)?a.canonical_name:u.display_name.split(' (')[0];};
+  // family -> {name, cat, vars:[[oid, reps, cls]]}
+  const fams=new Map();const doms={};
+  O.usages.forEach(u=>{if(u.view==='layer'||u.view==='research')return;(doms[u.object_id]=doms[u.object_id]||[]).push(u);});
+  Object.entries(doms).forEach(([oid,reps])=>{const u0=reps[0];const k=famName(u0);
+   if(!fams.has(k))fams.set(k,{name:k,cat:catOf(u0),vars:[]});fams.get(k).vars.push([oid,reps,stageClass(u0)]);});
   const FAMSEL=window._famSel||(window._famSel={});
-  [...fams.entries()].forEach(([fname,vars])=>{
-   const pick=vars.find(([o])=>U&&U.object_id===o)||vars.find(([o])=>FAMSEL[fname]===o)||vars.find(([,r])=>SR&&r[0].subround===SR)||vars[0];
-   const [oid,reps]=pick;const u0=reps[0];const ab=u0.appearance_authority;
-   // PALTOOL-025: CANONICAL technical identity LEADS; the human alias is secondary (Tighe visual).
-   const dname=(ab&&ab.canonical_name)?ab.canonical_name:u0.display_name.split(' (')[0];
-   if(u0.group_label&&u0.group_label!==lastGroup){lastGroup=u0.group_label;L.appendChild(el('div','grouphdr',u0.group_label));}
+  const rank={present:0,unconfirmed:1};
+  const rows={present:[],unconfirmed:[]};
+  fams.forEach(f=>{const elig=f.vars.filter(v=>v[2]);if(!elig.length)return;
+   const best=elig.reduce((a,v)=>rank[v[2]]<rank[a]?v[2]:a,'unconfirmed');
+   // stage-appropriate variant: the selected object if it belongs here, this stage's own variant, the variant
+   // last chosen IN THIS STAGE, then the first applicable one — never another stage's leftover choice
+   const pool=SR&&!research?elig:f.vars;
+   const pick=pool.find(([o])=>U&&U.object_id===o)||pool.find(([,r])=>SR&&r[0].subround===SR&&(!stageClass(r[0])||stageClass(r[0])===best))
+     ||pool.find(([o])=>FAMSEL[(SR||'*')+'|'+f.name]===o)||pool.find(v=>v[2]===best)||pool[0];
+   rows[best].push({f,pick});});
+  const live=new Set();
+  const famRow=({f,pick})=>{
+   const [oid,reps]=pick;const u0=reps[0];const ab=u0.appearance_authority;const vars=f.vars;const fname=f.name;
+   if(ab&&ab.stable_id)live.add(ab.stable_id);
    const disabled=u0.authorable===false;
-   const r=el('div','row sprow'+(disabled?' disabled':''));
-   if(!disabled){const ck=el('input');ck.type='checkbox';   // group checkbox: ONE representative per object
-    ck.checked=GROUP.has(u0.usage_id);ck.title='Tick to include in a shared palette';
-    ck.onclick=e=>{e.stopPropagation();if(ck.checked)GROUP.add(u0.usage_id);else GROUP.delete(u0.usage_id);renderList();};
-    r.appendChild(ck);}
-   // PROMT-ID-0311: ROM-decoded thumbnail (same /api/render as the large preview) + readable family name;
-   // engineering badges live in a technical-details block.
-   r.appendChild(spriteThumb(reps.find(x=>x.frame_category==='fullbody')||u0,dname));
-   const nb=el('div','sname');{const nm=el('span','nm',dname);if(u0.subround){const st=el('span','dim',' · '+u0.subround);nm.appendChild(st);}nb.appendChild(nm);}
+   const r=el('div','row sprow'+(disabled?' disabled':''));r.dataset.fam=fname;r.dataset.cat=f.cat;r.dataset.oid=oid;
+   if(!disabled){const ck=el('input');ck.type='checkbox';ck.checked=GROUP.has(u0.usage_id);ck.title='Tick to include in a shared palette';
+    ck.onclick=e=>{e.stopPropagation();if(ck.checked)GROUP.add(u0.usage_id);else GROUP.delete(u0.usage_id);renderList();};r.appendChild(ck);}
+   r.appendChild(spriteThumb(reps.find(x=>x.frame_category==='fullbody')||u0,fname));
+   const nb=el('div','sname');{const nm=el('span','nm',fname);if(u0.subround){nm.appendChild(el('span','dim',' · '+u0.subround));}nb.appendChild(nm);}
    {const sub=[];const _al=(ab&&ab.human_alias&&ab.human_alias.alias)||u0.human_alias;if(_al)sub.push('“'+_al+'”');
     const pcs=u0.player_counts;if(pcs)sub.push(pcs.fullbody+' poses');else if(reps.length>1)sub.push(reps.length+' frames');
     if(u0.n_used)sub.push(u0.n_used+' colors');
     const _lm=localMapOf(MK(u0));const mm=_lm||(POL.usage_palette_mappings||{})[MK(u0)];
-    if(disabled)sub.push(u0.hazard_pending?'source pending':'palette pending');else sub.push(mm&&Object.keys(mm.index_map||{}).length?('Line '+mm.line+(_lm?' · '+SR+' only (pending producer)':'')):'not mapped');
+    // PROMT-ID-0363: a palette variant (own key) without its own map inherits the family's game-wide map in production
+    const _fm=u0.variant_of&&(POL.usage_palette_mappings||{})[u0.variant_of];
+    if(disabled)sub.push(u0.hazard_pending?'source pending':'palette pending');else sub.push(mm&&Object.keys(mm.index_map||{}).length?('Line '+mm.line+(_lm?' · '+SR+' only':'')):(_fm&&Object.keys(_fm.index_map||{}).length?('inherits family map (Line '+_fm.line+')'):'not mapped'));
     if(vars.length>1)sub.push(vars.length+' variants');
+    const a=apOf(u0);if(a&&a.provisional)sub.push(SR+' placement PROVISIONAL');else if(SR&&!research&&a&&a.status!=='PROVEN_APPEARS'&&a.status!=='CONDITIONAL_PROVEN'&&f.cat!=='player'&&f.cat!=='presentation')sub.push(SR+' appearance unresolved');
+    if(isAttract(u0))sub.push('attract mode only');
     nb.appendChild(el('span','sub',sub.join(' · ')));}
-   if(vars.length>1){const vs=el('select','varsel');vs.title='Other variants of this family';
-    vars.forEach(([o,r],i)=>{const op=el('option',null,(r[0].subround||r[0].scene_key||('variant '+(i+1)))+(SR&&r[0].subround===SR?' (this stage)':''));op.value=o;if(o===oid)op.selected=true;vs.appendChild(op);});
-    vs.onclick=e=>e.stopPropagation();vs.onchange=e=>{e.stopPropagation();FAMSEL[fname]=vs.value;const v=vars.find(([o])=>o===vs.value);if(v)selectUsage(v[1][0]);renderList();};nb.appendChild(vs);}
+   if(vars.length>1){const vs=el('select','varsel');vs.title='Other variants of this object';
+    const vbase=([,r],i)=>r[0].subround||r[0].variant_name||r[0].scene_key||'all stages';const vdup=vars.map(vbase).some((b,i,a)=>a.indexOf(b)!==i);
+    vars.forEach(([o,r,cls],i)=>{const vb=vbase([o,r],i);let vl=r[0].variant_label||'';if(vl.startsWith(vb+' · '))vl=vl.slice(vb.length+3);vl=vl.replace(/(^| · )PROVISIONAL/,'').replace(/^ · /,'');
+     const here=SR&&r[0].subround===SR;const other=SR&&!research&&!cls;
+     const op=el('option',null,vb+(vdup&&vl?' · '+vl:'')+(r[0].env0345&&r[0].env0345.provisional?' · provisional':'')+(here?' (this stage)':other?' (other stage)':''));op.value=o;if(o===oid)op.selected=true;vs.appendChild(op);});
+    vs.onclick=e=>e.stopPropagation();vs.onchange=e=>{e.stopPropagation();FAMSEL[(SR||'*')+'|'+fname]=vs.value;const v=vars.find(([o])=>o===vs.value);if(v)selectUsage(v[1][0]);renderList();};nb.appendChild(vs);}
    const bd=el('div','badges tech');nb.appendChild(bd);r.appendChild(nb);
-   // PROMT-ID-0158 joined-model badges (joined-model-governed objects only).
    if(ab){
     if(ab.arcade_identity&&ab.arcade_identity.base){const tb=el('span','badge SCOPE',ab.arcade_identity.base);tb.title='arcade technical identity (base)';bd.appendChild(tb);}
     if(ab.human_alias||u0.human_alias){const ht=el('span','badge OTHER','human: '+((ab.human_alias&&ab.human_alias.alias)||u0.human_alias));ht.title='Human alias ('+((ab.human_alias&&ab.human_alias.provenance)||'TIGHE_VISUAL_IDENTIFICATION')+') — NOT a technical identity';bd.appendChild(ht);}
-    if(SR){const st=apStatus(u0);const sb=el('span','badge '+apBadge(st),apShort(st));sb.title='Joined-model subround appearance for '+SR;bd.appendChild(sb);}
-    const eff=ab.test2_effective_line||{};const al=eff.line;const lb=el('span','badge SCOPE','auth L'+(al==null?'—':al)+(eff.source==='LIVE_PROFILE'?'':'*'));lb.title='Test 2.0 EFFECTIVE authored line ('+(eff.source||'UNMAPPED')+'); * = historical snapshot fallback';bd.appendChild(lb);
-    const bc=(ab.build_consumption||{}).status;const okc=bc==='PROVEN_CURRENT_CONSUMER';const cb=el('span','badge '+(okc?'PROVEN':'OTHER'),okc?'0573 ✓':'0573 ?');cb.title='LIVE production consumption: '+bc;bd.appendChild(cb);
+    const a=apOf(u0);if(a){const sb=el('span','badge '+(a.provisional?'OTHER':apBadge(a.status)),(SR+' ')+(a.provisional?'PROVISIONAL':apShort(a.status)));sb.title='Reconciled appearance in '+SR+' — '+(a.source||'')+(a.manifest_status&&a.manifest_status!==a.status?' (manifest says '+a.manifest_status+')':'');bd.appendChild(sb);}
+    const eff=ab.test2_effective_line||{};const al=eff.line;const lb=el('span','badge SCOPE','auth L'+(al==null?'—':al)+(eff.source==='LIVE_PROFILE'?'':'*'));lb.title='EFFECTIVE authored line ('+(eff.source||'UNMAPPED')+'); * = historical snapshot fallback';bd.appendChild(lb);
+    const bc=(ab.build_consumption||{}).status;const okc=bc==='PROVEN_CURRENT_CONSUMER';const cb=el('span','badge '+(okc?'PROVEN':'OTHER'),okc?'native ✓':'native ?');cb.title='LIVE production consumption: '+bc;bd.appendChild(cb);
     if(al===2){const pb=el('span','badge OTHER','L2 LEGACY/POLICY');pb.title='Preserved legacy assignment on protected Line 2 (policy conflict); loads unchanged, relocatable';bd.appendChild(pb);}
-    if(ab.quarantined_legacy_key){const qb=el('span','badge OTHER','QUARANTINED');qb.title='Legacy/migration key — loads but not an authorable actor (PALTOOL-003/004/005)';bd.appendChild(qb);}
     if(ab.hardware_domain&&ab.hardware_domain!=='PC090OJ'){const hb=el('span','badge OTHER',ab.hardware_domain);hb.title='hardware domain';bd.appendChild(hb);}
    }
+   if(u0.inventory&&u0.inventory.note){const nt=el('span','badge OTHER','note');nt.title=u0.inventory.note;bd.appendChild(nt);}
+   if(u0.family_pen_union){const pu=el('span','badge SCOPE','all-frame pens');pu.title='Source colours list every pen of this mapping key across all frames, facings and stage variants';bd.appendChild(pu);}
    if(u0.n_used)bd.appendChild(el('span','badge PROVEN',u0.n_used+'c'));
-   const hi=u0.human_identity_status;
-   if(hi)bd.appendChild(el('span','badge '+(hi==='proven'?'PROVEN':hi==='partial'?'PARTIAL':'OTHER'),'id:'+hi));
-   if(u0.hazard_pending)bd.appendChild(el('span','badge OTHER','SOURCE SUBSET PENDING'));
-   else if(disabled)bd.appendChild(el('span','badge OTHER','PALETTE PENDING'));
+   if(u0.hazard_pending)bd.appendChild(el('span','badge OTHER','SOURCE SUBSET PENDING'));else if(disabled)bd.appendChild(el('span','badge OTHER','PALETTE PENDING'));
    if(u0.mapping_scope)bd.appendChild(el('span','badge SCOPE',u0.mapping_scope));
-   const pc=u0.player_counts;
-   if(pc)bd.appendChild(el('span','badge OTHER',pc.fullbody+' pairs · '+pc.torso+' torso · '+pc.legs+' legs'));
-   else if(reps.length>1)bd.appendChild(el('span','badge OTHER',reps.length+' frames'));
+   const pc=u0.player_counts;if(pc)bd.appendChild(el('span','badge OTHER',pc.fullbody+' pairs · '+pc.torso+' torso · '+pc.legs+' legs'));else if(reps.length>1)bd.appendChild(el('span','badge OTHER',reps.length+' frames'));
    r.onclick=()=>{document.querySelectorAll('#list .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');if(!(U&&U.object_id===oid))selectUsage(reps[0]);renderList();};
    if(U&&U.object_id===oid)r.classList.add('sel');L.appendChild(r);
-   // FRAME BROWSER for the selected multi-frame object (shared palette mapping; preview follows frame)
-   if(reps.length>1&&U&&U.object_id===oid)L.appendChild(renderFrameBrowser(reps));
-  });
-  // PALTOOL-017: identities present in SR whose graphics resource is NOT live-editable. "Authoring
-  // unavailable" is justified by a REAL graphics-resource check (authoring.availability), not resolver
-  // drift. Shown (never hidden), DISABLED, with the reason.
+   if(reps.length>1&&U&&U.object_id===oid)L.appendChild(renderFrameBrowser(reps));};
+  const byCat=list=>CATS.forEach(([c,title])=>{const fs=list.filter(x=>x.f.cat===c);if(!fs.length)return;
+   L.appendChild(el('div','grouphdr',title));fs.forEach(famRow);});
+  byCat(rows.present);
+  if(rows.unconfirmed.length){
+   L.appendChild(el('div','grouphdr','Unconfirmed in '+SR+' — placement not proven ('+rows.unconfirmed.length+')'));
+   L.appendChild(el('div','dim listhint','Graphics are identified, but their appearance in '+SR+' is not source-proven (provisional census placement or unresolved schedule). They stay authorable and keep their palette entries reserved.'));
+   rows.unconfirmed.forEach(famRow);}
+  // Research and not-yet-editable records: discoverable, never in the authoring list.
+  const det=el('details','research');const smry=el('summary','grouphdr');det.appendChild(smry);let nres=0;
   if(SR){
-   const liveStable=new Set();sceneUsages.forEach(u=>{if(u.appearance_authority)liveStable.add(u.appearance_authority.stable_id);});
    const roster=((O.appearance_authority||{}).rosters||{})[SR]||[];
-   const metaOnly=roster.filter(e=>!liveStable.has(e.stable_id)&&(e.authoring||{}).availability!=='LIVE_EDITABLE');
-   if(metaOnly.length){L.appendChild(el('div','grouphdr','In this stage — not editable here yet'));
-    metaOnly.forEach(e=>{const r=el('div','row disabled');
+   const metaOnly=roster.filter(e=>!live.has(e.stable_id));
+   if(metaOnly.length){det.appendChild(el('div','subhdr','In '+SR+' — graphics not editable in this view'));
+    if(SR==='R3-S1')det.appendChild(el('div','dim listhint','R3-S1 hazards and effects (falling water, pit flame, rope, firepit rocks, fire shots…) are authored as Test 3.0 R3-S1 sprite families: open Test 3.0 (or a copy) and pick them under “not mapped in Test 3.0 yet”.'));
+    metaOnly.forEach(e=>{nres++;const r=el('div','row disabled');r.dataset.research='roster';
      r.appendChild(el('span',null,(e.canonical_name||e.stable_id)));
      const bd=el('span','tech');
      if(e.arcade_identity&&e.arcade_identity.base)bd.appendChild(el('span','badge SCOPE',e.arcade_identity.base));
      bd.appendChild(el('span','badge '+apBadge(e.appearance_status),apShort(e.appearance_status)));
-     const av=(e.authoring||{}).availability;bd.appendChild(el('span','badge OTHER',av==='AUTHORING_UNAVAILABLE'?'AUTHORING UNAVAILABLE':'GRAPHICS NOT LIVE-EDITABLE'));
-     if(e.census_class)bd.appendChild(el('span','badge SCOPE',e.census_class));
-     r.appendChild(bd);L.appendChild(r);});}
-   const occ=renderOccupancyPanel(SR);occ.classList.add('tech');L.appendChild(occ);
+     const av=(e.authoring||{}).availability;bd.appendChild(el('span','badge OTHER',av==='AUTHORING_UNAVAILABLE'?'AUTHORING UNAVAILABLE':av==='LIVE_EDITABLE'?'NO '+SR+' VARIANT':'GRAPHICS NOT LIVE-EDITABLE'));
+     r.appendChild(bd);det.appendChild(r);});}
+   const occ=renderOccupancyPanel(SR);occ.classList.add('tech');det.appendChild(occ);
   }
-  const unproven=O.objects.filter(o=>statusOf(o)!=='PROVEN');if(unproven.length)L.appendChild(el('div','grouphdr','Not yet identified'));
-  unproven.forEach(o=>{const r=el('div','row');r.appendChild(el('span',null,(o.display_name||o.id)+' '));r.appendChild(el('span','badge tech '+statusOf(o),statusOf(o)));r.onclick=()=>{document.querySelectorAll('#list .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');U=null;$('#srccolors').innerHTML='';$('#maptable').innerHTML='';$('#previews').innerHTML='<div class="dim">NO PROVEN GRAPHICS PREVIEW AVAILABLE for '+(o.display_name||o.id)+'</div>';};L.appendChild(r);});}
+  const resU={};O.usages.forEach(u=>{if(u.view==='research'&&(research||!SR||u.subround===SR||!u.subround))(resU[u.object_id]=resU[u.object_id]||u);});
+  const resO=O.objects.filter(o=>statusOf(o)!=='PROVEN');
+  if(Object.keys(resU).length||resO.length){det.appendChild(el('div','subhdr','Research records — superseded placeholders, unresolved identities, raw producers'));
+   Object.values(resU).forEach(u=>{nres++;const r=el('div','row');r.dataset.research='usage';r.dataset.oid=u.object_id;
+    const inv=u.inventory||{};r.appendChild(el('span',null,u.display_name+' '));
+    r.appendChild(el('span','badge '+(inv.disposition==='superseded'?'OTHER':'UNKNOWN'),(inv.disposition||'research').toUpperCase()));
+    const t=el('div','dim listhint');t.textContent=(inv.note||u.identity_note||'')+(inv.missing?' Missing: '+inv.missing+'.':'')+(inv.candidate?' Candidate: '+inv.candidate+'.':'');r.appendChild(t);
+    r.onclick=()=>{document.querySelectorAll('#list .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');selectUsage(u);};det.appendChild(r);});
+   resO.forEach(o=>{nres++;const rs=o.research||{};const r=el('div','row');r.dataset.research='object';r.dataset.oid=o.id;
+    r.appendChild(el('span',null,(rs.label||o.display_name||o.id)+' '));r.appendChild(el('span','badge '+(rs.disposition==='superseded'?'OTHER':'UNKNOWN'),(rs.disposition||statusOf(o)).toUpperCase()));
+    const t=el('div','dim listhint');t.textContent=(rs.note||o.status||'')+(rs.missing?' Missing: '+rs.missing+'.':'');r.appendChild(t);
+    r.onclick=()=>{document.querySelectorAll('#list .row').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');U=null;$('#srccolors').innerHTML='';$('#maptable').innerHTML='';$('#previews').innerHTML='<div class="dim">NO PROVEN GRAPHICS PREVIEW AVAILABLE for '+escH(rs.label||o.display_name||o.id)+'</div>';};det.appendChild(r);});}
+  smry.textContent='Research and not-yet-editable records ('+nres+')';
+  if(nres||SR)L.appendChild(det);
+  L.dataset.inventory=JSON.stringify({sr:SR,mode:research?'all':'stage',present:rows.present.map(x=>x.f.name),unconfirmed:rows.unconfirmed.map(x=>x.f.name),research:nres});}
  if(TAB==='contexts'){L.appendChild(el('div','hint','Click a context to edit at that level. Lower levels inherit its colors unless they override them.')).style.margin='8px 10px';
   const depth=id=>ctxChain(id).length-1;
   O.contexts.forEach(c=>{const r=el('div','row'+(c.id===SCOPE?' sel':''));r.style.paddingLeft=(6+depth(c.id)*12)+'px';
@@ -449,23 +484,31 @@ function renderSource(){const S=$('#srccolors');S.innerHTML='';if(!U){S.innerHTM
  mkbtn(bar,uscopeCtx()?'Revert to game mapping':'Reset Mapping',()=>{if(uscopeCtx()&&!localMapOf(MK(U)))return void($('#status').textContent='No '+localSpriteCtx().label+' override to revert — this family already inherits the game mapping.');const _loc=!!uscopeCtx();pushUndo();delete UM()[MK(U)];afterChange();if(_loc){renderPreviews();relist();}});
  S.appendChild(uscopeBar());S.appendChild(bar);S.appendChild(el('div','hint','Click a color, then a Genesis palette entry at right to map it — or drag the color onto the entry.'));
  const grid=el('div','apal');
- U.used_colors.forEach(c=>{const cell=el('div','ccell');const sw=swBox(c.arcade_rgb8);sw.draggable=true;if(SRC&&SRC.src_index===c.src_index)sw.classList.add('picked');sw.title=`src idx ${c.src_index} ${c.hex} · ${c.pixel_count}px · Genesis ${c.genesis_cram}`;
+ U.used_colors.forEach(c=>{const cell=el('div','ccell');const sw=swBox(c.arcade_rgb8);sw.draggable=true;if(SRC&&SRC.src_index===c.src_index)sw.classList.add('picked');sw.title=`src idx ${c.src_index} ${c.hex} · ${c.pixel_count}px · Genesis ${c.genesis_cram}`+(c.other_frames_only?' · used by OTHER frames of this mapping ('+((c.family_stages||[]).join('/')||'all stages')+'), not the frame shown':'');if(c.other_frames_only)cell.classList.add('otherframe');
   sw.ondragstart=e=>{SRC=c;e.dataTransfer.setData('text/plain','src');};
   sw.onclick=()=>{if(SRC&&CMP===null&&SRC.src_index!==c.src_index&&window._cmpMode){compareTool(SRC,c);window._cmpMode=false;}else{SRC=c;renderSource();showColorProps(c);if(TGT){/* click-to-map */}}};
-  cell.appendChild(sw);cell.appendChild(el('span',null,'i'+c.src_index));
+  cell.appendChild(sw);cell.appendChild(el('span',null,'i'+c.src_index+(c.other_frames_only?'*':'')));
   const m=(UM()[MK(U)]||{}).index_map||{};if(m[c.src_index]!=null)cell.appendChild(el('span','tag','→L'+UM()[MK(U)].line+':'+m[c.src_index]));
   grid.appendChild(cell);});
- S.appendChild(grid);renderMapTable();renderPreviews();
+ S.appendChild(grid);if(U.used_colors.some(c=>c.other_frames_only))S.appendChild(el('div','hint','* = pen used by other frames, facings or stage variants of this mapping, not by the frame shown. The mapping covers every frame, so map these too.'));renderMapTable();renderPreviews();
 }
 function mkbtn(p,t,f){const b=el('button','act',t);b.onclick=f;p.appendChild(b);return b;}
 function bestCramFor(rgb){/* nearest legal CRAM by ΔE00 */let best=null;for(let R=0;R<8;R++)for(let G=0;G<8;G++)for(let B=0;B<8;B++){const t=[LV[R],LV[G],LV[B]];const d=deltaE00(rgb,t);if(!best||d<best.d)best={cram:'0x'+(((B<<9)|(G<<5)|(R<<1))>>>0).toString(16).padStart(4,'0').toUpperCase(),d,rgb:t};}return best;}
 function lineFit(line){/* for U on `line`: exact/natural shares, new entries, MRD ok */let shares=0,neu=0;const used={};POL.target_palette_lines[line].forEach((c,i)=>{if(c!=null)used[c]=i;});
  U.used_colors.forEach(c=>{const cram=bestCramFor(c.arcade_rgb8).cram;if(used[cram]!=null)shares++;else neu++;});
  return {line,shares,neu,fits:neu<= (15-POL.target_palette_lines[line].filter((x,k)=>x!=null&&k!==0).length)};}
-function recommendLine(){const ranks=editableLines().map(lineFit).sort((a,b)=>(b.shares-a.shares)||(a.neu-b.neu));const P=$('#props');P.innerHTML='';
+function recommendLine(){if(isV2()){const P=$('#props');P.innerHTML='';P.appendChild(txt('RECOMMEND LINE for '+U.display_name+' (existing colours only — no colour is changed)'));
+  const rs=editableLines().map(closestExistingPlan);const ok=rs.filter(r=>!r.err).sort((a,b)=>a.cost-b.cost||a.line-b.line);
+  rs.forEach(r=>P.appendChild(el('div','vitem '+(r.err?'ERROR':(ok[0]&&ok[0].line===r.line?'PASS':'WARN')),r.err?r.err:('Line '+r.line+': all '+r.pens+' colours on distinct existing entries · total ΔE00 '+r.cost.toFixed(1)))));
+  ok.forEach(r=>{const b=el('button',null,'Auto-fill on Line '+r.line+' (existing colours)');b.dataset.v2line=r.line;b.onclick=()=>autoFill(r.line);P.appendChild(b);});return;}
+ const ranks=editableLines().map(lineFit).sort((a,b)=>(b.shares-a.shares)||(a.neu-b.neu));const P=$('#props');P.innerHTML='';
  P.appendChild(txt('RECOMMEND LINE for '+U.display_name));ranks.forEach((r,i)=>{const v=el('div','vitem '+(r.fits?(i===0?'PASS':'WARN'):'ERROR'),`Line ${r.line}: ${r.shares} share + ${r.neu} new ${r.fits?'':'— does not fit'}`);P.appendChild(v);});
  const b=el('button',null,'Auto-fill on Line '+ranks[0].line);b.onclick=()=>autoFill(ranks[0].line);P.appendChild(b);}
-function autoFill(line){if(v2AutoBlocked())return;if(POL.immutable)return alert('Create an editable profile first.');
+function autoFill(line){if(isV2()){/* PROMT-ID-0349: v2 = map onto EXISTING colours only (no colour created/replaced) */
+  if(POL.immutable||(POL._v2&&POL._v2.read_only))return alert('Create an editable copy first.');
+  if(line==null){const b=v2BestExistingLine();if(!b)return alert('No editable line (0, 1 or 3) has enough distinct existing colours for '+U.display_name+'. Set colours on a line first (click a palette entry), then Auto-fill.');line=b.line;}
+  if(guardProtected(line))return;return mapClosestExisting(line);}
+ if(POL.immutable)return alert('Create an editable profile first.');
  if(line==null){line=editableLines().map(lineFit).sort((a,b)=>(b.shares-a.shares)||(a.neu-b.neu))[0].line;}
  if(guardProtected(line))return;
  pushUndo();const m=UM()[MK(U)]={line,index_map:{}};const L=POL.target_palette_lines[line];
@@ -482,7 +525,7 @@ function autoFill(line){if(v2AutoBlocked())return;if(POL.immutable)return alert(
 // Derive this sprite object's proven arcade palette onto a chosen editable line (Sprites analog of the
 // Layer-A "Derive Scene Palette"). Owns the whole line for this object: clears entries 1..15, fills them
 // with the object's used arcade colors (nearest legal CRAM, MRD-distinct), maps every source index, 1 Undo.
-function deriveSpritePalette(line){if(v2AutoBlocked())return;
+function deriveSpritePalette(line){if(isV2()){$('#status').textContent='Derive Palette replaces line colours — disabled for palette-profile/v2';return void alert('Derive Palette → Line '+(line==null?ACTIVE:line)+' REPLACES the colours on that line, which is disabled for palette-profile/v2 profiles. To map this object onto the colours already on Line '+(line==null?ACTIVE:line)+' without changing them, use Auto-fill Object, Recommend Line, "Map family → closest colours on Line N", or click / drag each colour onto an entry.');}
  if(POL.immutable)return alert('Create an editable profile first.');
  if(!U||!U.used_colors||!U.used_colors.length)return alert('Select a sprite object with source colors first.');
  if(line==null)line=ACTIVE;
@@ -535,8 +578,15 @@ function showColorProps(c){const P=$('#props');const lab=rgb2lab(c.arcade_rgb8),
  P.appendChild(el('div','hint','Click a Genesis palette entry to map this color, or drag it there. Find Matches searches every sprite for similar colors.'));
  mkbtn(P,'Find Matches (global corpus)',()=>findSimilar(c));
  mkbtn(P,'Compare (pick another color next)',()=>{window._cmpMode=true;$('#status').textContent='compare mode: click another source color';});}
-function mapWithAuto(line,index){if(progStageBlocked())return;if(v2AutoBlocked())return;/* map SRC to target line/index; auto best legal color if empty; MRD-checked */
+function mapWithAuto(line,index){if(progStageBlocked())return;/* map SRC to target line/index; auto best legal color if empty; MRD-checked */
  if(!U||!SRC)return;if(POL.immutable)return alert('Create an editable profile first.');
+ // PROMT-ID-0348: on palette-profile/v2 a click/drop onto an entry that ALREADY has a colour is a MANUAL mapping:
+ // it goes through the shared scope-aware manual path (mapSrcToTarget) and never writes a palette word. Only the
+ // automatic part of this function (creating a colour on an EMPTY entry) stays blocked for v2 (0287 guard).
+ if(isV2()&&!isProtected(line)){
+   if(index===0){$('#status').textContent='L'+line+':0 is transparent';return alert('L'+line+':0 is the transparent / background entry. Map visible colours to entries 1–15.');}
+   if(effCramAt(line,index)==null)return v2EmptyEntry(line,index);
+   TGT={line,index};return mapSrcToTarget(true);}
  // Line 2 (protected): colors are arcade-controlled and NOT editable, but an EXISTING Line-2 color
  // may be REUSED. Allow mapping onto an occupied index; refuse creating a new color here.
  const prot=isProtected(line);
@@ -635,13 +685,22 @@ function showTarget(){const P=$('#props');P.innerHTML='';if(!TGT)return;if(isPro
  const cl=el('button','mini','clear entry (base)');cl.onclick=()=>{pushUndo();POL.target_palette_lines[TGT.line][TGT.index]=null;Object.values(POL.usage_palette_mappings).forEach(m=>{if(m.line===TGT.line)for(const k in m.index_map)if(m.index_map[k]===TGT.index)delete m.index_map[k];});afterChange();};P.appendChild(cl);}
 function sourcesAt(line,index){const out=[];for(const[uid,m]of Object.entries(POL.usage_palette_mappings)){if(m.line!==line)continue;for(const[si,ti]of Object.entries(m.index_map||{}))if(+ti===index){const u=usageByMapKey(uid)||O.usages.find(x=>x.usage_id===uid);out.push({name:u?u.display_name:uid,si});}}return out;}
 
-function mapSrcToTarget(){if(progStageBlocked())return;if(POL.immutable)return alert('Create an editable profile first.');if(guardProtected(TGT.line))return;if(uscopeCtx()&&effCramAt(TGT.line,TGT.index)==null)return void alert('L'+TGT.line+':'+TGT.index+' has no colour. A manual '+localSpriteCtx().label+'-only mapping uses the colours already on the line; use Derive family colours → Line '+TGT.line+' to add this family\'s colours.');if(uscopeCtx()){const cm=UM()[MK(U)];if(cm&&cm.line===TGT.line){const o=Object.entries(cm.index_map||{}).find(([si,ti])=>+ti===TGT.index&&+si!==SRC.src_index);if(o)return void alert('Colour i'+o[0]+' of this family already uses L'+TGT.line+':'+TGT.index+'. A stage-only mapping keeps the arcade colours distinct: pick another entry.');}}const uid=MK(U);const m=UM()[uid]||(UM()[uid]={line:TGT.line,index_map:{}});
+function mapSrcToTarget(manualOnly){if(progStageBlocked())return;if(isV2()){manualOnly=true;if(TGT&&!isProtected(TGT.line)){if(TGT.index===0)return void alert('L'+TGT.line+':0 is the transparent / background entry. Map visible colours to entries 1–15.');if(effCramAt(TGT.line,TGT.index)==null)return void v2EmptyEntry(TGT.line,TGT.index);}}  /* manualOnly (PROMT-ID-0348): never write a palette word */if(POL.immutable)return alert('Create an editable profile first.');if(guardProtected(TGT.line))return;if(uscopeCtx()&&effCramAt(TGT.line,TGT.index)==null)return void alert('L'+TGT.line+':'+TGT.index+' has no colour. A manual '+localSpriteCtx().label+'-only mapping uses the colours already on the line; use Derive family colours → Line '+TGT.line+' to add this family\'s colours.');if(uscopeCtx()){const cm=UM()[MK(U)];if(cm&&cm.line===TGT.line){const o=Object.entries(cm.index_map||{}).find(([si,ti])=>+ti===TGT.index&&+si!==SRC.src_index);if(o)return void alert('Colour i'+o[0]+' of this family already uses L'+TGT.line+':'+TGT.index+'. A stage-only mapping keeps the arcade colours distinct: pick another entry.');}
+  // PROMT-ID-0348: the first stage-only edit copies the inherited game-wide mapping; refuse (before any write) when
+  // the result would break the v2 stage-only rules that Save enforces (profile_resolution stage-local checks).
+  {const cm=UM()[MK(U)];const pm=Object.assign({},(cm&&cm.index_map)||{});pm[SRC.src_index]=TGT.index;const bad=[],seen={};
+   if(![0,1,3].includes(TGT.line))bad.push('Line '+TGT.line+' is not available to a stage-only mapping (Lines 0/1/3)');
+   for(const[pen,ix]of Object.entries(pm)){if(+pen===0)continue;if(+ix===0)bad.push('pen i'+pen+' → transparent entry 0');
+    else if(effCramAt(TGT.line,+ix)==null)bad.push('pen i'+pen+' → L'+TGT.line+':'+ix+' (no colour)');
+    if(seen[ix]!=null)bad.push('pens i'+seen[ix]+' and i'+pen+' share L'+TGT.line+':'+ix);else seen[ix]=pen;}
+   if(bad.length){$('#status').textContent='stage-only mapping not applied';return void alert('A '+localSpriteCtx().label+'-only mapping starts from this family\'s game-wide mapping, and the result would break the stage-only rules (every visible pen keeps its own existing colour): '+bad.join('; ')+'. Map those pens to separate entries game-wide first, or use the stage-only Closest/Derive controls.');}}}
+ const uid=MK(U);const m=UM()[uid]||(UM()[uid]={line:TGT.line,index_map:{}});
  let _pushed=false;if(m.line!==TGT.line){if(Object.keys(m.index_map).length&&!confirm('This usage was mapped to line '+m.line+'. Move all its mappings to line '+TGT.line+'?'))return;pushUndo();_pushed=true;m.line=TGT.line;}
  // MRD check: does any already-mapped src of THIS usage that must stay distinct from SRC share this target index?
  for(const[si,ti]of Object.entries(m.index_map)){if(+ti===TGT.index&&+si!==SRC.src_index){const pair=U.mrd_pairs.some(([a,b])=>(a===+si&&b===SRC.src_index)||(b===+si&&a===SRC.src_index));if(pair){$('#status').textContent='';return alert('MERGE FORBIDDEN — internal detail would be lost: src i'+SRC.src_index+' and src i'+si+' both appear in '+U.display_name+' and must stay distinct.');}}}
  if(!_pushed)pushUndo();m.index_map[SRC.src_index]=TGT.index;
- if(!uscopeCtx()&&POL.target_palette_lines[TGT.line][TGT.index]==null)POL.target_palette_lines[TGT.line][TGT.index]=SRC.genesis_cram;
- $('#status').textContent=`${U.display_name} i${SRC.src_index} → L${TGT.line}:${TGT.index}`+(uscopeCtx()?' · '+localSpriteCtx().label+' only (pending native producer)':'');afterChange();showTarget();if(uscopeCtx())relist();}
+ if(!manualOnly&&!uscopeCtx()&&POL.target_palette_lines[TGT.line][TGT.index]==null)POL.target_palette_lines[TGT.line][TGT.index]=SRC.genesis_cram;
+ $('#status').textContent=`${U.display_name} i${SRC.src_index} → L${TGT.line}:${TGT.index}`+(uscopeCtx()?' · '+localSpriteCtx().label+' only':'');afterChange();showTarget();if(uscopeCtx())relist();}
 
 function compareTool(a,b){if(!a){$('#status').textContent='pick a first source color';return;}CMP=b;const de=deltaE00(a.arcade_rgb8,b.arcade_rgb8);
  const sameNat=a.genesis_cram===b.genesis_cram;const mrd=U.mrd_pairs.some(([x,y])=>(x===a.src_index&&y===b.src_index)||(y===a.src_index&&x===b.src_index));
@@ -673,6 +732,10 @@ async function renderPreviews(){const P=$('#previews');P.innerHTML='';if(!U)retu
  // Boss (and other) groups whose source line is proven but exact RGB is pending: show the status banner.
  if(U.palette_status){const ps=U.palette_status;const pb=el('div','warn tech');pb.style.cssText='border:1px solid #88a;background:#10131c;color:#a0b0d9;padding:6px 8px;margin:0 0 6px;font-size:12px;border-radius:4px;';
   pb.innerHTML='<b>Source line '+ps.source_line+' — '+(ps.source_line_proven?'PROVEN':'?')+'</b> · RGB '+ps.rgb_status+'. '+(ps.note||'');P.appendChild(pb);}
+ // PROMT-ID-0345: census environmental actors — the appearance qualification of this variant, stated plainly
+ if(U.env0345){const e=U.env0345;const ab=el('div','note envapp');ab.style.cssText='border:1px solid '+(e.provisional?'#a86':'#6a8')+';padding:5px 8px;margin:0 0 6px;font-size:12px;border-radius:4px;';
+  ab.innerHTML='<b>'+e.section+': '+(e.provisional?'PROVISIONAL placement':'source-qualified placement (conditional)')+'</b> — '+e.appearance_label.replace(/^PROVISIONAL placement — /,'')
+   +(e.provisional?'. Not a confirmed appearance; listed under All sprites.':'.')+(e.existing_entry?' Completes the existing family (its mapping key is unchanged).':'');P.appendChild(ab);}
  const uid=encodeURIComponent(U.usage_id),bw=U.bounds[0];
  // zoom bar
  const zb=el('div','zoombar');zb.appendChild(el('span','dim','Zoom'));
@@ -695,8 +758,20 @@ async function renderPreviews(){const P=$('#previews');P.innerHTML='';if(!U)retu
  const map=UM()[MK(U)];const pal=[[0,0,0]];for(let i=1;i<16;i++)pal[i]=[60,60,72];
  U.used_colors.forEach(c=>{let rgb=c.genesis_rgb8;if(map&&map.index_map[c.src_index]!=null){const cr=effCramAt(map.line,map.index_map[c.src_index]);const g=cramToRGB(cr);if(g)rgb=g;}pal[c.src_index]=rgb;});
  const t=el('div','pv');{const h=el('div','pvh','Genesis ');h.appendChild(el('span','dim','— click a pixel to select its color'));t.appendChild(h);}
- const i2=new Image();i2.className='pimg pickable';i2.onload=()=>sizeImg(i2);i2.src=`/api/render?usage=${uid}&target=${encodeURIComponent(JSON.stringify(pal))}${b}`;
- i2.onclick=e=>spritePixelPick(e,i2);t.appendChild(i2);P.appendChild(t);}
+ // PROMT-ID-0345: a multi-component census actor shows EVERY authored component mapping together; components
+ // without a mapping keep their arcade colours and are named below the preview.
+ let tq='';const comps=U.env_components||[];
+ if(comps.length>1){const others={};comps.forEach(c=>{if(c.key===MK(U))return;const m=UM()[c.key];if(!m||!Object.keys(m.index_map||{}).length)return;
+   const p2=[[0,0,0]];for(let i=1;i<16;i++)p2[i]=[60,60,72];c.pens.forEach(v=>{let rgb=c.natural[v];if(m.index_map[v]!=null){const g=cramToRGB(effCramAt(m.line,m.index_map[v]));if(g)rgb=g;}p2[v]=rgb;});others[c.key]=p2;});
+  if(Object.keys(others).length)tq='&targets='+encodeURIComponent(JSON.stringify(others));}
+ const i2=new Image();i2.className='pimg pickable';i2.onload=()=>sizeImg(i2);i2.src=`/api/render?usage=${uid}&target=${encodeURIComponent(JSON.stringify(pal))}${tq}${b}`;
+ i2.onclick=e=>spritePixelPick(e,i2);t.appendChild(i2);
+ if(comps.length){const cl=el('div','dim compstat');cl.style.cssText='font-size:12px;margin-top:4px;';
+  cl.innerHTML=comps.map(c=>{const m=UM()[c.key];const mapped=m&&Object.keys(m.index_map||{}).length;const me=c.key===MK(U);
+   return '<span class="comp '+(mapped?'mapped':'unmapped')+'" data-key="'+c.key+'">'+(me?'<b>':'')+c.label+(me?' (editing)</b>':'')+': '
+    +(mapped?'mapped · Line '+m.line:(me?'<b>NOT MAPPED</b> — natural Genesis approximation shown':'<b>NOT MAPPED</b> — arcade colours shown'))+'</span>';}).join(' · ');
+  t.appendChild(cl);}
+ P.appendChild(t);}
 let _HIT={};
 async function spritePixelPick(e,img){if(!U)return;const rc=img.getBoundingClientRect();
  const nx=Math.floor((e.clientX-rc.left)/rc.width*img.naturalWidth),ny=Math.floor((e.clientY-rc.top)/rc.height*img.naturalHeight);

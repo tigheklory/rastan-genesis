@@ -138,7 +138,7 @@ def driver(args):
         c.wait(f"POL && POL.profile_id==='{COPY}' && isV2() && !(POL._v2&&POL._v2.read_only)", 120, "editable copy")
         c.wait("document.querySelectorAll('.srp-cell').length>0", 60, "stage cells")
         c.js("document.documentElement.style.setProperty('--left-w','470px');true")
-        check("editor is v0.14.0 or later", c.js("document.querySelector('#appver').textContent") in ("v0.14.0", "v0.15.0"))
+        check("editor is v0.14.0 or later", c.js("document.querySelector('#appver').textContent") in ("v0.14.0", "v0.15.0", "v0.16.0", "v0.17.0", "v0.18.0", "v0.19.0", "v0.19.1", "v0.19.2", "v0.19.3", "v0.20.0", "v0.21.0", "v0.22.0"))
         root_maps0 = c.js(f"{CANON}(POL.usage_palette_mappings)")
         root_lines0 = c.js(f"{CANON}(POL.target_palette_lines)")
         bind0 = c.js(f"{CANON}(POL.progressive)")

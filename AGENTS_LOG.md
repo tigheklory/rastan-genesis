@@ -57812,6 +57812,419 @@ TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0181
 - Regressions: 0338 re-baselined 25/25, 0333 22/22, 0326 21/21, 0313 26/26, 0315 27/27, unit tests 13/13, `test_progressive_profile` 37/40 (pre-existing).
 - Production profiles, registry, workload manifest, producers, Makefile, ROMs, counter, Bestiary and Cody's census are unchanged. Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. OPEN-006 remains open. KNOWN_FINDINGS Option B proposed (R3 demon routes / R3-S1 exit actor clear). No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0341_r3s2_consumer_accounting.md).
 
+## [Andy — Unified R3-S2 palette consumer accounting (Layer A + sprites)] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0342
+
+- Backed up v0.15.0 (commit 5e3f8237; the tree was clean at task start) to `/home/tighe/rastan-backups/palette_composer_0342_pre_20261212_214126/`: code archive (0 mismatches against the commit) plus a snapshot of live profiles, registry and manifest. SHA-256 verified and extract-matched.
+- **Root cause:** the Layer A tab (`line_authoring.js::legacyPayload` → `plan_legacy`) reserved every entry read by any game-wide sprite mapping. It ignored the 0341 source-qualified accounting, so R3-S2 Line 1 showed 15 protected in Layer A and 15 available in the sprite tab.
+- **Fix (v0.16.0):**
+  - New `local_sprite_population.terrain_ops_view`, attached to `consumer_accounting` as `terrain_ops`. Its fields are `sprite_reserved`, `absent_only`, `authored`, `runtime_fallback` and per-entry `owners`.
+  - `/api/scene_line/plan` (legacy branch) now uses `terrain_ops.sprite_reserved` for stages with source evidence (R3-S2 only), computed from the working profile, and returns an `ownership` block. Other stages keep the client's game-wide list.
+  - Proven-absent sprites don't reserve entries. Unresolved, persistent, confirmed, conditional and stage-authored sprites (e.g. the knight) do.
+  - The runtime Line 3 fallback doesn't block Layer A authoring, but it still protects against sprite operations. Authored terrain protects against sprite operations.
+  - Exact-colour reuse still works without changing words.
+  - UI: the Layer A proposal shows `#laownership` plus an entry-by-entry list. The sprite Explain panel shows each line's Layer A view (`.laops`).
+  - Layer B is untouched.
+- **Verifiers:**
+  - 0326 Test B's obsolete "all 15 Line 1 entries protected by game-wide sprites" now asserts source-qualified ownership: reserved [], 15 absent-only, Derive proposes colours, producer accepts.
+  - The rest of the 0326 verifier is unchanged.
+  - The 0326, 0333, 0338 and 0341 verifiers now accept v0.16.0.
+  - New `verify_unified_palette_accounting_0342.py`: **17/17** in a real browser on a disposable Test 3.0 copy:
+    - both tabs agree on initial Line 1 (15 entries);
+    - authored Line 1 terrain is protected from knight Derive;
+    - the knight's 15 Line 1 entries are reserved against terrain Derive, with 0 written;
+    - Auto-map reuses the knight's colours for 105 tiles, with 0 words written;
+    - Layer A Derive → Line 3 writes 14 colours over the runtime fallback, and those entries are protected from sprites;
+    - Undo, Redo, Save and Reload preserve the ownership relationships;
+    - R2-S2 keeps its game-wide reservation;
+    - other stages, root data and production profiles are unchanged.
+- **Regressions:**
+
+  | Suite | Result |
+  |---|---|
+  | 0326 | 21/21 |
+  | 0341 | 21/21 |
+  | 0338 | 25/25 |
+  | 0333 | 22/22 |
+  | 0313 | 26/26 |
+  | 0315 | 27/27 (first run hit a UI timeout, 20/23; the rerun passed 27/27) |
+  | `test_sprite_family_authoring` | 13/13 |
+  | `test_progressive_profile` | 37/40 (the same 3 pre-existing fingerprint failures) |
+
+- Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. Production profiles, registry, manifest, producers, assembly, Layer B, Bestiary and Cody's census are unchanged. OPEN-006 remains open. No KNOWN_FINDINGS change. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0342_unified_palette_consumer_accounting.md).
+
+## [Andy — R1-S2 falling water and suspended spike plate in the Palette Composer] TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0343
+
+- Backed up v0.16.0 before editing to `/home/tighe/rastan-backups/palette_composer_0343_pre_20261212_234129/` (SHA-256 verified, extract matched).
+- **Source (read-only):** Cody's census `cody_pc090oj_census/census.json` (0336, corrected by 0337/0339) and the 0336 report. Only R1-S2 frames are used.
+  - Water: base $01FC, record 20, 23 poses (selectors $87–$8F), bank $4F from $04FD42.
+  - Plate: base $0235, record 21, seed $91 + 32 extend/retract steps of $92; cap bank $43, body bank $4C.
+  - Neither census nor report was modified (census SHA checked).
+- **Integration (v0.17.0):**
+  - New `r1s2_environmental_actors.py` adapter; `server.r1s2_environmental_usages()` adds 89 usages (water 23; plate cap 33 + body 33). The plate needs two keys because banks $43/$4C show different colours at the shared pens 1/2/12.
+  - Arcade previews use the census per-piece palettes; Genesis previews recolour only the selected component.
+  - The live keys alias to the EXISTING manifest identities `env.falling_water.r1s2` and `marker.0x0235`; no new stable IDs.
+  - R1-S2-only appearance: CONDITIONAL_PROVEN from the census; manifest status kept alongside.
+  - The plate appears as one family row with a cap/body variant selector; same-stage variant labels are disambiguated.
+  - Listed only in R1-S2 (`app.js` and `workspace.js` scoping).
+  - R1-S2 sprite accounting protects authored entries as *conditional* (evidence may supersede a manifest PROVEN_ABSENT). Layer A stays on the 0342 R3-S2-only rule.
+  - Not merged: the quarantined $09EA spike/crusher research rows, the Layer A Water Pit, and the R3-S1 `hazard.r3.01fc`.
+- **Mapping support:** game-wide and R1-S2-only mappings are authorable; neither is consumed by a native producer (generator output byte-identical).
+  - R1-S2 has no free entries: water and plate body can only be mapped to the closest existing colours; the cap fits Line 0 by exact reuse.
+  - No production colours chosen or saved.
+- **Contradiction reported, not changed:** the workload manifest has `marker.0x0235`/`marker.0x01FC` R1-S2 PROVEN_ABSENT (PALTOOL-010/011 "R1 marker chain materializes only the M burst"), contradicted by Cody 0336 ($043984). It isn't a KNOWN_FINDINGS entry, so no STOP; updating the manifest/Bestiary needs Tighe's approval.
+- **Verification:** `verify_r1s2_environmental_actors_0343.py` **22/22** in a real browser on a disposable Test 3.0 copy.
+- **Regressions:**
+
+  | Suite | Result |
+  |---|---|
+  | 0342 | 17/17 (rerun after the version-list update) |
+  | 0341 | 21/21 |
+  | 0338 | 25/25 |
+  | 0333 | 22/22 |
+  | 0326 | 21/21 |
+  | 0313 | 26/26 |
+  | 0315 | 27/27 |
+  | 0317 stage navigation | 24/24 |
+  | `test_sprite_family_authoring` | 13/13 |
+  | `test_analyze_palette_residency` | OK |
+  | `test_progressive_profile` | 37/40 (the same 3 pre-existing failures) |
+
+- Build produced NO. ROM path N/A. Root cause confirmed N/A. Fix implemented YES. No unrelated changes YES. Production profiles, registry, workload manifest, census, Bestiary, producers and Layer B are unchanged. OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option A. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0343_r1s2_environmental_actor_integration.md).
+
+## Andy — Remaining census environmental actors in the Palette Composer — PROMT-ID-0345
+
+- **Phase 0:** KF-107/108 (CONFIRMED) and KF-109 (CONFIRMED, HIGH hazard) apply; no contradiction, so no STOP. Deferred appendix not used. INFRASTRUCTURE. OPEN-006 and OPEN-024 remain open. Per Tighe's directive, the 0344 palette-capacity investigation was NOT run and no colours were chosen.
+- **Backup (before any edit):** `/home/tighe/rastan-backups/palette_composer_0345_pre_20261213_115304/` (SUMS_OK, EXTRACT_MATCH).
+- **Editor v0.18.0:** the 0343 adapter gains `CENSUS_FAMILIES` / `census_families()` / `census_evidence()`; `server.census_environmental_usages()` adds 157 census usages. No new stable IDs: 5 resolver aliases point to existing manifest identities.
+  - Rock block $0179 R1-S1: 4 frames completing the existing `usage:cave_block:bank0x3C` family (env.cave_block.r1).
+  - Rock block marker-$48 (marker.0x0179.r6): R2-S2/R4-S1/R6-S1, 4 frames each, provisional.
+  - Ceiling press $0236: R1-S2/R4-S2, 41 each, bank $4C, provisional.
+  - Sliding hazard $0546: R2-S1/R5-S1, 25 each, bank $3E, provisional.
+  - Pulsing column $05E9: R2-S1/R5-S1, 4 each, bank $3F, provisional.
+  - Brick column $0DAB: R1-S1, 1 (13 pieces), bank $3D, source-qualified.
+  - Floor spears (marker $46): the existing R3-S1 entity `hazard.r3.0266` (70 frames, banks $33/$3C/$3D) — verified, not duplicated.
+- **Appearance:** source-qualified sections are CONDITIONAL in their own stage. All `needs_requalification` placements are UNRESOLVED and labelled PROVISIONAL, and listed under All sprites only (authorable, never promoted). Provisional evidence can only reopen a manifest PROVEN_ABSENT as UNRESOLVED in stage accounting.
+- **Full Genesis composite:** every authored component mapping is rendered together (`targets`); unmapped components are named under the preview (0343 plate cap/body included).
+- **Manifest contradictions, reported and not changed:** marker.0x0DAB R1-S1, marker.0x0236 R1-S2, and marker.0x0179.r6 R2-S2/R4-S1 are PROVEN_ABSENT in the manifest vs census placements. $0DAB is named "torch program $74" in the manifest and "brick column overlay" in the census. Changing either needs Tighe's approval.
+- **Native producers:** the new keys are not consumed (generator byte-identical); the cave-block key's mapping is untouched; a spears addition goes through the existing R3-S1 Test 3.0 producer.
+- **Verification:** `verify_census_environmental_actors_0345.py` 28/28 (real browser, disposable Test 3.0 copy).
+- **Regressions:**
+
+  | Suite | Result |
+  |---|---|
+  | 0343 | 22/22 |
+  | 0342 | 17/17 |
+  | 0341 | 21/21 |
+  | 0338 | 25/25 |
+  | 0333 | 22/22 |
+  | 0326 | 21/21 |
+  | 0313 | 26/26 |
+  | 0315 | 27/27 |
+  | 0317 | 24/24 |
+  | `test_sprite_family_authoring` | 13/13 |
+  | `test_analyze_palette_residency` | OK |
+  | `test_progressive_profile` | 37/40 (same 3 pre-existing failures) |
+
+- Build produced NO. ROM path N/A. Root cause confirmed N/A. Fix implemented YES. No unrelated changes YES. Production profiles, registry, workload manifest, census, Bestiary, producers, runtime, audio and Layer B are unchanged. KNOWN_FINDINGS Option A. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0345_environmental_actor_integration.md).
+
+## Andy — Floor spear inventory correction in the Palette Composer — PROMT-ID-0346
+
+- **Phase 0:**
+  - KF-105 applies (CONFIRMED, NORMAL): it confirms the live $0266/$46 actor in A5+$0448 in R3-S1.
+  - KF-108 and KF-109 also apply (CONFIRMED; KF-109 is HIGH hazard).
+  - No contradiction, so no STOP.
+  - Deferred findings DEF-001–005 are not applicable.
+  - INFRASTRUCTURE. OPEN-006 and OPEN-024 remain open.
+- **Backup (before any edit):** `/home/tighe/rastan-backups/palette_composer_0346_pre_20261213_214733/` (SUMS_OK, EXTRACT_MATCH, 16 protected files checksummed).
+- **Root cause (0345 error):** `hazard.r3.0266` is not the floor spears.
+  - It pools every base-$0266 route found by the 0314 audit: spears $75/$76 (33 frames), the census-unresolved marker-$6C/$6D resource $91/$92 (33 frames, the only source of bank $33) and shared $70–$73 retirement frames (4).
+  - Its default frame is the unpositioned $75 seed, which is the 16×18 stack in the 0345 screenshots.
+  - It is preserved unchanged.
+- **ROM facts:**
+  - $76 handler $03C830 reads table $03CE30 (32 rows × 4 offsets; zero offset parks the piece at Y=$180). Columns are X=−8 and X=−24.
+  - Cap rule at $03C89A (round 3 only): $0A0D, +1 when X=−8, +7 when record ≥ $3F.
+  - The census sequence swaps the caps in all 64 cap pieces. The editor uses the ROM order; the census is unchanged.
+- **Editor v0.19.0:** new family "Floor spears · marker $46 · $0266" (`object:env.floor_spears_0266`), resolved to the existing identity `marker.0x0266`.
+  - Two palette components: tips/shafts bank $3C and floor cap bank $3D.
+  - Frames: 32 ordered movement states plus a labelled seed.
+  - SAT-order priority: the first entry draws on top.
+  - R3-S1 is source-qualified (CONDITIONAL). R3-S2 records 62 and 63/64 (caps $0A14/$0A15) are PROVISIONAL, All sprites only.
+  - The R3-S1 workspace lists it with an assembled preview and the authoring route. Mapping happens game-wide from All sprites.
+- **Native producers:** the new keys are not consumed (generator byte-identical). The live R3-S1 path still colours base $0266 from the unchanged `hazard.r3.0266` Test 3.0 bindings.
+- **Verification:** `verify_floor_spears_0346.py` 20/20. All 33 R3-S1 arcade previews match an independent census assembly pixel for pixel.
+- **Regressions:**
+
+  | Suite | Result |
+  |---|---|
+  | 0345 (verifier corrected) | 28/28 |
+  | 0343 | 22/22 |
+  | 0342 | 17/17 |
+  | 0341 | 21/21 |
+  | 0338 | 25/25 |
+  | 0333 | 22/22 |
+  | 0326 | 21/21 |
+  | 0313 | 26/26 |
+  | 0315 | 27/27 |
+  | 0317 | 24/24 (rerun alone after a back-to-back timing timeout) |
+  | `test_sprite_family_authoring` | 13/13 |
+  | `test_analyze_palette_residency` | 13/13 |
+  | `test_progressive_profile` | 37/40 (same 3 pre-existing failures) |
+
+- **Scaffolding:** none in production. The verifier and its evidence are durable tools.
+- Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. Production profiles, registry, manifest, census, Bestiary, producers, runtime, audio and Layer B are unchanged. KNOWN_FINDINGS Option A (a candidate entry is in the report). No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0346_floor_spear_inventory.md).
+
+## Andy — Manual mapping on palette-profile/v2 profiles — PROMT-ID-0348
+
+- **Phase 0:**
+  - No KNOWN_FINDINGS entry covers editor mapping handlers. KF-107/KF-108/KF-109 do not apply and are not contradicted.
+  - DEF-001–005 are not applicable.
+  - No STOP. INFRASTRUCTURE. OPEN-006 and OPEN-024 remain open.
+- **Backup (before any edit):** `/home/tighe/rastan-backups/palette_composer_0348_pre_20261213_225112/` (SUMS_OK, EXTRACT_MATCH).
+- **Reproduced:** in a disposable Test 3.0 copy, R1-S2 Falling water $01FC, scope R1-S2 only, bank $4F i4 #318484 → L1:14.
+  - Click and drag both raised the v2 "Automatic palette operations are disabled" alert, and no mapping was written.
+  - The spike-plate body and the green sword knight failed the same way.
+- **Root cause (confirmed):** every manual destination handler (entry click, source-pen drop, Line-2 reuse click) calls `mapWithAuto()`.
+  - Its first statement was the 0287 `v2AutoBlocked()` guard, so all v2 manual maps were refused.
+  - The only automatic step in that function is creating a colour on an empty entry.
+- **Fix (`app.js`, shared mechanism):** on v2, for non-protected lines:
+  - index 0 is refused (transparent);
+  - an empty entry still calls `v2AutoBlocked()` (automatic colour creation);
+  - an entry that already has a colour goes to `mapSrcToTarget(true)`, which is scope-aware, keeps the existing checks, and writes no palette word.
+  - Protected Line 2 keeps its reuse-only branch.
+  - A new save-parity check refuses, before any write, a stage-only edit whose copied game-wide mapping would break the v2 stage-only rules that Save enforces.
+- **Editor v0.19.1.**
+- **Verification:** `verify_manual_mapping_v2_0348.py` 15/15 (exact i4 → L1:14 by click and by drag, preview, mapping table, Undo/Redo, guards, spike-plate body, existing knight, Save/Reload, unrelated data unchanged, v2 validation, production files byte-identical). The empty-entry guards could not be exercised in R1-S2.
+- **Regressions:**
+
+  | Suite | Result |
+  |---|---|
+  | 0346 | 20/20 |
+  | 0345 | 28/28 |
+  | 0343 | 22/22 |
+  | 0342 | 17/17 |
+  | 0341 | 21/21 |
+  | 0338 | 25/25 |
+  | 0333 | 22/22 |
+  | 0326 | 21/21 |
+  | 0313 | 26/26 |
+  | 0315 | 27/27 (rerun alone after a back-to-back timing timeout) |
+  | 0317 | 24/24 |
+
+- Build produced NO. ROM path N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. Production profiles, R3-S1 decisions, R1/R2 mappings, Layer B, producers, audio and runtime are unchanged. KNOWN_FINDINGS Option A. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0348_manual_mapping_v2_fix.md).
+
+## Andy — Game-wide sprite mapping on palette-profile/v2 profiles — PROMT-ID-0349
+
+- **Phase 0:**
+  - The governance documents are unchanged since 0348.
+  - No KNOWN_FINDINGS entry covers editor mapping. KF-107/108/109 do not apply and are not contradicted.
+  - DEF-001–005 do not apply.
+  - No STOP. INFRASTRUCTURE. OPEN-006 and OPEN-024 remain open.
+- **Backup (before any edit):** `/home/tighe/rastan-backups/palette_composer_0349_pre_20261214_135320/` (SUMS OK, EXTRACT_MATCH, 16 protected SHA-256 values).
+- **Reproduced** with the v0.19.1 editor served from the backup, on a disposable Test 3.0 copy: R1-S2 spike plate `$0235` cap (bank `$43`), Entire game scope, target i1→L0:1, i2→L0:4, i12→L0:3, i13→L0:2.
+  - Click, drag and the Map button already worked.
+  - Auto-fill Object, Recommend Line → "Auto-fill on Line 0" and Derive Palette → Line 0 raised the v2 alert (`before_results.json` 14/19).
+- **Root cause (confirmed):** `autoFill()` and `deriveSpritePalette()` began with the 0287 `v2AutoBlocked()` guard. In stage-only scope these buttons route to the stage planner; in game-wide scope they reach the guard, which refused even the mapping-only part.
+- **Fix (`app.js`):**
+  - The reuse-only `closestExistingPlan` and a scope-aware `mapClosestExisting` (from the 0333 stage-only code) map onto existing colours through `UM()` and write no palette word.
+  - On v2, Auto-fill Object picks the best-fitting line. Recommend Line ranks lines by existing-colour fit.
+  - The game-wide scope bar gets the "Map family → closest colours on Line N" row and a note on inheritance and override precedence.
+  - Derive Palette stays refused, with an explanation that names the alternatives.
+  - Empty entries get a specific message.
+  - The Map button is manual-only on v2.
+  - v1 behaviour and the other v2 automatic guards are unchanged.
+- **Editor v0.19.2.**
+- **Verification:** `verify_gamewide_sprite_mapping_0349.py` 19/19.
+  - Every path, including the full four-pen game-wide mapping by click, drag and Map button.
+  - Auto-fill, Recommend and the closest-colours row map onto existing colours.
+  - Derive is refused. No palette word changed.
+  - The body component is independent, and the R1-S2 override is intact and takes precedence.
+  - R2-S2 inherits the game-wide mapping with no copy (editor and `legacy_effective`).
+  - 0348 regression; Undo/Redo, Save/Reload and v2 validation pass; production files are byte-identical.
+- **Regressions:**
+
+  | Suite | Result |
+  |---|---|
+  | 0348 | 15/15 (body check updated, see below) |
+  | 0346 | 20/20 |
+  | 0345 | 26/28 (2 stale-baseline failures, see below) |
+  | 0343 | 22/22 |
+  | 0342 | 17/17 |
+  | 0341 | 21/21 |
+  | 0338 | 25/25 |
+  | 0333 | 22/22 |
+  | 0326 | 21/21 |
+  | 0313 | 26/26 |
+  | 0315 | 27/27 |
+  | 0317 | 24/24 (rerun alone after a `map 3` timing timeout) |
+
+  - **0345 and the original 0348 body check** fail identically on the pre-fix editor. They assume the spike plate is unmapped, but Tighe's 2026-12-14 13:52 save of Test 3.0 added game-wide cap and body mappings and an R1-S2 cap override.
+  - The 0348 body check now expects the 0348 save-parity refusal when the inherited mapping shares entries.
+  - The 0345 fixture is left as is.
+- **Observation (unchanged automatic rule):** the shared closest-colour rule keeps black entries for pure-black pens, so Auto-fill proposes the near-black cap pen i1 onto L0:5 (`0x0006`) rather than L0:1.
+- Build produced NO. ROM N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. KNOWN_FINDINGS Option A. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0349_gamewide_sprite_mapping_fix.md).
+
+### MAME Exit Summary (2026-12-14 15:07:17)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## Cody — Test 3.0 sprite maps and all invincible subrounds — PROMT-ID-0351
+
+- Build 0608 consumes saved Test 3.0 revision 4, SHA-256 b821aabb7c83fdbdbbe236620f99a04e87a7e60349e4eda0f11518eab729f8c4. The original marker/state-qualified native plate producer resolves the $43 cap and $4C body independently with R1-S2 override precedence. Four shared indexed cells add 512 bytes of sprite payload. R3-S1 overlay preserved. No saved falling-water or actual floor-spear mapping in this revision.
+- Canonical, full-game invincible and all 18 invincible direct starts produced at 3,919,544 bytes each. Canonical, entry, epoch, invincibility, selector, checksum and linear cartridge checks passed. MAME controlled plate fixture published both $91/$92 poses on Line 0 in R1-S2 and R2-S2. R1–R3 starts passed; R4 had no appearance, and R5–R6 selected the intended stage without native terrain. Human playthrough pending.
+- OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option A. No commit or push. [Report and all ROM paths](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0351_test3_palette_integration_invincible_subround_builds.md).
+
+### MAME Exit Summary (2026-12-14 16:39:34)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+### MAME Exit Summary (2026-12-14 16:41:37)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## Cody — Test 3.0 revision 9 refresh — Build 0610
+
+- Regenerated production assets from Test 3.0 revision 9, SHA-256 c10ef9f5c3294925fdc14b78fa8f528d76d68718fb21ac7f3576a3bd162d4a74. Integrated falling water, ceiling press, slider, contact column, the mapped floor-spear tip and saved gameplay reward kinds 1–11. Three spear tiles retain prior rendering because their maps lack source pens. Preserved the plate override and the existing R3-S1 overlay.
+- Build 0609 remains preserved. Build 0610 fixes its environmental lookup's 68020 addressing extension. Canonical, full-game invincible and 18 invincible direct starts are 3,952,312 bytes each. Canonical, entry and epoch gates, all 20 header/checksum checks, original invincibility and derivative selector checks passed. MAME fixtures verified the environmental and revised reward SAT mappings. No human gameplay acceptance.
+- OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option A. No commit or push. [Report and all ROMs](docs/design/Cody_build0610_test3_revision9.md).
+
+## Andy — Opaque black in sprite mapping — PROMT-ID-0352
+
+- **Phase 0:**
+  - RULES, ARCHITECTURE, CLAUDE, AGENTS, KNOWN_FINDINGS (preamble and deferred appendix), OPEN/CLOSED_ISSUES and the native-replacement policy are unchanged since 0349.
+  - No KF covers editor colour matching. KF-107/108/109 do not apply and are not contradicted. DEF-001–005 do not apply.
+  - No STOP. INFRASTRUCTURE.
+- **Backup (before any edit):** `/home/tighe/rastan-backups/palette_composer_0352_pre_20261214_161915/` (SUMS OK, EXTRACT_MATCH, 16 protected SHA-256 values; Test 3.0 `c10ef9f5…`).
+- **Root cause (confirmed, reproduced on v0.19.2 from the backup, 13/21):** a hard exact-black reservation in the shared sprite closest-colour planners.
+  - `app.js closestExistingPlan` ("Opaque black needs N black entries on Line L").
+  - `sprite_family_authoring.propose_closest` and its inherited-start check.
+  - `family_black_errors`, which blocked progressive manual family maps.
+  - R3-S2 Floor spears `$3C` pen 1 `#000000` was refused on Lines 1 and 3. R3-S1 large bat `$3E` pen 7 was refused for the proposal and for the manual map.
+  - Explicit "Map family → closest colours on Line N" actions always used their requested line. There is no stale-line defect; the screenshot named Line 3 because that button was pressed.
+- **Fix:** opaque black is an ordinary opaque colour in the ΔE00 greedy. Exact black wins at ΔE 0 when present. Entry 0 and pen 0 are excluded as before. `family_black_errors` and its callers were removed, and the progressive UI wording was updated.
+- **Unchanged:**
+  - Layer A/B terrain black rules: `check_black` and `validate_black` (`profile_resolution.py` is byte-identical) and `scene_line_authoring`.
+  - The entry-0 refusals, stage-only distinct rule, must-stay-distinct pairs, protected lines and v2 automatic-operation guards.
+  - The frozen contract validator in `graphics_optimizer`.
+- **Editor v0.19.3.** Live server on port 8770 restarted (my process) and confirmed serving the fix.
+- **Verification:** `verify_opaque_black_mapping_0352.py` 21/21 on a disposable copy.
+  - R3-S2 only: Line 1 black → L1:12 `0x0422` (ΔE 20.01); Line 3 black → L3:10 `0x0200` (ΔE 15.36). Each started from a different active line.
+  - Line 0 → exact black L0:1 `0x0000` (ΔE 0).
+  - Entire game: closest-colours Line 1, and manual black → L1:12, in both scopes.
+  - No palette word changed; no pen on entry 0; bank `$3D` independent; plate many-to-one mappings intact.
+  - Undo/Redo, Save/Reload and v2 validation pass. No other scope changed. No JavaScript errors.
+  - Offline: `propose_closest`; R3-S1 large bat proposal and manual subround map accepted, entry 0 still refused; terrain black still rejected.
+- **Unit tests:** `test_sprite_family_authoring` 13/13, `test_analyze_palette_residency` 13/13, `test_progressive_profile` 37/40 (the same three pre-existing failures).
+- **Regressions:** 0333 22/22, 0313 26/26, 0315 27/27, 0317 24/24. The other nine suites fail, with identical failures on the pre-0352 editor (verifiers from the backup, same data):
+
+  | Suite | Result |
+  |---|---|
+  | 0349 | 18/19 |
+  | 0348 | 11/15 |
+  | 0346 | 16/20 |
+  | 0345 | 24/28 |
+  | 0343 | 21/22 |
+  | 0342 | 13/17 |
+  | 0341 | 12/17 |
+  | 0338 | 3/5 |
+  | 0326 | 20/21 |
+
+  - These fixtures assume families that Tighe has since mapped game-wide are still unmapped: falling water, spears, ceiling press, sliding hazard, pulsing column, plate, and reward kinds 04–07/10.
+  - 0346 and 0345 each have one extra "production byte-identical" failure. Tighe saved Test 3.0 through the live editor at 16:31 (manifest revision 6 → 9, content SHA unchanged) during those runs.
+  - These fixtures need re-basing against the current Test 3.0; that is not done here.
+- Build produced NO. ROM N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. KNOWN_FINDINGS Option A. Issues: none touched, opened, closed or deferred. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0352_opaque_black_sprite_mapping.md).
+
+### MAME Exit Summary (2026-12-15 10:23:13)
+- Final PC: 0x03B2C8
+- Stack Pointer (SP): 0x00FEFFFC
+- Unique Unmapped Memory Addresses: none
+
+## 2026-12-15 | Cody | PROMT-ID-0353 | Test 3.0 Axe pickup and R3-S1 falling water
+
+- Build 0610 already selected the same Axe Line 0 CRAM in R1-S1 and R3-S1. Natural Original Arcade and Genesis NTSC MAME encounters confirmed the type-$0C, base-$050B, bank-$33 Axe selectors $BF–$C1. The R1-S1 universal emitter previously uploaded raw indexes. Build 0611 adds the exact pickup-qualified lookup using the five existing R3-S1 indexed pieces. Native readback verified the R1-S1 change and the existing R3-S1 result.
+- Test 3.0 revision 9 has an R1-S2 bank-$4F water edit and lacks an R3-S1 bank-$3F edit for `hazard.r3.01fc`, pens 1–8. Controlled camera evidence confirmed identical L3 fallback in 0610 and 0611. Water root cause confirmed YES, fix implemented NO. The Axe root cause and fix are confirmed. No unrelated changes YES.
+- Build produced YES, 0611 canonical plus full-game invincible and all 18 invincible starts. Canonical, MAME, strict 68000 descriptor assembly, derivative and invincibility checks passed. No ROM size or indexed graphics growth. OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option A. No commit or push. [Report and ROM paths](docs/design/Cody_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0353_axe_pickup_and_r3s1_water_mapping.md).
+
+## Andy — Palette Composer inventory reconciliation — PROMT-ID-0355
+
+- **Phase 0:**
+  - Governance files are unchanged since 0352.
+  - KF-107, KF-108 and KF-109 (HIGH) applied as priors: joins require schedule family, marker chain or record type; `needs_requalification` placements are never promoted.
+  - No contradiction of a CONFIRMED or STRONG finding. DEF-001–005 do not apply. INFRASTRUCTURE.
+- **Backup (before any edit):** `/home/tighe/rastan-backups/palette_composer_0355_pre_20261215_104331/` (SUMS OK, EXTRACT_MATCH; Test 3.0 `c10ef9f5…`).
+- **Root causes (confirmed; reproduced on the pre-0355 editor, 8/19):**
+  - Usages carried appearance for their own home subround, so bosses, the R1 knight and the R1-S2 fire/water showed in every stage.
+  - The 0341/0343/0345 evidence merge lived only inside the accounting endpoint. The list, roster and occupancy used the raw manifest, so the R3-S2 Flying Demon was still listed.
+  - Scene captures were never joined to identities, and superseded placeholders stayed.
+  - Census sections (plate R2/R3/R4-S2, type-`$0C` pickups) were never exposed. Provisional placements were research-only. PC080SN Layer-A appeared as sprites.
+  - Source pens came from the selected frame only (floor spears `$3C` pens 7/9, `$3D` pens 1/8/10/12 — the Build 0610 omission).
+- **Fix (editor v0.20.0):**
+  - New `inventory_authority.py`: the one appearance rule; also categories, dispositions, per-subround eligibility, pen union, and the R3-S1 demon routes from the passed 0341 check.
+  - `joined_model` gains an overlay, used by roster, occupancy and line release (`legality`/`manifest_identity_count` stay manifest), plus capture/pickup aliases and display names.
+  - `r1s2_environmental_actors` census families gain frame filters, per-bank keys and cited section overrides.
+  - `server` wires it all in and routes the accounting evidence through the same function.
+  - `app.js`: categorized list, "Unconfirmed in <stage>", collapsed research section, per-stage variant choice, `*` other-frame pens. `workspace.js` uses the same authority.
+  - Eight verifier version lists accept v0.20.0. The 0345 fixture is scoped to its five families; the 0348 "existing sprite" step skips player rows.
+- **Results:**
+  - R3-S2 Flying Demon PROVEN_ABSENT in the list, roster, occupancy and accounting; R3-S1 CONDITIONAL (records 47/51/59).
+  - Each boss room shows only its own boss.
+  - Fire and water are Layer A (banks `$014`/`$01F`).
+  - Plate restored to R2-S2/R3-S2/R4-S2 (provisional, existing 0343 keys); Axe/Hammer/Fire Sword pickups (bank `$33`, codes `$050B`–`$0518`, separate from the equipped weapons).
+  - Superseded: `$0A5A`/`$0A73` placeholders, producers `$0236`/`$0266`, the dormant `$0DAB` slot record. Unresolved, with missing evidence recorded: producer `$0234`, the R1-S2 floor/ceiling spike visuals, the rope climber, the cave block in R1-S2/R1-S3.
+  - All 89 pre-0355 authoring keys are still served; no saved key is newly orphaned. 71 entries in `reconciliation.json`.
+- **Verification:** `verify_inventory_reconciliation_0355.py` 20/20 in real Chrome (Baseline plus a disposable Test 3.0 copy, no stage plus R1-S1…R3-S3 plus All sprites, full-height screenshots). Unit tests: joined model 19/19, appearance authority pass.
+- **Regressions:** 0352, 0349, 0348, 0342, 0341, 0338, 0333, 0326 and the workspace/navigation suites are unchanged. 0343, 0345 and 0346 fail additionally only on fixture assertions that 0355 intentionally reverses (provisional = All-sprites-only; plate keys R1-S2-only; per-frame colour equality).
+- Build produced NO. ROM N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. Live server (port 8770, my process) serves v0.20.0. OPEN-006 and OPEN-024 remain open; none touched, opened, closed or deferred. KNOWN_FINDINGS Option A. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0355_palette_composer_inventory_reconciliation.md).
+
+## Andy — Canonical arcade families / corrupted stage-capture previews — PROMT-ID-0357
+
+- **Prompt and Phase 0:**
+  - The prompt arrived truncated ("…when consolid"); I followed 0355's deliverable pattern.
+  - Governance files are unchanged. KF-069 (display bank vs producer state), KF-108 and KF-109 applied.
+  - No contradiction. INFRASTRUCTURE.
+- **Backup (before any edit):** `/home/tighe/rastan-backups/palette_composer_0357_pre_20261215_115748/` (SUMS OK, EXTRACT_MATCH).
+- **Root cause (confirmed; pre-0357 editor 2/8):**
+  - The R2/R3 scene rosters coloured each piece with the compositor program's embedded attribute nibble (base `$004B` anim `$6E` → nibble 8 → round bank `$38`) instead of the actor's palette override (6 → bank `$36`). They also enumerated compositors 0/1 over anim `$00`–`$7F` and used per-frame composite-slot pens.
+  - Cody's census shows family 0 on bank `$36`, ROM row `$04FEA2`, in R1/R2/R3 with identical artwork, so these were not variants.
+  - 0355 had joined these captures to their identities as stage "variants".
+- **Fix (v0.21.0):**
+  - `server.census_actor_family_usages` builds the canonical families from the census: 12 actors — field families 0/1/3/4/5/6/8/11, Flying Demon types `$08` and `$09`, both bats.
+  - Frames are grouped by artwork and effective palette. Extra groups appear only for genuine differences: R4–R6 ROM rows, R6-S2 `$4x` banks, and type `$09` as its own artwork.
+  - Existing keys are kept (`usage:lizardman:bank0x36`, …). A palette group never narrows the identity's appearance. Stage-only overrides are unchanged.
+  - 17 capture objects are superseded research records stating the defect; `$019D`/`$0275` are unresolved records. No profile used any capture key.
+  - The pen union now also covers the legacy field keys.
+- **Verification:**
+  - `verify_arcade_family_variants_0357.py` 10/10: one Lizardman row in none/R1-S1/R2-S1/R3-S1 with bank-`$36` previews (before: `#0000B5`/`#840000`…); 620 frames of the 12 actors match census colours; inheritance and R2-S1 stage-only override under the same key; no JavaScript errors.
+  - 0355 verifier 20/20 (check 7 accepts documented unresolved research records; its evidence folder was rerun on v0.21.0). All other regressions unchanged.
+- **Audit finding, not changed:** the Green Sword Knight's nibble-3 pieces show 4 bank-`$33` colours absent from the census castle banks `$41`/`$42`/`$44`. That key is generator-consumed and mapped, so it needs a separate qualification.
+- Build produced NO. ROM N/A. Root cause confirmed YES. Fix implemented YES. No unrelated changes YES. Live server (port 8770, my process) serves v0.21.0. OPEN-006 and OPEN-024 remain open. KNOWN_FINDINGS Option A. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0357_canonical_arcade_families.md).
+
+## Andy — PROMT-ID-0357 follow-up: R1-S1 Hammer / Fire Sword pickups (2026-12-15)
+- Tighe: R1-S1 listed only the Axe pickup; Hammer and Fire Sword pickups also appear in R1-S1.
+- Static source (original arcade program, R1 dispatch $04580C, cursor = A5+$013E): every pickup route stores
+  A5+$0254 -> actor +$25 at $045CEA; $042A5E selects $BC + offset (+ clock 0-2). Offset 0 = Fire Sword ($BC-$BE),
+  3 = Axe ($BF-$C1), 6 = Hammer ($C2-$C4). R1 routes: rec 2 $045ADE Axe; rec 5 $0459E2 Fire Sword (A5+$10CC>=11);
+  rec 7 $045998 Axe; rec 13 $0458F4->$0458AA Hammer (A5+$10CC==6); rec 17 $04586C Hammer (R1-S2, A5+$10CC>=6).
+- Change: tools/graphics_editor/r1s2_environmental_actors.py weapon_pickup_0c — Axe R1-S1 records [2,7]; Hammer gains
+  R1-S1 (rec 13) + R1-S2 (rec 17); Fire Sword gains R1-S1 (rec 5); frames from the census R3-S1 pickup frames
+  (same base $050B / bank $33). verify_inventory_reconciliation_0355.py check 12 now requires all three in R1-S1.
+- No profile, production code, ROM, counter or census change. Scaffolding: none.
+
+## Andy — Native weapon-pickup palette integration (Build 0612) — PROMT-ID-0360
+- Test 3.0 rev 14 SHA-256 4380cd5f5ff23da47b1a63983103441fb9810f688d050f0d632cf2fb09fea003 (unchanged). Generator now compiles object:pickup.fire_sword/axe/hammer (root, Line 0) into one weapon_pickup environment descriptor (base $050B, type $0C, lane $30, selectors $BC-$C4, records 0-137, codes $050B-$0518 nibble 3), replacing Cody's Axe-only descriptor; R3-S1 scene assignments are an override route on records 46-61 (emitted only if different — currently identical, so none). 14 cells, 0 unsupported pens.
+- Runtime: environment descriptor 18->20 bytes; override band read from bytes 18/19 (existing actors keep 16-21). Size-neutral code.
+- Build 0612: canonical + full invincible + 18 invincible starts, 3,952,312 bytes (delta 0). GATE_PASS, invincibility 0 unrelated diffs, 18 subround checks PASS. MAME NOT RUN per prompt (stubbed); ledger entry=FAIL epoch=FAIL means not run. Gameplay verification pending Tighe.
+- OPEN-006 / OPEN-024 remain open. KNOWN_FINDINGS Option A. Scaffolding: none. No commit or push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0360_native_weapon_pickup_palettes.md)
+
+## Andy — Complete production palette integration (Build 0613) — PROMT-ID-0363
+- Test 3.0 rev 15 SHA-256 258113012a1b6761bc5c57d34465141bb6b4371f02aa0f38d4d9f6052af212e6 (unchanged). Root cause: the sprite generator consumed only a hard-coded R1/P1 key list (and R1-corpus codes); object:* keys (families 4/5/6/11, boss, effects, rewards 12-17, rope climber) were silently ignored and bank-level lines could not express mixed lines per bank.
+- Fix: every authored key is resolved against the Composer joined model (server.build_oracle offline); pieces the existing route mis-renders get forced-line overlay entries (686 game-wide); runtime probe precedence R3-S1 scene -> subround context -> game -> legacy. Build writes build/rastan-direct/palette_consumption_report.json (sprites + Layer A). Palsel spot checks now profile-aware (rev 15 Lizardman L0 blocked the build). New authorable census families: R3-S1 falling water $3F, pit flame $0224, parent fire $0D5C.
+- Tighe must author: bats off Line 2 (+large-bat pens 1,2,4,6,8,9,15); knight pen 12 (mapped to transparent entry 0); R3-S1 water / pit flame / fire projectile; spear pens. R1-S2 floor spikes remain unresolved identities.
+- Build 0613: canonical + full invincible + 18 starts, 3,985,080 bytes (+32,768). GATE_PASS, 0 unrelated invincibility diffs, 18 subround checks PASS. MAME NOT RUN (ledger entry/epoch FAIL = not run). Gameplay verification pending Tighe. OPEN-006/024 open. KNOWN_FINDINGS Option A. No commit/push. [Report](docs/design/Andy_TIGHE-USE-ONLY-INCREMENTAL-NO-REUSED-UNIQUE-PROMT-ID-0363_complete_production_palette_integration.md)
+- 0363 follow-up (Tighe: red R4-R6 Lizardman $04FEC2 shared the green $04FEA2 mapping): census palette variants get independent keys `<family>@pal<bank>.<rom>` (Composer v0.22.0, joined-model resolves to family); production compiles authored variant keys into subround stage tables (stage override > variant > game-wide), unauthored variants inherit the family map. Rev-15 output byte-identical to 0613 (no build). Stage overrides now labelled as consumed. Pre-existing: audit-guard snapshot uses 68020 scaled index (lines 2037/2442), diagnostic-only, unchanged.
+
 ## Andy — Scripted (AI-free) Ghidra decompile of Rastan (2026-12-28, prompt carried no PROMT-ID)
 - New, separate pipeline:
   - `make decompile-scripted` (`tools/decomp_scripted/`, seeds in `analysis/decomp_scripted/`);

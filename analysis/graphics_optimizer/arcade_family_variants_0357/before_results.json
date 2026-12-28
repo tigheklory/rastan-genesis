@@ -1,0 +1,215 @@
+{
+ "checks": [
+  {
+   "check": "Lizardman: exactly one row with no stage and in R1-S1 / R2-S1 / R3-S1, always the canonical object (no stage capture variants)",
+   "pass": false,
+   "detail": {
+    "none": [
+     [
+      "object:r2field.base_0x004B",
+      "11 frames · 12 colors · not mapped · 3 variants"
+     ]
+    ],
+    "R1-S1": [
+     [
+      "object:enemy.lizardman",
+      "2 frames · 12 colors · not mapped · 3 variants"
+     ]
+    ],
+    "R2-S1": [
+     [
+      "object:r2field.base_0x004B",
+      "11 frames · 12 colors · not mapped · 3 variants"
+     ]
+    ],
+    "R3-S1": [
+     [
+      "object:r3field.base_0x004B",
+      "10 frames · 12 colors · not mapped · 3 variants"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "no stage lists a family twice and no R2/R3 VM capture is an authoring row in any stage",
+   "pass": false,
+   "detail": {
+    "dup": {},
+    "capture_rows": [
+     "object:r2field.base_0x004B",
+     "object:r2field.base_0x00D0",
+     "object:r2field.base_0x0241",
+     "object:r2field.base_0x02E8",
+     "object:r2field.base_0x0400",
+     "object:r2field.base_0x0420",
+     "object:r3field.base_0x004B",
+     "object:r3field.base_0x00D0",
+     "object:r3field.base_0x019D",
+     "object:r3field.base_0x01CB",
+     "object:r3field.base_0x0241",
+     "object:r3field.base_0x0275",
+     "object:r3field.base_0x02E8",
+     "object:r3field.base_0x03B3",
+     "object:r3field.base_0x0400",
+     "object:r3field.base_0x0420",
+     "object:r3scr.base_0x0129",
+     "object:r3scr.base_0x0268",
+     "object:r3scr.base_0x03F6"
+    ]
+   }
+  },
+  {
+   "check": "Test 3.0: the saved game-wide Lizardman mapping (one key) is the mapping shown in R1-S1 and R2-S1 — inheritance kept",
+   "pass": false,
+   "detail": {
+    "root": {
+     "index_map": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 7,
+      "7": 6,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12
+     },
+     "line": 1
+    },
+    "rows": {
+     "R1-S1": "2 frames · 12 colors · Line 1 · 3 variants",
+     "R2-S1": "11 frames · 12 colors · not mapped · 3 variants"
+    }
+   }
+  },
+  {
+   "check": "every authoring frame of the audited families (14 frames, 12 census actors) paints only its census effective-bank colours for its palette group",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "the R2/R3 VM scene captures are research records (superseded) carrying the embedded-nibble defect, not authoring rows",
+   "pass": false,
+   "detail": {
+    "authoring": [
+     "object:r2field.base_0x004B",
+     "object:r2field.base_0x00D0",
+     "object:r2field.base_0x0241",
+     "object:r2field.base_0x02E8",
+     "object:r2field.base_0x0400",
+     "object:r2field.base_0x0420",
+     "object:r3field.base_0x004B",
+     "object:r3field.base_0x00D0",
+     "object:r3field.base_0x019D",
+     "object:r3field.base_0x01CB",
+     "object:r3field.base_0x0241",
+     "object:r3field.base_0x0275",
+     "object:r3field.base_0x02E8",
+     "object:r3field.base_0x03B3",
+     "object:r3field.base_0x0400",
+     "object:r3field.base_0x0420",
+     "object:r3scr.base_0x0129",
+     "object:r3scr.base_0x0268",
+     "object:r3scr.base_0x03F6"
+    ],
+    "notes": {
+     "object:r2field.base_0x004B": null,
+     "object:r3field.base_0x004B": null
+    }
+   }
+  },
+  {
+   "check": "Lizardman: R1-S1/R2-S1/R3-S1 are ONE palette group (bank $36, ROM $04FEA2); R4-R6 ($04FEC2) is the only other variant (genuine palette difference)",
+   "pass": false,
+   "detail": {}
+  },
+  {
+   "check": "the arcade preview of the Lizardman paints only bank-$36 ($04FEA2) colours with no stage and in R1-S1, R2-S1 and R3-S1 (was yellow/orange/cyan in R2-S1 and white/blue/orange/green in R3-S1)",
+   "pass": false,
+   "detail": {
+    "none": [
+     "#0000B5",
+     "#0052F7",
+     "#0094F7",
+     "#00D6F7",
+     "#840000",
+     "#A5F7F7"
+    ],
+    "R1-S1": [],
+    "R2-S1": [
+     "#0000B5",
+     "#0052F7",
+     "#0094F7",
+     "#00D6F7",
+     "#840000",
+     "#A5F7F7"
+    ],
+    "R3-S1": [
+     "#004273",
+     "#10F700",
+     "#216300",
+     "#312142",
+     "#637300",
+     "#F70000"
+    ]
+   }
+  },
+  {
+   "check": "production editor profiles, palette registry, workload manifest and census byte-identical before/after",
+   "pass": true,
+   "detail": 16
+  }
+ ],
+ "log": [
+  "FAIL Lizardman: exactly one row with no stage and in R1-S1 / R2-S1 / R3-S1, always the canonical object (no stage capture variants) — {\"none\": [[\"object:r2field.base_0x004B\", \"11 frames · 12 colors · not mapped · 3 variants\"]], \"R1-S1\": [[\"object:enemy.lizardman\", \"2 frames · 12 colors · not mapped · 3 variants\"]], \"R2-S1\": [[\"object:r2field.base_0x004B\", \"11 frames · 12 colors · not mapped · 3 variants\"]], \"R3-S1\": [[\"object:r3field.base_0x004B\", \"10 frames · 12 colors · not mapped · 3 variants\"]]}",
+  "FAIL no stage lists a family twice and no R2/R3 VM capture is an authoring row in any stage — {\"dup\": {}, \"capture_rows\": [\"object:r2field.base_0x004B\", \"object:r2field.base_0x00D0\", \"object:r2field.base_0x0241\", \"object:r2field.base_0x02E8\", \"object:r2field.base_0x0400\", \"object:r2field.base_0x0420\", \"object:r3field.base_0x004B\", \"object:r3field.base_0x00D0\", \"object:r3field.base_0x019D\", \"object:r3field.base_0x01CB\", \"object:r3field.base_0x0241\", \"object:r3field.base_0x0275\", \"object:r3field.base_0x02E8\", \"object:r3field.base_0x03B3\", \"object:r3field.base_0x0400\", \"object:r3field.base_0x0420\", \"object:r3scr.base_0x0129\", \"object:r3scr.base_0x0268\", \"object:r3scr.base_0x03F6\"]}",
+  "FAIL Test 3.0: the saved game-wide Lizardman mapping (one key) is the mapping shown in R1-S1 and R2-S1 — inheritance kept — {\"root\": {\"index_map\": {\"1\": 1, \"2\": 2, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 7, \"7\": 6, \"8\": 8, \"9\": 9, \"10\": 10, \"11\": 11, \"12\": 12}, \"line\": 1}, \"rows\": {\"R1-S1\": \"2 frames · 12 colors · Line 1 · 3 variants\", \"R2-S1\": \"11 frames · 12 colors · not mapped · 3 variants\"}}",
+  "ERROR RuntimeError('JS error: {\"exceptionId\": 1, \"text\": \"Uncaught\", \"lineNumber\": 0, \"columnNumber\": 2, \"scriptId\": \"45\", \"stackTrace\": {\"callFrames\": [{\"functionName\": \"\", \"scriptId\": \"45\", \"url\": \"\", \"lineNumber\": 0, \"columnNumber\": 2}]}, \"exception\": {\"type\": \"object\", \"subtype\": \"error\", \"className\": \"TypeError\", \"description\": \"TypeError: Cannot read properties of undefined (reading \\'used_colors\\')\\\\n    at <anonymous>:1:3\", \"objectId\": \"-2635549690954010034.2.2\"}}')",
+  "PASS every authoring frame of the audited families (14 frames, 12 census actors) paints only its census effective-bank colours for its palette group — []",
+  "FAIL the R2/R3 VM scene captures are research records (superseded) carrying the embedded-nibble defect, not authoring rows — {\"authoring\": [\"object:r2field.base_0x004B\", \"object:r2field.base_0x00D0\", \"object:r2field.base_0x0241\", \"object:r2field.base_0x02E8\", \"object:r2field.base_0x0400\", \"object:r2field.base_0x0420\", \"object:r3field.base_0x004B\", \"object:r3field.base_0x00D0\", \"object:r3field.base_0x019D\", \"object:r3field.base_0x01CB\", \"object:r3field.base_0x0241\", \"object:r3field.base_0x0275\", \"object:r3field.base_0x02E8\", \"object:r3field.base_0x03B3\", \"object:r3field.base_0x0400\", \"object:r3field.base_0x0420\", \"object:r3scr.base_0x0129\", \"object:r3scr.base_0x0268\", \"object:r3scr.base_0x03F6\"], \"notes\": {\"object:r2field.base_0x004B\": null, \"object:r3field.base_0x004B\": null}}",
+  "FAIL Lizardman: R1-S1/R2-S1/R3-S1 are ONE palette group (bank $36, ROM $04FEA2); R4-R6 ($04FEC2) is the only other variant (genuine palette difference) — {}",
+  "FAIL the arcade preview of the Lizardman paints only bank-$36 ($04FEA2) colours with no stage and in R1-S1, R2-S1 and R3-S1 (was yellow/orange/cyan in R2-S1 and white/blue/orange/green in R3-S1) — {\"none\": [\"#0000B5\", \"#0052F7\", \"#0094F7\", \"#00D6F7\", \"#840000\", \"#A5F7F7\"], \"R1-S1\": [], \"R2-S1\": [\"#0000B5\", \"#0052F7\", \"#0094F7\", \"#00D6F7\", \"#840000\", \"#A5F7F7\"], \"R3-S1\": [\"#004273\", \"#10F700\", \"#216300\", \"#312142\", \"#637300\", \"#F70000\"]}"
+ ],
+ "facts": {
+  "version": "v0.20.0",
+  "lizardman_rows": {
+   "none": [
+    [
+     "object:r2field.base_0x004B",
+     "11 frames · 12 colors · not mapped · 3 variants"
+    ]
+   ],
+   "R1-S1": [
+    [
+     "object:enemy.lizardman",
+     "2 frames · 12 colors · not mapped · 3 variants"
+    ]
+   ],
+   "R2-S1": [
+    [
+     "object:r2field.base_0x004B",
+     "11 frames · 12 colors · not mapped · 3 variants"
+    ]
+   ],
+   "R3-S1": [
+    [
+     "object:r3field.base_0x004B",
+     "10 frames · 12 colors · not mapped · 3 variants"
+    ]
+   ]
+  },
+  "lizardman_preview_urls": {
+   "none": "http://localhost:46993/api/render?usage=usage%3Ar2field_0x004B%3Ac1_anim0x6E",
+   "R1-S1": "http://localhost:46993/api/render?usage=usage%3Alizardman%3Abank0x36",
+   "R2-S1": "http://localhost:46993/api/render?usage=usage%3Ar2field_0x004B%3Ac1_anim0x6E",
+   "R3-S1": "http://localhost:46993/api/render?usage=usage%3Ar3sce_0x004B%3Ac1_anim0x6E"
+  }
+ },
+ "tool": "verify_arcade_family_variants_0357.py",
+ "promt": "PROMT-ID-0357",
+ "editor_dir": "/tmp/claude-1000/s/122566986740/scratchpad/pre0357root/tools/graphics_editor",
+ "summary": "2/8 checks pass"
+}

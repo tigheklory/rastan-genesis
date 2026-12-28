@@ -279,8 +279,12 @@ def main():
     anchors = {
         ("scene1 bank0x30 (authored->%d)" % editor_map[0x30]) if 0x30 in editor_map
             else "scene1 bank0x30 (special->2)": (g(1, 0x30), editor_map.get(0x30, 2)),
-        "scene1 bank0x33 (route->0)": (g(1, 0x33), 0),
-        "scene1 bank0x36 (route->1)": (g(1, 0x36), 1),
+        # PROMT-ID-0363: an authored Palette Composer line is authoritative for its bank; the fixed
+        # route expectation applies only while the bank is unauthored (rev-15 Lizardman bank $36 -> L0).
+        ("scene1 bank0x33 (authored->%d)" % editor_map[0x33]) if 0x33 in editor_map
+            else "scene1 bank0x33 (route->0)": (g(1, 0x33), editor_map.get(0x33, 0)),
+        ("scene1 bank0x36 (authored->%d)" % editor_map[0x36]) if 0x36 in editor_map
+            else "scene1 bank0x36 (route->1)": (g(1, 0x36), editor_map.get(0x36, 1)),
         "scene1 bank0x31 (miss->(0x31>>4)&3=3)": (g(1, 0x31), 3),
         "scene0 bank0x33 (frontend miss->3)": (g(0, 0x33), 3),
         "scene0 bank0x30 (special->2)": (g(0, 0x30), 2),

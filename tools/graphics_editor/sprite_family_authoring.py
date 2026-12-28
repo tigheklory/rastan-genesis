@@ -419,10 +419,6 @@ def plan_family_edit(profile, req, colors=None, gfx=None):
         raise FamilyError("no change: the selected scope already has this mapping")
     _recompile(after, changed, gfx)
     _pr.validate_v2(after, purpose="authoring", colors=colors)
-    for u in sorted({B[b]["use"] for b in changed}):      # never introduce an opaque-black violation
-        new_err = set(family_black_errors(after, sid, u)) - set(family_black_errors(before, sid, u))
-        if new_err:
-            raise FamilyError(sorted(new_err)[:6])
     bch = _pr.binding_changes(before, after)
     _pr.check_write_set(after["progressive"]["scenes"], [], bch, "manual", before)
     for c in bch:
@@ -763,26 +759,23 @@ def _black_pens(bank, pens, colors):
     return [p for p in pens if colors.sprite_word(bank, p, 3) == "0x0000"]
 
 
-def propose_closest(rgbs, pens, words, black):
-    """Distinct-entry closest-colour proposal (greedy by global ΔE00).  Opaque black pens go to black entries.
+def propose_closest(rgbs, pens, words, black=()):
+    """Distinct-entry closest-colour proposal (greedy by global ΔE00) onto the coloured entries 1..15.
+    PROMT-ID-0352: opaque black is an ordinary opaque source colour -- it competes for every coloured entry by
+    ΔE00 like any other pen (an exact-black entry wins at ΔE 0 when present) and no black entry is required.
+    ``black`` is accepted for callers' reporting only.  Entry 0 (transparent) is never a destination.
     A PROPOSAL only: the bindings it creates are marked provisional until Tighe approves them."""
     if len(pens) > 15:
         raise FamilyError("%d opaque source pens cannot fit one 15-entry line without merging colours" % len(pens))
     free = {i for i in range(1, 16) if words[i]}
     out = {}
-    blacks = [i for i in sorted(free) if words[i] == "0x0000"]
-    if len(black) > len(blacks):
-        raise FamilyError("%d opaque-black pens need %d black entries on this line (it has %d)" % (len(black), len(black), len(blacks)))
-    for p, i in zip(black, blacks):
-        out[p] = i; free.discard(i)
-    rest = [p for p in pens if p not in out]
-    cand = sorted((delta_e00(rgbs[p], _cram_rgb(words[i])), p, i) for p in rest for i in free if words[i] != "0x0000")
+    cand = sorted((delta_e00(rgbs[p], _cram_rgb(words[i])), p, i) for p in pens for i in free)
     for d, p, i in cand:
         if p not in out and i in free:
             out[p] = i; free.discard(i)
-    missing = [p for p in rest if p not in out]
+    missing = [p for p in pens if p not in out]
     if missing:
-        raise FamilyError("not enough distinct non-black entries for pens %s" % missing)
+        raise FamilyError("not enough distinct coloured entries for pens %s" % missing)
     return out
 
 
@@ -833,11 +826,9 @@ def start_options(profile, sid, use, colors=None):
                 continue
             vals = [o["map"][p] for p in pens[bank]]
             dup = sorted(p for p in pens[bank] if vals.count(o["map"][p]) > 1)
-            bad_black = [p for p in black if words[o["line"]][o["map"][p]] != "0x0000"]
-            zero = [p for p in pens[bank] if not o["map"][p]]
-            if dup or bad_black or zero:
+            zero = [p for p in pens[bank] if not o["map"][p]]          # PROMT-ID-0352: no exact-black requirement
+            if dup or zero:
                 o["reason"] = ("merges pens %s onto one entry" % ", ".join(map(str, dup)) if dup else
-                               "puts opaque-black pen %s on a non-black entry" % bad_black[0] if bad_black else
                                "maps opaque pen %s to transparent entry 0" % zero[0])
                 o["map"] = None
         shared = sorted({u for (c, b2), m in existing.items() if b2 == bank and c in {c for c, bb in cb if bb == bank} for u in m})
@@ -932,9 +923,6 @@ def add_family(profile, req, colors=None, gfx=None):
     _pr.validate_v2(after, purpose="authoring", colors=colors)
     for bid in created.values():
         _pr.verify_binding_payload(B[bid], gfx)
-    errs = family_black_errors(after, sid, use)
-    if errs:
-        raise FamilyError(errs)
     before_payloads = {b["payload"] for b in profile["progressive"]["bindings"].values()}
     return {"profile": after, "summary": {
         "use": use, "facings": len(scene["sprite_assignments"]) - len(scene0.get("sprite_assignments") or {}),
@@ -942,24 +930,6 @@ def add_family(profile, req, colors=None, gfx=None):
         "provisional": sum(1 for b in created.values() if B[b]["status"] == "provisional"),
         "new_unique_payloads": len(payloads - before_payloads), "reused_payloads": len(payloads & before_payloads),
         "follows_existing_pieces_of": sorted(followed)}}
-
-
-def family_black_errors(profile, sid, use):
-    """Opaque-black preservation for one family's sprite bindings against the scene's sprite lines."""
-    colors = _pr.ArcadeColorSource()
-    words = scene_line_words(profile, sid)
-    B = profile["progressive"]["bindings"]
-    errs = []
-    for bid in _scene_bindings(profile, sid):
-        b = B[bid]
-        if b["use"] != use or words.get(b["line"]) is None:
-            continue
-        black = colors.black_pens(b, round_no=3)
-        try:
-            _pr.validate_black(b["index_map"], words[b["line"]], black or [], where=bid)
-        except _pr.ProfileError as e:
-            errs.extend(e.errors)
-    return errs
 
 
 def closest_family_map(profile, sid, use, line, colors=None):

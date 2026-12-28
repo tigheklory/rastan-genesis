@@ -1,0 +1,928 @@
+{
+ "conflicts": [
+  {
+   "bank": "0x34",
+   "code": "0x194",
+   "kept": "usage:chimera:bank0x34",
+   "keys": [
+    "usage:chimera:bank0x34",
+    "object:castle.rope_climber.family8.r1"
+   ],
+   "reason": "same arcade (code, bank) authored differently; the existing realised mapping is kept",
+   "scope": "game"
+  },
+  {
+   "bank": "0x34",
+   "code": "0x195",
+   "kept": "usage:chimera:bank0x34",
+   "keys": [
+    "usage:chimera:bank0x34",
+    "object:castle.rope_climber.family8.r1"
+   ],
+   "reason": "same arcade (code, bank) authored differently; the existing realised mapping is kept",
+   "scope": "game"
+  },
+  {
+   "bank": "0x34",
+   "code": "0x196",
+   "kept": "usage:chimera:bank0x34",
+   "keys": [
+    "usage:chimera:bank0x34",
+    "object:castle.rope_climber.family8.r1"
+   ],
+   "reason": "same arcade (code, bank) authored differently; the existing realised mapping is kept",
+   "scope": "game"
+  },
+  {
+   "bank": "0x34",
+   "code": "0x197",
+   "kept": "usage:chimera:bank0x34",
+   "keys": [
+    "usage:chimera:bank0x34",
+    "object:castle.rope_climber.family8.r1"
+   ],
+   "reason": "same arcade (code, bank) authored differently; the existing realised mapping is kept",
+   "scope": "game"
+  }
+ ],
+ "environment_unsupported": [
+  {
+   "actor": "spears",
+   "bank": 60,
+   "code": 615,
+   "line": 0,
+   "missing_opaque_pens": [
+    7,
+    9
+   ],
+   "scope": "game",
+   "usage": "object:env.floor_spears_0266.bank0x3C"
+  },
+  {
+   "actor": "spears",
+   "bank": 61,
+   "code": 2573,
+   "line": 0,
+   "missing_opaque_pens": [
+    1,
+    8,
+    10,
+    12
+   ],
+   "scope": "game",
+   "usage": "object:env.floor_spears_0266.bank0x3D"
+  },
+  {
+   "actor": "spears",
+   "bank": 61,
+   "code": 2574,
+   "line": 0,
+   "missing_opaque_pens": [
+    1,
+    8,
+    10,
+    12
+   ],
+   "scope": "game",
+   "usage": "object:env.floor_spears_0266.bank0x3D"
+  }
+ ],
+ "keys": {
+  "object:attract.game_over": {
+   "game": {
+    "line": 0,
+    "pens": 2,
+    "route": "semantic_profile",
+    "scope": "game"
+   }
+  },
+  "object:boss.r1.body": {
+   "game": {
+    "banks": [
+     "0x3F"
+    ],
+    "legacy_exact": 0,
+    "line": 1,
+    "overlay": 17,
+    "pens": 15,
+    "pieces": 17,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:boss.r1.flying_daggers": {
+   "game": {
+    "banks": [
+     "0x3F"
+    ],
+    "legacy_exact": 0,
+    "line": 1,
+    "overlay": 2,
+    "pens": 8,
+    "pieces": 2,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:castle.green_sword_knight.r1.n3": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 97,
+    "line": 0,
+    "opaque_pens_to_transparent_index0": [
+     12
+    ],
+    "overlay": 0,
+    "pens": 16,
+    "pieces": 97,
+    "route": "legacy_exact",
+    "scope": "game"
+   }
+  },
+  "object:castle.rope_climber.family8.r1": {
+   "game": {
+    "banks": [
+     "0x34",
+     "0x39"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "missing_opaque_pens": [
+     15
+    ],
+    "overlay": 31,
+    "pens": 15,
+    "pieces": 31,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:effect.bat_death": {
+   "game": {
+    "banks": [
+     "0x30"
+    ],
+    "legacy_exact": 0,
+    "line": 2,
+    "line_note": "Line 2 is the protected arcade-controlled Layer-B line: its colours follow the round and the time-of-day/segment fade, so this sprite changes colour with the scene",
+    "overlay": 1,
+    "pens": 3,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:effect.item_drop_death": {
+   "game": {
+    "line": 2,
+    "pens": 11,
+    "reason": "no Composer source pieces for this key (orphaned or non-qualified key: nothing in the joined model identifies its tiles)",
+    "route": "unconsumed",
+    "scope": "game"
+   }
+  },
+  "object:effect.specialized_death_019d": {
+   "game": {
+    "banks": [
+     "0x34"
+    ],
+    "legacy_exact": 0,
+    "line": 2,
+    "line_note": "Line 2 is the protected arcade-controlled Layer-B line: its colours follow the round and the time-of-day/segment fade, so this sprite changes colour with the scene",
+    "overlay": 1,
+    "pens": 3,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:effect.specialized_death_09dc": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 0,
+    "line": 2,
+    "line_note": "Line 2 is the protected arcade-controlled Layer-B line: its colours follow the round and the time-of-day/segment fade, so this sprite changes colour with the scene",
+    "overlay": 1,
+    "pens": 5,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:enemy.field.family11": {
+   "game": {
+    "banks": [
+     "0x3E"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 51,
+    "pens": 10,
+    "pieces": 51,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:enemy.field.family4": {
+   "game": {
+    "banks": [
+     "0x37"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 57,
+    "pens": 14,
+    "pieces": 57,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:enemy.field.family5": {
+   "game": {
+    "banks": [
+     "0x46"
+    ],
+    "legacy_exact": 0,
+    "line": 1,
+    "overlay": 42,
+    "pens": 13,
+    "pieces": 42,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:enemy.field.family6": {
+   "game": {
+    "banks": [
+     "0x38",
+     "0x48"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 176,
+    "pens": 12,
+    "pieces": 176,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:env.ceiling_press_0236": {
+   "game": {
+    "line": 0,
+    "pens": 13,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:env.falling_water.r1s2": {
+   "game": {
+    "line": 1,
+    "pens": 8,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:env.floor_spears_0266.bank0x3C": {
+   "game": {
+    "line": 0,
+    "pens": 7,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:env.floor_spears_0266.bank0x3D": {
+   "game": {
+    "banks": [
+     "0x3D"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "missing_opaque_pens": [
+     1,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "overlay": 5,
+    "pens": 6,
+    "pieces": 5,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:env.pulsing_column_05e9": {
+   "game": {
+    "line": 0,
+    "pens": 3,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:env.sliding_hazard_0546": {
+   "game": {
+    "line": 0,
+    "pens": 6,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:env.spike_plate_0235.r1s2.body": {
+   "game": {
+    "line": 0,
+    "pens": 11,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:env.spike_plate_0235.r1s2.cap": {
+   "R1-S2": {
+    "line": 0,
+    "pens": 4,
+    "route": "environment_route",
+    "scope": "R1-S2"
+   },
+   "game": {
+    "line": 0,
+    "pens": 4,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:hud.p1_label": {
+   "game": {
+    "line": 0,
+    "pens": 2,
+    "route": "semantic_profile",
+    "scope": "game"
+   }
+  },
+  "object:hud.score_digits": {
+   "game": {
+    "line": 0,
+    "pens": 1,
+    "route": "semantic_profile",
+    "scope": "game"
+   }
+  },
+  "object:item.gameplay_reward_b31": {
+   "game": {
+    "line": 2,
+    "pens": 12,
+    "reason": "no Composer source pieces for this key (orphaned or non-qualified key: nothing in the joined model identifies its tiles)",
+    "route": "unconsumed",
+    "scope": "game"
+   }
+  },
+  "object:item.gameplay_reward_b37": {
+   "game": {
+    "line": 2,
+    "pens": 4,
+    "reason": "no Composer source pieces for this key (orphaned or non-qualified key: nothing in the joined model identifies its tiles)",
+    "route": "unconsumed",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind01": {
+   "game": {
+    "line": 1,
+    "pens": 5,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind02": {
+   "game": {
+    "line": 0,
+    "pens": 4,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind03": {
+   "game": {
+    "line": 0,
+    "pens": 5,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind04": {
+   "game": {
+    "line": 0,
+    "pens": 5,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind05": {
+   "game": {
+    "line": 0,
+    "pens": 5,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind06": {
+   "game": {
+    "line": 0,
+    "pens": 5,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind07": {
+   "game": {
+    "line": 1,
+    "pens": 5,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind08": {
+   "game": {
+    "line": 0,
+    "pens": 6,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind09": {
+   "game": {
+    "line": 0,
+    "pens": 4,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind10": {
+   "game": {
+    "line": 0,
+    "pens": 12,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind11": {
+   "game": {
+    "line": 0,
+    "pens": 5,
+    "route": "reward_route",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind12": {
+   "game": {
+    "banks": [
+     "0x30"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 1,
+    "pens": 6,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind13": {
+   "game": {
+    "banks": [
+     "0x30"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 1,
+    "pens": 6,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind14": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 1,
+    "pens": 4,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind15": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 1,
+    "pens": 5,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind16": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 1,
+    "pens": 4,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:item.reward.kind17": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 0,
+    "line": 0,
+    "overlay": 1,
+    "pens": 4,
+    "pieces": 1,
+    "route": "overlay",
+    "scope": "game"
+   }
+  },
+  "object:pickup.axe": {
+   "game": {
+    "line": 0,
+    "pens": 9,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:pickup.fire_sword": {
+   "game": {
+    "line": 0,
+    "pens": 7,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:pickup.hammer": {
+   "game": {
+    "line": 0,
+    "pens": 6,
+    "route": "environment_route",
+    "scope": "game"
+   }
+  },
+  "object:player.rastan": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 344,
+    "line": 0,
+    "overlay": 0,
+    "pens": 15,
+    "pieces": 344,
+    "route": "legacy_exact",
+    "scope": "game"
+   }
+  },
+  "object:weapon.axe": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 12,
+    "line": 0,
+    "missing_opaque_pens": [
+     7
+    ],
+    "overlay": 0,
+    "pens": 8,
+    "pieces": 12,
+    "route": "legacy_exact",
+    "scope": "game"
+   }
+  },
+  "object:weapon.fire_sword": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 10,
+    "line": 0,
+    "missing_opaque_pens": [
+     6
+    ],
+    "overlay": 0,
+    "pens": 5,
+    "pieces": 10,
+    "route": "legacy_exact",
+    "scope": "game"
+   }
+  },
+  "object:weapon.hammer": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 17,
+    "line": 0,
+    "overlay": 0,
+    "pens": 6,
+    "pieces": 17,
+    "route": "legacy_exact",
+    "scope": "game"
+   }
+  },
+  "object:weapon.sword": {
+   "game": {
+    "banks": [
+     "0x33"
+    ],
+    "legacy_exact": 10,
+    "line": 0,
+    "missing_opaque_pens": [
+     6
+    ],
+    "overlay": 0,
+    "pens": 4,
+    "pieces": 10,
+    "route": "legacy_exact",
+    "scope": "game"
+   }
+  },
+  "usage:burst:bank0x30": {
+   "game": {
+    "banks": [
+     "0x30"
+    ],
+    "legacy_exact": 27,
+    "line": 0,
+    "overlay": 0,
+    "pens": 3,
+    "pieces": 27,
+    "route": "legacy_exact",
+    "scope": "game"
+   }
+  },
+  "usage:cave_block:bank0x3C": {
+   "game": {
+    "banks": [
+     "0x3C"
+    ],
+    "legacy_exact": 4,
+    "line": 0,
+    "missing_opaque_pens": [
+     6,
+     10
+    ],
+    "overlay": 12,
+    "pens": 7,
+    "pieces": 16,
+    "route": "legacy+overlay",
+    "scope": "game"
+   }
+  },
+  "usage:chimera:bank0x34": {
+   "game": {
+    "banks": [
+     "0x34",
+     "0x44"
+    ],
+    "legacy_exact": 248,
+    "line": 0,
+    "overlay": 66,
+    "pens": 14,
+    "pieces": 314,
+    "route": "legacy+overlay",
+    "scope": "game"
+   }
+  },
+  "usage:flying_demon:bank0x35": {
+   "game": {
+    "banks": [
+     "0x35"
+    ],
+    "legacy_exact": 112,
+    "line": 1,
+    "overlay": 0,
+    "pens": 14,
+    "pieces": 112,
+    "route": "legacy_exact",
+    "scope": "game"
+   }
+  },
+  "usage:four_armed_insect:bank0x3A": {
+   "game": {
+    "banks": [
+     "0x3A",
+     "0x4A"
+    ],
+    "legacy_exact": 106,
+    "line": 1,
+    "missing_opaque_pens": [
+     4
+    ],
+    "overlay": 124,
+    "pens": 10,
+    "pieces": 230,
+    "route": "legacy+overlay",
+    "scope": "game"
+   }
+  },
+  "usage:large_bat:bank0x3E": {
+   "game": {
+    "banks": [
+     "0x3E",
+     "0x4E"
+    ],
+    "legacy_exact": 14,
+    "line": 2,
+    "line_note": "Line 2 is the protected arcade-controlled Layer-B line: its colours follow the round and the time-of-day/segment fade, so this sprite changes colour with the scene",
+    "missing_opaque_pens": [
+     1,
+     2,
+     4,
+     6,
+     8,
+     9,
+     15
+    ],
+    "overlay": 10,
+    "pens": 7,
+    "pieces": 24,
+    "route": "legacy+overlay",
+    "scope": "game"
+   }
+  },
+  "usage:lizardman:bank0x36": {
+   "game": {
+    "banks": [
+     "0x36"
+    ],
+    "legacy_exact": 91,
+    "line": 0,
+    "overlay": 33,
+    "pens": 12,
+    "pieces": 124,
+    "route": "legacy+overlay",
+    "scope": "game"
+   }
+  },
+  "usage:rastan_f15828:bank0x33": {
+   "game": {
+    "line": 0,
+    "pens": 0,
+    "reason": "empty index_map (no source pens authored)",
+    "route": "unconsumed",
+    "scope": "game"
+   }
+  },
+  "usage:rastan_f16199:bank0x33": {
+   "game": {
+    "line": 0,
+    "pens": 0,
+    "reason": "empty index_map (no source pens authored)",
+    "route": "unconsumed",
+    "scope": "game"
+   }
+  },
+  "usage:rastan_f7722:bank0x33": {
+   "game": {
+    "line": 0,
+    "pens": 15,
+    "reason": "no Composer source pieces for this key (orphaned or non-qualified key: nothing in the joined model identifies its tiles)",
+    "route": "unconsumed",
+    "scope": "game"
+   }
+  },
+  "usage:small_bat:bank0x3E": {
+   "game": {
+    "banks": [
+     "0x3E",
+     "0x4E"
+    ],
+    "legacy_exact": 3,
+    "line": 2,
+    "line_note": "Line 2 is the protected arcade-controlled Layer-B line: its colours follow the round and the time-of-day/segment fade, so this sprite changes colour with the scene",
+    "overlay": 3,
+    "pens": 6,
+    "pieces": 6,
+    "route": "legacy+overlay",
+    "scope": "game"
+   }
+  },
+  "usage:valkyrie:bank0x32": {
+   "game": {
+    "banks": [
+     "0x32"
+    ],
+    "legacy_exact": 18,
+    "line": 0,
+    "overlay": 52,
+    "pens": 15,
+    "pieces": 70,
+    "route": "legacy+overlay",
+    "scope": "game"
+   }
+  }
+ },
+ "layer_a": {
+  "PAL-R1-S2-PLANEA-CASTLE": {
+   "authored": 517,
+   "empty_mappings": 0,
+   "raw_fallback": 3,
+   "route": "compile_pc080sn_genesis (native Layer-A package, records 16-21)",
+   "tile_usages": 520
+  },
+  "PAL-R1-S3-PLANEA-BOSS": {
+   "authored": 219,
+   "empty_mappings": 0,
+   "raw_fallback": 0,
+   "route": "compile_pc080sn_genesis (native Layer-A package, records 22-22)",
+   "tile_usages": 219
+  },
+  "PAL-R2-S1-PLANEA-OUTDOOR": {
+   "authored": 789,
+   "empty_mappings": 0,
+   "raw_fallback": 8,
+   "route": "compile_pc080sn_genesis (native Layer-A package, records 23-38)",
+   "tile_usages": 797
+  },
+  "PAL-R2-S2-PLANEA-CASTLE": {
+   "authored": 234,
+   "empty_mappings": 0,
+   "raw_fallback": 0,
+   "route": "compile_pc080sn_genesis (native Layer-A package, records 39-44)",
+   "tile_usages": 234
+  },
+  "PAL-R2-S3-PLANEA-BOSS": {
+   "authored": 200,
+   "empty_mappings": 0,
+   "raw_fallback": 0,
+   "route": "compile_pc080sn_genesis (native Layer-A package, records 45-45)",
+   "tile_usages": 200
+  },
+  "PAL-R3-S1-PLANEA-OUTDOOR (progressive)": {
+   "geographies": 20,
+   "route": "progressive scene compile (R3-S1 terrain + sprite bindings)",
+   "sprite_assignments": 386
+  },
+  "context:gameplay.r01.p01": {
+   "authored": 1576,
+   "empty_mappings": 0,
+   "raw_fallback": 5,
+   "route": "compile_pc080sn_genesis (native Layer-A package, records 0-15)",
+   "tile_usages": 1581
+  },
+  "root (game-wide)": {
+   "authored": 0,
+   "empty_mappings": 9,
+   "reason": "Layer-A mappings are consumed per scene context; game-wide plane keys have no native consumer",
+   "route": "nothing to consume (empty index maps)"
+  }
+ },
+ "line_notes": {},
+ "profile_sha256": "258113012a1b6761bc5c57d34465141bb6b4371f02aa0f38d4d9f6052af212e6",
+ "r3s1_progressive": {
+  "native_keys": 252,
+  "route": "r3s1_scene_table (precedes subround and game tables in R3-S1)",
+  "scene": "PAL-R3-S1-PLANEA-OUTDOOR"
+ },
+ "scopes": {
+  "R1-S2": {
+   "context": "PAL-R1-S2-PLANEA-CASTLE",
+   "records": [
+    16,
+    21
+   ]
+  }
+ },
+ "summary": {
+  "conflicts": 4,
+  "game_entries": 686,
+  "routes": {
+   "environment_route": 11,
+   "legacy+overlay": 7,
+   "legacy_exact": 8,
+   "overlay": 17,
+   "reward_route": 11,
+   "semantic_profile": 3,
+   "unconsumed": 6
+  },
+  "subround_entries": {}
+ }
+}

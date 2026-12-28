@@ -1297,6 +1297,38 @@ profile_native_death_index_lookup:
 .Lndft_attr_ready:
     lea     pc090oj_death_piece_table, %a0
     adda.l  (%a2), %a0
+.if SPRITE_REWARD_BINDINGS
+    moveq   #0, %d5
+    cmpi.w  #0x0A5A, 0x1E(%a4)
+    bne.s   .Lndft_reward_ready
+    cmpi.b  #0x0F, 5(%a4)
+    bne.s   .Lndft_reward_ready
+    cmpi.b  #0x0C, 0x3E(%a4)
+    bne.s   .Lndft_reward_ready
+    cmpi.b  #0x30, native_sprite_lane
+    bne.s   .Lndft_reward_ready
+    move.w  %d1, %d0
+    andi.w  #0x000F, %d0
+    bne.s   .Lndft_reward_ready
+    move.b  1(%a4), %d0
+    subi.w  #0x12, %d0
+    cmp.b   0x36(%a4), %d0
+    bne.s   .Lndft_reward_ready
+    subq.w  #1, %d0
+    cmpi.w  #10, %d0
+    bhi.s   .Lndft_reward_ready
+    lsl.w   #2, %d0
+.if SPRITE_R3S1_OVERLAY
+    tst.b   pc090oj_r3s1_scope
+    beq.s   .Lndft_reward_row
+    addq.w  #2, %d0
+.Lndft_reward_row:
+.endif
+    lea     pc090oj_reward_mappings, %a1
+    move.w  0(%a1,%d0.w), %d5
+    swap    %d5
+.Lndft_reward_ready:
+.endif
     move.w  0x16(%a4), %d5
     move.w  0x1A(%a4), %d6
     bsr     native_sprite_fast_context
@@ -1316,6 +1348,23 @@ profile_native_death_piece:
     move.w  2(%a0), %d2
     add.w   %d6, %d2
     move.w  4(%a0), %d3
+.if SPRITE_REWARD_BINDINGS
+    move.l  %d5, %d0
+    swap    %d0
+    tst.w   %d0
+    beq.s   .Lndft_reward_piece_ready
+    .global profile_native_reward_mapping_hit
+profile_native_reward_mapping_hit:
+    move.w  %d0, %d3
+    andi.w  #0x3FFF, %d3
+    subq.w  #1, %d3
+    ori.w   #0xA000, %d3
+    rol.w   #2, %d0
+    andi.w  #3, %d0
+    andi.w  #0xFFFC, %d1
+    or.w    %d0, %d1
+.Lndft_reward_piece_ready:
+.endif
     move.w  %d2, %d0
     andi.w  #0x01FF, %d0
     cmpi.w  #0x0180, %d0
@@ -1415,6 +1464,11 @@ profile_native_universal_index_lookup:
 profile_native_universal_frame_ready:
     lea     pc090oj_frame_table, %a0
     adda.l  (%a2), %a0
+.if SPRITE_ENV_BINDINGS
+    /* Descriptor selection happens once per frame. D5's high word carries
+     * the finalized mapping table offset while its low word holds actor X. */
+    bsr     .Lnugt_environment_scope
+.endif
     move.w  0x16(%a4), %d5
     move.w  0x1A(%a4), %d6
     bsr     native_sprite_fast_context
@@ -1445,7 +1499,7 @@ profile_native_universal_piece:
     moveq   #1, %d1
 .Lnugt_condition_computed:
     cmp.b   %d0, %d1
-    bne.s   .Lnugt_next_piece
+    bne     .Lnugt_next_piece
 .Lnugt_condition_ready:
     move.w  0(%a0), %d4
     add.w   %d5, %d4
@@ -1480,6 +1534,49 @@ profile_native_universal_piece:
     beq.s   .Lnugt_attr_ready
     move.b  0x27(%a4), %d1
 .Lnugt_attr_ready:
+.if SPRITE_ENV_BINDINGS
+    move.l  %d5, %d0
+    swap    %d0
+    tst.w   %d0
+    beq.s   .Lnugt_emit_ready
+    lea     pc090oj_environment_mappings, %a1
+    adda.w  %d0, %a1
+.Lnugt_environment_block:
+    tst.w   (%a1)
+    beq.s   .Lnugt_emit_ready
+    cmp.w   (%a1), %d3
+    blo.s   .Lnugt_emit_ready
+    cmp.w   2(%a1), %d3
+    bhi.s   .Lnugt_environment_next
+    move.w  %d1, %d0
+    andi.w  #0x000F, %d0
+    cmp.w   4(%a1), %d0
+    bne.s   .Lnugt_emit_ready
+    move.w  %d3, %d0
+    sub.w   (%a1), %d0
+    add.w   %d0, %d0
+    move.w  6(%a1,%d0.w), %d0
+    beq.s   .Lnugt_emit_ready
+    .global profile_native_environment_mapping_hit
+profile_native_environment_mapping_hit:
+    move.w  %d0, %d3
+    andi.w  #0x3FFF, %d3
+    subq.w  #1, %d3
+    ori.w   #0xA000, %d3
+    rol.w   #2, %d0
+    andi.w  #3, %d0
+    andi.w  #0xFFFC, %d1
+    or.w    %d0, %d1
+    bra.s   .Lnugt_emit_ready
+.Lnugt_environment_next:
+    move.w  2(%a1), %d0
+    sub.w   (%a1), %d0
+    add.w   %d0, %d0
+    adda.w  %d0, %a1
+    addq.l  #8, %a1
+    bra.s   .Lnugt_environment_block
+.Lnugt_emit_ready:
+.endif
     bsr     native_sprite_emit_fast
 .Lnugt_next_piece:
     adda.w  #10, %a0
@@ -1495,6 +1592,79 @@ profile_native_universal_success:
     .global profile_native_universal_miss
 profile_native_universal_miss:
     rts
+
+.if SPRITE_ENV_BINDINGS
+/* Low base byte finds a descriptor candidate. Verify the complete actor
+ * identity before selecting any compiled bank/code mappings. */
+.Lnugt_environment_scope:
+    moveq   #0, %d5
+    tst.b   0x38(%a4)
+    bne     .Lnugt_environment_scope_done
+    moveq   #0, %d0
+    move.b  0x1F(%a4), %d0
+    lea     pc090oj_environment_mappings, %a1
+    move.b  0(%a1,%d0.w), %d0
+    beq     .Lnugt_environment_scope_done
+    subq.w  #1, %d0
+    mulu.w  #20, %d0                    /* PROMT-ID-0360: 20-byte descriptor */
+    /* 68000 indexed displacement is signed eight-bit. */
+    lea     256(%a1), %a1
+    adda.w  %d0, %a1
+    move.w  0x1E(%a4), %d0
+    cmp.w   (%a1), %d0
+    bne     .Lnugt_environment_scope_done
+    move.b  2(%a1), %d0
+    beq.s   .Lnugt_environment_type
+    cmp.b   5(%a4), %d0
+    bne     .Lnugt_environment_scope_done
+.Lnugt_environment_type:
+    move.b  12(%a1), %d0
+    beq.s   .Lnugt_environment_bank
+    cmp.b   6(%a4), %d0
+    bne     .Lnugt_environment_scope_done
+.Lnugt_environment_bank:
+    move.b  native_sprite_lane, %d0
+    cmp.b   3(%a1), %d0
+    bne     .Lnugt_environment_scope_done
+    move.b  1(%a4), %d0
+    cmp.b   4(%a1), %d0
+    blo     .Lnugt_environment_scope_done
+    cmp.b   5(%a1), %d0
+    bhi     .Lnugt_environment_scope_done
+    move.b  0x0D(%a4), %d0
+    cmp.b   6(%a1), %d0
+    blo.s   .Lnugt_environment_second_marker
+    cmp.b   7(%a1), %d0
+    bls.s   .Lnugt_environment_stage
+.Lnugt_environment_second_marker:
+    cmp.b   8(%a1), %d0
+    blo     .Lnugt_environment_scope_done
+    cmp.b   9(%a1), %d0
+    bhi     .Lnugt_environment_scope_done
+.Lnugt_environment_stage:
+    move.w  0x1242(%a5), %d0
+    cmpi.w  #137, %d0
+    bhi     .Lnugt_environment_scope_done
+    cmp.b   10(%a1), %d0
+    blo     .Lnugt_environment_scope_done
+    cmp.b   11(%a1), %d0
+    bhi     .Lnugt_environment_scope_done
+    move.w  14(%a1), %d5
+    /* PROMT-ID-0360: the override route's record band is per descriptor
+     * (bytes 18/19; R1-S2 16..21 for the environment actors, R3-S1 46..61
+     * for the weapon-pickup scene assignments). D0 <= 137 here. */
+    cmp.b   18(%a1), %d0
+    blo     .Lnugt_environment_scope_done
+    cmp.b   19(%a1), %d0
+    bhi     .Lnugt_environment_scope_done
+    tst.w   16(%a1)
+    beq     .Lnugt_environment_scope_done
+    move.w  16(%a1), %d5
+.Lnugt_environment_scope_done:
+    swap    %d5
+    rts
+.endif
+
 
 /* Exact original-arcade default-compositor branch predicate
  * (0x3C954..0x3C95E and 0x3CA26..0x3CA34).
@@ -2669,11 +2839,35 @@ native_frontend_hud_emit:
     bsr     .Lnq_project_p1_hud
 .endif
 .if SPRITE_R3S1_OVERLAY
+.if SPRITE_GAME_OVERLAY + SPRITE_SUBROUND_OVERLAY
+    /* PROMT-ID-0363: authored game-wide / subround mappings apply in every
+     * gameplay scene, so the overlay emitter is always selected. */
+.if SPRITE_SUBROUND_OVERLAY
+    /* Arcade-owned stage record -> the subround's authored context table,
+     * resolved once per finalizer pass (0 = no subround overrides). */
+    moveq   #0, %d0
+    cmpi.b  #PC090OJ_SCENE_GAMEPLAY_ID, genesistan_current_scene_id
+    bne.s   .Lnq_scope_ready
+    move.w  0x00FF1242, %d0
+    cmpi.w  #138, %d0
+    bhs.s   .Lnq_scope_none
+    add.w   %d0, %d0
+    lea     pc090oj_record_scope, %a1
+    move.w  0(%a1,%d0.w), %d0
+    bra.s   .Lnq_scope_ready
+.Lnq_scope_none:
+    moveq   #0, %d0
+.Lnq_scope_ready:
+    move.w  %d0, pc090oj_scope_dir_off
+.endif
+    lea     .Lnq_emit_entry_r3s1, %a6
+.else
     lea     .Lnq_emit_entry_cached, %a6
     tst.b   pc090oj_r3s1_scope
     beq.s   .Lnq_emitter_ready
     lea     .Lnq_emit_entry_r3s1, %a6
 .Lnq_emitter_ready:
+.endif
 .endif
     lea     sprite_tile_resident_code, %a2
     lea     pc090oj_cell_used, %a1
@@ -2854,19 +3048,47 @@ profile_native_lane_entry:
     rts
 
 .if SPRITE_R3S1_OVERLAY
-/* R3-S1 owner is installed by the original palette handoff, independent of
- * Plane A cursor changes. Resolve the source code of a prebaked legacy key
- * only if needed. A hit supplies the existing finalized variant and forced
- * palette-line ABI; a miss proceeds through the original route unchanged. */
+/* PROMT-ID-0363: shared (bank,code) probe over the generated directories.
+ * In:  a1 = bank directory, d7.w = effective bank * 2, d0.w = source code.
+ * Out: d6.w = entry (line<<14 | vi+1), Z set on a miss.  Clobbers a1. */
+.Lnq_overlay_probe:
+    move.w  0(%a1,%d7.w), %d6
+    beq.s   .Lnqp_done
+    adda.w  %d6, %a1
+    move.w  %d0, %d6
+    lsr.w   #5, %d6
+    move.b  0(%a1,%d6.w), %d6
+    cmpi.b  #0xFF, %d6
+    beq.s   .Lnqp_miss
+    andi.w  #0x00FF, %d6
+    lsl.w   #6, %d6
+    lea     pc090oj_r3s1_pages, %a1
+    adda.w  %d6, %a1
+    move.w  %d0, %d6
+    andi.w  #31, %d6
+    add.w   %d6, %d6
+    move.w  0(%a1,%d6.w), %d6
+.Lnqp_done:
+    rts
+.Lnqp_miss:
+    moveq   #0, %d6
+    rts
+
+/* Authored-mapping overlay emitter.  Precedence: the R3-S1 progressive scene
+ * table (while the original palette handoff has installed the R3-S1 owner),
+ * then the current subround's context table, then the game-wide table, then
+ * the original route unchanged.  Actor-qualified environment/reward keys
+ * (scoped variants) and HUD/profile assets bypass it.  A hit supplies the
+ * finalized variant and the forced palette-line ABI. */
 .Lnq_emit_entry_r3s1:
     btst    #15, %d3                    /* separate native HUD/profile asset */
-    bne.s   .Lnq_emit_entry_cached
+    bne     .Lnq_emit_entry_cached
     move.w  %d3, %d0
     andi.w  #0x0FFF, %d0
     btst    #13, %d3
     beq.s   .Lnq_r3s1_source_ready
     cmpi.w  #SPRITE_LEGACY_VARIANT_CELLS, %d0
-    bhs.s   .Lnq_emit_entry_cached
+    bhs     .Lnq_emit_entry_cached
     add.w   %d0, %d0
     lea     pc090oj_variant_source_code, %a1
     move.w  0(%a1,%d0.w), %d0
@@ -2877,23 +3099,31 @@ profile_native_lane_entry:
     andi.w  #0x000F, %d6
     or.w    %d6, %d7
     add.w   %d7, %d7
+.if SPRITE_R3S1_TABLE
+    tst.b   pc090oj_r3s1_scope
+    beq.s   .Lnq_overlay_subround
     lea     pc090oj_r3s1_banks, %a1
-    move.w  0(%a1,%d7.w), %d6
-    beq.s   .Lnq_emit_entry_cached
+    bsr.w   .Lnq_overlay_probe
+    bne.s   .Lnq_overlay_hit
+.Lnq_overlay_subround:
+.endif
+.if SPRITE_SUBROUND_OVERLAY
+    move.w  pc090oj_scope_dir_off, %d6
+    beq.s   .Lnq_overlay_game
+    lea     pc090oj_scope_dirs, %a1
     adda.w  %d6, %a1
-    move.w  %d0, %d6
-    lsr.w   #5, %d6
-    moveq   #0, %d7
-    move.b  0(%a1,%d6.w), %d7
-    cmpi.b  #0xFF, %d7
+    bsr.w   .Lnq_overlay_probe
+    bne.s   .Lnq_overlay_hit
+.Lnq_overlay_game:
+.endif
+.if SPRITE_GAME_OVERLAY
+    lea     pc090oj_game_banks, %a1
+    bsr.w   .Lnq_overlay_probe
     beq.s   .Lnq_emit_entry_cached
-    lsl.w   #6, %d7
-    andi.w  #31, %d0
-    add.w   %d0, %d0
-    add.w   %d0, %d7
-    lea     pc090oj_r3s1_pages, %a1
-    move.w  0(%a1,%d7.w), %d6
-    beq.s   .Lnq_emit_entry_cached
+.else
+    bra.s   .Lnq_emit_entry_cached
+.endif
+.Lnq_overlay_hit:
     .global profile_native_r3s1_mapping_hit
 profile_native_r3s1_mapping_hit:
     move.w  %d6, %d3
@@ -3457,18 +3687,18 @@ vdp_commit_sprites_vram:
 	    btst    #13, %d6
 	    beq.s   .Lvcs_tile_src_notvar
 	    andi.w  #0x0FFF, %d0                 /* vi (0..SPRITE_VARIANT_CELLS-1) */
-.if SPRITE_R3S1_OVERLAY
+.if SPRITE_R3S1_OVERLAY + SPRITE_ENV_BINDINGS + SPRITE_REWARD_BINDINGS
         subi.w  #SPRITE_LEGACY_VARIANT_CELLS, %d0
         bcs.s   .Lvcs_tile_legacy_variant
         add.w   %d0, %d0
-        lea     pc090oj_r3s1_variant_cells, %a1
+        lea     pc090oj_scoped_variant_cells, %a1
         move.w  0(%a1,%d0.w), %d0
         bra.s   .Lvcs_tile_region_cell
 .Lvcs_tile_legacy_variant:
         addi.w  #SPRITE_LEGACY_VARIANT_CELLS, %d0
 .endif
         addi.w  #SPRITE_VARIANT_REGION_CELL, %d0
-.if SPRITE_R3S1_OVERLAY
+.if SPRITE_R3S1_OVERLAY + SPRITE_ENV_BINDINGS + SPRITE_REWARD_BINDINGS
 .Lvcs_tile_region_cell:
 .endif
         mulu.w  #128, %d0
@@ -3673,6 +3903,10 @@ current_sprite_palette_map:
     .space 4
     .global pc090oj_r3s1_scope
 pc090oj_r3s1_scope:
+    .space 2
+/* PROMT-ID-0363: current subround's authored sprite table (offset from
+ * pc090oj_scope_dirs; 0 = none), refreshed once per finalizer pass. */
+pc090oj_scope_dir_off:
     .space 2
 /* Per-frame referenced-cell bitmap (49 live bits; rounded storage). */
 pc090oj_cell_used:

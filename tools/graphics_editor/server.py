@@ -19,6 +19,7 @@ import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import appearance_authority as _aa   # HISTORICAL 0154 view (do not use for current facts)
 import joined_model as _jm           # CURRENT joined authority (PROMT-ID-0158)
+import r1s2_environmental_actors as _r1env  # PROMT-ID-0343: read-only adapter over Cody's census
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 HERE = os.path.dirname(__file__)
@@ -36,6 +37,7 @@ import sprite_family_authoring as _sfa   # PROMT-ID-0313: family-level sprite au
 import scene_line_authoring as _sla      # PROMT-ID-0326: line-level scene palette authoring (offline)
 import local_sprite_population as _lsp   # PROMT-ID-0338: stage-local sprite family colour population (offline)
 import r3s2_consumer_evidence as _r3ev   # PROMT-ID-0341: original-arcade evidence for R3-S2 consumer accounting
+import inventory_authority as _inv          # PROMT-ID-0355: ONE reconciled inventory / appearance authority
 import stage_positions as _stage_positions   # PROMT-ID-0317: record -> palette configuration
 _SAVE_LOCK = _threading.Lock()
 _COLORS = _pr.ArcadeColorSource()
@@ -1921,6 +1923,350 @@ def _layera_trap_tiles(scene, bank_hex, period, row_lo, row_hi):
     return tiles, pal, used_colors, [(gxmax + 1) * 8, (gymax + 1) * 8]
 
 
+_R1ENV_USAGES_CACHE = None
+
+
+def r1s2_environmental_usages():
+    """PROMT-ID-0343: R1-S2 falling water (base $01FC, record 20, 23 poses) and suspended spike plate (base $0235,
+    record 21, seed + 32 extend/retract steps) from Cody's census (read-only, r1s2_environmental_actors).
+
+    Every piece keeps its own census palette (bank + 16 RGB from the original ROM source address), so the arcade
+    preview is exact.  The plate's cap (bank $43) and body (bank $4C) read DIFFERENT colours at shared pens 1/2/12,
+    so one raw-pen mapping cannot reproduce both: they are two palette components (two map keys) of the ONE
+    plate identity (marker.0x0235); each component usage carries the whole assembled frame, its own pens only.
+    Authorable through the established family mapping (game root or R1-S2 stage-local); NOT consumed by any
+    native producer (gen_reindexed_pc090oj reads only the generator-consumed root keys)."""
+    global _R1ENV_USAGES_CACHE
+    if _R1ENV_USAGES_CACHE is not None:
+        return _R1ENV_USAGES_CACHE
+    try:
+        fams = _r1env.frames()
+    except (_r1env.CensusError, KeyError, ValueError) as e:
+        print("[0343] R1-S2 environmental actors unavailable: %s" % e)
+        _R1ENV_USAGES_CACHE = []
+        return _R1ENV_USAGES_CACHE
+    specs = [("water", "stream", _r1env.WATER_KEY, "Falling water · $01FC (R1-S2 record 20)", "stream · bank $4F", None),
+             ("plate", "cap", _r1env.PLATE_CAP_KEY, "Suspended spike plate · $0235 — cap (bank $43)", "cap · bank $43", 0x43),
+             ("plate", "body", _r1env.PLATE_BODY_KEY, "Suspended spike plate · $0235 — plate body (bank $4C)", "plate body · bank $4C", 0x4C)]
+    out = []
+    for fam, comp, key, name, vlabel, only_bank in specs:
+        spec = _r1env.FAMILIES[fam]
+        for order, fr in enumerate(fams[fam]):
+            cs = fr["components"]
+            ox = min(c["x"] for c in cs); oy = min(c["y"] for c in cs)
+            pcs, agg = [], {}
+            for c in cs:
+                own = only_bank is None or c["bank"] == only_bank
+                ck = key if only_bank is None else (_r1env.PLATE_CAP_KEY if c["bank"] == 0x43 else _r1env.PLATE_BODY_KEY)
+                pcs.append({"code": c["code"], "x": c["x"] - ox, "y": c["y"] - oy, "fx": c["fx"], "fy": c["fy"],
+                            "palette": c["nibble"], "bank": c["bank"], "census_pal": c["rgb"], "own": own,
+                            "comp_key": ck})
+                if own:
+                    for v in cell_indices(c["code"]):
+                        if v:
+                            a = agg.setdefault(v, [0, c["rgb"][v], c["bank"]])
+                            a[0] += 1
+            banks = sorted({c["bank"] for c in cs})
+            own_bank = only_bank or banks[0]
+            used = []
+            for v, (cnt, rgb, bk) in sorted(agg.items()):
+                disp, cram, _ = gen_quant(list(rgb))
+                used.append({"src_index": v, "arcade_index": v, "palette": "0x%02X" % bk, "arcade_rgb8": list(rgb),
+                             "hex": "#%02X%02X%02X" % tuple(rgb), "pixel_count": cnt, "genesis_rgb8": disp, "genesis_cram": cram})
+            xs = [p["x"] for p in pcs]; ys = [p["y"] for p in pcs]
+            src = cs[0]["palette_source"] if only_bank is None else next(c["palette_source"] for c in cs if c["bank"] == only_bank)
+            out.append({
+                "usage_id": "usage:env_%s_r1s2:%s:f%02d" % ("falling_water" if fam == "water" else "spike_plate_0235", comp, order),
+                "object_id": key, "map_key": key, "group_label": "R1-S2 environmental actors",
+                "frame_category": "frames", "frame_label": fr["label"], "frame_order": order,
+                "player_counts": None, "weapon_counts": None, "display_name": name, "variant_label": vlabel,
+                "sprite_bank": "0x%02X" % own_bank, "sprite_banks": ["0x%02X" % b for b in banks], "multi_bank": len(banks) > 1,
+                "scene_key": _r1env.SCENE, "round": 1, "subround": _r1env.SUBROUND, "base": "0x%04X" % spec["base"],
+                "compositor": 0, "provisional": False, "membership": "scene", "view": "authoring", "authorable": True,
+                "hardware_class": "PC090OJ sprite", "human_identity_status": "source", "human_identity_label": name,
+                "mapping_scope": "scene", "env0343": {"family": fam, "component": comp, "census_frame": fr["frame"],
+                                                      "selectors": fr["selectors"], "census_status": fr["status"]},
+                "confidence": "source-qualified graphics, states and palette from Cody's census (0336, original ROM); "
+                              "appearance CONDITIONAL in R1-S2 (record %d)" % spec["record"],
+                "palette_status": {"rgb_status": "ARCADE SOURCE — bank $%02X from ROM %s (census)" % (own_bank, "$%06X" % src)},
+                "native_producer": "authorable mapping only — NOT consumed by any native producer (no native R1-S2 "
+                                   "$%04X producer; gen_reindexed_pc090oj reads only the generator-consumed root keys)" % spec["base"],
+                "identity_note": "%s. %s" % (spec["name"], "; ".join(fr["status"])),
+                "pieces": pcs, "n_pieces": len(pcs), "bounds": [max(xs) - min(xs) + 16, max(ys) - min(ys) + 16],
+                "composite_proven": True, "preview_type": "TRUE ARCADE COMPOSITE (census pieces + per-piece arcade palette)",
+                "env_components": _env_components(pcs, {_r1env.PLATE_CAP_KEY: "cap · bank $43",
+                                                        _r1env.PLATE_BODY_KEY: "plate body · bank $4C",
+                                                        _r1env.WATER_KEY: "stream · bank $4F"}),
+                "used_colors": used, "mrd_pairs": [], "n_used": len(used)})
+    _R1ENV_USAGES_CACHE = out
+    return out
+
+
+def _env_components(pcs, labels):
+    """PROMT-ID-0345: per-component summary of one census frame (every palette component, own or sibling):
+    {key, label, bank, pens[], natural{pen: genesis_rgb8}} — lets the Genesis preview apply EVERY authored
+    component mapping together and name the components that are still unmapped."""
+    comps = {}
+    for pc in pcs:
+        c = comps.setdefault(pc["comp_key"], {"key": pc["comp_key"], "label": labels.get(pc["comp_key"], pc["comp_key"]),
+                                              "bank": "0x%02X" % pc["bank"], "pens": set(), "rgb": pc["census_pal"]})
+        c["pens"].update(v for v in cell_indices(pc["code"]) if v)
+    out = []
+    for c in comps.values():
+        pens = sorted(c.pop("pens"))
+        rgb = c.pop("rgb")
+        c["pens"] = pens
+        c["natural"] = {str(v): gen_quant(list(rgb[v]))[0] for v in pens}
+        out.append(c)
+    return sorted(out, key=lambda c: c["key"])
+
+
+_CENSUS_ENV_CACHE = None
+
+
+def _scene_for_subround(sr):
+    smap = loadj(os.path.join(ROOT, "specs/palette_subround_map.json"), {"subrounds": []})
+    for e in smap.get("subrounds", []):
+        if e.get("key") == sr:
+            for env in e.get("environments", []):
+                if env.get("family") == "PLANEA":
+                    return env["scene_key"]
+    return None
+
+
+def census_environmental_usages():
+    """PROMT-ID-0345: the remaining recovered environmental actors from Cody's census (read-only), through the
+    SAME mechanism as 0343: census pieces with their own arcade palette (exact arcade composite), one mapping
+    key per (identity, palette component), every census section a variant with its own frames.
+      * the R1 cave block's R1-S1 frames COMPLETE the existing family (object:hazard.cave_block /
+        usage:cave_block:bank0x3C) instead of creating a second rock-block identity;
+      * source-qualified sections are ordinary authoring rows (CONDITIONAL in that stage);
+      * PROVISIONAL sections (census placement needs requalification) are listed under All sprites only
+        (view 'research'), labelled PROVISIONAL, and stay fully authorable — never promoted.
+    No native producer consumes the new keys (gen_reindexed_pc090oj reads only generator-consumed root keys;
+    usage:cave_block:bank0x3C was already consumed and its mapping is untouched)."""
+    global _CENSUS_ENV_CACHE
+    if _CENSUS_ENV_CACHE is not None:
+        return _CENSUS_ENV_CACHE
+    try:
+        fams = _r1env.census_families()
+    except (_r1env.CensusError, KeyError, ValueError) as e:
+        print("[0345] census environmental actors unavailable: %s" % e)
+        _CENSUS_ENV_CACHE = []
+        return _CENSUS_ENV_CACHE
+    out = []
+    for fam, f in fams.items():
+        for g in f["groups"]:
+            gname = g.get("name") or f["name"]
+            for sd in g["sections_data"]:
+                sec = sd["section"]
+                rnd = int(sec[1])
+                var = sd.get("variant")      # PROMT-ID-0346: several variants of one stage (R3-S2 spear caps)
+                secv = sec + ("." + var if var else "")
+                oid = g.get("object_id") or "%s@%s" % (g["map_key"], secv)
+                for order, fr in enumerate(sd["frames"]):
+                    cs = fr["components"]
+                    banks = sorted({c["bank"] for c in cs})
+                    # split per bank only when the banks genuinely differ in colour (same rule as the 0343 plate)
+                    split = len({tuple(map(tuple, c["rgb"])) for c in cs}) > 1
+                    keyof = (lambda b: "%s.bank0x%02X" % (g["map_key"], b)) if split else (lambda b: g["map_key"])
+                    if g.get("bank_keys"):   # PROMT-ID-0355: explicit existing per-component keys (0343 plate cap/body)
+                        split = True
+                        keyof = (lambda bk: (lambda b: bk[b]))(g["bank_keys"])
+                    labels = {keyof(b): (f.get("bank_labels") or {}).get(b, "bank $%02X" % b) for b in banks}
+                    for own_bank in (banks if split else [banks[0]]):
+                        own_key = keyof(own_bank)
+                        # PROMT-ID-0346: a genuinely multi-bank family gets one variant per palette component
+                        # (same pattern as the 0343 plate cap/body), so each component has its own frame list
+                        oidc = ("%s@%s" % (own_key, secv)) if (split and not g.get("object_id")) else oid
+                        ox = min(c["x"] for c in cs); oy = min(c["y"] for c in cs)
+                        pcs, agg = [], {}
+                        for c in cs:
+                            own = keyof(c["bank"]) == own_key
+                            pcs.append({"code": c["code"], "x": c["x"] - ox, "y": c["y"] - oy, "fx": c["fx"], "fy": c["fy"],
+                                        "palette": c["nibble"], "bank": c["bank"], "census_pal": c["rgb"], "own": own,
+                                        "comp_key": keyof(c["bank"])})
+                            if "rec" in c:   # PROMT-ID-0346: SAT order (first entry = highest PC090OJ priority)
+                                pcs[-1]["rec"] = c["rec"]
+                            if own:
+                                for v in cell_indices(c["code"]):
+                                    if v:
+                                        a = agg.setdefault(v, [0, c["rgb"][v], c["bank"]])
+                                        a[0] += 1
+                        used = []
+                        for v, (cnt, rgb, bk) in sorted(agg.items()):
+                            disp, cram, _ = gen_quant(list(rgb))
+                            used.append({"src_index": v, "arcade_index": v, "palette": "0x%02X" % bk, "arcade_rgb8": list(rgb),
+                                         "hex": "#%02X%02X%02X" % tuple(rgb), "pixel_count": cnt, "genesis_rgb8": disp,
+                                         "genesis_cram": cram})
+                        xs = [p["x"] for p in pcs]; ys = [p["y"] for p in pcs]
+                        src = next(c["palette_source"] for c in cs if keyof(c["bank"]) == own_key)
+                        vlabel = (sec + (" · records %s" % "/".join(map(str, sd["records"])) if var else "")
+                                  + (" · PROVISIONAL" if sd["provisional"] else "") + (" · " + labels[own_key] if split else ""))
+                        out.append({
+                            # PROMT-ID-0355: groups that share a section (the three pickups) need their own id
+                            "usage_id": "usage:env0345_%s:%s:%s:f%02d" % (fam, secv, own_key.rsplit(".", 1)[-1] if (split or g.get("frame_filter")) else "all", order),
+                            "object_id": oidc, "map_key": own_key, "group_label": "Census environmental actors",
+                            "frame_category": "frames", "frame_label": fr["label"], "frame_order": 1000 + order,
+                            "player_counts": None, "weapon_counts": None,
+                            "display_name": "%s (%s%s)" % (gname, sec, ", provisional" if sd["provisional"] else ""),
+                            "variant_label": vlabel,
+                            "sprite_bank": "0x%02X" % own_bank, "sprite_banks": ["0x%02X" % b for b in banks],
+                            "multi_bank": len(banks) > 1, "scene_key": _scene_for_subround(sec), "round": rnd,
+                            "subround": sec, "base": "0x%04X" % f["base"], "compositor": 0, "provisional": sd["provisional"],
+                            # PROMT-ID-0355: a provisional placement is still an authorable row of ITS stage
+                            # (listed under "Unconfirmed in <stage>", never as confirmed) — not research-only
+                            "membership": "scene", "view": "authoring",
+                            "authorable": True, "hardware_class": "PC090OJ sprite", "human_identity_status": "source",
+                            "human_identity_label": gname, "mapping_scope": "scene",
+                            "env0345": {"family": fam, "name": gname, "map_key": g["map_key"], "stable_id": g["stable_id"],
+                                        "existing_entry": bool(g.get("existing")), "section": sec, "variant": var,
+                                        "appearance_status": sd["status"], "provisional": sd["provisional"],
+                                        "appearance_label": sd["label"], "records": sd["records"], "guards": sd["guards"],
+                                        "census_actor": f["census_actor"], "census_name": f["census_name"],
+                                        "census_frame": fr["frame"], "selectors": fr["selectors"], "census_status": fr["status"]},
+                            "confidence": "graphics, frames and palette from Cody's census (original ROM); appearance in %s: %s"
+                                          % (sec, sd["label"]),
+                            "palette_status": {"rgb_status": "ARCADE SOURCE — bank $%02X from ROM $%06X (census)" % (own_bank, src)},
+                            "native_producer": f.get("native_note") or ("authorable mapping — this existing key is consumed by the native generator; the census "
+                                                "frames only add previews" if g.get("existing") else
+                                                "authorable mapping only — NOT consumed by any native producer (no native $%04X producer)"
+                                                % f["base"]),
+                            "identity_note": "%s. %s" % (gname, "; ".join(fr["status"])),
+                            "pieces": pcs, "n_pieces": len(pcs), "bounds": [max(xs) - min(xs) + 16, max(ys) - min(ys) + 16],
+                            "composite_proven": True,
+                            "preview_type": "TRUE ARCADE COMPOSITE (census pieces + per-piece arcade palette)",
+                            "env_components": _env_components(pcs, labels),
+                            "used_colors": used, "mrd_pairs": [], "n_used": len(used)})
+    _CENSUS_ENV_CACHE = out
+    return out
+
+
+# ===== PROMT-ID-0357: canonical field / scripted actor families from Cody's census (read-only) =================
+# The R2/R3 scene rosters above render each piece with the compositor program's EMBEDDED attribute nibble
+# (r2field/r3field anim $6E for base $004B -> nibble 8 -> the round's bank $38 colours) and enumerate compositors
+# 0 AND 1 over anim $00-$7F.  A field actor is displayed with its template's palette OVERRIDE nibble instead
+# (census palette_override_nibbles: family 0 -> 6 -> bank $36, ROM row $04FEA2 in R1-R3), in its own mode.  The
+# census decodes every published selector with that effective bank.  One canonical object per identity: its frames
+# are the census frames of every section, merged where the artwork AND the effective palette (bank + ROM source)
+# are identical; a section group whose palette source differs (e.g. R4-R6 $04FEC2) is a genuine palette variant.
+# Mapping keys are the existing canonical keys (generator-consumed legacy keys where they exist).
+CENSUS_ACTOR_FAMILIES = [
+    # (census actor, stable id, object id, map key, display name)
+    ("field-00", "enemy.field.family0", "object:enemy.lizardman", "usage:lizardman:bank0x36", "Lizardman"),
+    ("field-01", "enemy.field.family1", "object:enemy.chimera", "usage:chimera:bank0x34", "Chimera"),
+    ("field-03", "enemy.field.family3", "object:enemy.four_armed_insect", "usage:four_armed_insect:bank0x3A", "Four-Armed Insect"),
+    ("field-08", "enemy.field.family8", "object:enemy.valkyrie", "usage:valkyrie:bank0x32", "Valkyrie"),
+    ("field-04", "enemy.field.family4", "object:enemy.field.family4", "object:enemy.field.family4", "Horned field family"),
+    ("field-0b", "enemy.field.family11", "object:enemy.field.family11", "object:enemy.field.family11", "Serpent field family"),
+    ("field-06", "enemy.field.family6", "object:enemy.field.family6", "object:enemy.field.family6", "Skeleton field family"),
+    ("field-05", "enemy.field.family5", "object:enemy.field.family5", "object:enemy.field.family5", "Field family 5"),
+    ("type-08", "enemy.flying_demon", "object:enemy.flying_demon", "usage:flying_demon:bank0x35", "Flying Demon"),
+    ("type-09", "enemy.flying_demon", "object:enemy.flying_demon.type09", "object:enemy.flying_demon.type09", "Flying Demon · type $09 (exterior winged)"),
+    ("type-0a", "enemy.large_bat", "object:enemy.large_bat", "usage:large_bat:bank0x3E", "Large Bat"),
+    ("type-0b", "enemy.small_bat", "object:enemy.small_bat", "usage:small_bat:bank0x3E", "Small Bat"),
+]
+_CENSUS_ACTOR_CACHE = None
+
+
+def _census_frame_label(sels):
+    s0 = sels[0]
+    sel = s0.get("selector", s0.get("animation"))
+    fc = s0.get("facing")
+    states = sorted(set(k for x in sels if isinstance(x.get("source"), dict) for k in x["source"]))
+    return ("selector $%02X" % sel) + ("" if fc is None else (" · facing %s" % ("right" if fc else "left"))) + \
+        ((" · " + "/".join(states)) if states else ""), (sel if sel is not None else 999, fc or 0)
+
+
+def census_actor_family_usages():
+    global _CENSUS_ACTOR_CACHE
+    if _CENSUS_ACTOR_CACHE is not None:
+        return _CENSUS_ACTOR_CACHE
+    try:
+        d = _r1env.census()
+    except (_r1env.CensusError, KeyError, ValueError) as e:
+        print("[0357] census actor families unavailable: %s" % e)
+        _CENSUS_ACTOR_CACHE = []
+        return _CENSUS_ACTOR_CACHE
+    out = []
+    for actor, sid, oid, key, name in CENSUS_ACTOR_FAMILIES:
+        act = d["actors"].get(actor)
+        if not act:
+            continue
+        # section -> {frame signature: (frame hash, selectors, components)}; palette signature per section
+        by_sec, pal_of = {}, {}
+        for h, f in act["frames"].items():
+            try:
+                cs = _r1env._components(d, h)
+            except _r1env.CensusError:
+                continue
+            sig = tuple(sorted((c["code"], c["x"], c["y"], c["fx"], c["fy"], c["bank"]) for c in cs))
+            psig = tuple(sorted({(c["bank"], c["palette_source"]) for c in cs}))
+            for sec in f.get("sections") or []:
+                by_sec.setdefault(sec, {})[sig] = (h, f["selectors"], cs)
+                pal_of.setdefault(sec, set()).update(psig)
+        # group sections whose artwork set AND effective palettes are identical
+        groups = {}
+        for sec in sorted(by_sec):
+            gk = (frozenset(by_sec[sec]), tuple(sorted(pal_of[sec])))
+            groups.setdefault(gk, []).append(sec)
+        ordered = sorted(groups.items(), key=lambda kv: min(kv[1]))
+        # the census sections only SEPARATE palette groups; they never narrow the identity's appearance (the census
+        # leaves non-R3 scripted applicability open): the primary group owns every subround no other group claims
+        others = {sec for _, ss in ordered[1:] for sec in ss}
+        all_sr = ["R%d-S%d" % (r, q) for r in range(1, 7) for q in range(1, 4)]
+        for gi, ((_, psig), secs) in enumerate(ordered):
+            app_secs = None if len(ordered) == 1 else ([x for x in all_sr if x not in others] if gi == 0 else list(secs))
+            frames = by_sec[secs[0]]
+            primary = gi == 0
+            vobj = oid if primary else "%s@pal%s" % (oid, "-".join("%02X.%06X" % p for p in psig))
+            # PROMT-ID-0363 follow-up (Tighe): a genuine arcade palette variant (different ROM palette row, e.g.
+            # Lizardman R4-R6 $04FEC2) gets its OWN mapping key so it can be mapped independently (any line).
+            # Unmapped, production falls back to the family's game-wide mapping (unchanged behaviour).
+            vkey = key if primary else "%s@pal%s" % (key, "-".join("%02X.%06X" % p for p in psig))
+            plabel = ", ".join("bank $%02X ROM $%06X" % p for p in psig)
+            rows = sorted(frames.values(), key=lambda r: _census_frame_label(r[1])[1])
+            for order, (h, sels, cs) in enumerate(rows):
+                ox = min(c["x"] for c in cs); oy = min(c["y"] for c in cs)
+                pcs, agg = [], {}
+                for c in cs:
+                    pcs.append({"code": c["code"], "x": c["x"] - ox, "y": c["y"] - oy, "fx": c["fx"], "fy": c["fy"],
+                                "palette": c["nibble"], "bank": c["bank"], "census_pal": c["rgb"], "own": True, "comp_key": vkey})
+                    for v in cell_indices(c["code"]):
+                        if v:
+                            a = agg.setdefault(v, [0, c["rgb"][v], c["bank"]])
+                            a[0] += 1
+                used = []
+                for v, (cnt, rgb, bk) in sorted(agg.items()):
+                    disp, cram, _ = gen_quant(list(rgb))
+                    used.append({"src_index": v, "arcade_index": v, "palette": "0x%02X" % bk, "arcade_rgb8": list(rgb),
+                                 "hex": "#%02X%02X%02X" % tuple(rgb), "pixel_count": cnt, "genesis_rgb8": disp, "genesis_cram": cram})
+                xs = [p["x"] for p in pcs]; ys = [p["y"] for p in pcs]
+                banks = sorted({c["bank"] for c in cs})
+                lab, _ = _census_frame_label(sels)
+                out.append({
+                    "usage_id": "usage:census0357_%s:g%d:f%03d" % (actor, gi, order),
+                    "object_id": vobj, "map_key": vkey, "variant_of": None if primary else key,
+                    "frame_category": "census", "frame_label": lab, "frame_order": 2000 + order,
+                    "player_counts": None, "weapon_counts": None, "display_name": name,
+                    "variant_label": ("arcade palette %s · %s" % (plabel, "/".join(secs))),
+                    "sprite_bank": "0x%02X" % banks[0], "sprite_banks": ["0x%02X" % b for b in banks], "multi_bank": len(banks) > 1,
+                    "scene_key": None, "round": None, "subround": None, "base": ("0x%04X" % int(sels[0]["base"])) if sels and sels[0].get("base") is not None else None,
+                    "applicable_sections": app_secs, "pal_partition": None if primary else plabel,
+                    "variant_name": ("%s (%s)" % (plabel, "/".join(secs))) if len(ordered) > 1 else None,
+                    "provisional": False, "membership": "shared", "view": "authoring", "authorable": True,
+                    "hardware_class": "PC090OJ sprite", "human_identity_status": "source", "human_identity_label": name,
+                    "mapping_scope": "shared", "census0357": {"actor": actor, "frame": h, "sections": secs, "palette": plabel},
+                    "confidence": "census frame (original ROM program, effective palette %s; sections %s)" % (plabel, "/".join(secs)),
+                    "palette_status": {"rgb_status": "ARCADE SOURCE — %s (census, effective override bank)" % plabel},
+                    "identity_note": "%s — census %s, %s" % (name, actor, lab),
+                    "pieces": pcs, "n_pieces": len(pcs), "bounds": [max(xs) - min(xs) + 16, max(ys) - min(ys) + 16],
+                    "composite_proven": True, "preview_type": "TRUE ARCADE COMPOSITE (census pieces + effective arcade palette)",
+                    "used_colors": used, "mrd_pairs": [], "n_used": len(used)})
+    _CENSUS_ACTOR_CACHE = out
+    return out
+
+
 def hazard_trap_usages():
     """PROVEN, AUTHORABLE trap/hazard objects (replaces the former disabled PENDING placeholders).
 
@@ -2152,6 +2498,7 @@ def build_usages(banks):
     usages += list(r3_castle_usages())           # Round 3: R3-S2 CASTLE roster (knight/family-5 + captured)
     usages += list(r3_boss_usages())             # Round 3: R3-S3 boss body $082C + shared wings (palette PENDING)
     usages += list(hazard_trap_usages())         # PROVEN authorable traps: $09EA spikes + fire/water palette anim
+    usages += list(r1s2_environmental_usages())  # PROMT-ID-0343: R1-S2 falling water $01FC + spike plate $0235 (census)
     for key, name, bank, pieces, proven in defs:
         pal = banks.get(bank)
         if not pal or not pieces:
@@ -2198,6 +2545,8 @@ def build_usages(banks):
                        # 0x4A02A -> family table); player/weapons/items/effects/hazards are SHARED.
                        "membership": "field_phase1" if obj_id.startswith("object:enemy.") else "shared",
                        "used_colors": used_colors, "mrd_pairs": mrd_pairs, "n_used": len(used_colors)})
+    usages += list(census_environmental_usages())  # PROMT-ID-0345: remaining census environmental actors
+    usages += list(census_actor_family_usages())   # PROMT-ID-0357: field / scripted families from the census (effective bank)
     return usages
 
 
@@ -2883,7 +3232,7 @@ def build_oracle():
     # model (workload v2 + graphics registry + aliases + LIVE profile + LIVE generator consumption)
     # replaces the post-0156 "old model + appended 57-object table" architecture. The legacy
     # `membership`/scene fields are KEPT but are NOT_GAMEPLAY_APPEARANCE_AUTHORITY.
-    MODEL = _jm.get_model()
+    MODEL = _inv.install(_jm.get_model())     # PROMT-ID-0355: roster/occupancy/inventory share one appearance rule
     POL = _active_profile()
     live_keys = set()
     for u in usages:
@@ -2894,6 +3243,38 @@ def build_oracle():
         sub = u.get("subround") or _jm._scene_to_subround(u.get("scene_key"))
         blk = MODEL.enrich(map_key=u.get("map_key"), object_id=u.get("object_id"), subround=sub,
                            profile=POL, live_usage_keys=live_keys)
+        if blk and u.get("env0343") and sub == _r1env.SUBROUND:
+            # PROMT-ID-0343: R1-S2-only source supplement from Cody's census (manifest left unchanged)
+            try:
+                ev = _r1env.evidence()["identities"].get(blk.get("stable_id"))
+            except _r1env.CensusError:
+                ev = None
+            if ev:
+                blk = dict(blk)
+                blk["manifest_appearance_status"] = blk.get("appearance_status")
+                blk["manifest_canonical_name"] = blk.get("canonical_name")
+                blk["appearance_status"] = ev["status"]
+                blk["canonical_name"] = _r1env.FAMILIES[u["env0343"]["family"]]["name"]
+                blk["source_evidence"] = ev
+                blk["record_evidence"] = {"records": ev["records"], "evidence": ev["evidence"],
+                                          "record_role": "SPAWN_OR_SCHEDULE_EVIDENCE", "absence_basis": None}
+        if blk and u.get("env0345"):
+            # PROMT-ID-0345: census appearance for THIS section (manifest status kept alongside). Provisional
+            # placements stay UNRESOLVED with an explicit PROVISIONAL label — never promoted.
+            e = u["env0345"]
+            blk = dict(blk)
+            blk["manifest_appearance_status"] = blk.get("appearance_status")
+            blk["manifest_canonical_name"] = blk.get("canonical_name")
+            blk["appearance_status"] = e["appearance_status"]
+            blk["appearance_label"] = e["appearance_label"]
+            blk["provisional_placement"] = e["provisional"]
+            if not e["existing_entry"]:
+                blk["canonical_name"] = e["name"]
+            blk["source_evidence"] = {"status": e["appearance_status"], "records": e["records"],
+                                      "evidence": [e["appearance_label"]] + e["guards"],
+                                      "source": "analysis/graphics_optimizer/cody_pc090oj_census/census.json (%s)" % e["census_actor"]}
+            blk["record_evidence"] = {"records": e["records"], "evidence": [e["appearance_label"]] + e["guards"],
+                                      "record_role": "SPAWN_OR_SCHEDULE_EVIDENCE", "absence_basis": None}
         if blk:
             u["appearance_authority"] = blk           # back-compat key (now joined-model block)
             u["joined_model"] = blk
@@ -2903,6 +3284,22 @@ def build_oracle():
                 u["view"] = "research"
         if "membership" in u:
             u["membership_authority"] = "NOT_GAMEPLAY_APPEARANCE_AUTHORITY"
+        # PROMT-ID-0355: classification + per-subround eligibility from the ONE reconciled authority.  The block above
+        # describes the usage's home subround; the inventory reads appearance_by_sr[<selected stage>] instead.
+        inv = _inv.classify(u)
+        u["inventory"] = inv
+        if inv["view"] in ("layer", "research"):
+            u["view"] = inv["view"]
+            if inv["view"] == "layer":
+                u["authorable"] = False
+        u["appearance_by_sr"] = _inv.usage_appearance(u, MODEL)
+    prim = {u["object_id"]: (u["applicable_sections"], u.get("variant_name")) for u in usages
+            if u.get("census0357") and not u.get("pal_partition") and u.get("applicable_sections")}
+    for u in usages:     # PROMT-ID-0357: the legacy capture frames of a census family share its primary palette group
+        if u["object_id"] in prim and not u.get("census0357"):
+            u["applicable_sections"], u["variant_name"] = prim[u["object_id"]]
+            u["appearance_by_sr"] = _inv.usage_appearance(u, MODEL)
+    pen_union = _inv.union_pens(usages, quantize=gen_quant)
     # palette resources (sprite banks + plane banks) with content hashes
     palettes = []
     groups = {}
@@ -2959,7 +3356,10 @@ def build_oracle():
                                   "Scene Enemies", "Boss", "Hazards / Traps", "Rewards / Pickups",
                                   "Projectiles", "Effects / Deaths", "HUD / Truly Shared"],
             "contexts": contexts.get("contexts", []), "context_types": contexts.get("context_types", []),
-            "objects": objects.get("objects", []), "usages": usages, "palettes": palettes,
+            "objects": [dict(o, research=_inv.RESEARCH_OBJECTS.get(o.get("id"))) for o in objects.get("objects", [])],
+            "usages": usages, "palettes": palettes,
+            # PROMT-ID-0355: inventory organisation + the pen-union report (what the source panels now list)
+            "inventory": {"categories": _inv.CATEGORIES, "pen_union": pen_union, "subrounds": _inv.SUBROUNDS},
             "exact_duplicate_palette_groups": {h: g for h, g in groups.items() if len(g) > 1},
             "coexistence": {"layer_a_active_banks_per_segment": coex.get("layer_a_active_banks_per_segment", {}),
                             "layer_a_legal_banks_union": coex.get("layer_a_legal_banks_union")},
@@ -3260,6 +3660,24 @@ class Hd(BaseHTTPRequestHandler):
                     tpal = (json.loads(q["target"][0]) if "target" in q
                             else usage.get("bank_palette") or [[0, 0, 0]] * 16)
                     return self._s(200, render_layera_block(usage["plane_tiles"], tpal, bnd), "image/png")
+                # PROMT-ID-0343: census pieces carry their own arcade palette; the Genesis (target) preview recolours
+                # only this component's pieces (the other plate component keeps its arcade colours).
+                # PROMT-ID-0345: `targets` = {component map_key: 16 colours} for the OTHER components that are
+                # authored, so the full Genesis composite shows every authored component mapping together;
+                # a component with no mapping keeps its arcade colours (the editor labels it unmapped).
+                if usage.get("env0343") or usage.get("env0345") or usage.get("census0357"):   # PROMT-ID-0357: census actor frames
+                    bnd = q.get("boundaries", ["0"])[0] == "1"
+                    tgt = json.loads(q["target"][0]) if "target" in q else None
+                    others = json.loads(q["targets"][0]) if ("targets" in q and tgt is not None) else {}
+                    pp = []
+                    for pc in usage["pieces"]:
+                        r = {k: pc[k] for k in ("code", "x", "y", "fx", "fy", "rec") if k in pc}
+                        if tgt is None:
+                            r["pal"] = pc["census_pal"]
+                        elif not pc["own"]:
+                            r["pal"] = others.get(pc.get("comp_key")) or pc["census_pal"]
+                        pp.append(r)
+                    return self._s(200, render_composite(pp, tgt or [[0, 0, 0]] * 16, bnd), "image/png")
                 pal = [list(x) for x in banks.get(int(usage["sprite_bank"], 16), [[0, 0, 0]] * 16)]
                 # Overlay the usage's OWN resolved arcade colors so the composite is never all-black when
                 # its bank is absent from sprite_bank_colors() (e.g. reward/pickup banks 0x31/0x37): these
@@ -3600,14 +4018,30 @@ class Hd(BaseHTTPRequestHandler):
                 dest = lg.get("dest")
                 if not dest:
                     raise _sla.LineError("no destination stage context")
+                # PROMT-ID-0342: on a stage with source evidence (R3-S2) the sprite readers that reserve entries
+                # against terrain operations come from the SAME 0341 consumer accounting the sprite tab uses
+                # (proven-absent sprites do not reserve; unresolved/persistent/stage-authored sprites do).
+                # Other stages keep the editor's game-wide sprite reservation unchanged.
+                sprite_entries = lg.get("sprite_entries") or []
+                ownership = None
+                evidence, rt, req = self._local_sprite_ctx_inputs(dest, full_stage_only=True)
+                if evidence is not None:
+                    acc = _lsp.consumer_accounting(prof, dest, line, model=_jm.get_model(), names=self._sprite_names(),
+                                                   evidence=evidence, runtime_terrain=rt, terrain_requirement=req)
+                    ownership = {"accounting": "PROMT-ID-0341 source-qualified consumer accounting",
+                                 "subround": acc["subround"], "line": line, "terrain_ops": acc["terrain_ops"],
+                                 "sprite_ops_available": acc["available"], "entries": acc["entries"],
+                                 "game_wide_sprite_entries": sorted({int(e) for e in sprite_entries})}
+                    sprite_entries = acc["terrain_ops"]["sprite_reserved"]
                 out = _sla.plan_legacy(prof, build_layera(scene), tile_indices8, dest=dest, scene=scene, line=line, op=op,
                                        bank=bank, replace=bool(body.get("replace")),
                                        existing_only=bool(body.get("existing_only")), words=lg.get("words") or [],
                                        effective_maps=lg.get("effective_maps") or {},
-                                       sprite_entries=lg.get("sprite_entries") or [], forbid=lg.get("forbid") or [],
+                                       sprite_entries=sprite_entries, forbid=lg.get("forbid") or [],
                                        reuse_only=bool(lg.get("reuse_only")),
                                        consumed=dest in _sla.producer_layera_scenes(),
                                        validate=lambda p: _pr.validate_v2(p, purpose="authoring", colors=_COLORS))
+                out["ownership"] = ownership
             return self._s(200, json.dumps(out).encode())
         except (_pr.ProfileError, _sla.LineError) as e:
             return self._err(422, str(e), errors=getattr(e, "errors", None))
@@ -3650,10 +4084,20 @@ class Hd(BaseHTTPRequestHandler):
                          "UNASSIGNED: no authored terrain palette is consumed for this stage yet"}
         return ({} if consumed else {3: pens}), req
 
-    def _local_sprite_ctx_inputs(self, ctx):
+    @staticmethod
+    def _sprite_names():
+        names = {}
+        for x in _normalize_usages(build_usages(sprite_bank_colors())):
+            names.setdefault(x.get("map_key") or x.get("usage_id"), x.get("display_name"))
+        return names
+
+    def _local_sprite_ctx_inputs(self, ctx, full_stage_only=False):
+        """(evidence, runtime_terrain, terrain_requirement).  R3-S2 (0341) = full-stage source accounting;
+        R1-S2 (0343) = a supplement for its two census-qualified environmental actors only, applied to sprite
+        accounting (never switches Layer A to the source-qualified model: full_stage_only)."""
         sub = _lsp.subround_of(ctx)
-        ev = _r3ev.evidence()
-        evidence = ev.get("identities") if sub == ev.get("subround") else None
+        # PROMT-ID-0355: the SAME stage evidence the inventory and the joined-model roster/occupancy use
+        evidence = _inv.stage_evidence(sub, full_stage_only=full_stage_only)
         rt, req = self._stage_terrain(ctx)
         return evidence, rt, req
 
@@ -3668,9 +4112,7 @@ class Hd(BaseHTTPRequestHandler):
             ctx = body.get("ctx")
             if not ctx or not str(ctx).startswith("PAL-R"):
                 raise _lsp.PopulationError("choose a stage")
-            names = {}
-            for x in _normalize_usages(build_usages(sprite_bank_colors())):
-                names.setdefault(x.get("map_key") or x.get("usage_id"), x.get("display_name"))
+            names = self._sprite_names()
             model = _jm.get_model()
             evidence, rt, req = self._local_sprite_ctx_inputs(ctx)
             lines = {}

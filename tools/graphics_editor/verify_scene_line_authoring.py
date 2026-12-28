@@ -40,7 +40,7 @@ OUTDIR = ROOT / "analysis/graphics_optimizer/palette_composer_line_authoring_032
 R3S2 = "PAL-R3-S2-PLANEA-CASTLE"
 R3S1 = "PAL-R3-S1-PLANEA-OUTDOOR"
 
-JS_PROP = "JSON.stringify((()=>{const p=LAUTH.proposal;if(!p)return null;const r=p.res;return {op:p.op,line:p.line,bank:p.bank,model:r.model,summary:r.summary,written:r.written,before:r.line_before,after:r.line_after,prot:r.protected_entries,others:r.entries_read_by_others,banks:r.banks.map(b=>[b.bank,b.status,b.mapped,b.tiles,b.reason]),producer:r.producer,scope:r.scope,enc:(r.encoding_blocked||[]).length}})())"
+JS_PROP = "JSON.stringify((()=>{const p=LAUTH.proposal;if(!p)return null;const r=p.res;return {op:p.op,line:p.line,bank:p.bank,model:r.model,summary:r.summary,written:r.written,before:r.line_before,after:r.line_after,prot:r.protected_entries,others:r.entries_read_by_others,banks:r.banks.map(b=>[b.bank,b.status,b.mapped,b.tiles,b.reason]),producer:r.producer,scope:r.scope,enc:(r.encoding_blocked||[]).length,own:r.ownership?{reserved:r.ownership.terrain_ops.sprite_reserved,absent:r.ownership.terrain_ops.absent_only,runtime:r.ownership.terrain_ops.runtime_fallback,game:r.ownership.game_wide_sprite_entries,sub:r.ownership.subround}:null}})())"
 JS_LEG = "JSON.stringify((()=>{const cp=(POL.context_policies||{})['%s']||{};return {maps:cp.plane_usage_palette_mappings||{},tpl:cp.tpl||{}}})())"
 CANON = "(function canon(v){if(Array.isArray(v))return '['+v.map(canon).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';return JSON.stringify(v)})(POL.progressive)"
 JS_CANVAS = r"""(()=>{const cv=document.querySelector('#center canvas.segcanvas');if(!cv)return null;const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
@@ -125,7 +125,7 @@ def driver(args):
         c.wait(f"POL && POL.profile_id==='{COPY}' && isV2() && !(POL._v2&&POL._v2.read_only)", 120, "editable copy")
         c.wait("document.querySelectorAll('.srp-cell').length>0", 60, "stage cells")
         c.js("document.documentElement.style.setProperty('--left-w','470px');true")
-        check("editor is v0.12.0 or later and loads the line-authoring module", c.js("document.querySelector('#appver').textContent") in ("v0.12.0", "v0.13.0", "v0.14.0", "v0.15.0") and c.js("!!window.LAUTH"))
+        check("editor is v0.12.0 or later and loads the line-authoring module", c.js("document.querySelector('#appver').textContent") in ("v0.12.0", "v0.13.0", "v0.14.0", "v0.15.0", "v0.16.0", "v0.17.0", "v0.18.0", "v0.19.0", "v0.19.1", "v0.19.2", "v0.19.3", "v0.20.0", "v0.21.0", "v0.22.0") and c.js("!!window.LAUTH"))
 
         # ================================================= A: Derive Scene Palette -> Line 3 (R3-S2, legacy stage)
         c.js("window.srpSelect('R3-S2')")
@@ -156,10 +156,14 @@ def driver(args):
         # ================================================= B: incremental — the next line (Line 1)
         bar_ready(); set_line(1)
         pb0 = run_op("derive")
-        shot("04_r3s2_derive_line1_sprite_entries_protected")
-        check("Test B (protection): Derive → Line 1 writes no colour — every Line 1 entry is read by game-wide sprite mappings (enemies/bosses), so they are kept and Apply is disabled",
-              pb0 and pb0["summary"]["colours_written"] == 0 and len(pb0["others"]) == 15 and c.js("document.querySelector('#laapply').disabled"),
-              {"kept_entries": pb0["others"] if pb0 else None, "banks": pb0["banks"][:3] if pb0 else None})
+        shot("04_r3s2_derive_line1_source_qualified_ownership")
+        # PROMT-ID-0342 (supersedes the 0326 expectation "all 15 Line-1 entries protected by game-wide sprite
+        # mappings"): R3-S2 uses the 0341 source-qualified accounting — every Line-1 sprite reader is PROVEN ABSENT
+        # from R3-S2 (flying demon etc.), so none reserves; the proposal may author Line 1, and says why.
+        check("Test B (ownership, 0342): Derive → Line 1 uses the same source-qualified accounting as sprite authoring — the 15 entries game-wide sprite mappings read are all read only by sprites proven absent from R3-S2, none is reserved, and Derive proposes new Line-1 colours",
+              pb0 and pb0["own"] and pb0["own"]["reserved"] == [] and len(pb0["own"]["game"]) == 15 and pb0["own"]["absent"] == list(range(1, 16))
+              and pb0["summary"]["colours_written"] > 0 and pb0["producer"]["ok"] and c.js("!!document.querySelector('#laownership')"),
+              {"ownership": pb0["own"] if pb0 else None, "summary": pb0["summary"] if pb0 else None})
         c.js("document.querySelector('#lacancel').click();true")
         pb = run_op("automap")
         shot("05_r3s2_automap_line1_incremental_proposal")

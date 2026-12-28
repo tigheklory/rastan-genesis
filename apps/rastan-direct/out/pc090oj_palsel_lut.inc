@@ -6,8 +6,8 @@
  * dims: NUM_SCENES=4 (scene index masked 0x03), BANK_WIDTH=128 (bank masked 0x7f), element=1 byte, line range 0..3
  * index = (scene & 0x03) << 7 | (effective_bank & 0x7f)
  * route_table_sha1=e085affceafe0ca1
- * palette_tool_profile_sha256=72a32b0609062b18a17ff10932f0ba795df7cac5d423e8fab823d2fadbfe887e
- * Palette Tool mappings: 0x30->0, 0x32->0, 0x33->0, 0x34->0, 0x35->1, 0x36->1, 0x3A->1, 0x3C->0, 0x3E->2
+ * palette_tool_profile_sha256=258113012a1b6761bc5c57d34465141bb6b4371f02aa0f38d4d9f6052af212e6
+ * Palette Tool mappings: 0x30->0, 0x32->0, 0x33->0, 0x34->0, 0x35->1, 0x36->0, 0x3A->1, 0x3C->0, 0x3E->2
  * baked PC090OJ route rows:
  *   scene=0 bank=0x33 line=3
  *   scene=0 bank=0x43 line=3
@@ -51,7 +51,7 @@ pc090oj_palsel_lut_scene1:
     .byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     .byte 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
     .byte 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
-    .byte 0, 3, 0, 0, 0, 1, 1, 3, 3, 3, 1, 3, 0, 3, 2, 3
+    .byte 0, 3, 0, 0, 0, 1, 0, 3, 3, 3, 1, 3, 0, 3, 2, 3
     .byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1
     .byte 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
     .byte 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2

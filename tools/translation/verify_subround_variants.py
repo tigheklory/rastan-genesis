@@ -56,6 +56,7 @@ def main() -> int:
     ap.add_argument("--dist-dir", required=True, type=Path)
     ap.add_argument("--prefix", required=True, help="e.g. rastan_direct_video_test_build_0494")
     ap.add_argument("--require-all", action="store_true")
+    ap.add_argument("--invincible", action="store_true")
     args = ap.parse_args()
 
     import json
@@ -100,7 +101,8 @@ def main() -> int:
     present = 0
     for rnd in range(1, 7):
         for sub in range(1, 4):
-            name = f"{args.prefix}_S{rnd}-{sub}.bin"
+            suffix = "_invincible" if args.invincible else ""
+            name = f"{args.prefix}{suffix}_S{rnd}-{sub}.bin"
             path = args.dist_dir / name
             if not path.exists():
                 if args.require_all:
@@ -110,9 +112,11 @@ def main() -> int:
             data = path.read_bytes()
             same_len = len(data) == len(canon)
             diffs = [i for i in range(min(len(data), len(canon))) if data[i] != canon[i]] if same_len else [-1]
-            want = selector_value(rnd, sub)
+            selectors = {off: selector_value(rnd, sub)}
+            if args.invincible:
+                selectors[relocated] = cheat[(rnd, sub)] & ~0x40
             # Round 1 Outside (0xFF) is the canonical default -> byte-identical variant.
-            expected_diffs = [] if want == DEFAULT_SELECTOR else [off]
+            expected_diffs = [offset for offset, value in selectors.items() if value != DEFAULT_SELECTOR]
             if (rnd, sub) == (1, 2):
                 expected_diffs.append(direct_start_command_off)
             # Every non-identical derivative owns a freshly recomputed standard
@@ -129,7 +133,8 @@ def main() -> int:
                            for i in range(0, len(payload), 2)) & 0xFFFF
             checksum_ok = int.from_bytes(data[0x18E:0x190], "big") == checksum
             ck(f"{name}: declared selector/audio initialization bytes only",
-               same_len and diffs == expected_diffs and data[off] == want and audio_ok and checksum_ok,
+               same_len and diffs == expected_diffs and audio_ok and checksum_ok
+               and all(data[offset] == value for offset, value in selectors.items()),
                f"len_eq={same_len} diffs={[hex(d) for d in diffs[:4]]}")
 
     if args.require_all:

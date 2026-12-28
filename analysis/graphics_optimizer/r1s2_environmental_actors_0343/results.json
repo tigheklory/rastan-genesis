@@ -1,0 +1,272 @@
+{
+ "checks": [
+  {
+   "check": "editor is v0.17.0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "inventory: 23 falling-water poses + 33 plate compositions × 2 palette components, all R1-S2; every usage id unique",
+   "pass": true,
+   "detail": {
+    "object:env.falling_water.r1s2": 23,
+    "object:env.spike_plate_0235.r1s2.cap": 33,
+    "object:env.spike_plate_0235.r1s2.body": 33
+   }
+  },
+  {
+   "check": "no duplicate identities: the live keys resolve to the EXISTING manifest identities (water → env.falling_water.r1s2, plate cap/body → marker.0x0235) and no other Composer usage claims them",
+   "pass": true,
+   "detail": [
+    "object:env.falling_water.r1s2",
+    "object:env.spike_plate_0235.r1s2.body",
+    "object:env.spike_plate_0235.r1s2.cap"
+   ]
+  },
+  {
+   "check": "R1-S2 appearance: both CONDITIONAL_PROVEN from the census (manifest: water UNRESOLVED, plate PROVEN_ABSENT — manifest unchanged, superseded in R1-S2 only)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "1. both families appear once in the R1-S2 Sprites list; the plate row's variant selector offers its two palette components with distinct labels",
+   "pass": true,
+   "detail": {
+    "water": [
+     "Falling water · $01FC · R1-S2“Falling-water stream” · 23 frames · 8 colors · not"
+    ],
+    "plate": [
+     [
+      "Suspended spike plate · $0235 · R1-S233 frames · 4 colors · not mapped · 2 varia",
+      [
+       [
+        "object:env.spike_plate_0235.r1s2.cap",
+        "R1-S2 · cap · bank $43 (this stage)"
+       ],
+       [
+        "object:env.spike_plate_0235.r1s2.body",
+        "R1-S2 · plate body · bank $4C (this stage)"
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "check": "2. not merged: the quarantined R1-S2 spike/crusher research rows ($09EA visuals) and the R3-S1 water (hazard.r3.01fc) are not in the R1-S2 authoring list",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "3. Falling water: arcade + Genesis previews render; the frame browser lists 23 poses and selecting another pose changes the frame and both previews",
+   "pass": true,
+   "detail": {
+    "label": "selector $8A · position step 0 (graphics from $89)",
+    "previews": [
+     "/api/render?usage=usage%3Aenv_falling_water_r1s2%3Astream%3Af03",
+     "/api/render?usage=usage%3Aenv_falling_water_r1s2%3Astream%3Af03&target=%5B%5B0%2"
+    ]
+   }
+  },
+  {
+   "check": "4. Suspended spike plate: 33 movement states (seed + extend 1-32 = retract 64-33); extend step 20 selected and rendered",
+   "pass": true,
+   "detail": {
+    "label": "selector $92 · extend step 20 = retract step 45",
+    "options": 33
+   }
+  },
+  {
+   "check": "5a. Falling water → closest existing colours on Line 1 (R1-S2 only): one stage-local mapping (authored_pending_native_producer), no colour changed, Genesis preview == mapping",
+   "pass": true,
+   "detail": {
+    "line": 1,
+    "pens": 8
+   }
+  },
+  {
+   "check": "5b. plate cap Auto-fill (best line): Line 0 by exact reuse — every colour already on the line, nothing written; applied as an R1-S2 mapping",
+   "pass": true,
+   "detail": {
+    "line": 0,
+    "fits": true,
+    "written": {},
+    "summary": {
+     "pens": 4,
+     "reused": 4,
+     "added": 0,
+     "kept_index": 1,
+     "mean_de": 2.46,
+     "worst_de": 3.79
+    }
+   }
+  },
+  {
+   "check": "5c. plate body: Auto-fill refuses new colours (R1-S2 lines fully protected) — mapped to the closest existing colours of the first line that holds them instead (lines without the opaque black it needs are refused); Genesis preview == mapping",
+   "pass": true,
+   "detail": {
+    "autofill": {
+     "fits": false,
+     "cand": [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       3,
+       false
+      ]
+     ]
+    },
+    "line": 0,
+    "tried": [
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "check": "5d. Undo removes only the last mapping (plate body), Redo restores; Save → Reload persists all three R1-S2 mappings",
+   "pass": true,
+   "detail": {
+    "undo_ok": true,
+    "persisted": true
+   }
+  },
+  {
+   "check": "6. R1-S2 accounting: the authored water/plate entries are protected as CONDITIONAL R1-S2 consumers (plate: manifest PROVEN_ABSENT superseded in R1-S2 by the census evidence)",
+   "pass": true,
+   "detail": [
+    [
+     "body",
+     "conditional",
+     "PROVEN_ABSENT"
+    ],
+    [
+     "cap",
+     "conditional",
+     "PROVEN_ABSENT"
+    ],
+    [
+     "r1s2",
+     "conditional",
+     "UNRESOLVED"
+    ]
+   ]
+  },
+  {
+   "check": "7. no unsupported appearance promoted: the R1-S2 families are absent from the R2-S2 / R3-S2 / R4-S2 / R3-S1 authoring lists",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "check": "7b. other stages unchanged: every other context, the R1-S2 context apart from its sprite mappings, game mappings / root lines / Test 3.0 progressive data byte-identical",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no JavaScript errors or alerts",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "alerts": []
+   }
+  },
+  {
+   "check": "offline: every usage's source colours == the census palette at each opaque pen of its own component (89 usages)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "offline: assembled arcade previews (pose 0 / step 20 of each component) paint only census colours",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "offline: Cody's census JSON unchanged by the run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline: saved profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline producer: production sprite generator output byte-identical (R1-S2 mappings authored, NOT consumed by a native producer)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production editor profiles, specs/palette_decisions.json, the workload manifest and Cody's census are byte-identical before and after the run",
+   "pass": true,
+   "detail": 16
+  }
+ ],
+ "log": [
+  "PASS editor is v0.17.0",
+  "PASS inventory: 23 falling-water poses + 33 plate compositions × 2 palette components, all R1-S2; every usage id unique — {\"object:env.falling_water.r1s2\": 23, \"object:env.spike_plate_0235.r1s2.cap\": 33, \"object:env.spike_plate_0235.r1s2.body\": 33}",
+  "PASS no duplicate identities: the live keys resolve to the EXISTING manifest identities (water → env.falling_water.r1s2, plate cap/body → marker.0x0235) and no other Composer usage claims them — [\"object:env.falling_water.r1s2\", \"object:env.spike_plate_0235.r1s2.body\", \"object:env.spike_plate_0235.r1s2.cap\"]",
+  "PASS R1-S2 appearance: both CONDITIONAL_PROVEN from the census (manifest: water UNRESOLVED, plate PROVEN_ABSENT — manifest unchanged, superseded in R1-S2 only)",
+  "PASS 1. both families appear once in the R1-S2 Sprites list; the plate row's variant selector offers its two palette components with distinct labels — {\"water\": [\"Falling water · $01FC · R1-S2“Falling-water stream” · 23 frames · 8 colors · not\"], \"plate\": [[\"Suspended spike plate · $0235 · R1-S233 frames · 4 colors · not mapped · 2 varia\", [[\"object:env.spike_plate_0235.r1s2.cap\", \"R1-S2 · cap · bank $43 (this stage)\"], [\"object:env.spike_plate_0235.r1s2.body\", \"R1-S2 · plate body · bank $4C (this stage)\"]]]]}",
+  "PASS 2. not merged: the quarantined R1-S2 spike/crusher research rows ($09EA visuals) and the R3-S1 water (hazard.r3.01fc) are not in the R1-S2 authoring list",
+  "PASS 3. Falling water: arcade + Genesis previews render; the frame browser lists 23 poses and selecting another pose changes the frame and both previews — {\"label\": \"selector $8A · position step 0 (graphics from $89)\", \"previews\": [\"/api/render?usage=usage%3Aenv_falling_water_r1s2%3Astream%3Af03\", \"/api/render?usage=usage%3Aenv_falling_water_r1s2%3Astream%3Af03&target=%5B%5B0%2\"]}",
+  "PASS 4. Suspended spike plate: 33 movement states (seed + extend 1-32 = retract 64-33); extend step 20 selected and rendered — {\"label\": \"selector $92 · extend step 20 = retract step 45\", \"options\": 33}",
+  "PASS 5a. Falling water → closest existing colours on Line 1 (R1-S2 only): one stage-local mapping (authored_pending_native_producer), no colour changed, Genesis preview == mapping — {\"line\": 1, \"pens\": 8}",
+  "PASS 5b. plate cap Auto-fill (best line): Line 0 by exact reuse — every colour already on the line, nothing written; applied as an R1-S2 mapping — {\"line\": 0, \"fits\": true, \"written\": {}, \"summary\": {\"pens\": 4, \"reused\": 4, \"added\": 0, \"kept_index\": 1, \"mean_de\": 2.46, \"worst_de\": 3.79}}",
+  "PASS 5c. plate body: Auto-fill refuses new colours (R1-S2 lines fully protected) — mapped to the closest existing colours of the first line that holds them instead (lines without the opaque black it needs are refused); Genesis preview == mapping — {\"autofill\": {\"fits\": false, \"cand\": [[0, false], [1, false], [3, false]]}, \"line\": 0, \"tried\": [[0, null]]}",
+  "PASS 5d. Undo removes only the last mapping (plate body), Redo restores; Save → Reload persists all three R1-S2 mappings — {\"undo_ok\": true, \"persisted\": true}",
+  "PASS 6. R1-S2 accounting: the authored water/plate entries are protected as CONDITIONAL R1-S2 consumers (plate: manifest PROVEN_ABSENT superseded in R1-S2 by the census evidence) — [[\"body\", \"conditional\", \"PROVEN_ABSENT\"], [\"cap\", \"conditional\", \"PROVEN_ABSENT\"], [\"r1s2\", \"conditional\", \"UNRESOLVED\"]]",
+  "PASS 7. no unsupported appearance promoted: the R1-S2 families are absent from the R2-S2 / R3-S2 / R4-S2 / R3-S1 authoring lists — {}",
+  "PASS 7b. other stages unchanged: every other context, the R1-S2 context apart from its sprite mappings, game mappings / root lines / Test 3.0 progressive data byte-identical",
+  "PASS no JavaScript errors or alerts — {\"errors\": [], \"alerts\": []}"
+ ],
+ "facts": {
+  "inventory": {
+   "object:env.falling_water.r1s2": 23,
+   "object:env.spike_plate_0235.r1s2.cap": 33,
+   "object:env.spike_plate_0235.r1s2.body": 33
+  },
+  "r1s2_rows": {
+   "water": [
+    "Falling water · $01FC · R1-S2“Falling-water stream” · 23 frames · 8 colors · not"
+   ],
+   "plate": [
+    [
+     "Suspended spike plate · $0235 · R1-S233 frames · 4 colors · not mapped · 2 varia",
+     [
+      [
+       "object:env.spike_plate_0235.r1s2.cap",
+       "R1-S2 · cap · bank $43 (this stage)"
+      ],
+      [
+       "object:env.spike_plate_0235.r1s2.body",
+       "R1-S2 · plate body · bank $4C (this stage)"
+      ]
+     ]
+    ]
+   ]
+  },
+  "preview_urls": {
+   "water": "/api/render?usage=usage%3Aenv_falling_water_r1s2%3Astream%3Af03",
+   "body": "/api/render?usage=usage%3Aenv_spike_plate_0235_r1s2%3Abody%3Af20"
+  },
+  "stages_not_offered": [
+   "R4-S2"
+  ],
+  "js_errors": [],
+  "alerts": [],
+  "_census_sha": "2c9a4692ff958037f0231af06987b50478701eec4a2c47ddd6574e5a35787573",
+  "server_errors": []
+ },
+ "tool": "verify_r1s2_environmental_actors_0343.py",
+ "promt": "PROMT-ID-0343",
+ "profile": "Test_3_0",
+ "summary": "22/22 checks pass"
+}

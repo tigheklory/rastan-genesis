@@ -1,0 +1,202 @@
+{
+ "checks": [
+  {
+   "check": "Lizardman: exactly one row with no stage and in R1-S1 / R2-S1 / R3-S1, always the canonical object (no stage capture variants)",
+   "pass": true,
+   "detail": {
+    "none": [
+     [
+      "object:enemy.lizardman",
+      "28 frames · 12 colors · not mapped · 2 variants"
+     ]
+    ],
+    "R1-S1": [
+     [
+      "object:enemy.lizardman",
+      "28 frames · 12 colors · not mapped · 2 variants"
+     ]
+    ],
+    "R2-S1": [
+     [
+      "object:enemy.lizardman",
+      "28 frames · 12 colors · not mapped · 2 variants"
+     ]
+    ],
+    "R3-S1": [
+     [
+      "object:enemy.lizardman",
+      "28 frames · 12 colors · not mapped · 2 variants"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "no stage lists a family twice and no R2/R3 VM capture is an authoring row in any stage",
+   "pass": true,
+   "detail": {
+    "dup": {},
+    "capture_rows": []
+   }
+  },
+  {
+   "check": "Test 3.0: the saved game-wide Lizardman mapping (one key) is the mapping shown in R1-S1 and R2-S1 — inheritance kept",
+   "pass": true,
+   "detail": {
+    "root": {
+     "index_map": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 7,
+      "7": 6,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12
+     },
+     "line": 1
+    },
+    "rows": {
+     "R1-S1": "28 frames · 12 colors · Line 1 · 2 variants",
+     "R2-S1": "28 frames · 12 colors · Line 1 · 2 variants"
+    }
+   }
+  },
+  {
+   "check": "Test 3.0: a stage-only override of the Lizardman in R2-S1 is stored in the R2-S1 context under the SAME key, leaves the game-wide mapping and every palette word unchanged, and Undo removes it",
+   "pass": true,
+   "detail": {
+    "ctx": "PAL-R2-S1-PLANEA-OUTDOOR",
+    "pen": 1,
+    "target": [
+     1,
+     13
+    ],
+    "local": {
+     "index_map": {
+      "1": 13,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 7,
+      "7": 6,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12
+     },
+     "line": 1,
+     "status": "authored_pending_native_producer"
+    },
+    "alerts": []
+   }
+  },
+  {
+   "check": "no JavaScript errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "every authoring frame of the audited families (620 frames, 12 census actors) paints only its census effective-bank colours for its palette group",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "the R2/R3 VM scene captures are research records (superseded) carrying the embedded-nibble defect, not authoring rows",
+   "pass": true,
+   "detail": {
+    "authoring": [],
+    "notes": {
+     "object:r2field.base_0x004B": "superseded by Lizardman (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+     "object:r3field.base_0x004B": "superseded by Lizardman (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)"
+    }
+   }
+  },
+  {
+   "check": "Lizardman: R1-S1/R2-S1/R3-S1 are ONE palette group (bank $36, ROM $04FEA2); R4-R6 ($04FEC2) is the only other variant (genuine palette difference)",
+   "pass": true,
+   "detail": {
+    "object:enemy.lizardman": [
+     "R1-S1",
+     "R2-S1",
+     "R3-S1"
+    ],
+    "object:enemy.lizardman@pal36.04FEC2": [
+     "R4-S1",
+     "R5-S1",
+     "R6-S1"
+    ]
+   }
+  },
+  {
+   "check": "the arcade preview of the Lizardman paints only bank-$36 ($04FEA2) colours with no stage and in R1-S1, R2-S1 and R3-S1 (was yellow/orange/cyan in R2-S1 and white/blue/orange/green in R3-S1)",
+   "pass": true,
+   "detail": {
+    "none": [],
+    "R1-S1": [],
+    "R2-S1": [],
+    "R3-S1": []
+   }
+  },
+  {
+   "check": "production editor profiles, palette registry, workload manifest and census byte-identical before/after",
+   "pass": true,
+   "detail": 16
+  }
+ ],
+ "log": [
+  "PASS Lizardman: exactly one row with no stage and in R1-S1 / R2-S1 / R3-S1, always the canonical object (no stage capture variants) — {\"none\": [[\"object:enemy.lizardman\", \"28 frames · 12 colors · not mapped · 2 variants\"]], \"R1-S1\": [[\"object:enemy.lizardman\", \"28 frames · 12 colors · not mapped · 2 variants\"]], \"R2-S1\": [[\"object:enemy.lizardman\", \"28 frames · 12 colors · not mapped · 2 variants\"]], \"R3-S1\": [[\"object:enemy.lizardman\", \"28 frames · 12 colors · not mapped · 2 variants\"]]}",
+  "PASS no stage lists a family twice and no R2/R3 VM capture is an authoring row in any stage — {\"dup\": {}, \"capture_rows\": []}",
+  "PASS Test 3.0: the saved game-wide Lizardman mapping (one key) is the mapping shown in R1-S1 and R2-S1 — inheritance kept — {\"root\": {\"index_map\": {\"1\": 1, \"2\": 2, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 7, \"7\": 6, \"8\": 8, \"9\": 9, \"10\": 10, \"11\": 11, \"12\": 12}, \"line\": 1}, \"rows\": {\"R1-S1\": \"28 frames · 12 colors · Line 1 · 2 variants\", \"R2-S1\": \"28 frames · 12 colors · Line 1 · 2 variants\"}}",
+  "PASS Test 3.0: a stage-only override of the Lizardman in R2-S1 is stored in the R2-S1 context under the SAME key, leaves the game-wide mapping and every palette word unchanged, and Undo removes it — {\"ctx\": \"PAL-R2-S1-PLANEA-OUTDOOR\", \"pen\": 1, \"target\": [1, 13], \"local\": {\"index_map\": {\"1\": 13, \"2\": 2, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 7, \"7\": 6, \"8\": 8, \"9\": 9, \"10\": 10, \"11\": 11, \"12\": 12}, \"line\": 1, \"status\": \"authored_pending_native_producer\"}, \"alerts\": []}",
+  "PASS no JavaScript errors — []",
+  "PASS every authoring frame of the audited families (620 frames, 12 census actors) paints only its census effective-bank colours for its palette group — []",
+  "PASS the R2/R3 VM scene captures are research records (superseded) carrying the embedded-nibble defect, not authoring rows — {\"authoring\": [], \"notes\": {\"object:r2field.base_0x004B\": \"superseded by Lizardman (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)\", \"object:r3field.base_0x004B\": \"superseded by Lizardman (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/ani",
+  "PASS Lizardman: R1-S1/R2-S1/R3-S1 are ONE palette group (bank $36, ROM $04FEA2); R4-R6 ($04FEC2) is the only other variant (genuine palette difference) — {\"object:enemy.lizardman\": [\"R1-S1\", \"R2-S1\", \"R3-S1\"], \"object:enemy.lizardman@pal36.04FEC2\": [\"R4-S1\", \"R5-S1\", \"R6-S1\"]}",
+  "PASS the arcade preview of the Lizardman paints only bank-$36 ($04FEA2) colours with no stage and in R1-S1, R2-S1 and R3-S1 (was yellow/orange/cyan in R2-S1 and white/blue/orange/green in R3-S1) — {\"none\": [], \"R1-S1\": [], \"R2-S1\": [], \"R3-S1\": []}"
+ ],
+ "facts": {
+  "version": "v0.21.0",
+  "lizardman_rows": {
+   "none": [
+    [
+     "object:enemy.lizardman",
+     "28 frames · 12 colors · not mapped · 2 variants"
+    ]
+   ],
+   "R1-S1": [
+    [
+     "object:enemy.lizardman",
+     "28 frames · 12 colors · not mapped · 2 variants"
+    ]
+   ],
+   "R2-S1": [
+    [
+     "object:enemy.lizardman",
+     "28 frames · 12 colors · not mapped · 2 variants"
+    ]
+   ],
+   "R3-S1": [
+    [
+     "object:enemy.lizardman",
+     "28 frames · 12 colors · not mapped · 2 variants"
+    ]
+   ]
+  },
+  "lizardman_preview_urls": {
+   "none": "http://localhost:46663/api/render?usage=usage%3Alizardman%3Abank0x36",
+   "R1-S1": "http://localhost:46663/api/render?usage=usage%3Alizardman%3Abank0x36",
+   "R2-S1": "http://localhost:46663/api/render?usage=usage%3Alizardman%3Abank0x36",
+   "R3-S1": "http://localhost:46663/api/render?usage=usage%3Alizardman%3Abank0x36"
+  }
+ },
+ "tool": "verify_arcade_family_variants_0357.py",
+ "promt": "PROMT-ID-0357",
+ "editor_dir": "/home/tighe/projects/rastan-genesis/tools/graphics_editor",
+ "summary": "10/10 checks pass"
+}

@@ -1,0 +1,952 @@
+{
+ "checks": [
+  {
+   "check": "setup: R1-S2 · Suspended spike plate $0235 cap (arcade bank $43, pens 1/2/12/13) · scope Entire game; L0:1..4 hold colours; Tighe's existing R1-S2-only override is present",
+   "pass": true,
+   "detail": {
+    "pens": [
+     1,
+     2,
+     12,
+     13
+    ],
+    "bank": "0x43",
+    "pal": [
+     "0x43"
+    ],
+    "words": [
+     "0x0000",
+     "0x0666",
+     "0x0888",
+     "0x0CCC"
+    ],
+    "uscope": "game",
+    "ctx": null,
+    "note": "Game-wide mapping (Line 0): stages without their own override inherit it. R1-S2 has its own override (Line 0, pending native producer), which takes precedence there; game-wide edits do not change it.",
+    "r1s2_override": {
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     },
+     "line": 0,
+     "status": "authored_pending_native_producer"
+    },
+    "root_before": {
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     },
+     "line": 0
+    }
+   }
+  },
+  {
+   "check": "CLICK (Entire game): i1→L0:1, i2→L0:4, i12→L0:3, i13→L0:2 written to the game-wide mapping, no alert; palette words, the R1-S2 override and the body component unchanged; table + preview updated",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": {
+     "maptable": "i1 #101010L0:1 0x0000unmap | i2 #E7E7E7L0:4 0x0CCCunmap | i12 #949494L0:3 0x0888unmap | i13 #636363L0:2 0x0666unmap",
+     "preview": {
+      "usage": "usage:env_spike_plate_0235_r1s2:cap:f00",
+      "key": "object:env.spike_plate_0235.r1s2.cap",
+      "match": true,
+      "line": 0,
+      "req": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        219,
+        219,
+        219
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        146,
+        146,
+        146
+       ],
+       [
+        109,
+        109,
+        109
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "check": "Undo ×4 removes the four game-wide pen mappings; Redo ×4 restores them exactly",
+   "pass": true,
+   "detail": {
+    "undone": true,
+    "redone": true
+   }
+  },
+  {
+   "check": "DRAG (Entire game): the same four pens dropped on L0:1/4/3/2 map game-wide, no alert, palette words + override unchanged",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": null
+   }
+  },
+  {
+   "check": "MAP BUTTON (Entire game): 'Map \"…\" src iN → L0:x' for the four pens maps game-wide, no alert, no palette word written",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": [
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "check": "AUTO-FILL OBJECT (Entire game): maps every cap pen onto distinct EXISTING colours (no alert, no palette word written); the R1-S2 override still takes precedence in R1-S2 and is untouched",
+   "pass": true,
+   "detail": {
+    "path": {
+     "alerts": [],
+     "v2_alert": false,
+     "root": {
+      "line": 3,
+      "index_map": {
+       "1": 11,
+       "2": 12,
+       "12": 7,
+       "13": 9
+      }
+     },
+     "palette_words_unchanged": true,
+     "override_intact": true,
+     "body_unchanged": true,
+     "extra": true
+    },
+    "precedence": {
+     "um": {
+      "index_map": {
+       "1": 1,
+       "2": 4,
+       "12": 3,
+       "13": 2
+      },
+      "line": 0,
+      "status": "authored_pending_native_producer"
+     },
+     "note": "R1-S2 override on Line 0 — authored, pending native producer support. The current ROM still draws this family from the game mapping."
+    }
+   }
+  },
+  {
+   "check": "RECOMMEND LINE → 'Auto-fill on Line 0' (Entire game): maps the cap onto existing Line 0 colours, no alert, no palette word written",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 5,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": {
+     "offered": [
+      "Auto-fill on Line 3 (existing colours)",
+      "Auto-fill on Line 0 (existing colours)",
+      "Auto-fill on Line 1 (existing colours)"
+     ],
+     "clicked_line0": true
+    }
+   }
+  },
+  {
+   "check": "game-wide 'Map family → closest colours on Line 0' maps every pen onto distinct existing Line 0 colours, nothing else changes",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 5,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": true
+   }
+  },
+  {
+   "check": "DERIVE PALETTE → Line 0 (whole-line colour replacement) stays refused with an explanation that names the mapping-only alternatives; nothing changes",
+   "pass": true,
+   "detail": {
+    "alerts": [
+     "Derive Palette → Line 0 REPLACES the colours on that line, which is disabled for palette-profile/v2 profiles. To map this object onto the colours already on Line 0 without changing them, use Auto-fill Object, Recommend Line, \"Map family → closest colours on Line N\", or click / drag each colour onto an entry."
+    ],
+    "v2_alert": false,
+    "root": null,
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": true
+   }
+  },
+  {
+   "check": "editor distinguishes game-wide from stage override: the Entire-game note names the game-wide mapping and says R1-S2's own override takes precedence",
+   "pass": true,
+   "detail": "Game-wide mapping (Line 0): stages without their own override inherit it. R1-S2 has its own override (Line 0, pending native producer), which takes precedence there; game-wide edits do not change it."
+  },
+  {
+   "check": "R2-S2 (another stage where base $0235 appears) inherits the game-wide cap mapping: same Line 0 map, labelled 'Inherits the game mapping', and NO R2-S2 copy is created",
+   "pass": true,
+   "detail": {
+    "ctx": "PAL-R2-S2-PLANEA-CASTLE",
+    "um": {
+     "line": 0,
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "note": "Inherits the game mapping (Line 0). Your next mapping edit creates a R2-S2-only override; other stages keep the game mapping.",
+    "own": false,
+    "pv": null,
+    "preview": {
+     "usage": "usage:env_spike_plate_0235_r1s2:cap:f00",
+     "key": "object:env.spike_plate_0235.r1s2.cap",
+     "match": true,
+     "line": 0,
+     "req": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       219,
+       219,
+       219
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       146,
+       146,
+       146
+      ],
+      [
+       109,
+       109,
+       109
+      ],
+      [
+       60,
+       60,
+       72
+      ],
+      [
+       60,
+       60,
+       72
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "check": "0348 regression: R1-S2-only Falling water i4 (#318484) → L1:14 still maps by click with no alert and no palette word change",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "mapping": {
+     "line": 1,
+     "index_map": {
+      "4": 14
+     },
+     "status": "authored_pending_native_producer"
+    }
+   }
+  },
+  {
+   "check": "R1-S2-only manual mapping on the cap still writes only the R1-S2 override (re-mapping i1 → L0:1 leaves it valid) and never the game-wide mapping",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "before": {
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     },
+     "line": 0,
+     "status": "authored_pending_native_producer"
+    },
+    "after": {
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     },
+     "line": 0,
+     "status": "authored_pending_native_producer"
+    }
+   }
+  },
+  {
+   "check": "Save → Reload persists the game-wide cap mapping exactly once (root) and keeps the R1-S2 override",
+   "pass": true,
+   "detail": {
+    "persisted": true,
+    "root": {
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     },
+     "line": 0
+    }
+   }
+  },
+  {
+   "check": "unrelated data unchanged: no other game-wide mapping changed or added, every palette line and context template identical, no other stage mapping changed (only the 0348 water regression added its R1-S2 key), Test 3.0 progressive block identical",
+   "pass": true,
+   "detail": {
+    "changed_root": [],
+    "new_root": [],
+    "ctx_changed": []
+   }
+  },
+  {
+   "check": "no JavaScript errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "saved disposable profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "shared resolver (profile_resolution.legacy_effective): R2-S2 resolves the game-wide cap mapping; R1-S2 resolves its own override",
+   "pass": true,
+   "detail": {
+    "R2-S2": {
+     "index_map": {
+      "1": 1,
+      "12": 3,
+      "13": 2,
+      "2": 4
+     },
+     "line": 0
+    },
+    "R1-S2": {
+     "index_map": {
+      "1": 1,
+      "12": 3,
+      "13": 2,
+      "2": 4
+     },
+     "line": 0,
+     "status": "authored_pending_native_producer"
+    }
+   }
+  },
+  {
+   "check": "production editor profiles, palette registry, workload manifest and census byte-identical before/after",
+   "pass": true,
+   "detail": 16
+  }
+ ],
+ "log": [
+  "PASS setup: R1-S2 · Suspended spike plate $0235 cap (arcade bank $43, pens 1/2/12/13) · scope Entire game; L0:1..4 hold colours; Tighe's existing R1-S2-only override is present — {\"pens\": [1, 2, 12, 13], \"bank\": \"0x43\", \"pal\": [\"0x43\"], \"words\": [\"0x0000\", \"0x0666\", \"0x0888\", \"0x0CCC\"], \"uscope\": \"game\", \"ctx\": null, \"note\": \"Game-wide mapping (Line 0): stages without their own override inherit it. R1-S2 has its own override (Line 0, pending native producer), which takes precedence there; game-wide edits do not change it.\", \"r1s2_override\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0, \"status\": \"authored_pending_native_producer\"}, \"root_before\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0}}",
+  "PASS CLICK (Entire game): i1→L0:1, i2→L0:4, i12→L0:3, i13→L0:2 written to the game-wide mapping, no alert; palette words, the R1-S2 override and the body component unchanged; table + preview updated — {\"alerts\": [], \"v2_alert\": false, \"root\": {\"line\": 0, \"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}}, \"palette_words_unchanged\": true, \"override_intact\": true, \"body_unchanged\": true, \"extra\": {\"maptable\": \"i1 #101010L0:1 0x0000unmap | i2 #E7E7E7L0:4 0x0CCCunmap | i12 #949494L0:3 0x0888unmap | i13 #636363L0:2 0x0666unmap\", \"preview\": {\"usage\": \"usage:env_spike_plate_0235_r1s2:cap:f00\", \"key\": \"object:env.spike_plate_0235.r1s2.cap\", \"match\": true, \"line\": 0, \"req\": [[0, 0, 0], [0, 0, 0], [219, 219, 219], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [146, 146, 146], [109, 109, 109], [60, 60, 72], [60, 60, 72]]}}",
+  "PASS Undo ×4 removes the four game-wide pen mappings; Redo ×4 restores them exactly — {\"undone\": true, \"redone\": true}",
+  "PASS DRAG (Entire game): the same four pens dropped on L0:1/4/3/2 map game-wide, no alert, palette words + override unchanged — {\"alerts\": [], \"v2_alert\": false, \"root\": {\"line\": 0, \"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}}, \"palette_words_unchanged\": true, \"override_intact\": true, \"body_unchanged\": true, \"extra\": null}",
+  "PASS MAP BUTTON (Entire game): 'Map \"…\" src iN → L0:x' for the four pens maps game-wide, no alert, no palette word written — {\"alerts\": [], \"v2_alert\": false, \"root\": {\"line\": 0, \"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}}, \"palette_words_unchanged\": true, \"override_intact\": true, \"body_unchanged\": true, \"extra\": [true, true, true, true]}",
+  "PASS AUTO-FILL OBJECT (Entire game): maps every cap pen onto distinct EXISTING colours (no alert, no palette word written); the R1-S2 override still takes precedence in R1-S2 and is untouched — {\"path\": {\"alerts\": [], \"v2_alert\": false, \"root\": {\"line\": 3, \"index_map\": {\"1\": 11, \"2\": 12, \"12\": 7, \"13\": 9}}, \"palette_words_unchanged\": true, \"override_intact\": true, \"body_unchanged\": true, \"extra\": true}, \"precedence\": {\"um\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0, \"status\": \"authored_pending_native_producer\"}, \"note\": \"R1-S2 override on Line 0 — authored, pending native producer support. The current ROM still draws this family from the game mapping.\"}}",
+  "PASS RECOMMEND LINE → 'Auto-fill on Line 0' (Entire game): maps the cap onto existing Line 0 colours, no alert, no palette word written — {\"alerts\": [], \"v2_alert\": false, \"root\": {\"line\": 0, \"index_map\": {\"1\": 5, \"2\": 4, \"12\": 3, \"13\": 2}}, \"palette_words_unchanged\": true, \"override_intact\": true, \"body_unchanged\": true, \"extra\": {\"offered\": [\"Auto-fill on Line 3 (existing colours)\", \"Auto-fill on Line 0 (existing colours)\", \"Auto-fill on Line 1 (existing colours)\"], \"clicked_line0\": true}}",
+  "PASS game-wide 'Map family → closest colours on Line 0' maps every pen onto distinct existing Line 0 colours, nothing else changes — {\"alerts\": [], \"v2_alert\": false, \"root\": {\"line\": 0, \"index_map\": {\"1\": 5, \"2\": 4, \"12\": 3, \"13\": 2}}, \"palette_words_unchanged\": true, \"override_intact\": true, \"body_unchanged\": true, \"extra\": true}",
+  "PASS DERIVE PALETTE → Line 0 (whole-line colour replacement) stays refused with an explanation that names the mapping-only alternatives; nothing changes — {\"alerts\": [\"Derive Palette → Line 0 REPLACES the colours on that line, which is disabled for palette-profile/v2 profiles. To map this object onto the colours already on Line 0 without changing them, use Auto-fill Object, Recommend Line, \\\"Map family → closest colours on Line N\\\", or click / drag each colour onto an entry.\"], \"v2_alert\": false, \"root\": null, \"palette_words_unchanged\": true, \"override_intact\": true, \"body_unchanged\": true, \"extra\": true}",
+  "PASS editor distinguishes game-wide from stage override: the Entire-game note names the game-wide mapping and says R1-S2's own override takes precedence — \"Game-wide mapping (Line 0): stages without their own override inherit it. R1-S2 has its own override (Line 0, pending native producer), which takes precedence there; game-wide edits do not change it.\"",
+  "PASS R2-S2 (another stage where base $0235 appears) inherits the game-wide cap mapping: same Line 0 map, labelled 'Inherits the game mapping', and NO R2-S2 copy is created — {\"ctx\": \"PAL-R2-S2-PLANEA-CASTLE\", \"um\": {\"line\": 0, \"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}}, \"note\": \"Inherits the game mapping (Line 0). Your next mapping edit creates a R2-S2-only override; other stages keep the game mapping.\", \"own\": false, \"pv\": null, \"preview\": {\"usage\": \"usage:env_spike_plate_0235_r1s2:cap:f00\", \"key\": \"object:env.spike_plate_0235.r1s2.cap\", \"match\": true, \"line\": 0, \"req\": [[0, 0, 0], [0, 0, 0], [219, 219, 219], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [60, 60, 72], [146, 146, 146], [109, 109, 109], [60, 60, 72], [60, 60, 72]]}}",
+  "PASS 0348 regression: R1-S2-only Falling water i4 (#318484) → L1:14 still maps by click with no alert and no palette word change — {\"alerts\": [], \"mapping\": {\"line\": 1, \"index_map\": {\"4\": 14}, \"status\": \"authored_pending_native_producer\"}}",
+  "PASS R1-S2-only manual mapping on the cap still writes only the R1-S2 override (re-mapping i1 → L0:1 leaves it valid) and never the game-wide mapping — {\"alerts\": [], \"before\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0, \"status\": \"authored_pending_native_producer\"}, \"after\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0, \"status\": \"authored_pending_native_producer\"}}",
+  "PASS Save → Reload persists the game-wide cap mapping exactly once (root) and keeps the R1-S2 override — {\"persisted\": true, \"root\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0}}",
+  "PASS unrelated data unchanged: no other game-wide mapping changed or added, every palette line and context template identical, no other stage mapping changed (only the 0348 water regression added its R1-S2 key), Test 3.0 progressive block identical — {\"changed_root\": [], \"new_root\": [], \"ctx_changed\": []}",
+  "PASS no JavaScript errors — []"
+ ],
+ "facts": {
+  "paths": {
+   "click": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": {
+     "maptable": "i1 #101010L0:1 0x0000unmap | i2 #E7E7E7L0:4 0x0CCCunmap | i12 #949494L0:3 0x0888unmap | i13 #636363L0:2 0x0666unmap",
+     "preview": {
+      "usage": "usage:env_spike_plate_0235_r1s2:cap:f00",
+      "key": "object:env.spike_plate_0235.r1s2.cap",
+      "match": true,
+      "line": 0,
+      "req": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        219,
+        219,
+        219
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        146,
+        146,
+        146
+       ],
+       [
+        109,
+        109,
+        109
+       ],
+       [
+        60,
+        60,
+        72
+       ],
+       [
+        60,
+        60,
+        72
+       ]
+      ]
+     }
+    }
+   },
+   "drag": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": null
+   },
+   "map_button": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "autofill_object": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 3,
+     "index_map": {
+      "1": 11,
+      "2": 12,
+      "12": 7,
+      "13": 9
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": true
+   },
+   "recommend_autofill_line0": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 5,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": {
+     "offered": [
+      "Auto-fill on Line 3 (existing colours)",
+      "Auto-fill on Line 0 (existing colours)",
+      "Auto-fill on Line 1 (existing colours)"
+     ],
+     "clicked_line0": true
+    }
+   },
+   "closest_row_line0": {
+    "alerts": [],
+    "v2_alert": false,
+    "root": {
+     "line": 0,
+     "index_map": {
+      "1": 5,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     }
+    },
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": true
+   },
+   "derive_line0": {
+    "alerts": [
+     "Derive Palette → Line 0 REPLACES the colours on that line, which is disabled for palette-profile/v2 profiles. To map this object onto the colours already on Line 0 without changing them, use Auto-fill Object, Recommend Line, \"Map family → closest colours on Line N\", or click / drag each colour onto an entry."
+    ],
+    "v2_alert": false,
+    "root": null,
+    "palette_words_unchanged": true,
+    "override_intact": true,
+    "body_unchanged": true,
+    "extra": true
+   }
+  },
+  "version": "v0.19.2",
+  "setup": {
+   "pens": [
+    1,
+    2,
+    12,
+    13
+   ],
+   "bank": "0x43",
+   "pal": [
+    "0x43"
+   ],
+   "words": [
+    "0x0000",
+    "0x0666",
+    "0x0888",
+    "0x0CCC"
+   ],
+   "uscope": "game",
+   "ctx": null,
+   "note": "Game-wide mapping (Line 0): stages without their own override inherit it. R1-S2 has its own override (Line 0, pending native producer), which takes precedence there; game-wide edits do not change it.",
+   "r1s2_override": {
+    "index_map": {
+     "1": 1,
+     "2": 4,
+     "12": 3,
+     "13": 2
+    },
+    "line": 0,
+    "status": "authored_pending_native_producer"
+   },
+   "root_before": {
+    "index_map": {
+     "1": 1,
+     "2": 4,
+     "12": 3,
+     "13": 2
+    },
+    "line": 0
+   }
+  },
+  "precedence_after_autofill": {
+   "um": {
+    "index_map": {
+     "1": 1,
+     "2": 4,
+     "12": 3,
+     "13": 2
+    },
+    "line": 0,
+    "status": "authored_pending_native_producer"
+   },
+   "note": "R1-S2 override on Line 0 — authored, pending native producer support. The current ROM still draws this family from the game mapping."
+  },
+  "r2s2": {
+   "ctx": "PAL-R2-S2-PLANEA-CASTLE",
+   "um": {
+    "line": 0,
+    "index_map": {
+     "1": 1,
+     "2": 4,
+     "12": 3,
+     "13": 2
+    }
+   },
+   "note": "Inherits the game mapping (Line 0). Your next mapping edit creates a R2-S2-only override; other stages keep the game mapping.",
+   "own": false,
+   "pv": null,
+   "preview": {
+    "usage": "usage:env_spike_plate_0235_r1s2:cap:f00",
+    "key": "object:env.spike_plate_0235.r1s2.cap",
+    "match": true,
+    "line": 0,
+    "req": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      219,
+      219,
+      219
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      146,
+      146,
+      146
+     ],
+     [
+      109,
+      109,
+      109
+     ],
+     [
+      60,
+      60,
+      72
+     ],
+     [
+      60,
+      60,
+      72
+     ]
+    ]
+   }
+  },
+  "js_errors": [],
+  "resolver": {
+   "R2-S2": {
+    "index_map": {
+     "1": 1,
+     "12": 3,
+     "13": 2,
+     "2": 4
+    },
+    "line": 0
+   },
+   "R1-S2": {
+    "index_map": {
+     "1": 1,
+     "12": 3,
+     "13": 2,
+     "2": 4
+    },
+    "line": 0,
+    "status": "authored_pending_native_producer"
+   }
+  }
+ },
+ "tool": "verify_gamewide_sprite_mapping_0349.py",
+ "promt": "PROMT-ID-0349",
+ "editor_dir": "/home/tighe/projects/rastan-genesis/tools/graphics_editor",
+ "summary": "19/19 checks pass"
+}

@@ -540,16 +540,21 @@
   // Inventory section: other sprites of this stage (confirmed / possible / unconfirmed) and, in "All sprites",
   // the complete inventory.  Previews only: they are not part of the Test 3.0 configuration yet.
   function inventorySection(L, research) {
-    const SR = stageKey(), full = (typeof apSubroundFull === 'function' && SR) ? apSubroundFull(SR) : {};
-    const statusOf = u => { const b = u.appearance_authority; if (!b) return null;
-      return b.appearance_status || (full[b.stable_id] || {}).appearance_status || 'UNRESOLVED'; };
-    const famName = u => { const a = u.appearance_authority; return (a && a.canonical_name) ? a.canonical_name : u.display_name.split(' (')[0]; };
+    // PROMT-ID-0355: the same reconciled per-stage appearance the legacy list uses (u.appearance_by_sr), research /
+    // Layer-A rows excluded, and identities Test 3.0 already lists as progressive families are not repeated here.
+    const SR = stageKey();
+    const statusOf = u => { const a = (u.appearance_by_sr || {})[SR]; if (!a) return null;
+      return a.provisional ? 'UNRESOLVED' : a.status; };
+    const progUses = new Set([...families().keys()]); { const U0 = loadUnmapped(); ((U0 && U0.list) || []).forEach(f => progUses.add(f.use)); }
+    const dup = u => { const b = u.appearance_authority; return !!(b && progUses.has(b.stable_id)); };
+    const famName = u => { if (u.env0345 && u.env0345.name && !u.env0345.existing_entry) return u.env0345.name; const a = u.appearance_authority; return (a && a.canonical_name) ? a.canonical_name : u.display_name.split(' (')[0]; };
     const groups = research ? [['all', 'Complete sprite inventory (all stages)', () => true]] : [
       ['PROVEN_APPEARS', 'Also confirmed in ' + SR + ' — not in Test 3.0 yet', s => s === 'PROVEN_APPEARS'],
       ['CONDITIONAL_PROVEN', 'Possibly in ' + SR + ' — appears only under some conditions', s => s === 'CONDITIONAL_PROVEN'],
       ['UNRESOLVED', 'Unconfirmed for ' + SR + ' — appearance not yet proven either way', s => s && s !== 'PROVEN_APPEARS' && s !== 'CONDITIONAL_PROVEN' && s !== 'PROVEN_ABSENT']];
     groups.forEach(([gid, title, test]) => {
-      const pool = O.usages.filter(u => research ? true : (u.view !== 'research' && u.appearance_authority && test(statusOf(u))));
+      // PROMT-ID-0343: census-qualified R1-S2 actors carry an R1-S2-specific status: listed for R1-S2 only
+      const pool = O.usages.filter(u => u.view !== 'research' && u.view !== 'layer' && (research ? true : (!dup(u) && test(statusOf(u)))));
       if (!pool.length) return;
       const fams = new Map(); pool.forEach(u => { const k = famName(u); if (!fams.has(k)) fams.set(k, new Map()); const m = fams.get(k);
         if (!m.has(u.object_id)) m.set(u.object_id, []); m.get(u.object_id).push(u); });
@@ -564,7 +569,7 @@
         const sub = []; if (pick.length > 1) sub.push(pick.length + ' frames'); if (vars.length > 1) sub.push(vars.length + ' variants');
         sub.push(research ? (u0.subround === SR ? 'this stage' : 'preview only') : 'preview only');
         nb.appendChild(el('span', 'sub', sub.join(' · ')));
-        if (vars.length > 1) { const vs = el('select', 'varsel'); vars.forEach((v, i) => { const o = el('option', null, (v[0].subround || v[0].scene_key || 'variant ' + (i + 1)) + (v[0].subround === SR ? ' (this stage)' : ''));
+        if (vars.length > 1) { const vs = el('select', 'varsel'); vars.forEach((v, i) => { const o = el('option', null, ((v[0].env0343 || v[0].env0345) && v[0].variant_label ? v[0].variant_label : (v[0].subround || v[0].scene_key || 'variant ' + (i + 1))) + (v[0].subround === SR ? ' (this stage)' : ''));
             o.value = i; if (v === pick) o.selected = true; vs.appendChild(o); });
           vs.onclick = e => e.stopPropagation(); vs.onchange = e => { e.stopPropagation(); const v = vars[+vs.value]; selectInventory(v.find(x => x.frame_category === 'fullbody') || v[0]); };
           nb.appendChild(vs); }
@@ -586,6 +591,15 @@
     const nb = el('div', 'note'); nb.textContent = 'Not part of the Test 3.0 configuration for ' + stageKey() +
       ', so it has no Genesis mapping in this stage yet. Arcade artwork is shown for reference; adding new sprites to Test 3.0 is not connected yet.';
     P0.appendChild(nb);
+    // PROMT-ID-0346: census environmental actors are authored through their own mapping key in All sprites
+    if (u.env0345 || u.env0343) {
+      const e = u.env0345 || u.env0343, ab = u.appearance_authority || {};
+      const en = el('div', 'note envapp');
+      en.textContent = (ab.appearance_label || e.appearance_label || '') + ' · ' + (u.frame_label || '') +
+        '. Step its frames and map each palette component from All sprites in any other stage (game-wide mapping). ' +
+        (u.native_producer || '');
+      P0.appendChild(en);
+    }
     const pv = el('div', 'pv'); pv.appendChild(el('div', 'pvh', 'Arcade'));
     const im = new Image(); im.className = 'pimg';
     im.onload = () => { const AVW = Math.max(160, ($('#previews').clientWidth || 600) - 40), AVH = Math.max(160, Math.floor(window.innerHeight * 0.5));
@@ -867,7 +881,7 @@
         const op = el('option', null, lbl + (o.map ? '' : ' — unavailable: ' + o.reason)); op.value = o.id; op.disabled = !o.map; if (ch && ch.from === o.id) op.selected = true; ss.appendChild(op); });
       ss.onchange = () => chooseStart(b.bank, ss.value);
       acts.appendChild(el('span', 'dim', 'Start bank ' + hex2(b.bank) + ' from ')); acts.appendChild(ss);
-      if (b.black_pens.length) acts.appendChild(el('span', 'dim', ' · opaque-black pen(s) ' + b.black_pens.join(', ') + ' stay black'));
+      if (b.black_pens.length) acts.appendChild(el('span', 'dim', ' · opaque-black pen(s) ' + b.black_pens.join(', ') + ' use the closest opaque colour (exact black when the line has it)'));
       const missing = m.banks.filter(x => !(DRAFT[FAM.use] || {})[x.bank]);
       const add = mkb('Add ' + famLabel(FAM.use) + ' to Test 3.0 — all ' + m.facings + ' frames', addFamily,
         missing.length ? 'Choose a starting mapping for arcade bank ' + missing.map(x => hex2(x.bank)).join(', ') : 'Creates the bindings and assignments for every decoded frame, facing and piece', missing.length > 0);
@@ -980,7 +994,7 @@
     if (tok !== POL.profile_id + '|' + FAM.use + '|' + FSCOPE + '|' + line + '|' + (window.LAUTH ? window.LAUTH.rev : 0)) { $('#status').textContent = 'Family proposal discarded — the selection changed'; return; }
     FLM = {tok, d, use, scope, line, box}; box.appendChild(el('b', null, 'Map ' + famLabel(use) + ' → Line ' + line + ' (closest existing colours) · scope: ' + scopeAffects(famBank(), scope)));
     d.banks.forEach(b => box.appendChild(el('div', b.map ? 'dim' : 'vitem WARN', 'bank ' + hex2(b.bank) + ': ' + (b.map ? b.pens.length + ' pens, ' + b.changes + ' change(s), mean ΔE00 ' + b.mean_de + ', worst ' + b.worst_de +
-      (b.black_pens.length ? ' · opaque black pens ' + b.black_pens.join(', ') + ' stay black' : '') : 'not possible — ' + b.reason))));
+      (b.black_pens.length ? ' · opaque black pens ' + b.black_pens.join(', ') + ' → closest opaque colour' : '') : 'not possible — ' + b.reason))));
     const ok = d.banks.filter(b => b.map && b.changes);
     const ap = el('button', 'act', 'Apply to ' + famLabel(use)); ap.dataset.act = 'famlineapply'; ap.disabled = !ok.length;
     ap.onclick = () => applyFamilyLineMap(); box.appendChild(ap);

@@ -1,0 +1,588 @@
+{
+ "checks": [
+  {
+   "check": "9. stage-specific family variant: Green Sword Knight shows the R1/R2/R3 castle variant of the selected stage; a variant chosen in another stage is not carried over",
+   "pass": true,
+   "detail": {
+    "R2-S2": "object:castle.green_sword_knight.r2.n3",
+    "R3-S2": "object:castle.green_sword_knight.r3.n3",
+    "R1-S2": "object:castle.green_sword_knight.r1.n3",
+    "R2-S2_after_R3-S2_choice": "object:castle.green_sword_knight.r2.n3"
+   }
+  },
+  {
+   "check": "14. navigating every stage, both views and both profiles changes no palette word and no mapping (Test 3.0 copy)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "1. no boss group outside its own boss room (Baseline and Test 3.0, R1-S1..R3-S3)",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "check": "2. each boss room lists its own boss body and auxiliary/projectile components",
+   "pass": true,
+   "detail": {
+    "R1-S3": [
+     "Round 1 Boss body",
+     "Round 1 Boss auxiliary/projectile domain",
+     "Round 1 Boss — Death / Effect"
+    ],
+    "R2-S3": [
+     "Round 2 Boss body",
+     "Round 2 Boss auxiliary/projectile domain"
+    ],
+    "R3-S3": [
+     "Round 3 Boss body",
+     "Round 3 Boss auxiliary/projectile domain"
+    ]
+   }
+  },
+  {
+   "check": "3. no PC080SN Plane-A terrain listed as a sprite in any stage / view; R1-S2 Layer A still exposes the fire (bank $014) and standing-water (bank $01F) tiles",
+   "pass": true,
+   "detail": {
+    "terrain_rows": {},
+    "layer_a": {
+     "fire": 16,
+     "water": 25
+    }
+   }
+  },
+  {
+   "check": "4. R3-S2: the Flying Demon is PROVEN_ABSENT consistently — no inventory row (either profile), not in the R3-S2 roster, no R3-S2 occupancy, every R3-S2 consumer-accounting reader of its mapping classified absent; still listed in R3-S1",
+   "pass": true,
+   "detail": {
+    "r3s2_rows": [],
+    "occupancy": [],
+    "roster": [],
+    "accounting": {
+     "status": 200,
+     "demon": [
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      },
+      {
+       "line": "1",
+       "cls": "absent"
+      }
+     ]
+    },
+    "r3s1_rows": [
+     "Flying Demon"
+    ]
+   }
+  },
+  {
+   "check": "5. identified environmental actors are authorable rows of every stage with appearance evidence (incl. the spike plate in R2-S2 and R3-S2, pit-flame-type $0224 in R2-S2)",
+   "pass": true,
+   "detail": {
+    "missing": {}
+   }
+  },
+  {
+   "check": "6. no authoring row for a conclusively superseded placeholder ($0A5A/$0A73 compositor-2 captures, raw producers, dormant slot record, quarantined R1-S2 spike rows)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "8. unresolved evidence retained in the separate research section (producer $0234, R1-S2 floor/ceiling spike visuals, superseded records with their canonical owner)",
+   "pass": true,
+   "detail": {
+    "research_rows": [
+     "Parent-linked fire",
+     "Fire Sword shots",
+     "R1-S2 ceiling spike / crusher visual (UNRESOLVED identity)",
+     "R1-S2 floor spike visual (UNRESOLVED identity)",
+     "Falling water · $01FC (R3 marker pair $4B/$57)",
+     "Materialized base $09F6",
+     "Blue wave hazard (provisional, base $0D06)",
+     "Batch/swarm type 0x16",
+     "Scripted type 0x0D",
+     "Striped flying insect (provisional, type $12)",
+     "Leaping fish (provisional, type $1C)",
+     "Rotating rock (provisional, type $1D)",
+     "Rope Climber",
+     "R2-S1 field actor · base $004B (family 0)",
+     "R2-S1 field actor · base $00D0 (family 1)",
+     "R2-S1 field actor · base $02E8 (family 3)",
+     "R2-S1 field actor · base $0420 (family 4)",
+     "R2-S1 field actor · base $0241 (family 8)",
+     "R2-S1 field actor · base $0400 (family 11)",
+     "R2-S1 field actor · base $0A5A (compositor-2)",
+     "R2-S1 field actor · base $0A73 (compositor-2)",
+     "R3-S1 scene actor * base $004B (family 0)",
+     "R3-S1 scene actor * base $00D0 (family 1)",
+     "R3-S1 scene actor * base $02E8 (family 3)",
+     "R3-S1 scene actor * base $0420 (family 4)",
+     "R3-S1 scene actor * base $03B3 (family 6)",
+     "R3-S1 scene actor * base $0241 (family 8)",
+     "R3-S1 scene actor * base $0400 (family 11)",
+     "R3-S1 scene actor * base $019D",
+     "R3-S1 field actor * base $0A73 (compositor-2)",
+     "Flying Demon (scripted) - base $0129",
+     "Large Bat (scripted) - base $03F6",
+     "Small Bat (scripted) - base $0268",
+     "R3-S2 scene actor * base $01CB (family 5)",
+     "R3-S2 scene actor * base $0275",
+     "R3-S2 field actor * base $0A5A (compositor-2)",
+     "R3-S2 field actor * base $0A73 (compositor-2)",
+     "Floor Spike (R1-S2 identity UNRESOLVED)",
+     "Ceiling Spike / Crusher (R1-S2 identity UNRESOLVED)",
+     "actor_2c8 slot-0 dormant state (base $0DAB) — superseded"
+    ]
+   }
+  },
+  {
+   "check": "10. All sprites lists every canonical object once (no duplicate family rows)",
+   "pass": true,
+   "detail": {
+    "rows": 64,
+    "duplicates": []
+   }
+  },
+  {
+   "check": "12. weapon pickups are their own objects (Axe pickup in R1-S1; Axe/Hammer/Fire Sword pickups in R3-S1) — separate rows, keys and tile codes from Rastan's equipped Axe/Hammer/Fire Sword; the shared arcade palette bank $33 is reported, not merged",
+   "pass": true,
+   "detail": [
+    [
+     {
+      "k": "object:pickup.axe",
+      "bank": "0x33",
+      "frames": 18,
+      "codes": "$0511-$0515"
+     },
+     {
+      "k": "object:weapon.axe",
+      "bank": "0x33",
+      "frames": 42,
+      "codes": "$0485-$0490"
+     }
+    ],
+    [
+     {
+      "k": "object:pickup.hammer",
+      "bank": "0x33",
+      "frames": 12,
+      "codes": "$0516-$0518"
+     },
+     {
+      "k": "object:weapon.hammer",
+      "bank": "0x33",
+      "frames": 42,
+      "codes": "$0491-$04A1"
+     }
+    ],
+    [
+     {
+      "k": "object:pickup.fire_sword",
+      "bank": "0x33",
+      "frames": 6,
+      "codes": "$050B-$0510"
+     },
+     {
+      "k": "object:weapon.fire_sword",
+      "bank": "0x33",
+      "frames": 42,
+      "codes": "$046E-$06E0"
+     }
+    ]
+   ]
+  },
+  {
+   "check": "11. every frame / variant of a mapping key lists the key's complete source pens: floor spears $3C includes pens 7 and 9 (tile $0267), $3D includes 1, 8, 10 and 12 (caps $0A0D/$0A0E) even on the R3-S2 variant whose first frame lacks them",
+   "pass": true,
+   "detail": {
+    "pens": [
+     {
+      "k": "object:env.floor_spears_0266.bank0x3C",
+      "variants": 99,
+      "each": [
+       "1,2,3,4,5,6,7,9,12"
+      ]
+     },
+     {
+      "k": "object:env.floor_spears_0266.bank0x3D",
+      "variants": 99,
+      "each": [
+       "1,2,3,4,5,6,7,8,10,11,12,13,14"
+      ]
+     }
+    ],
+    "other_frame_markers_on_r3s2_rec63_3D": "i1* i8* i10* i11* i12* i13* i14*"
+   }
+  },
+  {
+   "check": "15. Undo / Redo / Save / Reload on a newly exposed object (Axe pickup, game-wide closest colours on Line 0): mapping created, undone, redone, saved and reloaded identically; palette words unchanged",
+   "pass": true,
+   "detail": {
+    "mapping": {
+     "line": 0,
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "6": 6,
+      "7": 5,
+      "10": 15,
+      "11": 14,
+      "12": 3,
+      "13": 2,
+      "15": 7
+     }
+    },
+    "after_undo": null,
+    "after_reload": {
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "6": 6,
+      "7": 5,
+      "10": 15,
+      "11": 14,
+      "12": 3,
+      "13": 2,
+      "15": 7
+     },
+     "line": 0
+    }
+   }
+  },
+  {
+   "check": "16. opaque-black correction still works: R3-S2 floor spears $3C closest colours on Line 1 → black pen on a coloured Line-1 entry (no exact-black error, never entry 0)",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "black_pen": 1,
+    "dest": 12
+   }
+  },
+  {
+   "check": "17. intentional many-to-one mappings intact (spike-plate cap/body unchanged and still many-to-one)",
+   "pass": true,
+   "detail": {
+    "cap": {
+     "1": 1,
+     "2": 4,
+     "12": 3,
+     "13": 2
+    },
+    "body": {
+     "1": 1,
+     "2": 2,
+     "3": 4,
+     "4": 3,
+     "5": 2,
+     "6": 10,
+     "7": 11,
+     "9": 10,
+     "10": 1,
+     "11": 2,
+     "12": 13
+    }
+   }
+  },
+  {
+   "check": "18. no JavaScript errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "saved disposable profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "13. no saved Test 3.0 mapping key (root + stage-local) is newly orphaned: the only unresolved keys are the pre-existing legacy ones the pre-0355 editor already could not resolve",
+   "pass": true,
+   "detail": {
+    "pre_0355_orphans": [
+     "object:effect.item_drop_death",
+     "object:item.gameplay_reward_b31",
+     "object:item.gameplay_reward_b37",
+     "usage:rastan_f15828:bank0x33",
+     "usage:rastan_f16199:bank0x33",
+     "usage:rastan_f7722:bank0x33"
+    ],
+    "now": [
+     "object:effect.item_drop_death",
+     "object:item.gameplay_reward_b31",
+     "object:item.gameplay_reward_b37",
+     "usage:rastan_f15828:bank0x33",
+     "usage:rastan_f16199:bank0x33",
+     "usage:rastan_f7722:bank0x33"
+    ]
+   }
+  },
+  {
+   "check": "production editor profiles, palette registry, workload manifest and census byte-identical before/after",
+   "pass": true,
+   "detail": 16
+  },
+  {
+   "check": "7. no legitimate distinct graphical resource lost: every pre-0355 authoring mapping key is still served; the only keys leaving the authoring list are superseded placeholders or reclassified Layer-A terrain",
+   "pass": true,
+   "detail": {
+    "lost": [],
+    "left_authoring": {
+     "object:r2field.base_0x0A5A.incomplete": "superseded",
+     "object:r2field.base_0x0241": "superseded",
+     "object:r2field.base_0x02E8": "superseded",
+     "object:r3field.r3s1.base_0x0A73.incomplete": "superseded",
+     "object:r3field.base_0x03B3": "superseded",
+     "object:r3scr.base_0x0129": "superseded",
+     "object:r3scr.base_0x0268": "superseded",
+     "object:r3field.base_0x0400": "superseded",
+     "object:r3field.base_0x00D0": "superseded",
+     "object:r3field.r3s2.base_0x0A5A.incomplete": "superseded",
+     "object:r2field.base_0x0A73.incomplete": "superseded",
+     "object:r3field.r3s2.base_0x0A73.incomplete": "superseded",
+     "object:r3field.base_0x0241": "superseded",
+     "object:r2field.base_0x00D0": "superseded",
+     "object:r3field.base_0x01CB": "superseded",
+     "object:r3field.base_0x004B": "superseded",
+     "object:hazard.layera.water_pit": "reclassified",
+     "object:r2field.base_0x004B": "superseded",
+     "object:r2field.base_0x0400": "superseded",
+     "object:r2field.base_0x0420": "superseded",
+     "object:r3scr.base_0x03F6": "superseded",
+     "object:r3field.base_0x019D": "unresolved",
+     "object:hazard.layera.pit_flame": "reclassified",
+     "object:r3field.base_0x0275": "unresolved",
+     "object:r3field.base_0x0420": "superseded",
+     "object:r3field.base_0x02E8": "superseded"
+    },
+    "newly_authorable": [
+     "object:enemy.field.family11",
+     "object:enemy.field.family4",
+     "object:enemy.field.family5",
+     "object:enemy.field.family6",
+     "object:enemy.flying_demon.type09",
+     "object:env.ceiling_press_0236",
+     "object:env.pulsing_column_05e9",
+     "object:env.rock_block_0179.marker48",
+     "object:env.sliding_hazard_0546",
+     "object:pickup.axe",
+     "object:pickup.fire_sword",
+     "object:pickup.hammer"
+    ]
+   }
+  }
+ ],
+ "log": [
+  "PASS 9. stage-specific family variant: Green Sword Knight shows the R1/R2/R3 castle variant of the selected stage; a variant chosen in another stage is not carried over — {\"R2-S2\": \"object:castle.green_sword_knight.r2.n3\", \"R3-S2\": \"object:castle.green_sword_knight.r3.n3\", \"R1-S2\": \"object:castle.green_sword_knight.r1.n3\", \"R2-S2_after_R3-S2_choice\": \"object:castle.green_sword_knight.r2.n3\"}",
+  "PASS 14. navigating every stage, both views and both profiles changes no palette word and no mapping (Test 3.0 copy)",
+  "PASS 1. no boss group outside its own boss room (Baseline and Test 3.0, R1-S1..R3-S3) — {}",
+  "PASS 2. each boss room lists its own boss body and auxiliary/projectile components — {\"R1-S3\": [\"Round 1 Boss body\", \"Round 1 Boss auxiliary/projectile domain\", \"Round 1 Boss — Death / Effect\"], \"R2-S3\": [\"Round 2 Boss body\", \"Round 2 Boss auxiliary/projectile domain\"], \"R3-S3\": [\"Round 3 Boss body\", \"Round 3 Boss auxiliary/projectile domain\"]}",
+  "PASS 3. no PC080SN Plane-A terrain listed as a sprite in any stage / view; R1-S2 Layer A still exposes the fire (bank $014) and standing-water (bank $01F) tiles — {\"terrain_rows\": {}, \"layer_a\": {\"fire\": 16, \"water\": 25}}",
+  "PASS 4. R3-S2: the Flying Demon is PROVEN_ABSENT consistently — no inventory row (either profile), not in the R3-S2 roster, no R3-S2 occupancy, every R3-S2 consumer-accounting reader of its mapping classified absent; still listed in R3-S1 — {\"r3s2_rows\": [], \"occupancy\": [], \"roster\": [], \"accounting\": {\"status\": 200, \"demon\": [{\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}, {\"line\": \"1\", \"cls\": \"absent\"}]}, \"r3s1_rows\": [\"Flying Demon\"]}",
+  "PASS 5. identified environmental actors are authorable rows of every stage with appearance evidence (incl. the spike plate in R2-S2 and R3-S2, pit-flame-type $0224 in R2-S2) — {\"missing\": {}}",
+  "PASS 6. no authoring row for a conclusively superseded placeholder ($0A5A/$0A73 compositor-2 captures, raw producers, dormant slot record, quarantined R1-S2 spike rows) — []",
+  "PASS 8. unresolved evidence retained in the separate research section (producer $0234, R1-S2 floor/ceiling spike visuals, superseded records with their canonical owner) — {\"research_rows\": [\"Parent-linked fire\", \"Fire Sword shots\", \"R1-S2 ceiling spike / crusher visual (UNRESOLVED identity)\", \"R1-S2 floor spike visual (UNRESOLVED identity)\", \"Falling water · $01FC (R3 marker pair $4B/$57)\", \"Materialized base $09F6\", \"Blue wave hazard (provisional, base $0D06)\", \"Batch/swarm type 0x16\", \"Scripted type 0x0D\", \"Striped flying insect (provisional, type $12)\", \"Leaping fish (provisional, type $1C)\", \"Rotating rock (provisional, type $1D)\", \"Rope Climber\", \"R2-S1 field actor · base $004B (family 0)\", \"R2-S1 field actor · base $00D0 (family 1)\", \"R2-S1 field actor · base $02E8 (family 3)\", \"R2-S1 field actor · base $0420 (family 4)\", \"R2-S1 field actor · base $0241 (family 8)\", \"R2-S1 field actor · base $0400 (family 11)\", \"R2-S1 field actor · base $0A5A (compositor-2)\", \"R2-S1 field actor · base $0A73 (compositor-2)\", \"R3-S1 scene actor * base $004B (family 0)",
+  "PASS 10. All sprites lists every canonical object once (no duplicate family rows) — {\"rows\": 64, \"duplicates\": []}",
+  "PASS 12. weapon pickups are their own objects (Axe pickup in R1-S1; Axe/Hammer/Fire Sword pickups in R3-S1) — separate rows, keys and tile codes from Rastan's equipped Axe/Hammer/Fire Sword; the shared arcade palette bank $33 is reported, not merged — [[{\"k\": \"object:pickup.axe\", \"bank\": \"0x33\", \"frames\": 18, \"codes\": \"$0511-$0515\"}, {\"k\": \"object:weapon.axe\", \"bank\": \"0x33\", \"frames\": 42, \"codes\": \"$0485-$0490\"}], [{\"k\": \"object:pickup.hammer\", \"bank\": \"0x33\", \"frames\": 12, \"codes\": \"$0516-$0518\"}, {\"k\": \"object:weapon.hammer\", \"bank\": \"0x33\", \"frames\": 42, \"codes\": \"$0491-$04A1\"}], [{\"k\": \"object:pickup.fire_sword\", \"bank\": \"0x33\", \"frames\": 6, \"codes\": \"$050B-$0510\"}, {\"k\": \"object:weapon.fire_sword\", \"bank\": \"0x33\", \"frames\": 42, \"codes\": \"$046E-$06E0\"}]]",
+  "PASS 11. every frame / variant of a mapping key lists the key's complete source pens: floor spears $3C includes pens 7 and 9 (tile $0267), $3D includes 1, 8, 10 and 12 (caps $0A0D/$0A0E) even on the R3-S2 variant whose first frame lacks them — {\"pens\": [{\"k\": \"object:env.floor_spears_0266.bank0x3C\", \"variants\": 99, \"each\": [\"1,2,3,4,5,6,7,9,12\"]}, {\"k\": \"object:env.floor_spears_0266.bank0x3D\", \"variants\": 99, \"each\": [\"1,2,3,4,5,6,7,8,10,11,12,13,14\"]}], \"other_frame_markers_on_r3s2_rec63_3D\": \"i1* i8* i10* i11* i12* i13* i14*\"}",
+  "PASS 15. Undo / Redo / Save / Reload on a newly exposed object (Axe pickup, game-wide closest colours on Line 0): mapping created, undone, redone, saved and reloaded identically; palette words unchanged — {\"mapping\": {\"line\": 0, \"index_map\": {\"1\": 1, \"2\": 4, \"6\": 6, \"7\": 5, \"10\": 15, \"11\": 14, \"12\": 3, \"13\": 2, \"15\": 7}}, \"after_undo\": null, \"after_reload\": {\"index_map\": {\"1\": 1, \"2\": 4, \"6\": 6, \"7\": 5, \"10\": 15, \"11\": 14, \"12\": 3, \"13\": 2, \"15\": 7}, \"line\": 0}}",
+  "PASS 16. opaque-black correction still works: R3-S2 floor spears $3C closest colours on Line 1 → black pen on a coloured Line-1 entry (no exact-black error, never entry 0) — {\"alerts\": [], \"black_pen\": 1, \"dest\": 12}",
+  "PASS 17. intentional many-to-one mappings intact (spike-plate cap/body unchanged and still many-to-one) — {\"cap\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"body\": {\"1\": 1, \"2\": 2, \"3\": 4, \"4\": 3, \"5\": 2, \"6\": 10, \"7\": 11, \"9\": 10, \"10\": 1, \"11\": 2, \"12\": 13}}",
+  "PASS 18. no JavaScript errors — []"
+ ],
+ "facts": {
+  "version": "v0.21.0",
+  "variant_selection": {
+   "R2-S2": "object:castle.green_sword_knight.r2.n3",
+   "R3-S2": "object:castle.green_sword_knight.r3.n3",
+   "R1-S2": "object:castle.green_sword_knight.r1.n3",
+   "R2-S2_after_R3-S2_choice": "object:castle.green_sword_knight.r2.n3"
+  },
+  "saved_keys": {
+   "keys": 50,
+   "orphans": [
+    "object:effect.item_drop_death",
+    "object:item.gameplay_reward_b31",
+    "object:item.gameplay_reward_b37",
+    "usage:rastan_f15828:bank0x33",
+    "usage:rastan_f16199:bank0x33",
+    "usage:rastan_f7722:bank0x33"
+   ]
+  },
+  "saved_key_orphans": [
+   "object:effect.item_drop_death",
+   "object:item.gameplay_reward_b31",
+   "object:item.gameplay_reward_b37",
+   "usage:rastan_f15828:bank0x33",
+   "usage:rastan_f16199:bank0x33",
+   "usage:rastan_f7722:bank0x33"
+  ],
+  "baseline_snapshot_unchanged": true
+ },
+ "counts": {
+  "baseline": {
+   "global": {
+    "authoring_rows": 64,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 31
+   },
+   "R1-S1": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 17
+   },
+   "R1-S2": {
+    "authoring_rows": 28,
+    "unconfirmed_rows": 9,
+    "not_editable_or_research_rows": 22
+   },
+   "R1-S3": {
+    "authoring_rows": 16,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 17
+   },
+   "R2-S1": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 33
+   },
+   "R2-S2": {
+    "authoring_rows": 25,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "R2-S3": {
+    "authoring_rows": 14,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 26
+   },
+   "R3-S1": {
+    "authoring_rows": 37,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 39
+   },
+   "R3-S2": {
+    "authoring_rows": 24,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 28
+   },
+   "R3-S3": {
+    "authoring_rows": 17,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "all": {
+    "authoring_rows": 64,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 43
+   }
+  },
+  "test3": {
+   "global": {
+    "authoring_rows": 25,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "R1-S1": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 17
+   },
+   "R1-S2": {
+    "authoring_rows": 28,
+    "unconfirmed_rows": 9,
+    "not_editable_or_research_rows": 22
+   },
+   "R1-S3": {
+    "authoring_rows": 16,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 17
+   },
+   "R2-S1": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 33
+   },
+   "R2-S2": {
+    "authoring_rows": 25,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "R2-S3": {
+    "authoring_rows": 14,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 26
+   },
+   "R3-S1": {
+    "authoring_rows": 54,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 0
+   },
+   "R3-S2": {
+    "authoring_rows": 24,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 28
+   },
+   "R3-S3": {
+    "authoring_rows": 17,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "all": {
+    "authoring_rows": 64,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 43
+   }
+  }
+ },
+ "tool": "verify_inventory_reconciliation_0355.py",
+ "promt": "PROMT-ID-0355",
+ "editor_dir": "/home/tighe/projects/rastan-genesis/tools/graphics_editor",
+ "summary": "20/20 checks pass"
+}

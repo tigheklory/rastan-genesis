@@ -112,6 +112,9 @@ def classify_reader(key, subround, model, evidence=None):
     ev = (evidence or {}).get(sid)
     if ev and ev.get("status") and leg not in ("PROVEN_APPEARS", "CONDITIONAL_PROVEN", "PROVEN_ABSENT"):
         corrected = ev["status"]
+    elif ev and ev.get("supersedes_manifest_absence") and leg == "PROVEN_ABSENT" and ev.get("status") in ("PROVEN_APPEARS", "CONDITIONAL_PROVEN", "UNRESOLVED"):
+        corrected = ev["status"]        # PROMT-ID-0343: ROM evidence of presence keeps the entries protected
+        #                                 PROMT-ID-0345: a census PROVISIONAL placement only reopens the absence (UNRESOLVED)
     src = "" if corrected == leg else " (original arcade source; manifest says %s)" % leg
     if sid.startswith("presentation."):
         return "presentation", "persistent presentation (HUD / game-over) — drawn over gameplay", leg, corrected
@@ -204,12 +207,57 @@ def consumer_accounting(profile, ctx, line, *, exclude_key=None, model=None, nam
     if not tnote:
         tnote.append("no terrain of this stage reads this line" + (" (runtime terrain accounted)" if runtime_terrain is not None
                                                                    else " in the profile (runtime terrain not accounted)"))
-    return {"words": words, "entries": ent, "available": available, "protected": protected,
-            "animated": sorted(anim), "subround": sr, "line": line, "classes": classes,
-            "terrain_mappings": sum(terr.values()), "runtime_terrain_pens": sorted(int(p) for p in rt),
-            "terrain_note": "; ".join(tnote), "terrain_requirement": terrain_requirement,
-            "evidence_applied": sorted({r["key"] for e in ent for r in e["readers"]
-                                        if r.get("status") and r.get("manifest_status") and r["status"] != r["manifest_status"]})}
+    out = {"words": words, "entries": ent, "available": available, "protected": protected,
+           "animated": sorted(anim), "subround": sr, "line": line, "classes": classes,
+           "terrain_mappings": sum(terr.values()), "runtime_terrain_pens": sorted(int(p) for p in rt),
+           "terrain_note": "; ".join(tnote), "terrain_requirement": terrain_requirement,
+           "evidence_applied": sorted({r["key"] for e in ent for r in e["readers"]
+                                       if r.get("status") and r.get("manifest_status") and r["status"] != r["manifest_status"]})}
+    out["terrain_ops"] = terrain_ops_view(out)
+    return out
+
+
+def terrain_ops_view(acc):
+    """PROMT-ID-0342: the SAME accounting as seen by a Layer-A (terrain) operation on this line.
+
+    sprite_reserved   entries read by a sprite that can appear here (player/weapon, HUD, confirmed, conditional,
+                      unresolved, or this stage's own authored sprite mapping) — never written by terrain
+                      operations (exact-colour reuse leaves the word unchanged and stays possible)
+    absent_only       entries whose only sprite readers are PROVEN ABSENT in this stage — not reserved
+    authored          entries read by this stage's authored Layer-A mappings (the terrain operation's own
+                      tiles: plan_legacy keeps or re-plans them)
+    runtime_fallback  pens the current runtime draws unauthored terrain with (record_map default).  NOT a
+                      reservation for Layer-A authoring — authoring is what replaces the fallback — but it IS
+                      for sprite operations (consumer_accounting protects it)
+    Sprite operations use consumer_accounting's ``available``/``protected`` (terrain_authored and
+    terrain_runtime both protect)."""
+    view = {"sprite_reserved": [], "absent_only": [], "authored": [], "runtime_fallback": [], "owners": {}}
+    for e in acc["entries"][1:]:
+        i, rd = e["entry"], e["readers"]
+        spr = [r for r in rd if r["kind"] == "sprite"]
+        keep = [r for r in spr if r["class"] != "absent"]
+        if keep:
+            view["sprite_reserved"].append(i)
+        elif spr:
+            view["absent_only"].append(i)
+        if any(r["class"] == "terrain_authored" for r in rd):
+            view["authored"].append(i)
+        if any(r["class"] == "terrain_runtime" for r in rd):
+            view["runtime_fallback"].append(i)
+        if i in acc["animated"]:
+            owner = "animated"
+        elif keep:
+            owner = "sprite"
+        elif any(r["class"] == "terrain_authored" for r in rd):
+            owner = "terrain_authored"
+        elif any(r["class"] == "terrain_runtime" for r in rd):
+            owner = "runtime_fallback"
+        elif spr:
+            owner = "absent_only"
+        else:
+            owner = "free"
+        view["owners"][str(i)] = owner
+    return view
 
 
 # ------------------------------------------------------------------------------------------ planning

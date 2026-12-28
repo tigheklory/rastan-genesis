@@ -1,0 +1,1221 @@
+{
+ "checks": [
+  {
+   "check": "setup: R3-S2 Floor spears $0266 (R3-S2, provisional) bank $3C has opaque-black pen #000000; Lines 1 and 3 have NO exact-black entry in 1..15, Line 0 does; L1:12 holds a colour",
+   "pass": true,
+   "detail": {
+    "name": "Floor spears · marker $46 · $0266 (R3-S2, provisional)",
+    "pens": [
+     {
+      "pen": 1,
+      "hex": "#000000",
+      "bank": "0x3C"
+     },
+     {
+      "pen": 2,
+      "hex": "#424242",
+      "bank": "0x3C"
+     },
+     {
+      "pen": 3,
+      "hex": "#C6C6C6",
+      "bank": "0x3C"
+     },
+     {
+      "pen": 4,
+      "hex": "#949494",
+      "bank": "0x3C"
+     },
+     {
+      "pen": 5,
+      "hex": "#737373",
+      "bank": "0x3C"
+     },
+     {
+      "pen": 6,
+      "hex": "#525252",
+      "bank": "0x3C"
+     },
+     {
+      "pen": 12,
+      "hex": "#633100",
+      "bank": "0x3C"
+     }
+    ],
+    "black_pen": 1,
+    "lines": {
+     "0": [
+      "0x0000",
+      "0x0000",
+      "0x0666",
+      "0x0888",
+      "0x0CCC",
+      "0x0006",
+      "0x0008",
+      "0x000E",
+      "0x044A",
+      "0x08AE",
+      "0x0246",
+      "0x006E",
+      "0x00EE",
+      "0x0040",
+      "0x0060",
+      "0x0080"
+     ],
+     "1": [
+      null,
+      "0x08CC",
+      "0x0242",
+      "0x0486",
+      "0x0064",
+      "0x04A6",
+      "0x04A0",
+      "0x0662",
+      "0x0CCA",
+      "0x0CCC",
+      "0x0028",
+      "0x024C",
+      "0x0422",
+      "0x0AA6",
+      "0x0640",
+      "0x0AC4"
+     ],
+     "3": [
+      null,
+      "0x028C",
+      "0x044C",
+      "0x0026",
+      "0x0004",
+      "0x0002",
+      "0x0424",
+      "0x0624",
+      "0x0402",
+      "0x0202",
+      "0x0200",
+      "0x0422",
+      "0x0440",
+      "0x0660",
+      "0x0AA6",
+      "0x0884"
+     ]
+    },
+    "exact_black_entries_1_15": {
+     "0": [
+      1
+     ],
+     "1": [],
+     "3": []
+    },
+    "L1:12": "0x0422",
+    "root_3C": {
+     "index_map": {
+      "1": 1,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 0
+    },
+    "r3s2_3C": null
+   }
+  },
+  {
+   "check": "R3-S2 only · 'Map family → closest colours on Line 1' (active line was 3): no exact-black error; opaque black #000000 → closest opaque Line-1 entry; mapping on Line 1 (the requested line); no pen on entry 0; palette words unchanged",
+   "pass": false,
+   "detail": {
+    "alerts": [
+     "Opaque black needs 1 black entries on Line 1; it has 0. Choose another line."
+    ],
+    "black": {
+     "dest": 1,
+     "word": "0x08CC",
+     "dE": 0
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L0:1",
+      "word": "0x0000",
+      "dest_rgb": "#000000",
+      "de": 0
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L0:13",
+      "word": "0x0040",
+      "dest_rgb": "#004900",
+      "de": 24.18
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L0:4",
+      "word": "0x0CCC",
+      "dest_rgb": "#DBDBDB",
+      "de": 5.02
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L0:3",
+      "word": "0x0888",
+      "dest_rgb": "#929292",
+      "de": 0.66
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L0:2",
+      "word": "0x0666",
+      "dest_rgb": "#6D6D6D",
+      "de": 2.36
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L0:8",
+      "word": "0x044A",
+      "dest_rgb": "#B64949",
+      "de": 26.58
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L0:10",
+      "word": "0x0246",
+      "dest_rgb": "#6D4924",
+      "de": 8.1
+     }
+    ]
+   }
+  },
+  {
+   "check": "R3-S2 only · 'Map family → closest colours on Line 3' (active line was 1): same, onto Line 3",
+   "pass": false,
+   "detail": {
+    "alerts": [
+     "Opaque black needs 1 black entries on Line 3; it has 0. Choose another line."
+    ],
+    "black": {
+     "dest": 1,
+     "word": "0x028C",
+     "dE": 0
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L0:1",
+      "word": "0x0000",
+      "dest_rgb": "#000000",
+      "de": 0
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L0:13",
+      "word": "0x0040",
+      "dest_rgb": "#004900",
+      "de": 24.18
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L0:4",
+      "word": "0x0CCC",
+      "dest_rgb": "#DBDBDB",
+      "de": 5.02
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L0:3",
+      "word": "0x0888",
+      "dest_rgb": "#929292",
+      "de": 0.66
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L0:2",
+      "word": "0x0666",
+      "dest_rgb": "#6D6D6D",
+      "de": 2.36
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L0:8",
+      "word": "0x044A",
+      "dest_rgb": "#B64949",
+      "de": 26.58
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L0:10",
+      "word": "0x0246",
+      "dest_rgb": "#6D4924",
+      "de": 8.1
+     }
+    ]
+   }
+  },
+  {
+   "check": "the opaque-black pen lands on the line's closest entry to black by the existing ΔE00 algorithm (Line 1 → L1:12, Line 3 → L3:10)",
+   "pass": false,
+   "detail": {
+    "line1": [
+     1,
+     12
+    ],
+    "line3": [
+     1,
+     10
+    ]
+   }
+  },
+  {
+   "check": "exact black preferred when the line has it: closest colours on Line 0 → opaque black pen on an exact-black entry (0x0000, ΔE 0)",
+   "pass": true,
+   "detail": {
+    "black": {
+     "dest": 1,
+     "word": "0x0000",
+     "dE": 0
+    }
+   }
+  },
+  {
+   "check": "Undo returns to the Line-3 mapping; Redo restores the Line-0 mapping exactly",
+   "pass": false,
+   "detail": {
+    "undo": false,
+    "redo": true
+   }
+  },
+  {
+   "check": "Entire game · 'Map family → closest colours on Line 1' (active line was 3): opaque black → closest Line-1 entry, game-wide mapping on Line 1",
+   "pass": false,
+   "detail": {
+    "black": {
+     "dest": 1,
+     "word": "0x08CC",
+     "dE": 0
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L0:1",
+      "word": "0x0000",
+      "dest_rgb": "#000000",
+      "de": 0
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L0:13",
+      "word": "0x0040",
+      "dest_rgb": "#004900",
+      "de": 24.18
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L0:4",
+      "word": "0x0CCC",
+      "dest_rgb": "#DBDBDB",
+      "de": 5.02
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L0:3",
+      "word": "0x0888",
+      "dest_rgb": "#929292",
+      "de": 0.66
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L0:2",
+      "word": "0x0666",
+      "dest_rgb": "#6D6D6D",
+      "de": 2.36
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L0:8",
+      "word": "0x044A",
+      "dest_rgb": "#B64949",
+      "de": 26.58
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L0:10",
+      "word": "0x0246",
+      "dest_rgb": "#6D4924",
+      "de": 8.1
+     }
+    ]
+   }
+  },
+  {
+   "check": "MANUAL (Entire game): opaque black pen → L1:12 maps (no exact-black requirement); L1:12's word unchanged; if another pen already uses L1:12 the authored many-to-one mapping is kept",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "black": {
+     "pen": 1,
+     "src": "#000000",
+     "dest": "L1:12",
+     "word": "0x0422",
+     "dest_rgb": "#242449",
+     "de": 20.01
+    },
+    "shares_with": []
+   }
+  },
+  {
+   "check": "MANUAL (R3-S2 only): opaque black pen → L1:12 maps into the R3-S2 override; palette words unchanged",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "swap_first": null,
+    "black": {
+     "pen": 1,
+     "src": "#000000",
+     "dest": "L1:12",
+     "word": "0x0422",
+     "dest_rgb": "#242449",
+     "de": 20.01
+    }
+   }
+  },
+  {
+   "check": "transparent pen 0 stays transparent (never mapped) and no opaque pen maps to entry 0; Genesis preview matches the mapping",
+   "pass": true,
+   "detail": {
+    "index_map": {
+     "1": 12,
+     "2": 13,
+     "3": 4,
+     "4": 3,
+     "5": 2,
+     "6": 8,
+     "12": 10
+    },
+    "preview_line": 1
+   }
+  },
+  {
+   "check": "component independence: the bank $3D spears component's game-wide and R3-S2 mappings are unchanged by every bank $3C operation",
+   "pass": true,
+   "detail": {
+    "before": {
+     "root": {
+      "index_map": {
+       "2": 1,
+       "3": 13,
+       "4": 5,
+       "5": 10,
+       "6": 2,
+       "7": 3
+      },
+      "line": 0
+     },
+     "r3s2": null
+    },
+    "after": {
+     "root": {
+      "index_map": {
+       "2": 1,
+       "3": 13,
+       "4": 5,
+       "5": 10,
+       "6": 2,
+       "7": 3
+      },
+      "line": 0
+     },
+     "r3s2": null
+    }
+   }
+  },
+  {
+   "check": "Save → Reload persists the R3-S2 override (black → L1:12) and the game-wide Line-1 mapping (black → L1:12)",
+   "pass": true,
+   "detail": {
+    "r3s2": {
+     "index_map": {
+      "1": 12,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 1,
+     "status": "authored_pending_native_producer"
+    },
+    "root": {
+     "index_map": {
+      "1": 12,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 1
+    }
+   }
+  },
+  {
+   "check": "intentional many-to-one mappings intact: R1-S2 spike-plate cap/body game-wide maps (body shares L0:1/L0:2/L0:10) and the cap R1-S2 override unchanged",
+   "pass": true,
+   "detail": {
+    "cap": {
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     },
+     "line": 0
+    },
+    "body": {
+     "index_map": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 10,
+      "7": 11,
+      "9": 10,
+      "10": 1,
+      "11": 2,
+      "12": 13
+     },
+     "line": 0
+    },
+    "cap_r1s2": {
+     "index_map": {
+      "1": 1,
+      "2": 4,
+      "12": 3,
+      "13": 2
+     },
+     "line": 0,
+     "status": "authored_pending_native_producer"
+    }
+   }
+  },
+  {
+   "check": "unrelated profile scopes unchanged: only the bank $3C spears key changed (game-wide + R3-S2); every palette line, context template, other mapping and the progressive (R3-S1) block identical",
+   "pass": true,
+   "detail": {
+    "changed_root": [],
+    "ctx_changed": []
+   }
+  },
+  {
+   "check": "no JavaScript errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "saved disposable profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline · propose_closest: opaque black on a line WITHOUT black → closest dark entry (1: 0x0222); with black → the exact-black entry (2: 0x0000); never entry 0",
+   "pass": false,
+   "detail": {
+    "no_black_line": "1 opaque-black pens need 1 black entries on this line (it has 0)",
+    "with_black_line": {
+     "1": 2,
+     "2": 1
+    }
+   }
+  },
+  {
+   "check": "offline · progressive R3-S1 'Map family → closest colours' Line 1 for the large bat ($3E pen 7 = opaque black; Line 1 has no black): proposal produced, pen 7 → a non-zero opaque entry",
+   "pass": false,
+   "detail": {
+    "map": null,
+    "reason": "1 opaque-black pens need 1 black entries on this line (it has 0)",
+    "black_pen_7": null,
+    "line1_exact_black_1_15": []
+   }
+  },
+  {
+   "check": "offline · progressive R3-S1 manual family map (subround scope): large bat opaque-black pen 7 → non-black L1 entry accepted, sprite line words unchanged; mapping an opaque pen to entry 0 is still refused",
+   "pass": false,
+   "detail": {
+    "error": "FamilyError('enemy.large_bat/3E/03F8/L0/49b108c6eda6: opaque black source pen(s) [7] painted a non-black CRAM word; enemy.large_bat/3E/03F9/L0/2676c592931a: opaque black source pen(s) [7] painted a non-black CRAM word; enemy.large_bat/3E/03FA/L0/9f6f71b170cf: opaque black source pen(s) [7] painted a"
+   }
+  },
+  {
+   "check": "offline · Layer A/B unchanged: a terrain binding whose opaque-black pen is moved to a non-black entry is still rejected by check_black",
+   "pass": true,
+   "detail": {
+    "binding": [
+     "PAL-R3-S1-PLANEA-OUTDOOR",
+     "46-47",
+     null,
+     "initializer",
+     "A/0434/006/L2/945dad3d69c7",
+     15
+    ],
+    "result": "rejected: 46-47/initializer:A/0434/006/L2/945dad3d69c7: opaque black source pen(s) [15] painted a non-black CRAM word"
+   }
+  },
+  {
+   "check": "production editor profiles, palette registry, workload manifest and census byte-identical before/after",
+   "pass": true,
+   "detail": 16
+  }
+ ],
+ "log": [
+  "PASS setup: R3-S2 Floor spears $0266 (R3-S2, provisional) bank $3C has opaque-black pen #000000; Lines 1 and 3 have NO exact-black entry in 1..15, Line 0 does; L1:12 holds a colour — {\"name\": \"Floor spears · marker $46 · $0266 (R3-S2, provisional)\", \"pens\": [{\"pen\": 1, \"hex\": \"#000000\", \"bank\": \"0x3C\"}, {\"pen\": 2, \"hex\": \"#424242\", \"bank\": \"0x3C\"}, {\"pen\": 3, \"hex\": \"#C6C6C6\", \"bank\": \"0x3C\"}, {\"pen\": 4, \"hex\": \"#949494\", \"bank\": \"0x3C\"}, {\"pen\": 5, \"hex\": \"#737373\", \"bank\": \"0x3C\"}, {\"pen\": 6, \"hex\": \"#525252\", \"bank\": \"0x3C\"}, {\"pen\": 12, \"hex\": \"#633100\", \"bank\": \"0x3C\"}], \"black_pen\": 1, \"lines\": {\"0\": [\"0x0000\", \"0x0000\", \"0x0666\", \"0x0888\", \"0x0CCC\", \"0x0006\", \"0x0008\", \"0x000E\", \"0x044A\", \"0x08AE\", \"0x0246\", \"0x006E\", \"0x00EE\", \"0x0040\", \"0x0060\", \"0x0080\"], \"1\": [null, \"0x08CC\", \"0x0242\", \"0x0486\", \"0x0064\", \"0x04A6\", \"0x04A0\", \"0x0662\", \"0x0CCA\", \"0x0CCC\", \"0x0028\", \"0x024C\", \"0x0422\", \"0x0AA6\", \"0x0640\", \"0x0AC4\"], \"3\": [null, \"0x028C\", \"0x044C\", \"0x0026\", \"0x0004\", \"0x0002\", \"0x0424\", \"0x0624\", \"0x0402\", \"0x0202\", \"0x0200\", \"0x0422\", \"0x0440\", \"0x0660\", \"0",
+  "FAIL R3-S2 only · 'Map family → closest colours on Line 1' (active line was 3): no exact-black error; opaque black #000000 → closest opaque Line-1 entry; mapping on Line 1 (the requested line); no pen on entry 0; palette words unchanged — {\"alerts\": [\"Opaque black needs 1 black entries on Line 1; it has 0. Choose another line.\"], \"black\": {\"dest\": 1, \"word\": \"0x08CC\", \"dE\": 0}, \"rows\": [{\"pen\": 1, \"src\": \"#000000\", \"dest\": \"L0:1\", \"word\": \"0x0000\", \"dest_rgb\": \"#000000\", \"de\": 0}, {\"pen\": 2, \"src\": \"#424242\", \"dest\": \"L0:13\", \"word\": \"0x0040\", \"dest_rgb\": \"#004900\", \"de\": 24.18}, {\"pen\": 3, \"src\": \"#C6C6C6\", \"dest\": \"L0:4\", \"word\": \"0x0CCC\", \"dest_rgb\": \"#DBDBDB\", \"de\": 5.02}, {\"pen\": 4, \"src\": \"#949494\", \"dest\": \"L0:3\", \"word\": \"0x0888\", \"dest_rgb\": \"#929292\", \"de\": 0.66}, {\"pen\": 5, \"src\": \"#737373\", \"dest\": \"L0:2\", \"word\": \"0x0666\", \"dest_rgb\": \"#6D6D6D\", \"de\": 2.36}, {\"pen\": 6, \"src\": \"#525252\", \"dest\": \"L0:8\", \"word\": \"0x044A\", \"dest_rgb\": \"#B64949\", \"de\": 26.58}, {\"pen\": 12, \"src\": \"#633100\", \"dest\": \"L0:10\", \"word\": \"0x0246\", \"dest_rgb\": \"#6D4924\", \"de\": 8.1}]}",
+  "FAIL R3-S2 only · 'Map family → closest colours on Line 3' (active line was 1): same, onto Line 3 — {\"alerts\": [\"Opaque black needs 1 black entries on Line 3; it has 0. Choose another line.\"], \"black\": {\"dest\": 1, \"word\": \"0x028C\", \"dE\": 0}, \"rows\": [{\"pen\": 1, \"src\": \"#000000\", \"dest\": \"L0:1\", \"word\": \"0x0000\", \"dest_rgb\": \"#000000\", \"de\": 0}, {\"pen\": 2, \"src\": \"#424242\", \"dest\": \"L0:13\", \"word\": \"0x0040\", \"dest_rgb\": \"#004900\", \"de\": 24.18}, {\"pen\": 3, \"src\": \"#C6C6C6\", \"dest\": \"L0:4\", \"word\": \"0x0CCC\", \"dest_rgb\": \"#DBDBDB\", \"de\": 5.02}, {\"pen\": 4, \"src\": \"#949494\", \"dest\": \"L0:3\", \"word\": \"0x0888\", \"dest_rgb\": \"#929292\", \"de\": 0.66}, {\"pen\": 5, \"src\": \"#737373\", \"dest\": \"L0:2\", \"word\": \"0x0666\", \"dest_rgb\": \"#6D6D6D\", \"de\": 2.36}, {\"pen\": 6, \"src\": \"#525252\", \"dest\": \"L0:8\", \"word\": \"0x044A\", \"dest_rgb\": \"#B64949\", \"de\": 26.58}, {\"pen\": 12, \"src\": \"#633100\", \"dest\": \"L0:10\", \"word\": \"0x0246\", \"dest_rgb\": \"#6D4924\", \"de\": 8.1}]}",
+  "FAIL the opaque-black pen lands on the line's closest entry to black by the existing ΔE00 algorithm (Line 1 → L1:12, Line 3 → L3:10) — {\"line1\": [1, 12], \"line3\": [1, 10]}",
+  "PASS exact black preferred when the line has it: closest colours on Line 0 → opaque black pen on an exact-black entry (0x0000, ΔE 0) — {\"black\": {\"dest\": 1, \"word\": \"0x0000\", \"dE\": 0}}",
+  "FAIL Undo returns to the Line-3 mapping; Redo restores the Line-0 mapping exactly — {\"undo\": false, \"redo\": true}",
+  "FAIL Entire game · 'Map family → closest colours on Line 1' (active line was 3): opaque black → closest Line-1 entry, game-wide mapping on Line 1 — {\"black\": {\"dest\": 1, \"word\": \"0x08CC\", \"dE\": 0}, \"rows\": [{\"pen\": 1, \"src\": \"#000000\", \"dest\": \"L0:1\", \"word\": \"0x0000\", \"dest_rgb\": \"#000000\", \"de\": 0}, {\"pen\": 2, \"src\": \"#424242\", \"dest\": \"L0:13\", \"word\": \"0x0040\", \"dest_rgb\": \"#004900\", \"de\": 24.18}, {\"pen\": 3, \"src\": \"#C6C6C6\", \"dest\": \"L0:4\", \"word\": \"0x0CCC\", \"dest_rgb\": \"#DBDBDB\", \"de\": 5.02}, {\"pen\": 4, \"src\": \"#949494\", \"dest\": \"L0:3\", \"word\": \"0x0888\", \"dest_rgb\": \"#929292\", \"de\": 0.66}, {\"pen\": 5, \"src\": \"#737373\", \"dest\": \"L0:2\", \"word\": \"0x0666\", \"dest_rgb\": \"#6D6D6D\", \"de\": 2.36}, {\"pen\": 6, \"src\": \"#525252\", \"dest\": \"L0:8\", \"word\": \"0x044A\", \"dest_rgb\": \"#B64949\", \"de\": 26.58}, {\"pen\": 12, \"src\": \"#633100\", \"dest\": \"L0:10\", \"word\": \"0x0246\", \"dest_rgb\": \"#6D4924\", \"de\": 8.1}]}",
+  "PASS MANUAL (Entire game): opaque black pen → L1:12 maps (no exact-black requirement); L1:12's word unchanged; if another pen already uses L1:12 the authored many-to-one mapping is kept — {\"alerts\": [], \"black\": {\"pen\": 1, \"src\": \"#000000\", \"dest\": \"L1:12\", \"word\": \"0x0422\", \"dest_rgb\": \"#242449\", \"de\": 20.01}, \"shares_with\": []}",
+  "PASS MANUAL (R3-S2 only): opaque black pen → L1:12 maps into the R3-S2 override; palette words unchanged — {\"alerts\": [], \"swap_first\": null, \"black\": {\"pen\": 1, \"src\": \"#000000\", \"dest\": \"L1:12\", \"word\": \"0x0422\", \"dest_rgb\": \"#242449\", \"de\": 20.01}}",
+  "PASS transparent pen 0 stays transparent (never mapped) and no opaque pen maps to entry 0; Genesis preview matches the mapping — {\"index_map\": {\"1\": 12, \"2\": 13, \"3\": 4, \"4\": 3, \"5\": 2, \"6\": 8, \"12\": 10}, \"preview_line\": 1}",
+  "PASS component independence: the bank $3D spears component's game-wide and R3-S2 mappings are unchanged by every bank $3C operation — {\"before\": {\"root\": {\"index_map\": {\"2\": 1, \"3\": 13, \"4\": 5, \"5\": 10, \"6\": 2, \"7\": 3}, \"line\": 0}, \"r3s2\": null}, \"after\": {\"root\": {\"index_map\": {\"2\": 1, \"3\": 13, \"4\": 5, \"5\": 10, \"6\": 2, \"7\": 3}, \"line\": 0}, \"r3s2\": null}}",
+  "PASS Save → Reload persists the R3-S2 override (black → L1:12) and the game-wide Line-1 mapping (black → L1:12) — {\"r3s2\": {\"index_map\": {\"1\": 12, \"2\": 13, \"3\": 4, \"4\": 3, \"5\": 2, \"6\": 8, \"12\": 10}, \"line\": 1, \"status\": \"authored_pending_native_producer\"}, \"root\": {\"index_map\": {\"1\": 12, \"2\": 13, \"3\": 4, \"4\": 3, \"5\": 2, \"6\": 8, \"12\": 10}, \"line\": 1}}",
+  "PASS intentional many-to-one mappings intact: R1-S2 spike-plate cap/body game-wide maps (body shares L0:1/L0:2/L0:10) and the cap R1-S2 override unchanged — {\"cap\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0}, \"body\": {\"index_map\": {\"1\": 1, \"2\": 2, \"3\": 4, \"4\": 3, \"5\": 2, \"6\": 10, \"7\": 11, \"9\": 10, \"10\": 1, \"11\": 2, \"12\": 13}, \"line\": 0}, \"cap_r1s2\": {\"index_map\": {\"1\": 1, \"2\": 4, \"12\": 3, \"13\": 2}, \"line\": 0, \"status\": \"authored_pending_native_producer\"}}",
+  "PASS unrelated profile scopes unchanged: only the bank $3C spears key changed (game-wide + R3-S2); every palette line, context template, other mapping and the progressive (R3-S1) block identical — {\"changed_root\": [], \"ctx_changed\": []}",
+  "PASS no JavaScript errors — []",
+  "FAIL offline · propose_closest: opaque black on a line WITHOUT black → closest dark entry (1: 0x0222); with black → the exact-black entry (2: 0x0000); never entry 0 — {\"no_black_line\": \"1 opaque-black pens need 1 black entries on this line (it has 0)\", \"with_black_line\": {\"1\": 2, \"2\": 1}}",
+  "FAIL offline · progressive R3-S1 'Map family → closest colours' Line 1 for the large bat ($3E pen 7 = opaque black; Line 1 has no black): proposal produced, pen 7 → a non-zero opaque entry — {\"map\": null, \"reason\": \"1 opaque-black pens need 1 black entries on this line (it has 0)\", \"black_pen_7\": null, \"line1_exact_black_1_15\": []}",
+  "FAIL offline · progressive R3-S1 manual family map (subround scope): large bat opaque-black pen 7 → non-black L1 entry accepted, sprite line words unchanged; mapping an opaque pen to entry 0 is still refused — {\"error\": \"FamilyError('enemy.large_bat/3E/03F8/L0/49b108c6eda6: opaque black source pen(s) [7] painted a non-black CRAM word; enemy.large_bat/3E/03F9/L0/2676c592931a: opaque black source pen(s) [7] painted a non-black CRAM word; enemy.large_bat/3E/03FA/L0/9f6f71b170cf: opaque black source pen(s) [7] painted a\"}",
+  "PASS offline · Layer A/B unchanged: a terrain binding whose opaque-black pen is moved to a non-black entry is still rejected by check_black — {\"binding\": [\"PAL-R3-S1-PLANEA-OUTDOOR\", \"46-47\", null, \"initializer\", \"A/0434/006/L2/945dad3d69c7\", 15], \"result\": \"rejected: 46-47/initializer:A/0434/006/L2/945dad3d69c7: opaque black source pen(s) [15] painted a non-black CRAM word\"}"
+ ],
+ "facts": {
+  "evidence": {
+   "r3s2_only_closest_line1": {
+    "alerts": [
+     "Opaque black needs 1 black entries on Line 1; it has 0. Choose another line."
+    ],
+    "mapping": {
+     "index_map": {
+      "1": 1,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 0
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L0:1",
+      "word": "0x0000",
+      "dest_rgb": "#000000",
+      "de": 0
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L0:13",
+      "word": "0x0040",
+      "dest_rgb": "#004900",
+      "de": 24.18
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L0:4",
+      "word": "0x0CCC",
+      "dest_rgb": "#DBDBDB",
+      "de": 5.02
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L0:3",
+      "word": "0x0888",
+      "dest_rgb": "#929292",
+      "de": 0.66
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L0:2",
+      "word": "0x0666",
+      "dest_rgb": "#6D6D6D",
+      "de": 2.36
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L0:8",
+      "word": "0x044A",
+      "dest_rgb": "#B64949",
+      "de": 26.58
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L0:10",
+      "word": "0x0246",
+      "dest_rgb": "#6D4924",
+      "de": 8.1
+     }
+    ],
+    "clicked": true
+   },
+   "r3s2_only_closest_line3": {
+    "alerts": [
+     "Opaque black needs 1 black entries on Line 3; it has 0. Choose another line."
+    ],
+    "mapping": {
+     "index_map": {
+      "1": 1,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 0
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L0:1",
+      "word": "0x0000",
+      "dest_rgb": "#000000",
+      "de": 0
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L0:13",
+      "word": "0x0040",
+      "dest_rgb": "#004900",
+      "de": 24.18
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L0:4",
+      "word": "0x0CCC",
+      "dest_rgb": "#DBDBDB",
+      "de": 5.02
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L0:3",
+      "word": "0x0888",
+      "dest_rgb": "#929292",
+      "de": 0.66
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L0:2",
+      "word": "0x0666",
+      "dest_rgb": "#6D6D6D",
+      "de": 2.36
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L0:8",
+      "word": "0x044A",
+      "dest_rgb": "#B64949",
+      "de": 26.58
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L0:10",
+      "word": "0x0246",
+      "dest_rgb": "#6D4924",
+      "de": 8.1
+     }
+    ],
+    "clicked": true
+   },
+   "r3s2_only_closest_line0_exact_black": {
+    "alerts": [],
+    "mapping": {
+     "index_map": {
+      "1": 1,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 0
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L0:1",
+      "word": "0x0000",
+      "dest_rgb": "#000000",
+      "de": 0
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L0:13",
+      "word": "0x0040",
+      "dest_rgb": "#004900",
+      "de": 24.18
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L0:4",
+      "word": "0x0CCC",
+      "dest_rgb": "#DBDBDB",
+      "de": 5.02
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L0:3",
+      "word": "0x0888",
+      "dest_rgb": "#929292",
+      "de": 0.66
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L0:2",
+      "word": "0x0666",
+      "dest_rgb": "#6D6D6D",
+      "de": 2.36
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L0:8",
+      "word": "0x044A",
+      "dest_rgb": "#B64949",
+      "de": 26.58
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L0:10",
+      "word": "0x0246",
+      "dest_rgb": "#6D4924",
+      "de": 8.1
+     }
+    ],
+    "clicked": true
+   },
+   "game_closest_line1": {
+    "alerts": [
+     "Opaque black needs 1 black entries on Line 1; it has 0. Choose another line."
+    ],
+    "mapping": {
+     "index_map": {
+      "1": 1,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 0
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L0:1",
+      "word": "0x0000",
+      "dest_rgb": "#000000",
+      "de": 0
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L0:13",
+      "word": "0x0040",
+      "dest_rgb": "#004900",
+      "de": 24.18
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L0:4",
+      "word": "0x0CCC",
+      "dest_rgb": "#DBDBDB",
+      "de": 5.02
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L0:3",
+      "word": "0x0888",
+      "dest_rgb": "#929292",
+      "de": 0.66
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L0:2",
+      "word": "0x0666",
+      "dest_rgb": "#6D6D6D",
+      "de": 2.36
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L0:8",
+      "word": "0x044A",
+      "dest_rgb": "#B64949",
+      "de": 26.58
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L0:10",
+      "word": "0x0246",
+      "dest_rgb": "#6D4924",
+      "de": 8.1
+     }
+    ],
+    "clicked": true
+   },
+   "game_manual_black_L1_12": {
+    "alerts": [],
+    "mapping": {
+     "index_map": {
+      "1": 12,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 1
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L1:12",
+      "word": "0x0422",
+      "dest_rgb": "#242449",
+      "de": 20.01
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L1:13",
+      "word": "0x0AA6",
+      "dest_rgb": "#6DB6B6",
+      "de": 45.64
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L1:4",
+      "word": "0x0064",
+      "dest_rgb": "#496D00",
+      "de": 41.42
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L1:3",
+      "word": "0x0486",
+      "dest_rgb": "#6D9249",
+      "de": 23.32
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L1:2",
+      "word": "0x0242",
+      "dest_rgb": "#244924",
+      "de": 26.91
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L1:8",
+      "word": "0x0CCA",
+      "dest_rgb": "#B6DBDB",
+      "de": 45.94
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L1:10",
+      "word": "0x0028",
+      "dest_rgb": "#922400",
+      "de": 12.81
+     }
+    ],
+    "shares_with": []
+   },
+   "r3s2_only_manual_black_L1_12": {
+    "alerts": [],
+    "mapping": {
+     "index_map": {
+      "1": 12,
+      "2": 13,
+      "3": 4,
+      "4": 3,
+      "5": 2,
+      "6": 8,
+      "12": 10
+     },
+     "line": 1,
+     "status": "authored_pending_native_producer"
+    },
+    "rows": [
+     {
+      "pen": 1,
+      "src": "#000000",
+      "dest": "L1:12",
+      "word": "0x0422",
+      "dest_rgb": "#242449",
+      "de": 20.01
+     },
+     {
+      "pen": 2,
+      "src": "#424242",
+      "dest": "L1:13",
+      "word": "0x0AA6",
+      "dest_rgb": "#6DB6B6",
+      "de": 45.64
+     },
+     {
+      "pen": 3,
+      "src": "#C6C6C6",
+      "dest": "L1:4",
+      "word": "0x0064",
+      "dest_rgb": "#496D00",
+      "de": 41.42
+     },
+     {
+      "pen": 4,
+      "src": "#949494",
+      "dest": "L1:3",
+      "word": "0x0486",
+      "dest_rgb": "#6D9249",
+      "de": 23.32
+     },
+     {
+      "pen": 5,
+      "src": "#737373",
+      "dest": "L1:2",
+      "word": "0x0242",
+      "dest_rgb": "#244924",
+      "de": 26.91
+     },
+     {
+      "pen": 6,
+      "src": "#525252",
+      "dest": "L1:8",
+      "word": "0x0CCA",
+      "dest_rgb": "#B6DBDB",
+      "de": 45.94
+     },
+     {
+      "pen": 12,
+      "src": "#633100",
+      "dest": "L1:10",
+      "word": "0x0028",
+      "dest_rgb": "#922400",
+      "de": 12.81
+     }
+    ],
+    "swap_first": null
+   }
+  },
+  "version": "v0.19.2",
+  "setup": {
+   "name": "Floor spears · marker $46 · $0266 (R3-S2, provisional)",
+   "pens": [
+    {
+     "pen": 1,
+     "hex": "#000000",
+     "bank": "0x3C"
+    },
+    {
+     "pen": 2,
+     "hex": "#424242",
+     "bank": "0x3C"
+    },
+    {
+     "pen": 3,
+     "hex": "#C6C6C6",
+     "bank": "0x3C"
+    },
+    {
+     "pen": 4,
+     "hex": "#949494",
+     "bank": "0x3C"
+    },
+    {
+     "pen": 5,
+     "hex": "#737373",
+     "bank": "0x3C"
+    },
+    {
+     "pen": 6,
+     "hex": "#525252",
+     "bank": "0x3C"
+    },
+    {
+     "pen": 12,
+     "hex": "#633100",
+     "bank": "0x3C"
+    }
+   ],
+   "black_pen": 1,
+   "lines": {
+    "0": [
+     "0x0000",
+     "0x0000",
+     "0x0666",
+     "0x0888",
+     "0x0CCC",
+     "0x0006",
+     "0x0008",
+     "0x000E",
+     "0x044A",
+     "0x08AE",
+     "0x0246",
+     "0x006E",
+     "0x00EE",
+     "0x0040",
+     "0x0060",
+     "0x0080"
+    ],
+    "1": [
+     null,
+     "0x08CC",
+     "0x0242",
+     "0x0486",
+     "0x0064",
+     "0x04A6",
+     "0x04A0",
+     "0x0662",
+     "0x0CCA",
+     "0x0CCC",
+     "0x0028",
+     "0x024C",
+     "0x0422",
+     "0x0AA6",
+     "0x0640",
+     "0x0AC4"
+    ],
+    "3": [
+     null,
+     "0x028C",
+     "0x044C",
+     "0x0026",
+     "0x0004",
+     "0x0002",
+     "0x0424",
+     "0x0624",
+     "0x0402",
+     "0x0202",
+     "0x0200",
+     "0x0422",
+     "0x0440",
+     "0x0660",
+     "0x0AA6",
+     "0x0884"
+    ]
+   },
+   "exact_black_entries_1_15": {
+    "0": [
+     1
+    ],
+    "1": [],
+    "3": []
+   },
+   "L1:12": "0x0422",
+   "root_3C": {
+    "index_map": {
+     "1": 1,
+     "2": 13,
+     "3": 4,
+     "4": 3,
+     "5": 2,
+     "6": 8,
+     "12": 10
+    },
+    "line": 0
+   },
+   "r3s2_3C": null
+  },
+  "js_errors": [],
+  "offline": {
+   "propose_closest": {
+    "no_black_line": "1 opaque-black pens need 1 black entries on this line (it has 0)",
+    "with_black_line": {
+     "1": 2,
+     "2": 1
+    }
+   },
+   "r3s1_large_bat_line1": {
+    "map": null,
+    "reason": "1 opaque-black pens need 1 black entries on this line (it has 0)",
+    "black_pen_7": null,
+    "line1_exact_black_1_15": []
+   },
+   "r3s1_manual_set": {
+    "error": "FamilyError('enemy.large_bat/3E/03F8/L0/49b108c6eda6: opaque black source pen(s) [7] painted a non-black CRAM word; enemy.large_bat/3E/03F9/L0/2676c592931a: opaque black source pen(s) [7] painted a non-black CRAM word; enemy.large_bat/3E/03FA/L0/9f6f71b170cf: opaque black source pen(s) [7] painted a"
+   },
+   "terrain_black": {
+    "binding": [
+     "PAL-R3-S1-PLANEA-OUTDOOR",
+     "46-47",
+     null,
+     "initializer",
+     "A/0434/006/L2/945dad3d69c7",
+     15
+    ],
+    "result": "rejected: 46-47/initializer:A/0434/006/L2/945dad3d69c7: opaque black source pen(s) [15] painted a non-black CRAM word"
+   }
+  }
+ },
+ "tool": "verify_opaque_black_mapping_0352.py",
+ "promt": "PROMT-ID-0352",
+ "editor_dir": "/tmp/claude-1000/s/122566986740/scratchpad/pre0352root/tools/graphics_editor",
+ "summary": "13/21 checks pass"
+}

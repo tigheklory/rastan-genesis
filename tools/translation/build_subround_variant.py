@@ -9,7 +9,7 @@ and the 0x04527E gameplay stage decoder).  Its bits select the starting stage:
     bit 3    : 0 => Boss subround
     bit 5    : 0 => Castle subround
     (bits 3 and 5 both set => Outside subround)
-    bit 6    : 0 => invincible (the existing invincible variant; left SET here)
+    bit 6    : 0 => invincible
 
 The MAME cheat "Select Starting Round/Sub-Round" (tools/mame/cheat/output.xml) writes
 this same arcade byte.  This tool performs the Genesis-native equivalent: it looks up
@@ -58,7 +58,7 @@ def update_sega_checksum(data: bytearray) -> int:
     return checksum
 
 
-def selector_value(round_no: int, subround: int) -> int:
+def selector_value(round_no: int, subround: int, *, invincible: bool = False) -> int:
     """Packed selector byte for (round 1-6, subround 1=Outside/2=Castle/3=Boss)."""
     if not 1 <= round_no <= 6:
         raise ValueError(f"round must be 1-6, got {round_no}")
@@ -69,7 +69,7 @@ def selector_value(round_no: int, subround: int) -> int:
         value &= ~0x20
     elif subround == 3:                      # Boss: clear bit 3
         value &= ~0x08
-    return value & 0xFF
+    return value if not invincible else value & ~0x40
 
 
 def genesis_offset(address_map: dict, arcade_pc: int) -> int:
@@ -90,10 +90,10 @@ def main() -> int:
     ap.add_argument("--address-map", required=True, type=Path)
     ap.add_argument("--round", required=True, type=int)
     ap.add_argument("--subround", required=True, type=int)
+    ap.add_argument("--invincible", action="store_true")
     ap.add_argument("--output", required=True, type=Path)
     args = ap.parse_args()
 
-    value = selector_value(args.round, args.subround)
     amap = json.loads(args.address_map.read_text())
     relocated = genesis_offset(amap, ARCADE_SELECTOR_PC)   # address-map config location
 
@@ -103,14 +103,15 @@ def main() -> int:
         off, read_form = LITERAL_READ_OFFSET, "unrelocated_stage_decode_operand"
     else:
         off, read_form = relocated, "relocated_config"
-    if off >= len(data):
-        raise SystemExit(f"selector offset 0x{off:06X} beyond ROM size {len(data)}")
-    current = data[off]
-    if current != DEFAULT_SELECTOR:
-        raise SystemExit(
-            f"parent ROM selector byte @0x{off:06X} is 0x{current:02X}, expected the "
-            f"default 0x{DEFAULT_SELECTOR:02X}; refusing to patch a non-canonical parent")
-    data[off] = value
+    selectors = {off: selector_value(args.round, args.subround)}
+    if args.invincible:
+        # Startup's original A5+$0040 gate reads the relocated config word.
+        # The separate legacy stage reader still owns round/subround selection.
+        selectors[relocated] = selector_value(args.round, args.subround, invincible=True)
+    for offset, value in selectors.items():
+        if offset >= len(data) or data[offset] != DEFAULT_SELECTOR:
+            raise SystemExit(f"parent has no canonical selector at 0x{offset:06X}")
+        data[offset] = value
 
     audio_patch = None
     if (args.round, args.subround) == (1, 2):
@@ -134,7 +135,7 @@ def main() -> int:
     # command may change. Round 1 Outside (0xFF) is legitimately identical.
     parent = args.rom.read_bytes()
     changed = [i for i in range(len(parent)) if parent[i] != data[i]]
-    expected = [] if value == DEFAULT_SELECTOR else [off]
+    expected = [offset for offset, value in selectors.items() if value != DEFAULT_SELECTOR]
     if audio_patch:
         expected.append(int(audio_patch["genesis_command_byte_offset"], 0))
     expected.sort()
@@ -142,7 +143,8 @@ def main() -> int:
         raise SystemExit(f"expected changed bytes {expected or '[] (default)'} , got {changed}")
 
     checksum = update_sega_checksum(data)
-    args.output.write_bytes(data)
+    with args.output.open("xb") as output:
+        output.write(data)
     sha = hashlib.sha256(data).hexdigest()
     print(json.dumps({
         "output": str(args.output),
@@ -153,7 +155,8 @@ def main() -> int:
         "genesis_offset": f"0x{off:06X}",
         "read_form": read_form,
         "address_map_relocated_offset": f"0x{relocated:06X}",
-        "selector_value": f"0x{value:02X}",
+        "selector_value": f"0x{selectors[off]:02X}",
+        "invincibility_selector": f"0x{selectors[relocated]:02X}" if args.invincible else None,
         "audio_initialization_patch": audio_patch,
         "sega_checksum": f"0x{checksum:04X}",
         "sha256": sha,

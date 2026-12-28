@@ -70,8 +70,9 @@
    "parent": "Test_2_0",
    "schema": "palette-profile/v2",
    "purpose": "production",
-   "sha256": "44a1fe074249586349a240463740c0de5ac02dcb5f77d37793be7673d2fbe7ed",
-   "revision": 1
+   "sha256": "258113012a1b6761bc5c57d34465141bb6b4371f02aa0f38d4d9f6052af212e6",
+   "modified": "2026-12-16T13:07:05Z",
+   "revision": 15
   }
  ]
 }

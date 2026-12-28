@@ -117,7 +117,7 @@ def driver(args):
         c.wait(f"POL && POL.profile_id==='{COPY}' && isV2() && !(POL._v2&&POL._v2.read_only)", 120, "editable copy")
         c.wait("document.querySelectorAll('.srp-cell').length>0", 60, "stage cells")
         c.js("document.documentElement.style.setProperty('--left-w','470px');true")
-        check("editor is v0.15.0", c.js("document.querySelector('#appver').textContent") == "v0.15.0")
+        check("editor is v0.15.0 or later", c.js("document.querySelector('#appver').textContent") in ("v0.15.0", "v0.16.0", "v0.17.0", "v0.18.0", "v0.19.0", "v0.19.1", "v0.19.2", "v0.19.3", "v0.20.0", "v0.21.0", "v0.22.0"))
         others0 = c.js(f"{CANON}(Object.fromEntries(Object.entries(POL.context_policies||{{}}).filter(([k])=>k!=='{R3S2}')))")
         root0 = c.js(f"{CANON}([POL.usage_palette_mappings,POL.target_palette_lines,POL.progressive])")
         eff0 = {sc: J(JS_EFF % sc) for sc in ("PAL-R2-S2-PLANEA-CASTLE", "PAL-R3-S3-PLANEA-BOSS", "context:gameplay.r01.p01")}

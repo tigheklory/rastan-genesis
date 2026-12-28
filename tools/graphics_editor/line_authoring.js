@@ -204,6 +204,23 @@
     if (res.protected_entries && res.protected_entries.length) P.appendChild(el('div', 'dim', 'Protected entries (never written or used as targets): ' + res.protected_entries.join(', ') +
       (res.protected_reason ? ' (' + [...new Set(Object.values(res.protected_reason).filter(Boolean))].join(', ') + ')' : '')));
     if (res.entries_read_by_others && res.entries_read_by_others.length) P.appendChild(el('div', 'dim', 'Entries kept because other tiles or sprites read them: ' + res.entries_read_by_others.join(', ')));
+    // PROMT-ID-0342: palette ownership from the SAME source-qualified consumer accounting the sprite tab uses
+    if (res.ownership) {
+      const o = res.ownership, t = o.terrain_ops, OW = {sprite: 'sprite that can appear here (reserved)', absent_only: 'only sprites proven absent (not reserved)',
+        terrain_authored: 'this stage\'s authored Layer A', runtime_fallback: 'current runtime fallback (unauthored terrain) — replaced by authoring',
+        animated: 'animated (protected)', free: 'no reader'};
+      const d = el('div', 'vitem INFO'); d.id = 'laownership';
+      d.textContent = 'Palette ownership in ' + o.subround + ' (same accounting as sprite authoring): reserved by sprites that can appear here: ' + (t.sprite_reserved.join(', ') || 'none') +
+        ' · read only by sprites proven absent, not reserved: ' + (t.absent_only.join(', ') || 'none') +
+        (t.runtime_fallback.length ? ' · current runtime fallback pens ' + t.runtime_fallback.join(', ') + ' (Layer A authoring replaces it; sprite operations keep it protected)' : '') +
+        ' · game-wide mappings alone would reserve: ' + (o.game_wide_sprite_entries.join(', ') || 'none') + '.';
+      P.appendChild(d);
+      const det = el('details'); det.appendChild(el('summary', null, 'Entry-by-entry ownership (Line ' + line + ')'));
+      o.entries.forEach(e => { if (!e.entry) return; const r = el('div', 'fline laown ' + t.owners[e.entry]); r.dataset.entry = e.entry;
+        r.appendChild(el('b', null, e.entry + ' ')); r.appendChild(el('span', null, OW[t.owners[e.entry]] || t.owners[e.entry]));
+        r.appendChild(el('span', 'dim', ' ' + (e.readers.map(x => x.class + ': ' + x.name).join('; ') || ''))); det.appendChild(r); });
+      P.appendChild(det);
+    }
     // banks table
     const bt = el('div', 'labanks');
     const hd = el('div', 'labank labh'); ['Bank', 'Result', 'Tiles', 'Reused', 'Added', 'Why'].forEach(h => hd.appendChild(el('span', null, h))); bt.appendChild(hd);

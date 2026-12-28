@@ -1,0 +1,553 @@
+{
+ "checks": [
+  {
+   "check": "editor is v0.16.0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "1. both authoring systems agree on initial R3-S2 Line 1: sprite tab 15 available; Layer-A Derive → Line 1 reserves no entry for sprites (all 15 game-wide readers proven absent) — identical reservation lists on Lines 1 and 3",
+   "pass": true,
+   "detail": {
+    "sprite_L1_available": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "layera_L1": {
+     "reserved": [],
+     "absent": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "authored": [],
+     "runtime": [],
+     "owners": {
+      "1": "absent_only",
+      "2": "absent_only",
+      "3": "absent_only",
+      "4": "absent_only",
+      "5": "absent_only",
+      "6": "absent_only",
+      "7": "absent_only",
+      "8": "absent_only",
+      "9": "absent_only",
+      "10": "absent_only",
+      "11": "absent_only",
+      "12": "absent_only",
+      "13": "absent_only",
+      "14": "absent_only",
+      "15": "absent_only"
+     },
+     "game": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "avail": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
+    },
+    "layera_L3_reserved": []
+   }
+  },
+  {
+   "check": "1b. the Line-1 Layer-A Derive now proposes colours (was: 0 written, all 15 kept for game-wide sprites) and the build producer accepts it",
+   "pass": true,
+   "detail": {
+    "tiles_considered": 249,
+    "tiles_planned": 249,
+    "tiles_mapped": 144,
+    "new_mappings": 144,
+    "replaced": 0,
+    "unchanged": 0,
+    "tiles_unmapped": 105,
+    "colours_written": 13,
+    "already_mapped_skipped": 0
+   }
+  },
+  {
+   "check": "1c. Line 3: the current runtime fallback (pens 1-15) is reported as a fallback, not a sprite reservation; the sprite tab still keeps Line 3 protected (0 available)",
+   "pass": true,
+   "detail": {
+    "layera_L3": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "sprite_L3_available": []
+   }
+  },
+  {
+   "check": "4. terrain authored on Line 1 (14 entries) is protected from sprite operations: classed 'terrain_authored', not available to sprites; knight Derive → Line 1 writes none of them (only exact-colour reuse); words unchanged",
+   "pass": true,
+   "detail": {
+    "terrain_line1": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "sprite_available_line1": [
+     15
+    ],
+    "knight_derive_l1_fits": false,
+    "written": []
+   }
+  },
+  {
+   "check": "4b. Undo removes the Line-1 terrain step in one step (R3-S2 back to its initial state)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "2. knight Auto-fill → Line 1 (15 entries), then Layer-A Derive → Line 1: exactly the knight's entries are reserved for sprites and none is written (Apply disabled when nothing is free)",
+   "pass": true,
+   "detail": {
+    "knight_entries": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "written": [],
+    "summary": {
+     "tiles_considered": 249,
+     "tiles_planned": 249,
+     "tiles_mapped": 0,
+     "new_mappings": 0,
+     "replaced": 0,
+     "unchanged": 0,
+     "tiles_unmapped": 249,
+     "colours_written": 0,
+     "already_mapped_skipped": 0
+    }
+   }
+  },
+  {
+   "check": "3. Layer-A Derive → Line 3: the current runtime fallback does not block intentional authoring — colours written, tiles mapped, producer accepts",
+   "pass": true,
+   "detail": {
+    "tiles_considered": 249,
+    "tiles_planned": 249,
+    "tiles_mapped": 144,
+    "new_mappings": 144,
+    "replaced": 0,
+    "unchanged": 0,
+    "tiles_unmapped": 105,
+    "colours_written": 14,
+    "already_mapped_skipped": 0
+   }
+  },
+  {
+   "check": "3b. the authored Line-3 terrain entries are protected from sprite operations (terrain_authored) and knight Derive → Line 3 writes none of them",
+   "pass": true,
+   "detail": {
+    "terrain_line3": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "derive_l3_fits": false
+   }
+  },
+  {
+   "check": "2b. existing-colour reuse stays possible: Auto-map → Line 1 maps 105 tiles onto the knight's existing colours, writes no word; knight words and mapping unchanged",
+   "pass": true,
+   "detail": {
+    "summary": {
+     "tiles_considered": 249,
+     "tiles_planned": 105,
+     "tiles_mapped": 105,
+     "new_mappings": 105,
+     "replaced": 0,
+     "unchanged": 0,
+     "tiles_unmapped": 0,
+     "colours_written": 0,
+     "already_mapped_skipped": 144
+    },
+    "terrain_entries_reusing_knight": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "check": "5. Undo removes only the last step (the Line-1 Auto-map; knight + Line-3 terrain stay), Redo restores; Save → Reload persists; after reload both tabs still agree (knight entries reserved for sprites, terrain entries protected from sprites)",
+   "pass": true,
+   "detail": {
+    "undo_ok": true,
+    "persisted": true,
+    "reserved_after_reload": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "check": "6. R2-S2 (outside scope): the Layer-A plan keeps the existing game-wide sprite reservation — no source-qualified ownership block is applied",
+   "pass": true,
+   "detail": {
+    "r2_own": null,
+    "r2_sprite_entries": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "check": "6b. other stages unchanged: R1 phase, R2-S2, R3-S1, R3-S3 effective palettes identical; every other context, game mappings, root lines and R3-S1 progressive bindings byte-identical",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no JavaScript errors or alerts",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "alerts": []
+   }
+  },
+  {
+   "check": "offline: saved profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline: the production PC080SN compiler accepts the authored profile (R3-S2 Layer A stays pending — not a producer scene)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "production editor profiles, specs/palette_decisions.json and the workload manifest are byte-identical before and after the run",
+   "pass": true,
+   "detail": 15
+  }
+ ],
+ "log": [
+  "PASS editor is v0.16.0",
+  "PASS 1. both authoring systems agree on initial R3-S2 Line 1: sprite tab 15 available; Layer-A Derive → Line 1 reserves no entry for sprites (all 15 game-wide readers proven absent) — identical reservation lists on Lines 1 and 3 — {\"sprite_L1_available\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"layera_L1\": {\"reserved\": [], \"absent\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"authored\": [], \"runtime\": [], \"owners\": {\"1\": \"absent_only\", \"2\": \"absent_only\", \"3\": \"absent_only\", \"4\": \"absent_only\", \"5\": \"absent_only\", \"6\": \"absent_only\", \"7\": \"absent_only\", \"8\": \"absent_only\", \"9\": \"absent_only\", \"10\": \"absent_only\", \"11\": \"absent_only\", \"12\": \"absent_only\", \"13\": \"absent_only\", \"14\": \"absent_only\", \"15\": \"absent_only\"}, \"game\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"avail\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}, \"layera_L3_reserved\": []}",
+  "PASS 1b. the Line-1 Layer-A Derive now proposes colours (was: 0 written, all 15 kept for game-wide sprites) and the build producer accepts it — {\"tiles_considered\": 249, \"tiles_planned\": 249, \"tiles_mapped\": 144, \"new_mappings\": 144, \"replaced\": 0, \"unchanged\": 0, \"tiles_unmapped\": 105, \"colours_written\": 13, \"already_mapped_skipped\": 0}",
+  "PASS 1c. Line 3: the current runtime fallback (pens 1-15) is reported as a fallback, not a sprite reservation; the sprite tab still keeps Line 3 protected (0 available) — {\"layera_L3\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"sprite_L3_available\": []}",
+  "PASS 4. terrain authored on Line 1 (14 entries) is protected from sprite operations: classed 'terrain_authored', not available to sprites; knight Derive → Line 1 writes none of them (only exact-colour reuse); words unchanged — {\"terrain_line1\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], \"sprite_available_line1\": [15], \"knight_derive_l1_fits\": false, \"written\": []}",
+  "PASS 4b. Undo removes the Line-1 terrain step in one step (R3-S2 back to its initial state) — null",
+  "PASS 2. knight Auto-fill → Line 1 (15 entries), then Layer-A Derive → Line 1: exactly the knight's entries are reserved for sprites and none is written (Apply disabled when nothing is free) — {\"knight_entries\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"written\": [], \"summary\": {\"tiles_considered\": 249, \"tiles_planned\": 249, \"tiles_mapped\": 0, \"new_mappings\": 0, \"replaced\": 0, \"unchanged\": 0, \"tiles_unmapped\": 249, \"colours_written\": 0, \"already_mapped_skipped\": 0}}",
+  "PASS 3. Layer-A Derive → Line 3: the current runtime fallback does not block intentional authoring — colours written, tiles mapped, producer accepts — {\"tiles_considered\": 249, \"tiles_planned\": 249, \"tiles_mapped\": 144, \"new_mappings\": 144, \"replaced\": 0, \"unchanged\": 0, \"tiles_unmapped\": 105, \"colours_written\": 14, \"already_mapped_skipped\": 0}",
+  "PASS 3b. the authored Line-3 terrain entries are protected from sprite operations (terrain_authored) and knight Derive → Line 3 writes none of them — {\"terrain_line3\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], \"derive_l3_fits\": false}",
+  "PASS 2b. existing-colour reuse stays possible: Auto-map → Line 1 maps 105 tiles onto the knight's existing colours, writes no word; knight words and mapping unchanged — {\"summary\": {\"tiles_considered\": 249, \"tiles_planned\": 105, \"tiles_mapped\": 105, \"new_mappings\": 105, \"replaced\": 0, \"unchanged\": 0, \"tiles_unmapped\": 0, \"colours_written\": 0, \"already_mapped_skipped\": 144}, \"terrain_entries_reusing_knight\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}",
+  "PASS 5. Undo removes only the last step (the Line-1 Auto-map; knight + Line-3 terrain stay), Redo restores; Save → Reload persists; after reload both tabs still agree (knight entries reserved for sprites, terrain entries protected from sprites) — {\"undo_ok\": true, \"persisted\": true, \"reserved_after_reload\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}",
+  "PASS 6. R2-S2 (outside scope): the Layer-A plan keeps the existing game-wide sprite reservation — no source-qualified ownership block is applied — {\"r2_own\": null, \"r2_sprite_entries\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}",
+  "PASS 6b. other stages unchanged: R1 phase, R2-S2, R3-S1, R3-S3 effective palettes identical; every other context, game mappings, root lines and R3-S1 progressive bindings byte-identical",
+  "PASS no JavaScript errors or alerts — {\"errors\": [], \"alerts\": []}"
+ ],
+ "facts": {
+  "initial": {
+   "sprite_L1_available": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "layera_L1": {
+    "reserved": [],
+    "absent": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "authored": [],
+    "runtime": [],
+    "owners": {
+     "1": "absent_only",
+     "2": "absent_only",
+     "3": "absent_only",
+     "4": "absent_only",
+     "5": "absent_only",
+     "6": "absent_only",
+     "7": "absent_only",
+     "8": "absent_only",
+     "9": "absent_only",
+     "10": "absent_only",
+     "11": "absent_only",
+     "12": "absent_only",
+     "13": "absent_only",
+     "14": "absent_only",
+     "15": "absent_only"
+    },
+    "game": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "avail": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "layera_L3_reserved": []
+  },
+  "words_r3s2_final": [
+   [
+    "0x0000",
+    "0x0000",
+    "0x0666",
+    "0x0888",
+    "0x0CCC",
+    "0x0006",
+    "0x0008",
+    "0x000E",
+    "0x044A",
+    "0x08AE",
+    "0x0246",
+    "0x006E",
+    "0x00EE",
+    "0x0040",
+    "0x0060",
+    "0x0080"
+   ],
+   [
+    null,
+    "0x0000",
+    "0x006E",
+    "0x08AE",
+    "0x046A",
+    "0x0246",
+    "0x0008",
+    "0x0006",
+    "0x00EE",
+    "0x0CCC",
+    "0x0286",
+    "0x0060",
+    "0x0888",
+    "0x0666",
+    "0x0040",
+    "0x002E"
+   ],
+   [
+    "0x0000",
+    "0x00EE",
+    "0x08AE",
+    "0x068E",
+    "0x046A",
+    "0x0046",
+    "0x0024",
+    "0x0A60",
+    "0x0620",
+    "0x0AAC",
+    "0x0668",
+    "0x002E",
+    "0x004A",
+    "0x0EEE",
+    "0x00CE",
+    "0x008A"
+   ],
+   [
+    null,
+    "0x0000",
+    "0x0420",
+    "0x0642",
+    "0x0640",
+    "0x0444",
+    "0x0864",
+    "0x0666",
+    "0x0A86",
+    "0x0CA8",
+    "0x0A66",
+    "0x0866",
+    "0x0644",
+    "0x0A88",
+    "0x0022",
+    "0x0884"
+   ]
+  ],
+  "js_errors": [],
+  "alerts": [],
+  "server_errors": []
+ },
+ "tool": "verify_unified_palette_accounting_0342.py",
+ "promt": "PROMT-ID-0342",
+ "profile": "Test_3_0",
+ "summary": "17/17 checks pass"
+}

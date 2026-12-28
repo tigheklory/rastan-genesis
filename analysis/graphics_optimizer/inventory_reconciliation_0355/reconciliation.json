@@ -1,0 +1,1998 @@
+{
+ "promt": "PROMT-ID-0355",
+ "entries": [
+  {
+   "previous_entry_id": "object:attract.game_over",
+   "canonical_entry_id": "presentation.attract_game_over",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: presentation",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R1-S1": "UNRESOLVED",
+    "R1-S2": "UNRESOLVED",
+    "R1-S3": "UNRESOLVED",
+    "R2-S1": "UNRESOLVED",
+    "R2-S2": "UNRESOLVED",
+    "R2-S3": "UNRESOLVED",
+    "R3-S1": "UNRESOLVED",
+    "R3-S2": "UNRESOLVED",
+    "R3-S3": "UNRESOLVED"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "reconciled appearance (inventory_authority): workload manifest",
+   "saved_mapping_key": "object:attract.game_over",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:boss.r1.body",
+   "canonical_entry_id": "boss.r1.body",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: boss",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R1-S3"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S3": "PROVEN_APPEARS"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "normal-state palette ROM-source PROVEN (Cody PROMT-ID-0095)",
+   "saved_mapping_key": "object:boss.r1.body",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:boss.r1.flying_daggers",
+   "canonical_entry_id": "boss.r1.auxiliary",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: boss",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R1-S3"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S3": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "normal-state palette ROM-source PROVEN (Cody PROMT-ID-0095)",
+   "saved_mapping_key": "object:boss.r1.flying_daggers",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:boss.r2.body",
+   "canonical_entry_id": "boss.r2.body",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: boss",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R2-S3"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S3": "PROVEN_APPEARS"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "composite PROVEN (dynamic capture); palette PENDING (R2 boss fade not proven)",
+   "saved_mapping_key": "object:boss.r2.body",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:boss.r2.wings",
+   "canonical_entry_id": "boss.r2.auxiliary",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: boss",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R2-S3"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S3": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "composite PROVEN (dynamic capture); palette PENDING (R2 boss fade not proven)",
+   "saved_mapping_key": "object:boss.r2.wings",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:boss.r3.body",
+   "canonical_entry_id": "boss.r3.body",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: boss",
+   "previous_stage_associations": [
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R3-S3"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S3": "PROVEN_APPEARS"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "composite PROVEN (static per-round body map); palette PENDING (R3 boss fade not proven)",
+   "saved_mapping_key": "object:boss.r3.body",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:boss.r3.wings",
+   "canonical_entry_id": "boss.r3.auxiliary",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: boss",
+   "previous_stage_associations": [
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R3-S3"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S3": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "composite PROVEN (static per-round body map); palette PENDING (R3 boss fade not proven)",
+   "saved_mapping_key": "object:boss.r3.wings",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.base_0x00F4.r4",
+   "canonical_entry_id": "marker.0x00F4",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "corrected",
+   "supporting_source_evidence": "joined to marker.0x00F4 via joined_model RESOLVER_ALIASES (schedule family / marker chain / record type)",
+   "saved_mapping_key": "object:castle.base_0x00F4.r4",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.base_0x00F4.r5",
+   "canonical_entry_id": "marker.0x00F4",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "corrected",
+   "supporting_source_evidence": "joined to marker.0x00F4 via joined_model RESOLVER_ALIASES (schedule family / marker chain / record type)",
+   "saved_mapping_key": "object:castle.base_0x00F4.r5",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.base_0x00F4.r6",
+   "canonical_entry_id": "marker.0x00F4",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "corrected",
+   "supporting_source_evidence": "joined to marker.0x00F4 via joined_model RESOLVER_ALIASES (schedule family / marker chain / record type)",
+   "saved_mapping_key": "object:castle.base_0x00F4.r6",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.base_0x0224.r2",
+   "canonical_entry_id": "marker.0x0224",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [
+    "R2-S2"
+   ],
+   "corrected_stage_associations": [
+    "R2-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S2": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "joined to marker.0x0224 via joined_model RESOLVER_ALIASES (schedule family / marker chain / record type)",
+   "saved_mapping_key": "object:castle.base_0x0224.r2",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.base_0x0224.r4",
+   "canonical_entry_id": "marker.0x0224",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [
+    "R2-S2"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "corrected",
+   "supporting_source_evidence": "joined to marker.0x0224 via joined_model RESOLVER_ALIASES (schedule family / marker chain / record type)",
+   "saved_mapping_key": "object:castle.base_0x0224.r4",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.base_0x09EA.r5",
+   "canonical_entry_id": "marker.0x09EA",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "corrected",
+   "supporting_source_evidence": "joined to marker.0x09EA via joined_model RESOLVER_ALIASES (schedule family / marker chain / record type)",
+   "saved_mapping_key": "object:castle.base_0x09EA.r5",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.green_sword_knight.r1.n3",
+   "canonical_entry_id": "enemy.field.family2",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R1-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S2": "PROVEN_APPEARS"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "reconciled appearance (inventory_authority): workload manifest",
+   "saved_mapping_key": "object:castle.green_sword_knight.r1.n3",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.green_sword_knight.r2.n3",
+   "canonical_entry_id": "enemy.field.family2",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R2-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S2": "PROVEN_APPEARS"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "reconciled appearance (inventory_authority): workload manifest",
+   "saved_mapping_key": "object:castle.green_sword_knight.r2.n3",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.green_sword_knight.r3.n3",
+   "canonical_entry_id": "enemy.field.family2",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S2": "PROVEN_APPEARS"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "reconciled appearance (inventory_authority): workload manifest",
+   "saved_mapping_key": "object:castle.green_sword_knight.r3.n3",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.green_sword_knight.r4.n3",
+   "canonical_entry_id": "enemy.field.family2",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "corrected",
+   "supporting_source_evidence": "reconciled appearance (inventory_authority): workload manifest",
+   "saved_mapping_key": "object:castle.green_sword_knight.r4.n3",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.green_sword_knight.r5.n3",
+   "canonical_entry_id": "enemy.field.family2",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "corrected",
+   "supporting_source_evidence": "reconciled appearance (inventory_authority): workload manifest",
+   "saved_mapping_key": "object:castle.green_sword_knight.r5.n3",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.green_sword_knight.r6.n3",
+   "canonical_entry_id": "enemy.field.family2",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "corrected",
+   "supporting_source_evidence": "reconciled appearance (inventory_authority): workload manifest",
+   "saved_mapping_key": "object:castle.green_sword_knight.r6.n3",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:castle.rope_climber.family8.r1",
+   "canonical_entry_id": "enemy.field.family8",
+   "previous_classification": "research",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R2-S1",
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R1-S2": "PROVEN_ABSENT"
+   },
+   "disposition": "unresolved",
+   "supporting_source_evidence": "PALTOOL-003/004 quarantined family-8 R1-S2 rope state; the manifest has family 8 PROVEN_ABSENT in R1-S2.",
+   "saved_mapping_key": "object:castle.rope_climber.family8.r1",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "unresolved identity kept as a research record"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family1",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $34 ROM $04FF62; sections R4-S1/R5-S1/R6-S1)",
+   "saved_mapping_key": "usage:chimera:bank0x34",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family1",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $44 ROM $04FF62; sections R6-S2)",
+   "saved_mapping_key": "usage:chimera:bank0x34",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family11",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R2-S1",
+    "R3-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S1": "PROVEN_ABSENT",
+    "R1-S2": "PROVEN_ABSENT",
+    "R1-S3": "PROVEN_ABSENT",
+    "R2-S1": "PROVEN_APPEARS",
+    "R2-S2": "PROVEN_ABSENT",
+    "R2-S3": "PROVEN_ABSENT",
+    "R3-S1": "PROVEN_APPEARS",
+    "R3-S2": "PROVEN_ABSENT",
+    "R3-S3": "PROVEN_ABSENT"
+   },
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $3E ROM $050182; sections R2-S1/R3-S1/R4-S1/R5-S1/R6-S1)",
+   "saved_mapping_key": "object:enemy.field.family11",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family4",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R2-S1",
+    "R3-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S1": "PROVEN_ABSENT",
+    "R1-S2": "PROVEN_ABSENT",
+    "R1-S3": "PROVEN_ABSENT",
+    "R2-S1": "PROVEN_APPEARS",
+    "R2-S2": "PROVEN_ABSENT",
+    "R2-S3": "PROVEN_ABSENT",
+    "R3-S1": "PROVEN_APPEARS",
+    "R3-S2": "PROVEN_ABSENT",
+    "R3-S3": "PROVEN_ABSENT"
+   },
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $37 ROM $050002; sections R2-S1/R3-S1)",
+   "saved_mapping_key": "object:enemy.field.family4",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family4",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $37 ROM $050022; sections R5-S1/R6-S1)",
+   "saved_mapping_key": "object:enemy.field.family4",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family5",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R2-S2",
+    "R3-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S1": "PROVEN_ABSENT",
+    "R1-S2": "PROVEN_ABSENT",
+    "R1-S3": "PROVEN_ABSENT",
+    "R2-S1": "PROVEN_ABSENT",
+    "R2-S2": "PROVEN_APPEARS",
+    "R2-S3": "PROVEN_ABSENT",
+    "R3-S1": "PROVEN_ABSENT",
+    "R3-S2": "PROVEN_APPEARS",
+    "R3-S3": "PROVEN_ABSENT"
+   },
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $46 ROM $050122; sections R2-S2/R3-S2/R4-S2)",
+   "saved_mapping_key": "object:enemy.field.family5",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family5",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $46 ROM $050142; sections R5-S2/R6-S2)",
+   "saved_mapping_key": "object:enemy.field.family5",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family6",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S1": "PROVEN_ABSENT",
+    "R1-S2": "PROVEN_ABSENT",
+    "R1-S3": "PROVEN_ABSENT",
+    "R2-S1": "PROVEN_ABSENT",
+    "R2-S2": "PROVEN_ABSENT",
+    "R2-S3": "PROVEN_ABSENT",
+    "R3-S1": "PROVEN_APPEARS",
+    "R3-S2": "PROVEN_ABSENT",
+    "R3-S3": "PROVEN_ABSENT"
+   },
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $38 ROM $050042; sections R3-S1/R4-S1/R5-S1/R6-S1)",
+   "saved_mapping_key": "object:enemy.field.family6",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family6",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $48 ROM $050042; sections R5-S2)",
+   "saved_mapping_key": "object:enemy.field.family6",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": "object:enemy.flying_demon",
+   "canonical_entry_id": "enemy.flying_demon",
+   "previous_classification": "sprite",
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R2-S1",
+    "R2-S2",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R2-S1",
+    "R2-S2",
+    "R3-S1",
+    "R3-S3"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S1": "CONDITIONAL_PROVEN",
+    "R1-S2": "UNRESOLVED",
+    "R1-S3": "PROVEN_ABSENT",
+    "R2-S1": "CONDITIONAL_PROVEN",
+    "R2-S2": "UNRESOLVED",
+    "R2-S3": "PROVEN_ABSENT",
+    "R3-S1": "CONDITIONAL_PROVEN",
+    "R3-S2": "PROVEN_ABSENT",
+    "R3-S3": "UNRESOLVED"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "reconciled appearance (inventory_authority): analysis/graphics_optimizer/r3s2_consumer_accounting/source_evidence.json; tools/graphics_editor/r3s2_consumer_evidence.py (PROMT-ID-0341 derivation, R3-S1 routes); workload manifest",
+   "saved_mapping_key": "usage:flying_demon:bank0x35",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.flying_demon",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R2-S1",
+    "R2-S2",
+    "R3-S1",
+    "R3-S3"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S1": "CONDITIONAL_PROVEN",
+    "R1-S2": "UNRESOLVED",
+    "R1-S3": "PROVEN_ABSENT",
+    "R2-S1": "CONDITIONAL_PROVEN",
+    "R2-S2": "UNRESOLVED",
+    "R2-S3": "PROVEN_ABSENT",
+    "R3-S1": "CONDITIONAL_PROVEN",
+    "R3-S2": "PROVEN_ABSENT",
+    "R3-S3": "UNRESOLVED"
+   },
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $39 ROM $04FF82; sections R3-S1)",
+   "saved_mapping_key": "object:enemy.flying_demon.type09",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.flying_demon",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $39 ROM $04FFA2; sections R6-S1)",
+   "saved_mapping_key": "object:enemy.flying_demon.type09",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family3",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $3A ROM $04FFE2; sections R4-S1/R5-S1/R6-S1)",
+   "saved_mapping_key": "usage:four_armed_insect:bank0x3A",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family3",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $4A ROM $04FFE2; sections R6-S2)",
+   "saved_mapping_key": "usage:four_armed_insect:bank0x3A",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.large_bat",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $4E ROM $050182; sections R6-S2)",
+   "saved_mapping_key": "usage:large_bat:bank0x3E",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.field.family0",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $36 ROM $04FEC2; sections R4-S1/R5-S1/R6-S1)",
+   "saved_mapping_key": "usage:lizardman:bank0x36",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "enemy.small_bat",
+   "previous_classification": null,
+   "corrected_classification": "sprite: enemy",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "added",
+   "supporting_source_evidence": "census frame (original ROM program, effective palette bank $4E ROM $050182; sections R6-S2)",
+   "saved_mapping_key": "usage:small_bat:bank0x3E",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "new authoring object"
+  },
+  {
+   "previous_entry_id": "object:env.ceiling_press_0236@R1-S2",
+   "canonical_entry_id": "marker.0x0236",
+   "previous_classification": "research",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R1-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R1-S2: PROVISIONAL placement — graphics proven; census placement needs requalification",
+   "saved_mapping_key": "object:env.ceiling_press_0236",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:env.floor_spears_0266.bank0x3C@R3-S2.rec62",
+   "canonical_entry_id": "marker.0x0266",
+   "previous_classification": "research",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S2: PROVISIONAL placement — marker $46 cells in record 62; no census-qualified constructor join for R3-S2 (caps $0A0D/$0A0E, record < $3F)",
+   "saved_mapping_key": "object:env.floor_spears_0266.bank0x3C",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:env.floor_spears_0266.bank0x3C@R3-S2.rec63-64",
+   "canonical_entry_id": "marker.0x0266",
+   "previous_classification": "research",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S2: PROVISIONAL placement — marker $46 cells in records 63/64; no census-qualified constructor join for R3-S2 (ROM $03C8AE: record >= $3F selects caps $0A14/$0A15)",
+   "saved_mapping_key": "object:env.floor_spears_0266.bank0x3C",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:env.floor_spears_0266.bank0x3D@R3-S2.rec62",
+   "canonical_entry_id": "marker.0x0266",
+   "previous_classification": "research",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S2: PROVISIONAL placement — marker $46 cells in record 62; no census-qualified constructor join for R3-S2 (caps $0A0D/$0A0E, record < $3F)",
+   "saved_mapping_key": "object:env.floor_spears_0266.bank0x3D",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:env.floor_spears_0266.bank0x3D@R3-S2.rec63-64",
+   "canonical_entry_id": "marker.0x0266",
+   "previous_classification": "research",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S2: PROVISIONAL placement — marker $46 cells in records 63/64; no census-qualified constructor join for R3-S2 (ROM $03C8AE: record >= $3F selects caps $0A14/$0A15)",
+   "saved_mapping_key": "object:env.floor_spears_0266.bank0x3D",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:env.pulsing_column_05e9@R2-S1",
+   "canonical_entry_id": "marker.0x05E9",
+   "previous_classification": "research",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S1": "UNRESOLVED (provisional)"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R2-S1: PROVISIONAL placement — graphics proven; census placement needs requalification",
+   "saved_mapping_key": "object:env.pulsing_column_05e9",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:env.rock_block_0179.marker48@R2-S2",
+   "canonical_entry_id": "marker.0x0179.r6",
+   "previous_classification": "research",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R2-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R2-S2: PROVISIONAL placement — graphics proven; census placement needs requalification",
+   "saved_mapping_key": "object:env.rock_block_0179.marker48",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": "object:env.sliding_hazard_0546@R2-S1",
+   "canonical_entry_id": "marker.0x0546",
+   "previous_classification": "research",
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S1": "UNRESOLVED (provisional)"
+   },
+   "disposition": "corrected",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R2-S1: PROVISIONAL placement — graphics proven; census placement needs requalification",
+   "saved_mapping_key": "object:env.sliding_hazard_0546",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "stage associations now follow the reconciled appearance of the selected stage"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "marker.0x0235",
+   "previous_classification": null,
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R2-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R2-S2: PROVISIONAL placement — graphics proven; census placement conditional scripted live marker",
+   "saved_mapping_key": "object:env.spike_plate_0235.r1s2.body",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "marker.0x0235",
+   "previous_classification": null,
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S2: PROVISIONAL placement — graphics proven; census placement needs requalification",
+   "saved_mapping_key": "object:env.spike_plate_0235.r1s2.body",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "marker.0x0235",
+   "previous_classification": null,
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R4-S2: PROVISIONAL placement — graphics proven; census placement needs requalification",
+   "saved_mapping_key": "object:env.spike_plate_0235.r1s2.body",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "marker.0x0235",
+   "previous_classification": null,
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R2-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R2-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R2-S2: PROVISIONAL placement — graphics proven; census placement conditional scripted live marker",
+   "saved_mapping_key": "object:env.spike_plate_0235.r1s2.cap",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "marker.0x0235",
+   "previous_classification": null,
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S2": "UNRESOLVED (provisional)"
+   },
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S2: PROVISIONAL placement — graphics proven; census placement needs requalification",
+   "saved_mapping_key": "object:env.spike_plate_0235.r1s2.cap",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "marker.0x0235",
+   "previous_classification": null,
+   "corrected_classification": "sprite: environment",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R4-S2: PROVISIONAL placement — graphics proven; census placement needs requalification",
+   "saved_mapping_key": "object:env.spike_plate_0235.r1s2.cap",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": "object:hazard.layera.pit_flame",
+   "canonical_entry_id": "env.fire.r1s2",
+   "previous_classification": "terrain-as-sprite",
+   "corrected_classification": "Layer A terrain",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R1-S2": "PROVEN_APPEARS"
+   },
+   "disposition": "reclassified",
+   "supporting_source_evidence": "PC080SN Layer-A terrain, not PC090OJ sprite artwork — authored in the Layer A tab",
+   "saved_mapping_key": "object:hazard.layera.pit_flame",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "PC080SN terrain moved to its Layer A workflow"
+  },
+  {
+   "previous_entry_id": "object:hazard.layera.water_pit",
+   "canonical_entry_id": "env.water_pool.r1s2",
+   "previous_classification": "terrain-as-sprite",
+   "corrected_classification": "Layer A terrain",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R1-S2": "PROVEN_APPEARS"
+   },
+   "disposition": "reclassified",
+   "supporting_source_evidence": "PC080SN Layer-A terrain, not PC090OJ sprite artwork — authored in the Layer A tab",
+   "saved_mapping_key": "object:hazard.layera.water_pit",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "PC080SN terrain moved to its Layer A workflow"
+  },
+  {
+   "previous_entry_id": "object:hazard.spike.ceiling_spike",
+   "canonical_entry_id": "object:hazard.spike.ceiling_spike",
+   "previous_classification": "research",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R1-S2": "UNRESOLVED"
+   },
+   "disposition": "unresolved",
+   "supporting_source_evidence": "Tighe-visual R1-S2 ceiling spike / crusher. Its preview used $09EA graphics (not R1-S2). The census R1-S2 ceiling actor is the telescoping press $0236 (record 16 via $0467F8, provisional), which is an authorable R1-S2 row. Not merged without Tighe's confirmation that this is what he saw.",
+   "saved_mapping_key": "object:hazard.spike.ceiling_spike",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "unresolved identity kept as a research record"
+  },
+  {
+   "previous_entry_id": "object:hazard.spike.floor_spike",
+   "canonical_entry_id": "object:hazard.spike.floor_spike",
+   "previous_classification": "research",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R1-S2": "UNRESOLVED"
+   },
+   "disposition": "unresolved",
+   "supporting_source_evidence": "Tighe-visual R1-S2 floor spike. The row showed $09EA graphics, which are not the R1-S2 producer (PALTOOL-005). R1-S2 has eight corrected marker-$46 backing cells and the old R1/P1 corpus saw producer $0266 at section $11, but the census joins floor-spear placement only in R3-S1.",
+   "saved_mapping_key": "object:hazard.spike.floor_spike",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "unresolved identity kept as a research record"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "scripted.type0c",
+   "previous_classification": null,
+   "corrected_classification": "sprite: pickup",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R1-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R1-S1": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R1-S1: source-qualified: cursor-2 route $045ADE, marker $3A, constructor $045B18, selectors $BF-$C1 (Cody 0353, natural Original Arcade MAME)",
+   "saved_mapping_key": "object:pickup.axe",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "scripted.type0c",
+   "previous_classification": null,
+   "corrected_classification": "sprite: pickup",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S1": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S1: source-qualified: cursor-48 group-2 route $04ADDC, marker $34 (Cody 0314/0353, natural Original Arcade MAME)",
+   "saved_mapping_key": "object:pickup.axe",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "scripted.type0c",
+   "previous_classification": null,
+   "corrected_classification": "sprite: pickup",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R6-S2: PROVISIONAL placement — graphics proven; census placement conditional bat encounter",
+   "saved_mapping_key": "object:pickup.axe",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "scripted.type0c",
+   "previous_classification": null,
+   "corrected_classification": "sprite: pickup",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S1": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S1: source-qualified: R3-S1 bat-encounter pickup route (census type $0C, selectors $BC-$BE; manifest scripted.type0c CONDITIONAL)",
+   "saved_mapping_key": "object:pickup.fire_sword",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "scripted.type0c",
+   "previous_classification": null,
+   "corrected_classification": "sprite: pickup",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_status_by_stage": {
+    "R3-S1": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R3-S1: source-qualified: R3-S1 bat-encounter pickup route (census type $0C, selectors $C2-$C4; manifest scripted.type0c CONDITIONAL)",
+   "saved_mapping_key": "object:pickup.hammer",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": null,
+   "canonical_entry_id": "scripted.type0c",
+   "previous_classification": null,
+   "corrected_classification": "sprite: pickup",
+   "previous_stage_associations": [],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {},
+   "disposition": "restored",
+   "supporting_source_evidence": "graphics, frames and palette from Cody's census (original ROM); appearance in R6-S1: PROVISIONAL placement — graphics proven; census placement conditional bat encounter",
+   "saved_mapping_key": "object:pickup.hammer",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "identified object missing from the authoring inventory of its applicable stage(s)"
+  },
+  {
+   "previous_entry_id": "object:r2field.base_0x004B",
+   "canonical_entry_id": "enemy.field.family0",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R2-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Lizardman (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r2field.base_0x004B",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r2field.base_0x00D0",
+   "canonical_entry_id": "enemy.field.family1",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R2-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Chimera (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r2field.base_0x00D0",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r2field.base_0x0241",
+   "canonical_entry_id": "enemy.field.family8",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R2-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Valkyrie (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r2field.base_0x0241",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r2field.base_0x02E8",
+   "canonical_entry_id": "enemy.field.family3",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R2-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Four-Armed Insect (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r2field.base_0x02E8",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r2field.base_0x0400",
+   "canonical_entry_id": "enemy.field.family11",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R2-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Serpent field family (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r2field.base_0x0400",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r2field.base_0x0420",
+   "canonical_entry_id": "enemy.field.family4",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R2-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Horned field family (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r2field.base_0x0420",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r2field.base_0x0A5A.incomplete",
+   "canonical_entry_id": "object:r2field.base_0x0A5A.incomplete",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R2-S1": "UNRESOLVED"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Gameplay reward kinds 01–17 (base $0A5A, mode 2) — base $0A5A mode-2 is the reward-pickup resource (census reward-01..17 base $0A5A); the 17 kinds are already individual authorable objects. This compositor-2 placeholder had no decode and no palette.",
+   "saved_mapping_key": "object:r2field.base_0x0A5A.incomplete",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r2field.base_0x0A73.incomplete",
+   "canonical_entry_id": "object:r2field.base_0x0A73.incomplete",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R2-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R2-S1": "UNRESOLVED"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Ordinary enemy death / item-drop transition (base $0A73) — base $0A73 is the manifest effect.ordinary_death base (census enemy-death base $0A73); placeholder had no decode",
+   "saved_mapping_key": "object:r2field.base_0x0A73.incomplete",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x004B",
+   "canonical_entry_id": "enemy.field.family0",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Lizardman (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3field.base_0x004B",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x00D0",
+   "canonical_entry_id": "enemy.field.family1",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Chimera (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3field.base_0x00D0",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x019D",
+   "canonical_entry_id": "object:r3field.base_0x019D",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "unresolved",
+   "supporting_source_evidence": "R3-S1 VM capture of base $019D with the embedded-nibble palette defect (pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override).",
+   "saved_mapping_key": "object:r3field.base_0x019D",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "unresolved identity kept as a research record"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x01CB",
+   "canonical_entry_id": "enemy.field.family5",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S2": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Field family 5 (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3field.base_0x01CB",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x0241",
+   "canonical_entry_id": "enemy.field.family8",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Valkyrie (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3field.base_0x0241",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x0275",
+   "canonical_entry_id": "object:r3field.base_0x0275",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S2": "PROVEN_APPEARS"
+   },
+   "disposition": "unresolved",
+   "supporting_source_evidence": "R3-S2 VM capture of base $0275 with the embedded-nibble palette defect; base shared by two identities (KF-108).",
+   "saved_mapping_key": "object:r3field.base_0x0275",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "unresolved identity kept as a research record"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x02E8",
+   "canonical_entry_id": "enemy.field.family3",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Four-Armed Insect (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3field.base_0x02E8",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x03B3",
+   "canonical_entry_id": "enemy.field.family6",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Skeleton field family (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3field.base_0x03B3",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x0400",
+   "canonical_entry_id": "enemy.field.family11",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Serpent field family (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3field.base_0x0400",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.base_0x0420",
+   "canonical_entry_id": "enemy.field.family4",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "PROVEN_APPEARS"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Horned field family (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3field.base_0x0420",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.r3s1.base_0x0A73.incomplete",
+   "canonical_entry_id": "object:r3field.r3s1.base_0x0A73.incomplete",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S1"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "UNRESOLVED"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Ordinary enemy death / item-drop transition (base $0A73) — as above (R3-S1 capture)",
+   "saved_mapping_key": "object:r3field.r3s1.base_0x0A73.incomplete",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.r3s2.base_0x0A5A.incomplete",
+   "canonical_entry_id": "object:r3field.r3s2.base_0x0A5A.incomplete",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S2": "UNRESOLVED"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Gameplay reward kinds 01–17 (base $0A5A, mode 2) — as above (R3-S2 capture of the same reward resource)",
+   "saved_mapping_key": "object:r3field.r3s2.base_0x0A5A.incomplete",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3field.r3s2.base_0x0A73.incomplete",
+   "canonical_entry_id": "object:r3field.r3s2.base_0x0A73.incomplete",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R3-S2"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S2": "UNRESOLVED"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Ordinary enemy death / item-drop transition (base $0A73) — as above (R3-S2 capture)",
+   "saved_mapping_key": "object:r3field.r3s2.base_0x0A73.incomplete",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3scr.base_0x0129",
+   "canonical_entry_id": "enemy.flying_demon",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R2-S1",
+    "R2-S2",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Flying Demon (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3scr.base_0x0129",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3scr.base_0x0268",
+   "canonical_entry_id": "enemy.small_bat",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R2-S1",
+    "R2-S2",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Small Bat (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3scr.base_0x0268",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:r3scr.base_0x03F6",
+   "canonical_entry_id": "enemy.large_bat",
+   "previous_classification": "sprite",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "corrected_status_by_stage": {
+    "R3-S1": "CONDITIONAL_PROVEN"
+   },
+   "disposition": "superseded",
+   "supporting_source_evidence": "superseded by Large Bat (canonical family, census frames) — corrupted arcade preview: pieces coloured with the compositor program's embedded nibble (round bank $3x of that nibble) instead of the actor's palette override; compositor/anim enumerated, not the actor's own mode — replaced by the canonical family's census frames (effective bank, same ROM palette row in R1-R3)",
+   "saved_mapping_key": "object:r3scr.base_0x03F6",
+   "effect_on_saved_mapping_keys": "none — the mapping key is unchanged and still resolves",
+   "reason": "conclusively superseded placeholder: research view only"
+  },
+  {
+   "previous_entry_id": "object:unresolved.slot0_state_0dab",
+   "canonical_entry_id": "marker.0x0DAB",
+   "previous_classification": "'Not yet identified' row (every stage)",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "disposition": "superseded",
+   "supporting_source_evidence": "Non-rendering dormant slot record. Base $0DAB is now the brick column overlay (census environment-0dab, marker $49, $041B32 fixed-slot transfer), authorable in R1-S1.",
+   "saved_mapping_key": null,
+   "effect_on_saved_mapping_keys": "none (no mapping key)",
+   "reason": "superseded by an identified, authorable object"
+  },
+  {
+   "previous_entry_id": "object:oos.0234",
+   "canonical_entry_id": "object:oos.0234",
+   "previous_classification": "'Not yet identified' row (every stage)",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "disposition": "unresolved",
+   "supporting_source_evidence": "Census installer candidate only: constructor $045248 with base $0234 / marker $4D ($04665C area, pc $046654). R1-S2 has two corrected marker-$4D backing cells. No census actor, frames or palette.",
+   "saved_mapping_key": null,
+   "effect_on_saved_mapping_keys": "none (no mapping key)",
+   "reason": "control-flow and live-marker qualification of the $046654 base-$0234 installer (Cody census)"
+  },
+  {
+   "previous_entry_id": "object:oos.0236",
+   "canonical_entry_id": "marker.0x0236",
+   "previous_classification": "'Not yet identified' row (every stage)",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "disposition": "superseded",
+   "supporting_source_evidence": "Base $0236 is the telescoping ceiling press (census environment-0236, marker $47, $041A14); authorable R1-S2/R4-S2 rows. The old 'Phase-3 boss area' note was R1/P1 corpus section $11 = R1-S2 record 17.",
+   "saved_mapping_key": null,
+   "effect_on_saved_mapping_keys": "none (no mapping key)",
+   "reason": "superseded by an identified, authorable object"
+  },
+  {
+   "previous_entry_id": "object:oos.0266",
+   "canonical_entry_id": "marker.0x0266",
+   "previous_classification": "'Not yet identified' row (every stage)",
+   "corrected_classification": "research record",
+   "previous_stage_associations": [
+    "R1-S1",
+    "R1-S2",
+    "R1-S3",
+    "R2-S1",
+    "R2-S2",
+    "R2-S3",
+    "R3-S1",
+    "R3-S2",
+    "R3-S3"
+   ],
+   "corrected_stage_associations": [],
+   "disposition": "superseded",
+   "supporting_source_evidence": "Base $0266 marker $46 = floor spears (census r3-0266, authorable R3-S1/R3-S2 rows). The same base also drives the census-unresolved marker-$6C/$6D resource (selectors $91/$92, bank $33).",
+   "saved_mapping_key": null,
+   "effect_on_saved_mapping_keys": "none (no mapping key)",
+   "reason": "superseded by an identified, authorable object"
+  }
+ ],
+ "counts_before": {
+  "baseline": {
+   "global": {
+    "authoring_rows": 37,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 4
+   },
+   "R1-S1": {
+    "authoring_rows": 40,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 16
+   },
+   "R1-S2": {
+    "authoring_rows": 34,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 16
+   },
+   "R1-S3": {
+    "authoring_rows": 22,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 15
+   },
+   "R2-S1": {
+    "authoring_rows": 45,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 21
+   },
+   "R2-S2": {
+    "authoring_rows": 29,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 20
+   },
+   "R2-S3": {
+    "authoring_rows": 20,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 18
+   },
+   "R3-S1": {
+    "authoring_rows": 48,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 24
+   },
+   "R3-S2": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 19
+   },
+   "R3-S3": {
+    "authoring_rows": 25,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 19
+   },
+   "all": {
+    "authoring_rows": 82,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 19
+   }
+  },
+  "test3": {
+   "global": {
+    "authoring_rows": 29,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 20
+   },
+   "R1-S1": {
+    "authoring_rows": 40,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 16
+   },
+   "R1-S2": {
+    "authoring_rows": 34,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 16
+   },
+   "R1-S3": {
+    "authoring_rows": 22,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 15
+   },
+   "R2-S1": {
+    "authoring_rows": 45,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 21
+   },
+   "R2-S2": {
+    "authoring_rows": 29,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 20
+   },
+   "R2-S3": {
+    "authoring_rows": 20,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 18
+   },
+   "R3-S1": {
+    "authoring_rows": 82,
+    "unconfirmed_rows": 9,
+    "not_editable_or_research_rows": 0
+   },
+   "R3-S2": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 19
+   },
+   "R3-S3": {
+    "authoring_rows": 25,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 19
+   },
+   "all": {
+    "authoring_rows": 82,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 19
+   }
+  }
+ },
+ "counts_after": {
+  "baseline": {
+   "global": {
+    "authoring_rows": 64,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 31
+   },
+   "R1-S1": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 17
+   },
+   "R1-S2": {
+    "authoring_rows": 28,
+    "unconfirmed_rows": 9,
+    "not_editable_or_research_rows": 22
+   },
+   "R1-S3": {
+    "authoring_rows": 16,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 17
+   },
+   "R2-S1": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 33
+   },
+   "R2-S2": {
+    "authoring_rows": 25,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "R2-S3": {
+    "authoring_rows": 14,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 26
+   },
+   "R3-S1": {
+    "authoring_rows": 37,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 39
+   },
+   "R3-S2": {
+    "authoring_rows": 24,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 28
+   },
+   "R3-S3": {
+    "authoring_rows": 17,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "all": {
+    "authoring_rows": 64,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 43
+   }
+  },
+  "test3": {
+   "global": {
+    "authoring_rows": 25,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "R1-S1": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 17
+   },
+   "R1-S2": {
+    "authoring_rows": 28,
+    "unconfirmed_rows": 9,
+    "not_editable_or_research_rows": 22
+   },
+   "R1-S3": {
+    "authoring_rows": 16,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 17
+   },
+   "R2-S1": {
+    "authoring_rows": 33,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 33
+   },
+   "R2-S2": {
+    "authoring_rows": 25,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "R2-S3": {
+    "authoring_rows": 14,
+    "unconfirmed_rows": 5,
+    "not_editable_or_research_rows": 26
+   },
+   "R3-S1": {
+    "authoring_rows": 54,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 0
+   },
+   "R3-S2": {
+    "authoring_rows": 24,
+    "unconfirmed_rows": 7,
+    "not_editable_or_research_rows": 28
+   },
+   "R3-S3": {
+    "authoring_rows": 17,
+    "unconfirmed_rows": 8,
+    "not_editable_or_research_rows": 25
+   },
+   "all": {
+    "authoring_rows": 64,
+    "unconfirmed_rows": 0,
+    "not_editable_or_research_rows": 43
+   }
+  }
+ }
+}

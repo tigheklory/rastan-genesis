@@ -46,7 +46,7 @@
  },
  "target_authority": {
   "profile": "../../analysis/graphics_optimizer/editor_policy/Test_3_0.json",
-  "profile_sha256": "72a32b0609062b18a17ff10932f0ba795df7cac5d423e8fab823d2fadbfe887e",
+  "profile_sha256": "258113012a1b6761bc5c57d34465141bb6b4371f02aa0f38d4d9f6052af212e6",
   "context": "PAL-R1-S3-PLANEA-BOSS",
   "genesis_line": 1,
   "words": [

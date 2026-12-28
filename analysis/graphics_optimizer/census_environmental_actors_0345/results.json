@@ -1,0 +1,496 @@
+{
+ "checks": [
+  {
+   "check": "editor is v0.18.0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "inventory: every census section of the five families present with its recovered frames (157 usages); every usage id unique",
+   "pass": true,
+   "detail": {
+    "usage:cave_block:bank0x3C@R1-S1": 4,
+    "object:env.rock_block_0179.marker48@R2-S2": 4,
+    "object:env.rock_block_0179.marker48@R4-S1": 4,
+    "object:env.rock_block_0179.marker48@R6-S1": 4,
+    "object:env.ceiling_press_0236@R1-S2": 41,
+    "object:env.ceiling_press_0236@R4-S2": 41,
+    "object:env.sliding_hazard_0546@R2-S1": 25,
+    "object:env.sliding_hazard_0546@R5-S1": 25,
+    "object:env.pulsing_column_05e9@R2-S1": 4,
+    "object:env.pulsing_column_05e9@R5-S1": 4,
+    "object:env.brick_column_0dab@R1-S1": 1
+   }
+  },
+  {
+   "check": "no duplicate identities: each key resolves to its EXISTING manifest identity; the R1-S1 rock-block frames join the existing cave-block family (same object + key, its original frame kept); no other usage claims the new keys",
+   "pass": true,
+   "detail": {
+    "claim": [],
+    "cave": [
+     [
+      "usage:cave_block:bank0x3C",
+      "object:hazard.cave_block",
+      false
+     ],
+     [
+      "usage:env0345_rock_block_0179:R1-S1:all:f00",
+      "object:hazard.cave_block",
+      true
+     ],
+     [
+      "usage:env0345_rock_block_0179:R1-S1:all:f01",
+      "object:hazard.cave_block",
+      true
+     ]
+    ],
+    "stable": [
+     [
+      "object:env.brick_column_0dab",
+      "marker.0x0DAB"
+     ],
+     [
+      "object:env.ceiling_press_0236",
+      "marker.0x0236"
+     ],
+     [
+      "object:env.pulsing_column_05e9",
+      "marker.0x05E9"
+     ],
+     [
+      "object:env.rock_block_0179.marker48",
+      "marker.0x0179.r6"
+     ],
+     [
+      "object:env.sliding_hazard_0546",
+      "marker.0x0546"
+     ],
+     [
+      "usage:cave_block:bank0x3C",
+      "env.cave_block.r1"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "appearance: source-qualified placements (rock block R1-S1 rec 1, brick column R1-S1 rec 15) CONDITIONAL in their stage; every other placement UNRESOLVED + PROVISIONAL label, All sprites only — none promoted",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "R1-S1 This stage: the existing cave-block row carries the census rock-block frames, the brick column is listed; provisional families are not",
+   "pass": true,
+   "detail": [
+    "Destroyable cave-entrance block (R1)5 frames · 7 colors · Line 00x0179",
+    "Brick column overlay · $0DAB · R1-S110 colors · not mapped0x0DABR1-S1 "
+   ]
+  },
+  {
+   "check": "rock block: 4 census frames (seed + breakup 1-3) inside the existing family; arcade + Genesis previews render and follow the frame; the Genesis preview applies the EXISTING game mapping (key unchanged)",
+   "pass": true,
+   "detail": {
+    "frames": 4,
+    "label": "selector $72 · breakup step 2",
+    "game_line": 0
+   }
+  },
+  {
+   "check": "brick column: 13-piece composite renders; R1-S1 authors on the shared Round-1 context (stage-only scope unavailable) so the family is mapped game-wide on Line 1 with existing colours; Genesis preview == mapping",
+   "pass": true,
+   "detail": {
+    "pens": 10,
+    "line": 1,
+    "pieces": 13
+   }
+  },
+  {
+   "check": "ceiling press: NOT in the R1-S2 authoring list (placement provisional); in All sprites it is one row labelled PROVISIONAL whose variants are its census stages R1-S2 / R4-S2, each marked provisional",
+   "pass": true,
+   "detail": [
+    [
+     "Telescoping ceiling press · $0236 · R1-S241 frames · 13 colors · not mapped · 2 variants · R1-S2 pla",
+     [
+      [
+       "object:env.ceiling_press_0236@R1-S2",
+       "R1-S2 · provisional (this stage)"
+      ],
+      [
+       "object:env.ceiling_press_0236@R4-S2",
+       "R4-S2 · provisional"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "check": "ceiling press: 41 states (seed + extend 1-40 = retract 80-41); selecting extend 20 changes both previews; the preview states the PROVISIONAL R1-S2 placement",
+   "pass": true,
+   "detail": {
+    "label": "selector $78 · extend step 20 = retract step 61",
+    "banner": "R1-S2: PROVISIONAL placement — graphics proven; census placement needs requalification. Not a confirmed appearance; listed under All sprites."
+   }
+  },
+  {
+   "check": "ceiling press authorable from All sprites: R1-S2-only closest-existing mapping (authored_pending_native_producer); Genesis preview == mapping",
+   "pass": true,
+   "detail": {
+    "line": 0,
+    "tried": [
+     [
+      1,
+      "Opaque black needs 1 black entries on Line 1; it has 0. Choose another line."
+     ],
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "check": "full Genesis composite: before mapping both plate components are named NOT MAPPED; with only the cap mapped the body view sends the cap mapping and names the body unmapped; with both mapped the cap view applies the body mapping too",
+   "pass": true,
+   "detail": {
+    "before": [
+     [
+      "object:env.spike_plate_0235.r1s2.body",
+      false,
+      "plate body · bank $4C: NOT MAPPED — arcade colours shown"
+     ],
+     [
+      "object:env.spike_plate_0235.r1s2.cap",
+      false,
+      "cap · bank $43 (editing): NOT MAPPED — natural Genesis approximation shown"
+     ]
+    ],
+    "cap_only": [
+     [
+      "object:env.spike_plate_0235.r1s2.body",
+      false,
+      "plate body · bank $4C (editing): NOT MAPPED — natural Genesis approximation shown"
+     ],
+     [
+      "object:env.spike_plate_0235.r1s2.cap",
+      true,
+      "cap · bank $43: mapped · Line 0"
+     ]
+    ],
+    "both": [
+     [
+      "object:env.spike_plate_0235.r1s2.body",
+      true,
+      "plate body · bank $4C: mapped · Line 0"
+     ],
+     [
+      "object:env.spike_plate_0235.r1s2.cap",
+      true,
+      "cap · bank $43 (editing): mapped · Line 0"
+     ]
+    ],
+    "body_tried": [
+     [
+      0,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "check": "sliding hazard ($0546): absent from the R2-S1 authoring list, available in All sprites; 25 states (seed + advance 1-24 = return 48-25) render and follow the selection; mapped (stage scope), Genesis preview == mapping",
+   "pass": true,
+   "detail": {
+    "frames": 25,
+    "scope": "stage",
+    "line": 0
+   }
+  },
+  {
+   "check": "pulsing column ($05E9): 4 live poses; mapped game-wide on Line 0 (existing colours only); Genesis preview == mapping",
+   "pass": true,
+   "detail": {
+    "frames": 4,
+    "pens": 3
+   }
+  },
+  {
+   "check": "rock block marker-$48 materialization (marker.0x0179.r6): one All-sprites row with provisional R2-S2 / R4-S1 / R6-S1 variants; 4 frames; mapped game-wide (Line 1); Genesis preview == mapping",
+   "pass": true,
+   "detail": {
+    "variants": [
+     [
+      "object:env.rock_block_0179.marker48@R2-S2",
+      "R2-S2 · provisional"
+     ],
+     [
+      "object:env.rock_block_0179.marker48@R4-S1",
+      "R4-S1 · provisional"
+     ],
+     [
+      "object:env.rock_block_0179.marker48@R6-S1",
+      "R6-S1 · provisional"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "floor spears (marker $46 = existing R3-S1 entity hazard.r3.0266, not duplicated): 70 decoded frames, three arcade banks each with its own mapping ($33/$3C/$3D); added through the existing family flow; every bank bound",
+   "pass": true,
+   "detail": {
+    "model": {
+     "banks": [
+      51,
+      60,
+      61
+     ],
+     "facings": 70,
+     "frames": 70
+    },
+    "chosen": [
+     [
+      51,
+      "closest:0"
+     ],
+     [
+      60,
+      "closest:0"
+     ],
+     [
+      61,
+      "closest:0"
+     ]
+    ],
+    "bound": {
+     "51": 33,
+     "60": 370,
+     "61": 66
+    }
+   }
+  },
+  {
+   "check": "R3-S1: every pre-existing Test 3.0 binding is unchanged by the spears addition (only new bindings added)",
+   "pass": true,
+   "detail": 20
+  },
+  {
+   "check": "Undo removes the last edit (spears), Redo restores it; Save → Reload persists every mapping (game-wide, stage-only and Test 3.0)",
+   "pass": true,
+   "detail": {
+    "undone": true,
+    "redone": true,
+    "persisted": true,
+    "new_root_keys": [
+     "object:env.brick_column_0dab",
+     "object:env.pulsing_column_05e9",
+     "object:env.rock_block_0179.marker48"
+    ]
+   }
+  },
+  {
+   "check": "existing decisions unchanged: every pre-existing game mapping, root palette line, stage context entry (R1/R2/R3 …) and Test 3.0 binding is byte-identical; only the new census keys / spears bindings were added",
+   "pass": true,
+   "detail": {
+    "changed_root": [],
+    "ctx_changed": [],
+    "new_root": [
+     "object:env.brick_column_0dab",
+     "object:env.pulsing_column_05e9",
+     "object:env.rock_block_0179.marker48"
+    ],
+    "new_local": [
+     "PAL-R1-S2-PLANEA-CASTLE:object:env.ceiling_press_0236",
+     "PAL-R1-S2-PLANEA-CASTLE:object:env.spike_plate_0235.r1s2.body",
+     "PAL-R1-S2-PLANEA-CASTLE:object:env.spike_plate_0235.r1s2.cap",
+     "PAL-R2-S1-PLANEA-OUTDOOR:object:env.sliding_hazard_0546"
+    ]
+   }
+  },
+  {
+   "check": "no provisional placement promoted: the families are absent from the authoring list of every offered stage where their placement is provisional (or not in the census)",
+   "pass": true,
+   "detail": {
+    "hits": {},
+    "offered": {
+     "R1-S1": true,
+     "R1-S2": true,
+     "R2-S1": true,
+     "R2-S2": true,
+     "R4-S1": false,
+     "R6-S1": false,
+     "R4-S2": false,
+     "R5-S1": false,
+     "R3-S2": true
+    }
+   }
+  },
+  {
+   "check": "no JavaScript errors or alerts",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "alerts": []
+   }
+  },
+  {
+   "check": "offline: every usage's source colours == the census palette at each opaque pen (157 usages)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "offline: the assembled arcade composite of every family section paints only census colours (11 sections)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "offline: full Genesis composite — the cap view paints the body with ITS mapping (image differs from the cap-only render; every colour comes from the cap or body mapping)",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "check": "offline: Cody's census JSON unchanged by the run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline: saved profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline producer: production sprite generator output byte-identical with every census-key mapping authored (NOT consumed by a native producer)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "offline producer: the profile with the spears added still generates (the existing R3-S1 Test 3.0 producer consumes its bindings)",
+   "pass": true,
+   "detail": {
+    "rc": 0,
+    "output_changed": true
+   }
+  },
+  {
+   "check": "production editor profiles, specs/palette_decisions.json, the workload manifest and Cody's census are byte-identical before and after the run",
+   "pass": true,
+   "detail": 16
+  }
+ ],
+ "log": [
+  "PASS editor is v0.18.0",
+  "PASS inventory: every census section of the five families present with its recovered frames (157 usages); every usage id unique — {\"usage:cave_block:bank0x3C@R1-S1\": 4, \"object:env.rock_block_0179.marker48@R2-S2\": 4, \"object:env.rock_block_0179.marker48@R4-S1\": 4, \"object:env.rock_block_0179.marker48@R6-S1\": 4, \"object:env.ceiling_press_0236@R1-S2\": 41, \"object:env.ceiling_press_0236@R4-S2\": 41, \"object:env.sliding_hazard_0546@R2-S1\": 25, \"object:env.sliding_hazard_0546@R5-S1\": 25, \"object:env.pulsing_column_05e9@R2-S1\": 4, \"object:env.pulsing_column_05e9@R5-S1\": 4, \"object:env.brick_column_0dab@R1-S1\": 1}",
+  "PASS no duplicate identities: each key resolves to its EXISTING manifest identity; the R1-S1 rock-block frames join the existing cave-block family (same object + key, its original frame kept); no other usage claims the new keys — {\"claim\": [], \"cave\": [[\"usage:cave_block:bank0x3C\", \"object:hazard.cave_block\", false], [\"usage:env0345_rock_block_0179:R1-S1:all:f00\", \"object:hazard.cave_block\", true], [\"usage:env0345_rock_block_0179:R1-S1:all:f01\", \"object:hazard.cave_block\", true]], \"stable\": [[\"object:env.brick_column_0dab\", \"marker.0x0DAB\"], [\"object:env.ceiling_press_0236\", \"marker.0x0236\"], [\"object:env.pulsing_column_05e9\", \"marker.0x05E9\"], [\"object:env.rock_block_0179.marker48\", \"marker.0x0179.r6\"], [\"object:env.sliding_hazard_0546\", \"marker.0x0546\"], [\"usage:cave_block:bank0x3C\", \"env.cave_block.r1\"]]}",
+  "PASS appearance: source-qualified placements (rock block R1-S1 rec 1, brick column R1-S1 rec 15) CONDITIONAL in their stage; every other placement UNRESOLVED + PROVISIONAL label, All sprites only — none promoted — []",
+  "PASS R1-S1 This stage: the existing cave-block row carries the census rock-block frames, the brick column is listed; provisional families are not — [\"Destroyable cave-entrance block (R1)5 frames · 7 colors · Line 00x0179\", \"Brick column overlay · $0DAB · R1-S110 colors · not mapped0x0DABR1-S1 \"]",
+  "PASS rock block: 4 census frames (seed + breakup 1-3) inside the existing family; arcade + Genesis previews render and follow the frame; the Genesis preview applies the EXISTING game mapping (key unchanged) — {\"frames\": 4, \"label\": \"selector $72 · breakup step 2\", \"game_line\": 0}",
+  "PASS brick column: 13-piece composite renders; R1-S1 authors on the shared Round-1 context (stage-only scope unavailable) so the family is mapped game-wide on Line 1 with existing colours; Genesis preview == mapping — {\"pens\": 10, \"line\": 1, \"pieces\": 13}",
+  "PASS ceiling press: NOT in the R1-S2 authoring list (placement provisional); in All sprites it is one row labelled PROVISIONAL whose variants are its census stages R1-S2 / R4-S2, each marked provisional — [[\"Telescoping ceiling press · $0236 · R1-S241 frames · 13 colors · not mapped · 2 variants · R1-S2 pla\", [[\"object:env.ceiling_press_0236@R1-S2\", \"R1-S2 · provisional (this stage)\"], [\"object:env.ceiling_press_0236@R4-S2\", \"R4-S2 · provisional\"]]]]",
+  "PASS ceiling press: 41 states (seed + extend 1-40 = retract 80-41); selecting extend 20 changes both previews; the preview states the PROVISIONAL R1-S2 placement — {\"label\": \"selector $78 · extend step 20 = retract step 61\", \"banner\": \"R1-S2: PROVISIONAL placement — graphics proven; census placement needs requalification. Not a confirmed appearance; listed under All sprites.\"}",
+  "PASS ceiling press authorable from All sprites: R1-S2-only closest-existing mapping (authored_pending_native_producer); Genesis preview == mapping — {\"line\": 0, \"tried\": [[1, \"Opaque black needs 1 black entries on Line 1; it has 0. Choose another line.\"], [0, null]]}",
+  "PASS full Genesis composite: before mapping both plate components are named NOT MAPPED; with only the cap mapped the body view sends the cap mapping and names the body unmapped; with both mapped the cap view applies the body mapping too — {\"before\": [[\"object:env.spike_plate_0235.r1s2.body\", false, \"plate body · bank $4C: NOT MAPPED — arcade colours shown\"], [\"object:env.spike_plate_0235.r1s2.cap\", false, \"cap · bank $43 (editing): NOT MAPPED — natural Genesis approximation shown\"]], \"cap_only\": [[\"object:env.spike_plate_0235.r1s2.body\", false, \"plate body · bank $4C (editing): NOT MAPPED — natural Genesis approximation shown\"], [\"object:env.spike_plate_0235.r1s2.cap\", true, \"cap · bank $43: mapped · Line 0\"]], \"both\": [[\"object:env.spike_plate_0235.r1s2.body\", true, \"plate body · bank $4C: mapped · Line 0\"], [\"object:env.spike_plate_0235.r1s2.cap\", true, \"cap · bank $43 (editing): mapped · Line 0\"]], \"body_tried\": [[0, null]",
+  "PASS sliding hazard ($0546): absent from the R2-S1 authoring list, available in All sprites; 25 states (seed + advance 1-24 = return 48-25) render and follow the selection; mapped (stage scope), Genesis preview == mapping — {\"frames\": 25, \"scope\": \"stage\", \"line\": 0}",
+  "PASS pulsing column ($05E9): 4 live poses; mapped game-wide on Line 0 (existing colours only); Genesis preview == mapping — {\"frames\": 4, \"pens\": 3}",
+  "PASS rock block marker-$48 materialization (marker.0x0179.r6): one All-sprites row with provisional R2-S2 / R4-S1 / R6-S1 variants; 4 frames; mapped game-wide (Line 1); Genesis preview == mapping — {\"variants\": [[\"object:env.rock_block_0179.marker48@R2-S2\", \"R2-S2 · provisional\"], [\"object:env.rock_block_0179.marker48@R4-S1\", \"R4-S1 · provisional\"], [\"object:env.rock_block_0179.marker48@R6-S1\", \"R6-S1 · provisional\"]]}",
+  "PASS floor spears (marker $46 = existing R3-S1 entity hazard.r3.0266, not duplicated): 70 decoded frames, three arcade banks each with its own mapping ($33/$3C/$3D); added through the existing family flow; every bank bound — {\"model\": {\"banks\": [51, 60, 61], \"facings\": 70, \"frames\": 70}, \"chosen\": [[51, \"closest:0\"], [60, \"closest:0\"], [61, \"closest:0\"]], \"bound\": {\"51\": 33, \"60\": 370, \"61\": 66}}",
+  "PASS R3-S1: every pre-existing Test 3.0 binding is unchanged by the spears addition (only new bindings added) — 20",
+  "PASS Undo removes the last edit (spears), Redo restores it; Save → Reload persists every mapping (game-wide, stage-only and Test 3.0) — {\"undone\": true, \"redone\": true, \"persisted\": true, \"new_root_keys\": [\"object:env.brick_column_0dab\", \"object:env.pulsing_column_05e9\", \"object:env.rock_block_0179.marker48\"]}",
+  "PASS existing decisions unchanged: every pre-existing game mapping, root palette line, stage context entry (R1/R2/R3 …) and Test 3.0 binding is byte-identical; only the new census keys / spears bindings were added — {\"changed_root\": [], \"ctx_changed\": [], \"new_root\": [\"object:env.brick_column_0dab\", \"object:env.pulsing_column_05e9\", \"object:env.rock_block_0179.marker48\"], \"new_local\": [\"PAL-R1-S2-PLANEA-CASTLE:object:env.ceiling_press_0236\", \"PAL-R1-S2-PLANEA-CASTLE:object:env.spike_plate_0235.r1s2.body\", \"PAL-R1-S2-PLANEA-CASTLE:object:env.spike_plate_0235.r1s2.cap\", \"PAL-R2-S1-PLANEA-OUTDOOR:object:env.sliding_hazard_0546\"]}",
+  "PASS no provisional placement promoted: the families are absent from the authoring list of every offered stage where their placement is provisional (or not in the census) — {\"hits\": {}, \"offered\": {\"R1-S1\": true, \"R1-S2\": true, \"R2-S1\": true, \"R2-S2\": true, \"R4-S1\": false, \"R6-S1\": false, \"R4-S2\": false, \"R5-S1\": false, \"R3-S2\": true}}",
+  "PASS no JavaScript errors or alerts — {\"errors\": [], \"alerts\": []}"
+ ],
+ "facts": {
+  "inventory": {
+   "usage:cave_block:bank0x3C@R1-S1": 4,
+   "object:env.rock_block_0179.marker48@R2-S2": 4,
+   "object:env.rock_block_0179.marker48@R4-S1": 4,
+   "object:env.rock_block_0179.marker48@R6-S1": 4,
+   "object:env.ceiling_press_0236@R1-S2": 41,
+   "object:env.ceiling_press_0236@R4-S2": 41,
+   "object:env.sliding_hazard_0546@R2-S1": 25,
+   "object:env.sliding_hazard_0546@R5-S1": 25,
+   "object:env.pulsing_column_05e9@R2-S1": 4,
+   "object:env.pulsing_column_05e9@R5-S1": 4,
+   "object:env.brick_column_0dab@R1-S1": 1
+  },
+  "manifest_status": [
+   [
+    "object:env.brick_column_0dab",
+    "R1-S1",
+    "PROVEN_ABSENT"
+   ],
+   [
+    "object:env.ceiling_press_0236",
+    "R1-S2",
+    "PROVEN_ABSENT"
+   ],
+   [
+    "object:env.ceiling_press_0236",
+    "R4-S2",
+    "UNRESOLVED"
+   ],
+   [
+    "object:env.pulsing_column_05e9",
+    "R2-S1",
+    "UNRESOLVED"
+   ],
+   [
+    "object:env.pulsing_column_05e9",
+    "R5-S1",
+    "UNRESOLVED"
+   ],
+   [
+    "object:env.rock_block_0179.marker48",
+    "R2-S2",
+    "PROVEN_ABSENT"
+   ],
+   [
+    "object:env.rock_block_0179.marker48",
+    "R4-S1",
+    "PROVEN_ABSENT"
+   ],
+   [
+    "object:env.rock_block_0179.marker48",
+    "R6-S1",
+    "UNRESOLVED"
+   ],
+   [
+    "object:env.sliding_hazard_0546",
+    "R2-S1",
+    "UNRESOLVED"
+   ],
+   [
+    "object:env.sliding_hazard_0546",
+    "R5-S1",
+    "UNRESOLVED"
+   ],
+   [
+    "usage:cave_block:bank0x3C",
+    "R1-S1",
+    "CONDITIONAL_PROVEN"
+   ]
+  ],
+  "composite_url": "/api/render?usage=usage%3Aenv_spike_plate_0235_r1s2%3Acap%3Af20&target=%5B%5B0%2C0%2C0%5D%2C%5B109%2C0%2C0%5D%2C%5B219%2C219%2C219%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B146%2C146%2C146%5D%2C%5B109%2C109%2C109%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%5D&targets=%7B%22object%3Aenv.spike_plate_0235.r1s2.body%22%3A%5B%5B0%2C0%2C0%5D%2C%5B0%2C0%2C0%5D%2C%5B0%2C73%2C0%5D%2C%5B219%2C219%2C219%5D%2C%5B146%2C146%2C146%5D%2C%5B109%2C109%2C109%5D%2C%5B0%2C109%2C0%5D%2C%5B255%2C109%2C0%5D%2C%5B60%2C60%2C72%5D%2C%5B109%2C73%2C36%5D%2C%5B146%2C0%2C0%5D%2C%5B182%2C73%2C73%5D%2C%5B109%2C0%2C0%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%5D%7D",
+  "r2_stage": "R2-S1",
+  "stages_offered": {
+   "R1-S1": true,
+   "R1-S2": true,
+   "R2-S1": true,
+   "R2-S2": true,
+   "R4-S1": false,
+   "R6-S1": false,
+   "R4-S2": false,
+   "R5-S1": false,
+   "R3-S2": true
+  },
+  "js_errors": [],
+  "alerts": [],
+  "_census_sha": "2c9a4692ff958037f0231af06987b50478701eec4a2c47ddd6574e5a35787573",
+  "spears_consumed_by_r3s1_producer": {
+   "rc": 0,
+   "output_changed": true
+  },
+  "server_errors": []
+ },
+ "tool": "verify_census_environmental_actors_0345.py",
+ "promt": "PROMT-ID-0345",
+ "profile": "Test_3_0",
+ "summary": "28/28 checks pass"
+}

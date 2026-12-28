@@ -9,13 +9,13 @@
     "symbols_path": "/home/tighe/projects/rastan-genesis/apps/rastan-direct/out/symbol.txt",
     "maincpu_path": "/home/tighe/projects/rastan-genesis/build/regions/maincpu.bin"
   },
-  "genesis_rom_size_bytes": 3919544,
+  "genesis_rom_size_bytes": 3985080,
   "relocation_delta": "0x000200",
   "arcade_source_start": "0x000000",
   "arcade_source_end_exclusive": "0x060000",
   "wrapper_region": {
     "genesis_start": "0x070000",
-    "genesis_end_exclusive": "0x3BCEB8"
+    "genesis_end_exclusive": "0x3CCEB8"
   },
   "segments": [
     {
@@ -172,7 +172,7 @@
       "arcade_end_exclusive": "0x03A1DE",
       "origin": "opcode_replace",
       "original_bytes": "33c000380000",
-      "replacement_bytes": "4eb900076192",
+      "replacement_bytes": "4eb900076342",
       "note": "Capture sprite_ctrl/coin-lockout register write (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -195,7 +195,7 @@
       "arcade_end_exclusive": "0x03A2B2",
       "origin": "shift_replacement",
       "original_bytes": "4e75",
-      "replacement_bytes": "4eb9000762404e75",
+      "replacement_bytes": "4eb9000763f04e75",
       "note": "RG-008 player-1 active-score restore notification. The retained second 0x03A2D0 block copy has restored inactive P1 A5+0x0080..0x00BF into active A5+0x0100..0x013F, including score A5+0x011C..0x011E, before this return. Set only the Genesis presentation-dirty byte, then preserve the return. The arcade score and player-switch state remain authoritative; proper 2-to-8-byte shift replacement.",
       "shift_delta": 6
     },
@@ -218,7 +218,7 @@
       "arcade_end_exclusive": "0x03A2D0",
       "origin": "shift_replacement",
       "original_bytes": "4e75",
-      "replacement_bytes": "4eb9000762404e75",
+      "replacement_bytes": "4eb9000763f04e75",
       "note": "RG-008 player-2 active-score restore notification. The retained second 0x03A2D0 block copy has restored inactive P2 A5+0x00C0..0x00FF into active A5+0x0100..0x013F, including score A5+0x011C..0x011E, before this return. Set only the Genesis presentation-dirty byte, then preserve the return. No gameplay-state shadow; proper 2-to-8-byte shift replacement.",
       "shift_delta": 6
     },
@@ -264,7 +264,7 @@
       "arcade_end_exclusive": "0x03A37A",
       "origin": "shift_replacement",
       "original_bytes": "3b7c00080004",
-      "replacement_bytes": "3b7c000800044eb9000772b0",
+      "replacement_bytes": "3b7c000800044eb900077478",
       "note": "RG-016 retained Continue presentation completion boundary. Preserve the original transition to subphase 8 only after 0x03A31C..0x03A36E has selected the Continue panel, emitted all retained text groups, initialized countdown state and established its dwell. Then allow this complete frontend owner to override a gameplay HOLD, with visibility deferred until the next fixed-order VBlank publication. Proper 6-to-12-byte shift replacement; Continue state, input, countdown and content remain arcade-owned.",
       "shift_delta": 6
     },
@@ -287,7 +287,7 @@
       "arcade_end_exclusive": "0x03A44E",
       "origin": "shift_replacement",
       "original_bytes": "3b7c00060004",
-      "replacement_bytes": "3b7c000600044eb9000772b0",
+      "replacement_bytes": "3b7c000600044eb900077478",
       "note": "RG-016 retained terminal GAME OVER presentation completion boundary. Preserve the original transition to subphase 6 after 0x03A420 has installed the retained presentation block, emitted both text groups, reset terminal selection state and initialized its 160-tick dwell. Then release any gameplay-origin HOLD after the next complete VBlank publication. Proper 6-to-12-byte shift replacement; terminal control flow and content remain arcade-owned.",
       "shift_delta": 6
     },
@@ -474,7 +474,7 @@
       "arcade_end_exclusive": "0x03A754",
       "origin": "shift_replacement",
       "original_bytes": "3b7c00070004",
-      "replacement_bytes": "3b7c000700044eb9000772b0",
+      "replacement_bytes": "3b7c000700044eb900077478",
       "note": "RG-016 human-session READY completion boundary. Preserve the retained transition to subphase 7 only after 0x03A6E8..0x03A748 has authored PLAYER/READY, ROUND/digit, palette and the 112-tick dwell. Then allow READY presentation ownership to override the earlier gameplay HOLD after the next complete VBlank publication. Proper 6-to-12-byte shift replacement; READY timing/content remain arcade-owned.",
       "shift_delta": 6
     },
@@ -497,7 +497,7 @@
       "arcade_end_exclusive": "0x03A762",
       "origin": "shift_replacement",
       "original_bytes": "3b7c00040004",
-      "replacement_bytes": "3b7c000400044eb90007728c",
+      "replacement_bytes": "3b7c000400044eb900077454",
       "note": "RG-016 human-session READY exit boundary. Preserve the retained transition from the completed 112-tick READY dwell to subphase 4, then mark the forthcoming gameplay-native turnover unsafe before reset/body/resource work can be scanned out. The established 0x050482 producer completion and fixed-order VBlank publication remain the sole coherent gameplay reveal. Proper 6-to-12-byte shift replacement; no wait, poll or gameplay-state ownership is added.",
       "shift_delta": 6
     },
@@ -602,7 +602,7 @@
       "arcade_end_exclusive": "0x03A9A6",
       "origin": "shift_replacement",
       "original_bytes": "41ed0080",
-      "replacement_bytes": "4eb90007624041ed0080",
+      "replacement_bytes": "4eb9000763f041ed0080",
       "note": "RG-008 paid/new-game score-clear notification. The retained preceding 0x03AD3C zero-fill of A5+0x0080..0x013F has cleared both saved-player blocks and the active score A5+0x011C..0x011E. Notify presentation before preserving this LEA A5+0x0080,A0 and all following initialization. Proper 4-to-10-byte shift replacement.",
       "shift_delta": 6
     },
@@ -937,7 +937,7 @@
       "arcade_end_exclusive": "0x03AD4C",
       "origin": "opcode_replace",
       "original_bytes": "20c0534166fa4e75",
-      "replacement_bytes": "4eb9000761b24e75",
+      "replacement_bytes": "4eb9000763624e75",
       "note": "PC090OJ + tilemap polymorphic-utility dispatch at fn 0x3AD44 via v3.2 helper genesistan_hook_3ad44_dispatch. Intercepts 7 callers: 3 PC090OJ-targeting (0x03AD5C, 0x03AD6E, 0x03AD82; A0 \u2208 [0xD00000, 0xD00800)) routed to PC090OJ bulk-clear branch (LUT-mediated, slots 76..79 destination space); 4 tilemap-targeting (0x03AE70, 0x03AE80, 0x03AF38, 0x03AF48; A0 \u2208 [0xC00000, 0xC10000)) routed to tilemap-branch reusing genesistan_hook_tilemap_bg_fill semantics. A0 dispatch on entry; out-of-range A0 falls through to \u00a77.3 audit-guard halt-with-heartbeat. Replaces v3.1 PC090OJ-only helper genesistan_pc090oj_hook_init_clear_3ad44 (which broke pre-existing tilemap coverage). See Andy_pc090oj_implementation_spec.md \u00a72.2.A and \u00a78.6 entry #8.",
       "shift_delta": 0
     },
@@ -950,7 +950,7 @@
       "arcade_end_exclusive": "0x03AD50",
       "origin": "shift_replacement",
       "original_bytes": "323c0008",
-      "replacement_bytes": "4eb9000771f64e75",
+      "replacement_bytes": "4eb9000773be4e75",
       "note": "RG-003 frontend presentation ownership cut, completed by RG-004 lifecycle cleanup. The retained eight callers invoke 0x03AD4C only after arcade control flow has selected a terminal/frontend reset event. Retire the complete PC090OJ object-RAM parking tail (both D00000/D00170 fill loops and their 0x03AD44 chip writer), restore the generated scene-0 PC080SN pattern/base-palette owner, clear both final Genesis staged name tables, and rebuild both native SAT staging banks with the clean FRONTEND_FULL package so VBlank publishes the transition. Retained Continue/GAME OVER/story/BEST 5 text and block producers remain arcade-owned and repopulate the cleared planes. Proper 4-to-8-byte shift replacement; no NOP, RTS bypass, chip shadow, route special case, pattern-VRAM clear, or Genesis-owned state machine.",
       "shift_delta": 4
     },
@@ -996,7 +996,7 @@
       "arcade_end_exclusive": "0x03ADBC",
       "origin": "opcode_replace",
       "original_bytes": "720e41f900d00778203c000000082e3c000001604eb90005b7126100000a7203203c000000c8208021470004508806400010534166f04e75",
-      "replacement_bytes": "4eb90007623c4e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
+      "replacement_bytes": "4eb9000763ec4e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
       "note": "PC090OJ Strategy A function-body replacement at INDEPENDENT writer fn 0x3AD84 (helper genesistan_pc090oj_hook_init_priority_3ad84). Intercepts 2 ledger callers via 0x3AD72 fall-through (0x03ABB6, 0x03AF28). Helper initializes 4 priority-frame slots at SAT range 76..79 (the 0xD00778 origin per Andy_d00778_write_path_analysis.md). See Andy_pc090oj_implementation_spec.md \u00a78.6.",
       "shift_delta": 0
     },
@@ -1032,7 +1032,7 @@
       "arcade_end_exclusive": "0x03AE0E",
       "origin": "opcode_replace",
       "original_bytes": "33fc000100d01bfe",
-      "replacement_bytes": "4eb90007616e4e71",
+      "replacement_bytes": "4eb90007631e4e71",
       "note": "Capture PC090OJ control write #1 (HW 0x00D01BFE / word offset 0x0DFF) into pc090oj_ctrl_shadow for object-RAM mirror scan.",
       "shift_delta": 0
     },
@@ -1068,7 +1068,7 @@
       "arcade_end_exclusive": "0x03AE26",
       "origin": "opcode_replace",
       "original_bytes": "33fc000000d01bfe",
-      "replacement_bytes": "4eb9000761824e71",
+      "replacement_bytes": "4eb9000763324e71",
       "note": "Capture PC090OJ control write #0 (HW 0x00D01BFE / word offset 0x0DFF) into pc090oj_ctrl_shadow for object-RAM mirror scan.",
       "shift_delta": 0
     },
@@ -1091,7 +1091,7 @@
       "arcade_end_exclusive": "0x03AE3A",
       "origin": "opcode_replace",
       "original_bytes": "33c000380000",
-      "replacement_bytes": "4eb900076192",
+      "replacement_bytes": "4eb900076342",
       "note": "Capture sprite_ctrl/coin-lockout register write (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -1127,7 +1127,7 @@
       "arcade_end_exclusive": "0x03AE96",
       "origin": "opcode_replace",
       "original_bytes": "33fc000000d01bfe",
-      "replacement_bytes": "4eb9000761824e71",
+      "replacement_bytes": "4eb9000763324e71",
       "note": "Capture PC090OJ control write #0 (HW 0x00D01BFE / word offset 0x0DFF) into pc090oj_ctrl_shadow for object-RAM mirror scan.",
       "shift_delta": 0
     },
@@ -1153,7 +1153,7 @@
       "arcade_end_exclusive": "0x03AEA2",
       "origin": "opcode_replace",
       "original_bytes": "427900380000",
-      "replacement_bytes": "4eb9000761a2",
+      "replacement_bytes": "4eb900076352",
       "note": "Capture sprite_ctrl/coin-lockout register clear (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -1379,7 +1379,7 @@
       "arcade_end_exclusive": "0x03AF24",
       "origin": "opcode_replace",
       "original_bytes": "33c000380000",
-      "replacement_bytes": "4eb900076192",
+      "replacement_bytes": "4eb900076342",
       "note": "Capture sprite_ctrl/coin-lockout register write (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -1612,7 +1612,7 @@
       "arcade_end_exclusive": "0x03B7B4",
       "origin": "shift_replacement",
       "original_bytes": "61000050",
-      "replacement_bytes": "4eb900076240",
+      "replacement_bytes": "4eb9000763f0",
       "note": "RG-008 centralized score-award presentation cut. The retained 0x03B726 routine has already completed its guarded three-byte ABCD update/clamp and extra-life side effects when it reaches this unconditional score-digit refresh call. Replace only the obsolete PC090OJ 0x03B802 refresh tail with a presentation-dirty notification; all score value/gameplay ownership remains arcade-side. Proper 4-to-6-byte shift replacement.",
       "shift_delta": 2
     },
@@ -1635,7 +1635,7 @@
       "arcade_end_exclusive": "0x03B8B0",
       "origin": "opcode_replace",
       "original_bytes": "4285c0fc000a41fa0074d0c0424010100c000001660252451c280001226800022468000608000000671a12120241000f61000032134600030641002a33410004538a60181212e8090241000f61000016134600030641002a334100045189534066c24e754a45660c4a416608137c000100024e757a01422900024e75061000d001080010c11e061000d001500010c11e061000d000d80010c14201e800d000a80010c11701e400d000880010c103",
-      "replacement_bytes": "4eb90007623e4e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
+      "replacement_bytes": "4eb9000763ee4e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
       "note": "PC090OJ Strategy A function-body replacement at INDEPENDENT writer fn 0x3B802 (helper genesistan_pc090oj_hook_score_digit_3b802). Intercepts 10 ledger score/HUD-digit callers (0x03A66A, 0x03A9C0, 0x03A9CE, 0x03A9DA, 0x03B7A2, 0x03B7B0, 0x03B7E0, 0x03B8C2, 0x03B8F6, 0x03B8FC). 174-byte span includes the function's PC-relative digit-attribute table at 0x3B87E..0x3B8AF (referenced only from inside the function). Helper emits HUD-digit sprites to SAT slots 22..29. See Andy_pc090oj_implementation_spec.md \u00a78.6.",
       "shift_delta": 0
     },
@@ -2009,7 +2009,7 @@
       "arcade_end_exclusive": "0x03EF2E",
       "origin": "opcode_replace",
       "original_bytes": "33c000380000",
-      "replacement_bytes": "4eb900076192",
+      "replacement_bytes": "4eb900076342",
       "note": "Capture sprite_ctrl/coin-lockout register write (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -2032,7 +2032,7 @@
       "arcade_end_exclusive": "0x03EF4E",
       "origin": "opcode_replace",
       "original_bytes": "33c000380000",
-      "replacement_bytes": "4eb900076192",
+      "replacement_bytes": "4eb900076342",
       "note": "Capture sprite_ctrl/coin-lockout register write (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -2055,7 +2055,7 @@
       "arcade_end_exclusive": "0x03EF90",
       "origin": "opcode_replace",
       "original_bytes": "33c000380000",
-      "replacement_bytes": "4eb900076192",
+      "replacement_bytes": "4eb900076342",
       "note": "Capture sprite_ctrl/coin-lockout register write (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -2078,7 +2078,7 @@
       "arcade_end_exclusive": "0x03EFB0",
       "origin": "opcode_replace",
       "original_bytes": "33c000380000",
-      "replacement_bytes": "4eb900076192",
+      "replacement_bytes": "4eb900076342",
       "note": "Capture sprite_ctrl/coin-lockout register write (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -2101,7 +2101,7 @@
       "arcade_end_exclusive": "0x03F09C",
       "origin": "shift_replacement",
       "original_bytes": "13fc0000003e000113c0003e0003e80813c0003e00034e75",
-      "replacement_bytes": "4eb9000773ba4e75",
+      "replacement_bytes": "4eb9000775824e75",
       "note": "AUDIO-015 permanent Genesis sound publication cut. Retain every original 68000 sound-event producer, the six-slot gameplay queue, dispatcher 0x03A126, command ordering and timing above this boundary; replace the complete PC060HA nibble-send hardware tail with one bounded Genesis Z80 command-ring publication and return. The native bridge preserves the original sound-driver distinction for shared command 0x25: the proven outer/phase/player death form 2/4/8 is consumed without resetting music, while initial appearance and post-READY reappearance remain published start/restart requests. The bridge drops the newest command when its 16-slot ring is full, matching the retained arcade queue's bounded non-overwrite policy. Proper 24-to-8-byte shift replacement; no NOP, mailbox poll, fake arcade board, runtime conversion, timer, or scene-specific trigger.",
       "shift_delta": -16
     },
@@ -2262,7 +2262,7 @@
       "arcade_end_exclusive": "0x04530C",
       "origin": "opcode_replace",
       "original_bytes": "33c000380000",
-      "replacement_bytes": "4eb900076192",
+      "replacement_bytes": "4eb900076342",
       "note": "Capture sprite_ctrl/coin-lockout register write (HW 0x00380000) into pc090oj_sprite_ctrl_shadow; Genesis ignores the hardware side effect.",
       "shift_delta": 0
     },
@@ -2974,7 +2974,7 @@
       "arcade_end_exclusive": "0x0510F2",
       "origin": "opcode_replace",
       "original_bytes": "33fc000200d00698",
-      "replacement_bytes": "4eb9000765444e75",
+      "replacement_bytes": "4eb9000766f44e75",
       "note": "PC090OJ audit guard at arcade_pc 0x0510EA. FU1 trace (Cody_fu1_arcade_trace_510EA_510F4.md) showed 0 hits in observed boot+attract+demo gameplay. Direct 8-byte movew #2,0xD00698 instruction replaced with JSR genesistan_pc090oj_hook_audit_guard + NOP. Helper captures CPU state and triggers controlled stop. Rule 8 walkthrough in Andy_pc090oj_implementation_spec.md \u00a77.4.",
       "shift_delta": 0
     },
@@ -2997,7 +2997,7 @@
       "arcade_end_exclusive": "0x0510FC",
       "origin": "opcode_replace",
       "original_bytes": "33fc000000d00698",
-      "replacement_bytes": "4eb9000765444e75",
+      "replacement_bytes": "4eb9000766f44e75",
       "note": "PC090OJ audit guard at arcade_pc 0x0510F4. FU1 trace showed 0 hits in observed boot+attract+demo gameplay. Direct 8-byte movew #0,0xD00698 instruction replaced with JSR genesistan_pc090oj_hook_audit_guard + NOP (shared helper with entry #17). Helper captures CPU state and triggers controlled stop. Rule 8 walkthrough in Andy_pc090oj_implementation_spec.md \u00a77.4.",
       "shift_delta": 0
     },
@@ -3319,7 +3319,7 @@
       "arcade_end_exclusive": "0x05199C",
       "origin": "shift_replacement",
       "original_bytes": "426d0004",
-      "replacement_bytes": "426d00044eb90007728c",
+      "replacement_bytes": "426d00044eb900077454",
       "note": "RG-015 final-visible-death presentation boundary. Preserve the retained arcade subphase clear after death step 0x38 has selected terminal phase 4, then mark the Genesis display unsafe before the following retained player-reset/body path can stage a death-location reconstruction. This adds no death-state test or gameplay authority; it is a proper 4-to-10-byte shift replacement at the proven lifecycle event.",
       "shift_delta": 6
     },
@@ -3388,7 +3388,7 @@
       "arcade_end_exclusive": "0x051B04",
       "origin": "shift_replacement",
       "original_bytes": "247c0010d280548a43ed1134363c00033012548a0c4000016718588a303c000932fc01ff32fc01ff534066f4534366e04e752052588a303c0009548832d0588832d05488534066f2534366c44e75",
-      "replacement_bytes": "4eb900075f544e75",
+      "replacement_bytes": "4eb9000761044e75",
       "note": "Build 0361 retires the complete arcade PC090OJ contact-coordinate extraction tail. The original 0x51AB6 routine dereferenced registered object-RAM bands (0xD00460 + actor_index*0x50) and copied each record's Y/X words into the gameplay-owned A5+0x1134 list; after direct-native PC090OJ retirement, Segment 5's first live band therefore reads the unmapped 0xD00462. The native helper decodes the retained actor-index token and the same actor family/class mapping program directly into the 27-pair gameplay list. This is a whole-function 78-to-8-byte shift replacement: no D-window read, object-RAM mirror, shadow, NOP padding, segment special case, or renderer suppression. The downstream 0x51B04 world/contact consumer is unchanged.",
       "shift_delta": -70
     },
@@ -4857,7 +4857,7 @@
       "arcade_end_exclusive": "0x0540CC",
       "origin": "opcode_replace",
       "original_bytes": "227c0010d1d2343c000632fc000332fc000032fc000032fc0000534266ec343c0004227c0010d1b232fc000332fc000032fc000032fc0000534266ec227c0010d1f2343c000632fc000332fc000032fc000032fc0000534266ec227c00d00000343c000432fc000332fc000032fc000032fc0000534266ec4e75",
-      "replacement_bytes": "4eb90007624e4e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
+      "replacement_bytes": "4eb9000763fe4e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
       "note": "PC090OJ Strategy A function-body replacement at INDEPENDENT writer fn 0x54052 (helper genesistan_pc090oj_hook_slot_init_54052). Intercepts 2 ledger callers (0x0501F4, 0x051260). Helper preserves the original function's Taito C-chip text-RAM clears at 0x10D1B2/0x10D1D2/0x10D1F2 (replicated verbatim) and emits sprite-slot init to SAT slots 72..75. See Andy_pc090oj_implementation_spec.md \u00a78.6.",
       "shift_delta": 0
     },
@@ -5615,7 +5615,7 @@
       "arcade_end_exclusive": "0x054864",
       "origin": "shift_replacement",
       "original_bytes": "227c00d00000207c0005da5ec0fc001841f00000343c00043028000432c0102800034880d06d129c5240024001ff32c0301032e80000102800024880d06d129a024001ff3e00300732c0d0fc0006534266c64e75",
-      "replacement_bytes": "207c0005dac6c0fc0018d0c04eb9000762504e75",
+      "replacement_bytes": "207c0005dac6c0fc0018d0c04eb9000764004e75",
       "note": "Retain the original shift-relocated animation table and selected four-piece frame, then cut before PC090OJ destination/record packing and emit directly to the native FRONT_EFFECT lane. Historical virtual records 44..47 are retired. The replacement suffix already contains a resolved native JSR. Keep the declared replacement opaque to the original-instruction scan, which otherwise decodes the low half of diagnostic helper address $07608A as BRA.s at the old $054820 boundary.",
       "shift_delta": -64
     },
@@ -6176,7 +6176,7 @@
       "arcade_end_exclusive": "0x055F5C",
       "origin": "shift_replacement",
       "original_bytes": "302d013e",
-      "replacement_bytes": "4eb90007724a302d013e",
+      "replacement_bytes": "4eb900077412302d013e",
       "note": "PROMT-ID-0106 non-final-round Stage Clear owner boundary. The retained round!=6 branch has selected the per-round congratulatory sequence but has not yet loaded its palette, cleared the planes, sent sound command 0x27, or produced the figure/text. Select the generated Stage-Clear pattern residency and hold visibility, then preserve the displaced current-record load. Proper 4-to-10-byte shift replacement; no PC080SN shadow, recreated controller, timeout, or progression bypass.",
       "shift_delta": 6
     },
@@ -6199,7 +6199,7 @@
       "arcade_end_exclusive": "0x055F90",
       "origin": "shift_replacement",
       "original_bytes": "61000248",
-      "replacement_bytes": "4eb9000562764eb9000772b0",
+      "replacement_bytes": "4eb9000562764eb900077478",
       "note": "PROMT-ID-0106 Stage Clear coherent-publication boundary. Preserve the retained per-round congratulatory text producer 0x0561D6, then mark the completed figure/text generation ready for the next fixed-order VBlank before visibility. Proper 4-to-12-byte shift replacement; timing and state progression remain arcade-owned.",
       "shift_delta": 8
     },
@@ -6245,7 +6245,7 @@
       "arcade_end_exclusive": "0x056080",
       "origin": "shift_replacement",
       "original_bytes": "302d1392",
-      "replacement_bytes": "4eb9000762984e75",
+      "replacement_bytes": "4eb9000764484e75",
       "note": "Build 0453 native item-description tick cut. Replace the first complete instruction of the item-only 0x05607C function with the native semantic tick and return; its old PC090OJ record-decay loop, 0x055AB4 hardware-scroll publisher and 0x0560DA PC080SN row-stream call are unreachable. The native helper preserves the original every-fourth-frame cadence, A5+0x10AE/A5+0x10B0 clears, A5+0x10EE decrement/modulo-512 authority and VSRAM publication, then copies exactly one precomputed 64-word row and marks one dirty physical row only at an eight-pixel crossing. Proper 4-to-8-byte shift replacement; no NOP, equal-length body padding, runtime decompression, chip shadow, or fallback.",
       "shift_delta": 4
     },
@@ -6268,7 +6268,7 @@
       "arcade_end_exclusive": "0x056128",
       "origin": "opcode_replace",
       "original_bytes": "30100c40ffff670a32d832d832d832d860ee4e75",
-      "replacement_bytes": "4eb9000762e24e754e714e714e714e714e714e71",
+      "replacement_bytes": "4eb9000764924e754e714e714e714e714e714e71",
       "note": "PC090OJ Strategy A function-body replacement at INDEPENDENT writer fn 0x56114 (helper genesistan_pc090oj_hook_copy_56114). Intercepts 2 ledger callers (0x05604C, 0x056076). Helper copies 4 word-pairs from source descriptor list (terminated by 0xFFFF) into SAT slots 64..67. See Andy_pc090oj_implementation_spec.md \u00a78.6.",
       "shift_delta": 0
     },
@@ -6406,7 +6406,7 @@
       "arcade_end_exclusive": "0x05645E",
       "origin": "opcode_replace",
       "original_bytes": "227c00d00000d3fc00000170303c0009323c0008610000346100fd464e75",
-      "replacement_bytes": "4eb9000762ec4e754e714e714e714e714e714e714e714e714e714e714e71",
+      "replacement_bytes": "4eb90007649c4e754e714e714e714e714e714e714e714e714e714e714e71",
       "note": "PC090OJ Strategy A function-body replacement at INDEPENDENT writer fn 0x56440 (helper genesistan_pc090oj_hook_zero_fill_56440). Intercepts 2 ledger callers: substate-8 natural next-subround teardown at 0x055F0E and substate-13 post-boss Round-clear/frontend teardown at 0x055FFA. Inline helper 0x5648A is reached only from inside 0x56440 (single internal caller); body replacement renders it unreachable dead code. Build 0458 preserves the complete semantic consequence of the original final BSR 0x0561A0: retire transient-item state; zero retained A5+0x10AE/0x10B0/0x10EC/0x10EE and the matching native staged scroll words; then clear both final Genesis staged planes. PROMT-ID-0106 corrects the historical reversed caller labels: gameplay scene ownership and post-clear native reconstruction belong to state 8, while Stage Clear and READY ownership belong to state 13. READY selection, next-life and sub-round control flow, plane text/block production, and gameplay re-entry remain arcade-owned.",
       "shift_delta": 0
     },
@@ -6429,7 +6429,7 @@
       "arcade_end_exclusive": "0x05727E",
       "origin": "shift_replacement",
       "original_bytes": "6100058c",
-      "replacement_bytes": "4eb9000772324eb9000578ba",
+      "replacement_bytes": "4eb9000773fa4eb9000578ba",
       "note": "PROMT-ID-0104 End-Round semantic owner cut. State 2 has been selected by the retained 0x057272 controller and reaches this call immediately before the original palette loads, plane clear/block producers, actor-32 spawn, timing, text and progression machine. Select generated scene-2 pattern residency and hold display publication, then call the same original 0x057808 palette routine through a post-reflow absolute operand. Proper 4-to-12-byte shift replacement; no chip shadow, recreated screen, timeout, or direct Round-2 jump.",
       "shift_delta": 8
     },
@@ -6452,7 +6452,7 @@
       "arcade_end_exclusive": "0x0574A4",
       "origin": "shift_replacement",
       "original_bytes": "4e75",
-      "replacement_bytes": "4eb9000772b04e75",
+      "replacement_bytes": "4eb9000774784e75",
       "note": "PROMT-ID-0104 End-Round initial-presentation completion boundary. The retained 0x05744E routine has now authored all four initial Plane-B blocks after the original palette load and full clear. Mark that coherent native generation ready for visibility only after the next fixed-order VBlank publication, then preserve RTS. Proper 2-to-8-byte shift replacement; all content and timing remain arcade-owned.",
       "shift_delta": 6
     },
@@ -6626,7 +6626,7 @@
       "arcade_end_exclusive": "0x059F92",
       "origin": "opcode_replace",
       "original_bytes": "323c0008207c00d00048428020c020c0534166f8323c0004207c0010c17030fc008030fc000030fc000030fc0000534166ec4e75",
-      "replacement_bytes": "4eb90007616c4e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
+      "replacement_bytes": "4eb90007631c4e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
       "note": "PC090OJ Strategy A function-body replacement at April-6 target fn 0x59F5E (helper genesistan_pc090oj_hook_target_59f5e). Intercepts April-6 caller 0x03A8E4 plus 3 non-ledger callers (0x051266, 0x0519A0, 0x055E18). Helper clears SAT slots 0..7 (the 0xD00048+ region). See Andy_pc090oj_implementation_spec.md \u00a78.6.",
       "shift_delta": 0
     },
@@ -7107,7 +7107,7 @@
       "arcade_end_exclusive": "0x05A28A",
       "origin": "opcode_replace",
       "original_bytes": "302d013a0800000f6704426d013a343c0010363c00e8207c00d00048302d013ae048e64802400007004000083b4012a6066d001012a4428142844240322d12a4382d12a63c2d13060c44000c6f02780c55440806000066060901663a6004090167343a2d130a066d0010130a72070c4400076c0253410305670452406004526d130630fc000030c3064003ca30c030c20642001060060642001050480c6d000112fc660000a830fc000030c330fc03cc30c206420010302d013ae0480c4000306504303c003032000240fff8e64802410007383c000698403b7c00ff13280c40000066063b7c000113280c400000671430fc000030c330fc03cd30c206420010534060e60c4100006722d24143f90005a48ad2c130fc000030c3301130c03b40132a30c253440642001060063b7c03d5132a0c440000671430fc000030c330fc03d530c206420010534460e60c6d000113286624207c00d00048d1fc00000014302d1308e248080000006708302d132a3080600430bc03d5610000320c6d000012f466140c6d001113d2660c303c00064eb90003a2ec60120c6d00fe13d2660a303c00294eb90003a3164e750c6d00011328660000200c6d00ff13ce67083b7c000113d260063b7c001113d23b7c000113ce601c0c6d000113ce67083b7c00ff13d260063b7c00fe13d23b7c00ff13ce4e75",
-      "replacement_bytes": "4eb9000763384e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
+      "replacement_bytes": "4eb9000764e84e754e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e714e71",
       "note": "Direct-native gameplay energy/status replacement at arcade_pc 0x05A098 (helper genesistan_pc090oj_hook_status_sprite_5a098), reached only from arcade_pc 0x051054. The helper preserves the energy animation, full/partial/empty six-cell bar, low-energy blink, lifecycle fields and sound transitions, but emits ordered semantic pieces directly into native_queue_hud. The original HW_ADDRESS 0x00D00048 record tail and the transitional virtual-record 30..43 packing path are retired for this producer; no frontend object-RAM scanner/decoder consumes its output.",
       "shift_delta": 0
     },
@@ -7222,14 +7222,14 @@
     },
     {
       "genesis_start": "0x070000",
-      "genesis_end_exclusive": "0x3BCEB8",
-      "size_bytes": 3460792,
+      "genesis_end_exclusive": "0x3CCEB8",
+      "size_bytes": 3526328,
       "kind": "genesis_only",
       "tag": "wrapper"
     }
   ],
   "segment_coverage": {
-    "total_genesis_bytes_covered": 3919544,
+    "total_genesis_bytes_covered": 3985080,
     "gaps": [],
     "overlaps": []
   },

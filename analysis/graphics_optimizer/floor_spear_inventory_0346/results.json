@@ -1,0 +1,274 @@
+{
+ "checks": [
+  {
+   "check": "editor is v0.19.0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "inventory: one family, six variants (R3-S1, R3-S2 records 62, R3-S2 records 63-64 x palette components bank $3C / $3D), 33 frames each (32 movement rows + seed), 198 usages; every usage resolves to the EXISTING manifest identity marker.0x0266 and no other Composer usage claims it",
+   "pass": true,
+   "detail": {
+    "variants": {
+     "object:env.floor_spears_0266.bank0x3C@R3-S1": 33,
+     "object:env.floor_spears_0266.bank0x3D@R3-S1": 33,
+     "object:env.floor_spears_0266.bank0x3C@R3-S2.rec62": 33,
+     "object:env.floor_spears_0266.bank0x3D@R3-S2.rec62": 33,
+     "object:env.floor_spears_0266.bank0x3C@R3-S2.rec63-64": 33,
+     "object:env.floor_spears_0266.bank0x3D@R3-S2.rec63-64": 33
+    },
+    "others": []
+   }
+  },
+  {
+   "check": "appearance: R3-S1 source-qualified (CONDITIONAL, record 54 marker cells, constructor $04B0E0 -> A5+$0448); R3-S2 placements UNRESOLVED + PROVISIONAL label, All sprites only",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "palette-bank selection: the $3C variant owns only bank-$3C pens (tips + shafts), the $3D variant only bank-$3D pens (floor cap); every piece carries its SAT index (first entry = highest priority)",
+   "pass": true,
+   "detail": {
+    "bank_ok": true,
+    "rec_ok": true
+   }
+  },
+  {
+   "check": "R3-S1 (Test 3.0 workspace): one 'Floor spears · marker $46 · $0266' row whose variants name the two palette components; each previews the assembled movement-01 composite with its source-qualified placement and the authoring route; the pooled audit entity hazard.r3.0266 stays a separate, unchanged row not named floor spears",
+   "pass": true,
+   "detail": {
+    "row": [
+     "Floor spears · marker $46 · $0266 · R3-S133 frames · 2 variants · preview onlyR3-S1 · spea"
+    ],
+    "variants": [
+     "R3-S1 · spear tips + shafts · bank $3C (this stage)",
+     "R3-S1 · floor cap · bank $3D (this stage)"
+    ],
+    "previews": {
+     "R3-S1 · spear tips + shafts · bank $3C (this stage)": {
+      "src": "/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3C%3Af00",
+      "h": 20,
+      "note": "source-qualified placement — marker $46 cells in record 54; constructor call $04B0E0 materializes base $0266 in slot A5+$0448 (census; KF-105 CONFIRMED) · movement 01/32 · spears up 2 px (extend step 1; retract step 64). Step its frames and map each palette component from All sprites in any other stage (game-wide mapping). authorable mapping only — NOT consumed by any native producer.  The live R3-S1 SAT path colours base $0266 from the Test 3.0 bindings of the pooled audit entity hazard.r3.0266 (unchanged); this key is pending a native producer"
+     },
+     "R3-S1 · floor cap · bank $3D (this stage)": {
+      "src": "/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3D%3Af00",
+      "h": 20,
+      "note": "source-qualified placement — marker $46 cells in record 54; constructor call $04B0E0 materializes base $0266 in slot A5+$0448 (census; KF-105 CONFIRMED) · movement 01/32 · spears up 2 px (extend step 1; retract step 64). Step its frames and map each palette component from All sprites in any other stage (game-wide mapping). authorable mapping only — NOT consumed by any native producer.  The live R3-S1 SAT path colours base $0266 from the Test 3.0 bindings of the pooled audit entity hazard.r3.0266 (unchanged); this key is pending a native producer"
+     }
+    },
+    "audit_row": "Scripted hazard · $026670 frames · arcade bank 0x33/0x3C/0x3D · not mappedhazard"
+   }
+  },
+  {
+   "check": "R3-S1 spears: 33 frames, the default is movement 01 (not the seed); movement 01/08/16/24/32 each render arcade + Genesis previews that change with the state and grow as the spears rise; the seed is last and labelled NOT a displayed pose",
+   "pass": true,
+   "detail": {
+    "frames": 33,
+    "first": "movement 01/32 · spears up 2 px (extend step 1; retract step 64)",
+    "heights": [
+     20,
+     34,
+     50,
+     66,
+     82
+    ],
+    "seed": "seed · selector $75 — compositor seed before the movement loop (pieces not yet positioned;"
+   }
+  },
+  {
+   "check": "manual mapping from All sprites (game-wide; the R3-S1 workspace authors only Test 3.0 entities): both components mapped (tips/shafts game Line 0, cap game Line 0); each Genesis preview == its mapping",
+   "pass": true,
+   "detail": {
+    "tried_3c": [
+     0
+    ],
+    "tried_3d": [
+     0
+    ]
+   }
+  },
+  {
+   "check": "full Genesis composite: before mapping both components are named NOT MAPPED; with only the tips mapped the cap view names the cap unmapped and sends the tips mapping; with both mapped the tips view also applies the cap mapping",
+   "pass": true,
+   "detail": {
+    "before": [
+     [
+      "object:env.floor_spears_0266.bank0x3C",
+      false,
+      "spear tips + shafts · bank $3C (editing): NOT MAPPED — natural Genesis approximation shown"
+     ],
+     [
+      "object:env.floor_spears_0266.bank0x3D",
+      false,
+      "floor cap · bank $3D: NOT MAPPED — arcade colours shown"
+     ]
+    ],
+    "tips_only": [
+     [
+      "object:env.floor_spears_0266.bank0x3C",
+      true,
+      "spear tips + shafts · bank $3C: mapped · Line 0"
+     ],
+     [
+      "object:env.floor_spears_0266.bank0x3D",
+      false,
+      "floor cap · bank $3D (editing): NOT MAPPED — natural Genesis approximation shown"
+     ]
+    ],
+    "both": [
+     [
+      "object:env.floor_spears_0266.bank0x3C",
+      true,
+      "spear tips + shafts · bank $3C (editing): mapped · Line 0"
+     ],
+     [
+      "object:env.floor_spears_0266.bank0x3D",
+      true,
+      "floor cap · bank $3D: mapped · Line 0"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "All sprites: the six variants are offered; the R3-S2 variants are labelled PROVISIONAL with their records, and the records-63/64 variant shows the ROM-selected $0A14/$0A15 caps",
+   "pass": true,
+   "detail": {
+    "variants": [
+     [
+      "object:env.floor_spears_0266.bank0x3C@R3-S1",
+      "R3-S1 · spear tips + shafts · bank $3C"
+     ],
+     [
+      "object:env.floor_spears_0266.bank0x3D@R3-S1",
+      "R3-S1 · floor cap · bank $3D"
+     ],
+     [
+      "object:env.floor_spears_0266.bank0x3C@R3-S2.rec62",
+      "R3-S2 · records 62 · spear tips + shafts · bank $3C · provisional (this stage)"
+     ],
+     [
+      "object:env.floor_spears_0266.bank0x3D@R3-S2.rec62",
+      "R3-S2 · records 62 · floor cap · bank $3D · provisional (this stage)"
+     ],
+     [
+      "object:env.floor_spears_0266.bank0x3C@R3-S2.rec63-64",
+      "R3-S2 · records 63/64 · spear tips + shafts · bank $3C · provisional (this stage)"
+     ],
+     [
+      "object:env.floor_spears_0266.bank0x3D@R3-S2.rec63-64",
+      "R3-S2 · records 63/64 · floor cap · bank $3D · provisional (this stage)"
+     ]
+    ],
+    "banner": "R3-S2: PROVISIONAL placement — marker $46 cells in records 63/64; no census-qualified constructor join for R3-S2 (ROM $03C8AE: record >= $3F",
+    "vlabel": "R3-S2 · records 63/64 · floor cap · bank $3D · provisional (this stage)"
+   }
+  },
+  {
+   "check": "not promoted: the provisional R3-S2 spears are absent from the R3-S2 authoring list",
+   "pass": true,
+   "detail": {
+    "host": "R3-S2",
+    "hits": []
+   }
+  },
+  {
+   "check": "Undo reverts the last spear mapping, Redo restores it; Save -> Reload persists both spear mappings",
+   "pass": true,
+   "detail": {
+    "undone": true,
+    "redone": true,
+    "persisted": true,
+    "new_root": [
+     "object:env.floor_spears_0266.bank0x3C",
+     "object:env.floor_spears_0266.bank0x3D"
+    ],
+    "new_local": []
+   }
+  },
+  {
+   "check": "existing decisions unchanged: every pre-existing game mapping, palette line, stage context entry and the whole Test 3.0 progressive block (bindings + R3-S1 sprite assignments, incl. hazard.r3.0266) are identical; only the two spear keys were added",
+   "pass": true,
+   "detail": {
+    "changed_root": [],
+    "ctx_changed": []
+   }
+  },
+  {
+   "check": "no JavaScript errors or alerts",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "alerts": []
+   }
+  },
+  {
+   "check": "arcade preview == independent census assembly for all 33 R3-S1 frames, pixel for pixel (census components + census palettes + ROM cap order + SAT priority)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "the census's recorded cap order differs from the ROM ($03C8A2: X=-8 -> $0A0E) in every movement row; the editor uses the ROM order",
+   "pass": true,
+   "detail": 32
+  },
+  {
+   "check": "full Genesis composite: tips view with the cap mapping differs from the tips-only render and paints only mapped colours",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "check": "Cody's census JSON unchanged by the run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "saved disposable profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "native producer limitation recorded: the production sprite generator output is byte-identical with both spear mappings authored (the new key is NOT consumed)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production editor profiles, specs/palette_decisions.json, the workload manifest, Cody's census and the hazard.r3.0266 audit entity are byte-identical before and after the run",
+   "pass": true,
+   "detail": 17
+  }
+ ],
+ "log": [
+  "PASS editor is v0.19.0",
+  "PASS inventory: one family, six variants (R3-S1, R3-S2 records 62, R3-S2 records 63-64 x palette components bank $3C / $3D), 33 frames each (32 movement rows + seed), 198 usages; every usage resolves to the EXISTING manifest identity marker.0x0266 and no other Composer usage claims it — {\"variants\": {\"object:env.floor_spears_0266.bank0x3C@R3-S1\": 33, \"object:env.floor_spears_0266.bank0x3D@R3-S1\": 33, \"object:env.floor_spears_0266.bank0x3C@R3-S2.rec62\": 33, \"object:env.floor_spears_0266.bank0x3D@R3-S2.rec62\": 33, \"object:env.floor_spears_0266.bank0x3C@R3-S2.rec63-64\": 33, \"object:env.floor_spears_0266.bank0x3D@R3-S2.rec63-64\": 33}, \"others\": []}",
+  "PASS appearance: R3-S1 source-qualified (CONDITIONAL, record 54 marker cells, constructor $04B0E0 -> A5+$0448); R3-S2 placements UNRESOLVED + PROVISIONAL label, All sprites only — []",
+  "PASS palette-bank selection: the $3C variant owns only bank-$3C pens (tips + shafts), the $3D variant only bank-$3D pens (floor cap); every piece carries its SAT index (first entry = highest priority) — {\"bank_ok\": true, \"rec_ok\": true}",
+  "PASS R3-S1 (Test 3.0 workspace): one 'Floor spears · marker $46 · $0266' row whose variants name the two palette components; each previews the assembled movement-01 composite with its source-qualified placement and the authoring route; the pooled audit entity hazard.r3.0266 stays a separate, unchanged row not named floor spears — {\"row\": [\"Floor spears · marker $46 · $0266 · R3-S133 frames · 2 variants · preview onlyR3-S1 · spea\"], \"variants\": [\"R3-S1 · spear tips + shafts · bank $3C (this stage)\", \"R3-S1 · floor cap · bank $3D (this stage)\"], \"previews\": {\"R3-S1 · spear tips + shafts · bank $3C (this stage)\": {\"src\": \"/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3C%3Af00\", \"h\": 20, \"note\": \"source-qualified placement — marker $46 cells in record 54; constructor call $04B0E0 materializes base $0266 in slot A5+$0448 (census; KF-105 CONFIRMED) · movement 01/32 · spears up 2 px (extend step 1; retract step 64). Step its frames and map each palette component from All sprites in any other stage (gam",
+  "PASS R3-S1 spears: 33 frames, the default is movement 01 (not the seed); movement 01/08/16/24/32 each render arcade + Genesis previews that change with the state and grow as the spears rise; the seed is last and labelled NOT a displayed pose — {\"frames\": 33, \"first\": \"movement 01/32 · spears up 2 px (extend step 1; retract step 64)\", \"heights\": [20, 34, 50, 66, 82], \"seed\": \"seed · selector $75 — compositor seed before the movement loop (pieces not yet positioned;\"}",
+  "PASS manual mapping from All sprites (game-wide; the R3-S1 workspace authors only Test 3.0 entities): both components mapped (tips/shafts game Line 0, cap game Line 0); each Genesis preview == its mapping — {\"tried_3c\": [0], \"tried_3d\": [0]}",
+  "PASS full Genesis composite: before mapping both components are named NOT MAPPED; with only the tips mapped the cap view names the cap unmapped and sends the tips mapping; with both mapped the tips view also applies the cap mapping — {\"before\": [[\"object:env.floor_spears_0266.bank0x3C\", false, \"spear tips + shafts · bank $3C (editing): NOT MAPPED — natural Genesis approximation shown\"], [\"object:env.floor_spears_0266.bank0x3D\", false, \"floor cap · bank $3D: NOT MAPPED — arcade colours shown\"]], \"tips_only\": [[\"object:env.floor_spears_0266.bank0x3C\", true, \"spear tips + shafts · bank $3C: mapped · Line 0\"], [\"object:env.floor_spears_0266.bank0x3D\", false, \"floor cap · bank $3D (editing): NOT MAPPED — natural Genesis approximation shown\"]], \"both\": [[\"object:env.floor_spears_0266.bank0x3C\", true, \"spear tips + shafts · bank $3C (editing): mapped · Line 0\"], [\"object:env.floor_spears_0266.bank0x3D\", true, \"floor cap · bank ",
+  "PASS All sprites: the six variants are offered; the R3-S2 variants are labelled PROVISIONAL with their records, and the records-63/64 variant shows the ROM-selected $0A14/$0A15 caps — {\"variants\": [[\"object:env.floor_spears_0266.bank0x3C@R3-S1\", \"R3-S1 · spear tips + shafts · bank $3C\"], [\"object:env.floor_spears_0266.bank0x3D@R3-S1\", \"R3-S1 · floor cap · bank $3D\"], [\"object:env.floor_spears_0266.bank0x3C@R3-S2.rec62\", \"R3-S2 · records 62 · spear tips + shafts · bank $3C · provisional (this stage)\"], [\"object:env.floor_spears_0266.bank0x3D@R3-S2.rec62\", \"R3-S2 · records 62 · floor cap · bank $3D · provisional (this stage)\"], [\"object:env.floor_spears_0266.bank0x3C@R3-S2.rec63-64\", \"R3-S2 · records 63/64 · spear tips + shafts · bank $3C · provisional (this stage)\"], [\"object:env.floor_spears_0266.bank0x3D@R3-S2.rec63-64\", \"R3-S2 · records 63/64 · floor cap · bank $3D · pr",
+  "PASS not promoted: the provisional R3-S2 spears are absent from the R3-S2 authoring list — {\"host\": \"R3-S2\", \"hits\": []}",
+  "PASS Undo reverts the last spear mapping, Redo restores it; Save -> Reload persists both spear mappings — {\"undone\": true, \"redone\": true, \"persisted\": true, \"new_root\": [\"object:env.floor_spears_0266.bank0x3C\", \"object:env.floor_spears_0266.bank0x3D\"], \"new_local\": []}",
+  "PASS existing decisions unchanged: every pre-existing game mapping, palette line, stage context entry and the whole Test 3.0 progressive block (bindings + R3-S1 sprite assignments, incl. hazard.r3.0266) are identical; only the two spear keys were added — {\"changed_root\": [], \"ctx_changed\": []}",
+  "PASS no JavaScript errors or alerts — {\"errors\": [], \"alerts\": []}"
+ ],
+ "facts": {
+  "authoring_host_stage": "R3-S2",
+  "r3s1_render_urls": {
+   "movement 01/32": "/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3C%3Af00",
+   "movement 08/32": "/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3C%3Af07",
+   "movement 16/32": "/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3C%3Af15",
+   "movement 24/32": "/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3C%3Af23",
+   "movement 32/32": "/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3C%3Af31"
+  },
+  "composite_url": "/api/render?usage=usage%3Aenv0345_floor_spears_0266%3AR3-S1%3Abank0x3C%3Af23&target=%5B%5B0%2C0%2C0%5D%2C%5B0%2C0%2C0%5D%2C%5B109%2C73%2C36%5D%2C%5B219%2C219%2C219%5D%2C%5B146%2C146%2C146%5D%2C%5B109%2C109%2C109%5D%2C%5B182%2C73%2C73%5D%2C%5B255%2C109%2C0%5D%2C%5B60%2C60%2C72%5D%2C%5B109%2C0%2C0%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B146%2C0%2C0%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%5D&targets=%7B%22object%3Aenv.floor_spears_0266.bank0x3D%22%3A%5B%5B0%2C0%2C0%5D%2C%5B146%2C146%2C146%5D%2C%5B0%2C0%2C0%5D%2C%5B0%2C73%2C0%5D%2C%5B109%2C73%2C36%5D%2C%5B109%2C109%2C109%5D%2C%5B182%2C73%2C73%5D%2C%5B255%2C182%2C146%5D%2C%5B219%2C219%2C219%5D%2C%5B60%2C60%2C72%5D%2C%5B0%2C109%2C0%5D%2C%5B60%2C60%2C72%5D%2C%5B0%2C146%2C0%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%2C%5B60%2C60%2C72%5D%5D%7D",
+  "js_errors": [],
+  "alerts": [],
+  "_census_sha": "2c9a4692ff958037f0231af06987b50478701eec4a2c47ddd6574e5a35787573",
+  "server_errors": []
+ },
+ "tool": "verify_floor_spears_0346.py",
+ "promt": "PROMT-ID-0346",
+ "profile": "Test_3_0",
+ "summary": "20/20 checks pass"
+}

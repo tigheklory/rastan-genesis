@@ -89,6 +89,21 @@ RESOLVER_ALIASES = {
     "object:hazard.layera.water_pit": "env.water_pool.r1s2",
     "usage:hazard_pit_flame:layera": "env.fire.r1s2",
     "usage:hazard_water_pit:layera": "env.water_pool.r1s2",
+    # PROMT-ID-0343: R1-S2 census-qualified environmental actors (Cody 0336) -> EXISTING manifest identities
+    "object:env.falling_water.r1s2": "env.falling_water.r1s2",
+    "object:env.spike_plate_0235.r1s2.cap": "marker.0x0235",
+    "object:env.spike_plate_0235.r1s2.body": "marker.0x0235",
+    # PROMT-ID-0345: remaining census environmental actors -> EXISTING manifest identities (no new stable IDs);
+    # the R1 cave block keeps its existing Composer key (usage:cave_block:bank0x3C, below)
+    "object:env.rock_block_0179.marker48": "marker.0x0179.r6",
+    "object:env.ceiling_press_0236": "marker.0x0236",
+    "object:env.sliding_hazard_0546": "marker.0x0546",
+    "object:env.pulsing_column_05e9": "marker.0x05E9",
+    "object:env.brick_column_0dab": "marker.0x0DAB",
+    # PROMT-ID-0346: the real floor spears (marker $46, base $0266) — two palette components, one identity
+    "object:env.floor_spears_0266": "marker.0x0266",
+    "object:env.floor_spears_0266.bank0x3C": "marker.0x0266",
+    "object:env.floor_spears_0266.bank0x3D": "marker.0x0266",
     # Composer R1 cave block
     "object:hazard.cave_block": "env.cave_block.r1",
     "usage:cave_block:bank0x3C": "env.cave_block.r1",
@@ -96,6 +111,47 @@ RESOLVER_ALIASES = {
     "object:attract.game_over": "presentation.attract_game_over",
     "object:hud.p1_label": "presentation.hud_p1_label",
     "object:hud.score_digits": "presentation.hud_score_digits",
+    # PROMT-ID-0355: per-round scene captures of an EXISTING identity.  Each joins on the capture's own source
+    # qualification (field schedule family number / marker-chain base / scripted record type), never on a shared
+    # base alone (KF-108): field captures carry the schedule family the R2/R3 rosters decoded, the marker-chain
+    # castle captures are the manifest's marker-chain identities, the R3 scripted captures carry record types
+    # $08/$09, $0A, $0B, and the R3 boss captures are the boss constructor's body/auxiliary.  Their own mapping
+    # keys are unchanged (they stay separate variants of the one family).
+    "object:r2field.base_0x004B": "enemy.field.family0",
+    "object:r2field.base_0x00D0": "enemy.field.family1",
+    "object:r2field.base_0x02E8": "enemy.field.family3",
+    "object:r2field.base_0x0420": "enemy.field.family4",
+    "object:r2field.base_0x0241": "enemy.field.family8",
+    "object:r2field.base_0x0400": "enemy.field.family11",
+    "object:r3field.base_0x004B": "enemy.field.family0",
+    "object:r3field.base_0x00D0": "enemy.field.family1",
+    "object:r3field.base_0x02E8": "enemy.field.family3",
+    "object:r3field.base_0x0420": "enemy.field.family4",
+    "object:r3field.base_0x03B3": "enemy.field.family6",
+    "object:r3field.base_0x0241": "enemy.field.family8",
+    "object:r3field.base_0x0400": "enemy.field.family11",
+    "object:r3field.base_0x01CB": "enemy.field.family5",
+    "object:r3scr.base_0x0129": "enemy.flying_demon",
+    "object:r3scr.base_0x03F6": "enemy.large_bat",
+    "object:r3scr.base_0x0268": "enemy.small_bat",
+    "object:castle.base_0x0224.r2": "marker.0x0224",
+    "object:castle.base_0x0224.r4": "marker.0x0224",
+    "object:castle.base_0x00F4.r4": "marker.0x00F4",
+    "object:castle.base_0x00F4.r5": "marker.0x00F4",
+    "object:castle.base_0x00F4.r6": "marker.0x00F4",
+    "object:castle.base_0x09EA.r5": "marker.0x09EA",
+    "object:boss.r3.body": "boss.r3.body",
+    "object:boss.r3.wings": "boss.r3.auxiliary",
+    # PROMT-ID-0357: canonical census-backed families without a legacy key
+    "object:enemy.field.family4": "enemy.field.family4",
+    "object:enemy.field.family11": "enemy.field.family11",
+    "object:enemy.field.family6": "enemy.field.family6",
+    "object:enemy.field.family5": "enemy.field.family5",
+    "object:enemy.flying_demon.type09": "enemy.flying_demon",
+    # PROMT-ID-0355: type-$0C weapon pickups (base $050B, bank $33) — three graphical identities, one record type
+    "object:pickup.axe": "scripted.type0c",
+    "object:pickup.hammer": "scripted.type0c",
+    "object:pickup.fire_sword": "scripted.type0c",
 }
 
 # ---- legacy / quarantined live keys that must NOT create live authorable membership --------------
@@ -183,6 +239,11 @@ class JoinedModel:
         for k in (map_key, object_id):
             if k and k in self._uid_to_stable:
                 return self._uid_to_stable[k]
+        # PROMT-ID-0363 follow-up: a palette-variant key ("<family key>@pal<bank>.<ROM row>") is the same
+        # source identity as its family; only its mapping is independent.
+        for k in (map_key, object_id):
+            if k and "@pal" in k:
+                return self.resolve(map_key=k.split("@pal", 1)[0])
         return None
 
     def is_quarantined(self, map_key=None, object_id=None):
@@ -196,10 +257,36 @@ class JoinedModel:
         return (o.get("appearance") or {}).get(subround)
 
     def legality(self, stable_id, subround):
+        """The workload MANIFEST cell (historical 0158 authority, unchanged)."""
         c = self.cell(stable_id, subround)
         if c is None:
             return UNRESOLVED if stable_id in self._by_stable else None
         return c.get("status", UNRESOLVED)
+
+    # ---- PROMT-ID-0355: reconciled appearance (ONE authority for inventory AND consumer accounting) -------
+    def set_appearance_overlay(self, fn):
+        """fn(stable_id, subround, manifest_status) -> None | {"status", ...}.  Installed by the Composer server
+        (inventory_authority.overlay) so the manifest cell, the PROMT-ID-0341 R3-S2 source evidence, the 0343
+        R1-S2 census evidence and the census environmental sections resolve through ONE rule everywhere the
+        model answers "is X in this subround" (roster, occupancy, line release, the sprite inventory)."""
+        self._overlay = fn
+
+    def set_display_names(self, names):
+        """PROMT-ID-0355: current names for identities the manifest still calls by a placeholder (the manifest
+        name is kept as manifest_canonical_name)."""
+        self._names = dict(names or {})
+
+    def appearance(self, stable_id, subround):
+        """{status, manifest_status, source, ...} — the reconciled appearance of an identity in a subround."""
+        leg = self.legality(stable_id, subround)
+        fn = getattr(self, "_overlay", None)
+        ov = fn(stable_id, subround, leg) if (fn and leg is not None) else None
+        if ov and ov.get("status"):
+            return {**ov, "manifest_status": leg}
+        return {"status": leg, "manifest_status": leg, "source": "workload manifest"}
+
+    def status(self, stable_id, subround):
+        return self.appearance(stable_id, subround)["status"]
 
     def record_evidence(self, stable_id, subround):
         c = self.cell(stable_id, subround) or {}
@@ -209,7 +296,7 @@ class JoinedModel:
                 "absence_basis": c.get("absence_basis")}
 
     def lifetime(self, stable_id, subround):
-        leg = self.legality(stable_id, subround)
+        leg = self.status(stable_id, subround)
         if leg is None:
             return None
         if leg == PROVEN_ABSENT:
@@ -223,7 +310,7 @@ class JoinedModel:
     def display(self, stable_id):
         """Canonical identity leads; alias is secondary (PALTOOL-025)."""
         o = self._by_stable.get(stable_id) or {}
-        canonical = o.get("canonical_name") or stable_id
+        canonical = (getattr(self, "_names", None) or {}).get(stable_id) or o.get("canonical_name") or stable_id
         ha = o.get("human_alias")
         out = {"canonical_name": canonical, "stable_id": stable_id,
                "technical_id": stable_id, "primary": canonical, "human_alias": None,
@@ -297,7 +384,8 @@ class JoinedModel:
         rec = {
             "stable_id": stable_id,
             "display": self.display(stable_id),
-            "canonical_name": o.get("canonical_name"),
+            "canonical_name": (getattr(self, "_names", None) or {}).get(stable_id) or o.get("canonical_name"),
+            "manifest_canonical_name": o.get("canonical_name"),
             "gameplay_category": o.get("gameplay_category"),
             "census_class": o.get("census_class"),
             "hardware_domain": o.get("hardware_domain"),
@@ -319,8 +407,16 @@ class JoinedModel:
             rec["legacy_usage_id"] = o.get("legacy_usage_id")
         if subround:
             rec["subround"] = subround
-            rec["appearance_status"] = self.legality(stable_id, subround)
+            ap = self.appearance(stable_id, subround)
+            rec["appearance_status"] = ap["status"]
+            rec["appearance"] = ap                      # PROMT-ID-0355: reconciled, with manifest_status + source
             rec["record_evidence"] = self.record_evidence(stable_id, subround)
+            if ap.get("source") != "workload manifest":
+                rec["record_evidence"] = {"records": list(ap.get("records") or []),
+                                          "evidence": list(ap.get("evidence") or []),
+                                          "record_role": "SPAWN_OR_SCHEDULE_EVIDENCE",
+                                          "absence_basis": ap.get("absence_basis"),
+                                          "source": ap.get("source")}
             rec["visibility_lifetime"] = self.lifetime(stable_id, subround)
         return rec
 
@@ -340,7 +436,7 @@ class JoinedModel:
     def roster(self, subround, profile=None, include_absent=False, live_usage_keys=None, consumed_keys=None):
         out = []
         for sid in self._by_stable:
-            leg = self.legality(sid, subround)
+            leg = self.status(sid, subround)
             if not include_absent and leg not in PRESENT_FOR_AUTHORING:
                 continue
             rec = self.identity(sid, subround=subround, profile=profile,
@@ -352,7 +448,7 @@ class JoinedModel:
 
     def manifest_identity_count(self, subround):
         return sum(1 for sid in self._by_stable
-                   if self.legality(sid, subround) in (PROVEN_APPEARS, CONDITIONAL_PROVEN))
+                   if self.legality(sid, subround) in (PROVEN_APPEARS, CONDITIONAL_PROVEN))   # the MANIFEST count
 
     # ---- occupancy (live effective profile + complete consumer set; PALTOOL-014/015) -------------
     def occupancy(self, subround, profile=None, live_usage_keys=None, consumed_keys=None):
@@ -361,7 +457,7 @@ class JoinedModel:
                       "blocking_unresolved": [], "proven_current_consumers": []}
                  for ln in (0, 1, 2, 3)}
         for sid, o in self._by_stable.items():
-            leg = self.legality(sid, subround)
+            leg = self.status(sid, subround)
             if leg == PROVEN_ABSENT:
                 continue   # proven not present -> does not occupy
             eff = self.effective_line(sid, profile)
@@ -414,7 +510,7 @@ class JoinedModel:
         def dest_occupied_indices(dest):
             idxs = set()
             for sid in self._by_stable:
-                if self.legality(sid, subround) == PROVEN_ABSENT:
+                if self.status(sid, subround) == PROVEN_ABSENT:
                     continue
                 eff = self.effective_line(sid, profile)
                 if eff["line"] == dest:
@@ -426,7 +522,7 @@ class JoinedModel:
             for sid in self._by_stable:
                 if sid == moving_sid:
                     continue
-                if self.legality(sid, subround) == PROVEN_ABSENT:
+                if self.status(sid, subround) == PROVEN_ABSENT:
                     continue
                 if self.effective_line(sid, profile)["line"] == dest:
                     out.append(sid)
@@ -478,7 +574,7 @@ class JoinedModel:
     def allocation_ready(self, subround, profile=None, live_usage_keys=None, consumed_keys=None):
         blocking = []
         for sid, o in self._by_stable.items():
-            leg = self.legality(sid, subround)
+            leg = self.status(sid, subround)
             if leg == PROVEN_ABSENT:
                 continue
             cls = o.get("census_class")

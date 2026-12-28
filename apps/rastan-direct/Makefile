@@ -106,9 +106,11 @@ ifeq ($(RASTAN_PALETTE_TEST_PROFILE),1)
 ifeq ($(EDITOR_PALETTE_PROFILE_ID),Test_3_0)
 # Separate cave upload storage extends the ROM across two 0x8000 link
 # boundaries relative to the inherited Test 2.0 asset layout.
-# Scoped PC090OJ payloads advance the aligned audio/crash layout by 0x8000.
-GENESIS_COVERAGE_DELTA := 0x43000
-FULL_HUD_GENESIS_COVERAGE_DELTA := 0x43000
+# Scoped PC090OJ payloads and the revision-9 authored environment/reward
+# cells advance the aligned audio/crash layout by two 0x8000 boundaries.
+# PROMT-ID-0363: the authored game-wide sprite overlay (cells + directories) adds one more.
+GENESIS_COVERAGE_DELTA := 0x53000
+FULL_HUD_GENESIS_COVERAGE_DELTA := 0x53000
 else
 GENESIS_COVERAGE_DELTA := -0x5000
 FULL_HUD_GENESIS_COVERAGE_DELTA := -0x5000
@@ -588,11 +590,18 @@ $(PC090OJ_PRECONV): $(PC090OJ_REGION) $(ROOT)/tools/translation/preconvert_pc090
 	$(PYTHON) "$(ROOT)/tools/translation/preconvert_pc090oj_tiles.py" \
 		--input "$<" --output "$@"
 
-$(PC090OJ_EDITOR): $(PC090OJ_PRECONV) $(EDITOR_PALETTE_PROFILE) $(R1P1_ENEMY_CORPUS) $(H24_WEAPON_CELLS) $(H24_PLAYER_CELLS) $(H24_LEG_CELLS) $(ROOT)/tools/graphics_editor/gen_reindexed_pc090oj.py $(ROOT)/tools/graphics_editor/profile_resolution.py $(PC090OJ_PALSEL_LUT_GEN) $(SRC_DIR)/palette_hooks.s | $(OUT_DIR)
+# PROMT-ID-0363: the generator consumes EVERY authored sprite key through the Palette Composer joined model
+# (server.build_oracle, offline) and writes the machine-readable consumption report on every build.
+PALETTE_CONSUMPTION_REPORT := $(ROOT)/build/rastan-direct/palette_consumption_report.json
+PALETTE_COMPOSER_MODEL_DEPS := $(ROOT)/tools/graphics_editor/server.py $(ROOT)/tools/graphics_editor/joined_model.py \
+	$(ROOT)/tools/graphics_editor/inventory_authority.py $(ROOT)/tools/graphics_editor/r1s2_environmental_actors.py \
+	$(ROOT)/analysis/graphics_optimizer/cody_pc090oj_census/census.json $(ROOT)/specs/palette_subround_map.json \
+	$(ROOT)/tools/translation/compile_pc080sn_genesis.py
+$(PC090OJ_EDITOR): $(PC090OJ_PRECONV) $(EDITOR_PALETTE_PROFILE) $(R1P1_ENEMY_CORPUS) $(H24_WEAPON_CELLS) $(H24_PLAYER_CELLS) $(H24_LEG_CELLS) $(ROOT)/tools/graphics_editor/gen_reindexed_pc090oj.py $(ROOT)/tools/graphics_editor/profile_resolution.py $(PC090OJ_PALSEL_LUT_GEN) $(SRC_DIR)/palette_hooks.s $(PALETTE_COMPOSER_MODEL_DEPS) | $(OUT_DIR)
 	$(PYTHON) "$(ROOT)/tools/graphics_editor/gen_reindexed_pc090oj.py" \
 		--profile "$(EDITOR_PALETTE_PROFILE)" --pc090oj "$(PC090OJ_PRECONV)" \
 		--corpus "$(R1P1_ENEMY_CORPUS)" --out "$(PC090OJ_EDITOR)" \
-		--variants-inc "$(PC090OJ_VARIANTS_INC)"
+		--variants-inc "$(PC090OJ_VARIANTS_INC)" --consumption-report "$(PALETTE_CONSUMPTION_REPORT)"
 
 $(PC090OJ_LAYER1_STAMP): $(PC090OJ_EDITOR) $(PC090OJ_PRECONV) $(EDITOR_PALETTE_PROFILE) $(R1P1_ENEMY_CORPUS) $(PC090OJ_LAYER1_VERIFY) | $(OUT_DIR)
 	$(PYTHON) "$(PC090OJ_LAYER1_VERIFY)" --profile "$(EDITOR_PALETTE_PROFILE)" \
@@ -1188,12 +1197,14 @@ pc080sn-compile: $(MAINCPU_REGION) $(PC080SN_REGION)
 # Optional. These derive from the CURRENT numbered canonical ROM by patching the
 # single relocated startup selector byte (arcade 0x05FF9F -> Genesis ROM, via the
 # address map). They do NOT rebuild, renumber, or overwrite the canonical ROM, and
-# do NOT emit _d/_s/_do/_c/_full_hud/_invincible per subround. `make release` is
+# use INVINCIBLE=1 for the original startup invincibility gate. `make release` is
 # unaffected (these targets are never invoked by it).
 SUBROUND_BUILDER   := $(ROOT)/tools/translation/build_subround_variant.py
 SUBROUND_VERIFY    := $(ROOT)/tools/translation/verify_subround_variants.py
 SUBROUND_ADDR_MAP  := $(ROOT)/build/rastan-direct/address_map.json
 SUBROUND_CHEAT_XML := $(ROOT)/tools/mame/cheat/output.xml
+SUBROUND_INVINCIBLE_FLAG = $(if $(filter 1,$(INVINCIBLE)),--invincible)
+SUBROUND_INVINCIBLE_SUFFIX = $(if $(filter 1,$(INVINCIBLE)),_invincible)
 
 # Resolve the current parent build tag + canonical ROM at use time (not parse time).
 define SUBROUND_RESOLVE
@@ -1215,19 +1226,19 @@ test-subround:
 	@if [ -z "$(ROUND)" ] || [ -z "$(SUBROUND)" ]; then \
 		echo "usage: make test-subround ROUND=<1-6> SUBROUND=<1=Outside|2=Castle|3=Boss>" >&2; exit 2; fi
 	@$(SUBROUND_RESOLVE); \
-	out="$(NUMBERED_DIST_DIR)/$(NUMBERED_PREFIX)_$${tag}_S$(ROUND)-$(SUBROUND).bin"; \
+	out="$(NUMBERED_DIST_DIR)/$(NUMBERED_PREFIX)_$${tag}$(SUBROUND_INVINCIBLE_SUFFIX)_S$(ROUND)-$(SUBROUND).bin"; \
 	$(PYTHON) "$(SUBROUND_BUILDER)" --rom "$$parent" --address-map "$(SUBROUND_ADDR_MAP)" \
-		--round "$(ROUND)" --subround "$(SUBROUND)" --output "$$out"
+		$(SUBROUND_INVINCIBLE_FLAG) --round "$(ROUND)" --subround "$(SUBROUND)" --output "$$out"
 
 # make test-subrounds  -> all 18 variants for the current parent build, then verify
 test-subrounds:
 	@$(SUBROUND_RESOLVE); \
 	for r in 1 2 3 4 5 6; do for s in 1 2 3; do \
-		out="$(NUMBERED_DIST_DIR)/$(NUMBERED_PREFIX)_$${tag}_S$${r}-$${s}.bin"; \
+		out="$(NUMBERED_DIST_DIR)/$(NUMBERED_PREFIX)_$${tag}$(SUBROUND_INVINCIBLE_SUFFIX)_S$${r}-$${s}.bin"; \
 		$(PYTHON) "$(SUBROUND_BUILDER)" --rom "$$parent" --address-map "$(SUBROUND_ADDR_MAP)" \
-			--round "$$r" --subround "$$s" --output "$$out" >/dev/null || exit 1; \
+			$(SUBROUND_INVINCIBLE_FLAG) --round "$$r" --subround "$$s" --output "$$out" >/dev/null || exit 1; \
 	done; done; \
 	echo "generated 18 subround variants for build $$tag"; \
 	$(PYTHON) "$(SUBROUND_VERIFY)" --canonical "$$parent" --address-map "$(SUBROUND_ADDR_MAP)" \
 		--cheat-xml "$(SUBROUND_CHEAT_XML)" --dist-dir "$(NUMBERED_DIST_DIR)" \
-		--prefix "$(NUMBERED_PREFIX)_$${tag}" --require-all
+		--prefix "$(NUMBERED_PREFIX)_$${tag}" $(SUBROUND_INVINCIBLE_FLAG) --require-all

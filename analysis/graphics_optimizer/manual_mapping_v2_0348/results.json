@@ -1,0 +1,236 @@
+{
+ "checks": [
+  {
+   "check": "setup: Falling water $01FC in R1-S2, scope 'R1-S2 only', source bank $4F pen i4 #318484; L1:14 already holds a colour",
+   "pass": true,
+   "detail": {
+    "scope_ctx": "PAL-R1-S2-PLANEA-CASTLE",
+    "scope_label": "R1-S2",
+    "src": {
+     "i": 4,
+     "hex": "#318484",
+     "bank": "0x4F"
+    },
+    "L1:14": "0x0640"
+   }
+  },
+  {
+   "check": "CLICK i4 -> L1:14 maps in the R1-S2-only scope (no v2 automatic-operation alert): local index_map[4]=14 on Line 1",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "mapping": {
+     "line": 1,
+     "map": {
+      "4": 14
+     },
+     "local": true
+    },
+    "row": "i4 #318484L1:14 0x0640unmap"
+   }
+  },
+  {
+   "check": "palette words unchanged by mapping (every line, every context template); the game-wide (root) mapping of the falling water unchanged",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "preview and mapping table update immediately: the Genesis preview requests L1:14's colour for i4, and the table row for i4 names L1:14",
+   "pass": true,
+   "detail": {
+    "row": "i4 #318484L1:14 0x0640unmap",
+    "preview_line": 1
+   }
+  },
+  {
+   "check": "Undo removes the i4 -> L1:14 mapping; Redo restores it",
+   "pass": true,
+   "detail": {
+    "undone": true,
+    "redone": true
+   }
+  },
+  {
+   "check": "DRAG i4 onto L1:14 maps it in the R1-S2-only scope (after undoing the click mapping)",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "mapping": {
+     "line": 1,
+     "map": {
+      "4": 14
+     },
+     "local": true
+    }
+   }
+  },
+  {
+   "check": "guards preserved: an EMPTY entry is refused (filling it would create a colour automatically); index 0 (transparent) is refused; an empty protected Line-2 entry is refused — none changes anything",
+   "pass": true,
+   "detail": {
+    "empty": [
+     null,
+     "no empty entry on lines 0/1/3"
+    ],
+    "index0": [
+     "L1:0 is the transparent / background entry. Map visible colours to entries 1–15."
+    ],
+    "protected": {
+     "protected": true,
+     "empty": null
+    }
+   }
+  },
+  {
+   "check": "newly integrated sprite (0343 spike plate body, R1-S2 only): click i1 -> L1:1 maps, preview == mapping",
+   "pass": true,
+   "detail": {
+    "alerts": [],
+    "mapping": {
+     "line": 1,
+     "map": {
+      "1": 1
+     },
+     "local": true
+    },
+    "before": {}
+   }
+  },
+  {
+   "check": "existing sprite (R1 green sword knight): a stage-only edit whose inherited game-wide mapping would be unsaveable is refused up front with nothing changed",
+   "pass": true,
+   "detail": {
+    "inherited": {
+     "0": 0,
+     "1": 1,
+     "2": 4,
+     "3": 9,
+     "4": 8,
+     "5": 5,
+     "6": 6,
+     "7": 5,
+     "8": 12,
+     "9": 11,
+     "10": 15,
+     "11": 14,
+     "12": 0,
+     "13": 2,
+     "14": 13,
+     "15": 7
+    },
+    "invalid_as_stage_only": true,
+    "alerts": [
+     "A R1-S2-only mapping starts from this family's game-wide mapping, and the result would break the stage-only rules (every visible pen keeps its own existing colour): pens i5 and i7 share L0:5; pen i12 → transparent entry 0. Map those pens to separate entries game-wide first, or use the stage-only Closest/Derive controls."
+    ]
+   }
+  },
+  {
+   "check": "existing sprite through the same manual click path (game-wide): maps onto an existing colour, palette words unchanged, preview == mapping",
+   "pass": true,
+   "detail": {
+    "key": "object:castle.green_sword_knight.r1.n3",
+    "src": 1,
+    "target": [
+     0,
+     3
+    ],
+    "alerts": [],
+    "mapping_pen": 3
+   }
+  },
+  {
+   "check": "Save -> Reload persists i4 -> L1:14 (R1-S2 only) and the other test mappings",
+   "pass": true,
+   "detail": {
+    "index_map": {
+     "4": 14
+    },
+    "line": 1,
+    "status": "authored_pending_native_producer"
+   }
+  },
+  {
+   "check": "unrelated mappings and palette words unchanged: no game-wide mapping changed, every palette line identical, no other context entry changed, Test 3.0 progressive block identical; only the three tested keys gained R1-S2-only mappings",
+   "pass": true,
+   "detail": {
+    "changed_root": [],
+    "ctx_changed": [],
+    "new_ctx": [
+     "object:env.falling_water.r1s2",
+     "object:env.spike_plate_0235.r1s2.body"
+    ]
+   }
+  },
+  {
+   "check": "no JavaScript errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "saved disposable profile passes the shared v2 validation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "production editor profiles, palette registry, workload manifest and census byte-identical before/after",
+   "pass": true,
+   "detail": 16
+  }
+ ],
+ "log": [
+  "PASS setup: Falling water $01FC in R1-S2, scope 'R1-S2 only', source bank $4F pen i4 #318484; L1:14 already holds a colour — {\"scope_ctx\": \"PAL-R1-S2-PLANEA-CASTLE\", \"scope_label\": \"R1-S2\", \"src\": {\"i\": 4, \"hex\": \"#318484\", \"bank\": \"0x4F\"}, \"L1:14\": \"0x0640\"}",
+  "PASS CLICK i4 -> L1:14 maps in the R1-S2-only scope (no v2 automatic-operation alert): local index_map[4]=14 on Line 1 — {\"alerts\": [], \"mapping\": {\"line\": 1, \"map\": {\"4\": 14}, \"local\": true}, \"row\": \"i4 #318484L1:14 0x0640unmap\"}",
+  "PASS palette words unchanged by mapping (every line, every context template); the game-wide (root) mapping of the falling water unchanged",
+  "PASS preview and mapping table update immediately: the Genesis preview requests L1:14's colour for i4, and the table row for i4 names L1:14 — {\"row\": \"i4 #318484L1:14 0x0640unmap\", \"preview_line\": 1}",
+  "PASS Undo removes the i4 -> L1:14 mapping; Redo restores it — {\"undone\": true, \"redone\": true}",
+  "PASS DRAG i4 onto L1:14 maps it in the R1-S2-only scope (after undoing the click mapping) — {\"alerts\": [], \"mapping\": {\"line\": 1, \"map\": {\"4\": 14}, \"local\": true}}",
+  "PASS guards preserved: an EMPTY entry is refused (filling it would create a colour automatically); index 0 (transparent) is refused; an empty protected Line-2 entry is refused — none changes anything — {\"empty\": [null, \"no empty entry on lines 0/1/3\"], \"index0\": [\"L1:0 is the transparent / background entry. Map visible colours to entries 1–15.\"], \"protected\": {\"protected\": true, \"empty\": null}}",
+  "PASS newly integrated sprite (0343 spike plate body, R1-S2 only): click i1 -> L1:1 maps, preview == mapping — {\"alerts\": [], \"mapping\": {\"line\": 1, \"map\": {\"1\": 1}, \"local\": true}, \"before\": {}}",
+  "PASS existing sprite (R1 green sword knight): a stage-only edit whose inherited game-wide mapping would be unsaveable is refused up front with nothing changed — {\"inherited\": {\"0\": 0, \"1\": 1, \"2\": 4, \"3\": 9, \"4\": 8, \"5\": 5, \"6\": 6, \"7\": 5, \"8\": 12, \"9\": 11, \"10\": 15, \"11\": 14, \"12\": 0, \"13\": 2, \"14\": 13, \"15\": 7}, \"invalid_as_stage_only\": true, \"alerts\": [\"A R1-S2-only mapping starts from this family's game-wide mapping, and the result would break the stage-only rules (every visible pen keeps its own existing colour): pens i5 and i7 share L0:5; pen i12 → transparent entry 0. Map those pens to separate entries game-wide first, or use the stage-only Closest/Derive controls.\"]}",
+  "PASS existing sprite through the same manual click path (game-wide): maps onto an existing colour, palette words unchanged, preview == mapping — {\"key\": \"object:castle.green_sword_knight.r1.n3\", \"src\": 1, \"target\": [0, 3], \"alerts\": [], \"mapping_pen\": 3}",
+  "PASS Save -> Reload persists i4 -> L1:14 (R1-S2 only) and the other test mappings — {\"index_map\": {\"4\": 14}, \"line\": 1, \"status\": \"authored_pending_native_producer\"}",
+  "PASS unrelated mappings and palette words unchanged: no game-wide mapping changed, every palette line identical, no other context entry changed, Test 3.0 progressive block identical; only the three tested keys gained R1-S2-only mappings — {\"changed_root\": [], \"ctx_changed\": [], \"new_ctx\": [\"object:env.falling_water.r1s2\", \"object:env.spike_plate_0235.r1s2.body\"]}",
+  "PASS no JavaScript errors — []"
+ ],
+ "facts": {
+  "version": "v0.19.1",
+  "case": {
+   "scope_ctx": "PAL-R1-S2-PLANEA-CASTLE",
+   "scope_label": "R1-S2",
+   "src": {
+    "i": 4,
+    "hex": "#318484",
+    "bank": "0x4F"
+   },
+   "L1:14": "0x0640"
+  },
+  "click": {
+   "alerts": [],
+   "mapping": {
+    "line": 1,
+    "map": {
+     "4": 14
+    },
+    "local": true
+   },
+   "row": "i4 #318484L1:14 0x0640unmap"
+  },
+  "guards": {
+   "empty": [
+    null,
+    "no empty entry on lines 0/1/3"
+   ],
+   "index0": [
+    "L1:0 is the transparent / background entry. Map visible colours to entries 1–15."
+   ],
+   "protected": {
+    "protected": true,
+    "empty": null
+   }
+  },
+  "js_errors": []
+ },
+ "tool": "verify_manual_mapping_v2_0348.py",
+ "promt": "PROMT-ID-0348",
+ "summary": "15/15 checks pass"
+}
